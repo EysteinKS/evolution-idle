@@ -27,7 +27,8 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 **Cards** (the latest, and it changes some of what follows)
 
 - The layers are played with cards, in at least four decks: cell, creature, science and world. What is agreed about them is in [cards and decks](features/cards.md#agreed-2026-12-28).
-- The owner leans towards turns instead of time. The answers below on pace and on being away stand until that is decided ([I5](questions.md#i5)).
+- It is played in turns, and nothing happens while it is closed. You decide when a run ends, and nothing can kill you. (I5, I6, R10)
+- It is being tried in [the lab](https://eysteinks.github.io/evolution-idle/lab/e10-cards/).
 
 **The player**
 
@@ -51,9 +52,8 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 **Pace**
 
 - About a week as cells, and science after about a month. Version one lasts half a year or more and reaches the singularity. (M2, S4, I2, S3)
-- Four to eight short visits a day. An active player is two to three times faster. (I1, K7)
+- Four to eight short visits a day. Progress is the turns you play. (I1, I5)
 - No repeated tapping, nothing an autoclicker could solve. (M3)
-- Full speed while away, up to a day. (K8)
 - New systems arrive one at a time. (K6)
 - Numbers grow big, then start small again in the next layer. (I4)
 
@@ -92,8 +92,8 @@ Each one has a question or a lab experiment that settles it.
 | Version one should last half a year and reach the singularity, but each loop is to be played before the next is added | P3 |
 | No tapping, but an active player should be two to three times faster, so the gain has to come from choices | E2 in [the lab](lab.md) |
 | Layers should feed into each other, but how is still open | E5, E6 |
-| An incremental idle game, but the owner leans towards turns and away from managing time | I5, I6 |
-| A species never dies out by itself, but a roguelite needs something at stake | R10 |
+| Half a year of play, but nothing grows while you wait, so it must come from things to discover | I2, D22 |
+| The first creature after about a week, but the first playable version shows all three layers thinly | M2, P3 |
 
 ## Pitch (proposed)
 
@@ -109,7 +109,7 @@ A feature that fights a pillar gets cut.
 2. **One life, three scales.** Each layer is made of the one below and changes it in return. No layer is a separate game. (L1, L3, L4, C7)
 3. **No two runs start the same.** Every reset opens a new part, rule or path, shown before you commit. (R5, L6, T3)
 4. **One screen, one decision.** Each screen fits a phone and puts the next choice within reach. (U2, U5)
-5. **Your time is respected.** Being away is never punished, mastered stretches don't have to be repeated by hand, and nothing important is hidden. (K8, K11, I3)
+5. **Your time is respected.** Being away changes nothing, mastered stretches don't have to be repeated by hand, and nothing important is hidden. (I5, K11, I3)
 
 ## The layers
 
@@ -139,7 +139,7 @@ The owner has kept the third and fifth (K11). The rest are suggestions.
 - **No layer adds its own controls.** The same few gestures and panels work in all three. This is the main lesson from [Spore](../research/inspirations.md#spore).
 - **No lonely systems.** A new system uses something you already make and pays back into an older one.
 - **Every part says what it does.** Show the change before the purchase, the payout before the reset, and the condition before the unlock.
-- **Away is defined.** Every system says what it does while you are away. It may differ from being there.
+- **It waits for you.** Nothing happens while the game is closed, so no system may depend on time passing. (I5)
 - **Simulate before tuning.** Run lengths come from a simulated player, not from guesses.
 - **Save by lifetime.** Every piece of state is marked with the reset that clears it, from day one.
 
@@ -165,3 +165,4 @@ Working names.
 | 2026-12-28 | First answers recorded; pitch, pillars and layer diagram redrawn around the engine and the full reset |
 | 2026-12-28 | Remaining answers recorded; the lab proposed for what needs testing |
 | 2026-12-28 | Cards agreed as the way to play the layers |
+| 2026-12-28 | Turns agreed instead of time, with nothing happening while away. First card prototype |

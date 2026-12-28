@@ -34,9 +34,12 @@ If no version is worth another run, the question goes back to the drawing board.
 | E6 | **One habitat:** a species meets climate, food and rivals | One system, or your way of life decides the emphasis | C8, then L5 | E5 |
 | E7 | **The unlock tree:** pan, zoom and buy on a phone | One tree per layer, several small trees; levels, unlocks or a mix | T1, T3 | — |
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
+| E10 | **Three decks:** the card game, thin | One | D5, D17, D24, R11 | — |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
-**Proposed, not approved: E10, the cell as cards.** A cell stage in turns with a small deck, a world that may hold iron, encounters and an egg at the end, in versions that differ in what happens to a part (D12). It waits for the answers under [Up next](questions.md#up-next). See [cards](features/cards.md).
+**E10, three decks (2026-12-28).** The cards as agreed, with all three layers, thin: turns, one world deck, encounters, and a first deck and world built between runs. One version, not three, because the answers left few forks. It settles D5, D17, D24 and R11, and gives E4 and E5 something to build on. What it fills in and what the simulated player found is in [cards](features/cards.md#what-the-prototype-fills-in-not-agreed).
+
+**E9 is finished but overtaken.** All three versions work and are kept in `lab/e9-actions/`, unpublished. The cards replaced the steering they compare.
 
 **E1, first reactions (2026-12-28, from unfinished pictures):** the owner likes deep sea and natural history best, and sunlit water too. They would rather combine them than settle on a single mood. Proposed for the combined version, not agreed:
 
@@ -54,7 +57,7 @@ If no version is worth another run, the question goes back to the drawing board.
 4. **Fix and publish.** The versions go into one page in the lab.
 5. **Verdict.** The owner plays and decides. The answer goes into [questions.md](questions.md), and the next round starts from it.
 
-**Rounds:** E1 and E2 first, then E9, then E3 and E7, then E4 and E5, then E6, then E8.
+**Rounds:** E1 and E2 first, then E9, then E10. What comes next depends on the verdict on E10. E3 to E6 and E8 were planned for a game without cards and must be thought through again.
 
 ## Technique
 
@@ -70,3 +73,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-28 | Agreed. Round one started: E1 and E2 |
 | 2026-12-28 | First verdict on E2; E9 proposed, then rebuilt around actions |
 | 2026-12-28 | E9 approved and started |
+| 2026-12-28 | E9 finished and set aside. E10, three decks, built after the owner's second round of answers on cards |

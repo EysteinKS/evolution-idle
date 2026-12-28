@@ -1,140 +1,139 @@
 # Cards and decks
 
-**Status:** Idea · **Updated:** 2026-12-28 · **Example:** none yet, only [example cards](card-examples.md)
+**Status:** Idea, being tried in the lab · **Updated:** 2026-12-28 · **Example:** [Three decks](https://eysteinks.github.io/evolution-idle/lab/e10-cards/) (experiment E10) and [33 example cards](card-examples.md)
 
-The heart of the game, since 2026-12-28. The first section is agreed. The rest is a proposal, and the questions that decide it are on [the owner's board](../questions.md#up-next).
+The heart of the game, since 2026-12-28. The first section is agreed. After it comes what the prototype had to fill in, which is not agreed.
 
 ## Agreed 2026-12-28
 
-- **At least four decks:** cell, creature, science and world.
-- Energy pays to draw three cards and play one. The deck never plays itself. The order is random, and the deck is shuffled when it is empty.
-- **A card can go** on your cell, onto a part to combine with it, into an action slot for its effect, or into an encounter. More places may come ([D16](../questions.md#d16)).
-- A card has a type, stats, and effects that depend on where it is used.
-- **Cards can be used up to create new ones,** for the same layer and for the one above.
-- **The creature deck builds the creature first,** and then helps and commands it.
-- What you built and did in one layer fills the next layer's deck beyond its basics. Layers can add cards to each other's decks during play.
-- Combinations are learned by playing and kept in an encyclopedia.
-- Resets stay, and may lean towards a roguelite.
+**The game is played in turns**
 
-**Leaning, not agreed**
+- Nothing happens while it is closed ([I5](../questions.md#i5)). A turn has as many draws as you can pay for ([I6](../questions.md#i6)).
+- The first playable version has all three layers, thin ([P3](../questions.md#p3)).
 
-- Less of an idler, more of an incremental game in turns, without managing time ([I5](../questions.md#i5), [I6](../questions.md#i6)).
-- The deck should never shrink during play ([D14](../questions.md#d14)).
-- Strength alone may be too one-sided. Perhaps something like rock, paper, scissors ([D15](../questions.md#d15)).
+**Decks**
+
+- At least four: cell, creature, science and world. You choose which one to draw from ([D3](../questions.md#d3)).
+- Energy pays to draw three cards and play one. The rest are discarded, and an empty deck is shuffled from its discards ([D2](../questions.md#d2)). The deck never plays itself.
+- Parts, actions and what the gene shop sold are all cards. The unlock trees stay ([D1](../questions.md#d1)).
+- The first deck is built between runs from the kinds of card you have unlocked. Nothing else is carried over: no egg, no pressed run ([D6](../questions.md#d6), [D13](../questions.md#d13)).
+- The creature deck builds the creature first, and then helps and commands it. What you built and did in one layer fills the next layer's deck, also during play.
+
+**A card**
+
+- Has a type, a number, suits, and effects that depend on where it is used.
+- Can go on the cell, onto a part to combine, into an action, into an encounter, up to the next deck, or into the world. It can also be given to a rival or held back ([D16](../questions.md#d16)). Places to hold cards are unlocked between runs.
+- **Pushes out a part when the cell is full.** You choose which, and it does its deed on the way out ([D12](../questions.md#d12)).
+- **Is changed rather than lost.** What it becomes depends on how it was used. Some actions eat cards, down to a smallest deck ([D14](../questions.md#d14)).
+- May be bad, but then it has a use ([D7](../questions.md#d7)).
+
+**Combinations**
+
+- Unknown ones are not shown. Known ones are: picking up a card shows where it can be used, and placing it previews the effect. Every placement is confirmed ([D4](../questions.md#d4)).
+
+**The world**
+
+- One world deck. Size decides who meets a card, and cards are general enough for every layer: "something hungry", not "wolf" ([D9](../questions.md#d9)).
+- You build it, and treasure brings trouble. What you do in a run may add to it ([D10](../questions.md#d10)).
+- It is drawn at the start and when you make it draw ([D11](../questions.md#d11)).
+
+**Encounters**
+
+- Not full combat, but something that fits more than fighting. The number decides, and the right suit helps ([D15](../questions.md#d15)).
+- You can make a rival stronger, as in Munchkin. It counts towards goals, and it is a way to strengthen or change the card that then beats it ([D16](../questions.md#d16)).
+
+**Runs**
+
+- You decide when a run ends. Nothing can kill you, but the world gets harder until going on isn't worth it. What you unlock makes you stronger and opens new ways to play. A comet and the like can be challenges ([R10](../questions.md#r10)).
+- A goal is a milestone with a condition ([R9](../questions.md#r9)).
 
 ## Goal
 
 > Every turn is a few small, real choices: which of these three, and where. Over months you learn what life can be made of. Serves pillars 1 to 3.
 
-## A turn (proposed)
+## What the prototype fills in (not agreed)
 
-1. **The parts in your cell make energy.**
-2. **You draw three and play one,** as often as you can pay. Each draw costs more than the last, so a small cell plays one card and a large one six. That is how growth is felt.
-3. **The world moves.** Weather runs out, visitors act, and what you did may make the world draw.
-
-Numbers in effects are written as turns or shares, such as "two turns of energy" or "double this part". They don't go stale as the numbers grow.
-
-## What is on a card (proposed)
-
-| | Attribute | What it is for |
-|---|---|---|
-| On the face | **Name and picture** | |
-| | **Suit**, one or two | Food, Thread, Bag, Code. Parts count each other's suits ([Kin](cell.md)), encounters compare them |
-| | **Strength**, 1 to 9 | Size as a part, force as an action, number in an encounter |
-| | **Type** | Part, deed, habit, find or burden. For the world: ground, visitor or weather |
-| When you look closer | **An effect for each place** | One line each |
-| | **Known combinations** | From the encyclopedia |
-| | **What it leads to** | Its grown-up version in the next layer |
-| | **A mark**, at most one | A small twist from a copying mistake: *twin* counts as both suits, *clingy* stays in the hand, *asleep* counts double in the next layer |
-
-**Left out on purpose:** a price (the draw is the only price), rarity and levels.
-
-| Type | What it does |
+| Rule | How it is tried |
 |---|---|
-| **Part** | Settles in and works every turn |
-| **Deed** | Happens once and comes round again |
-| **Habit** | Sits in one of a few places, changes a rule and has a cost. This is what identity was |
-| **Find** | Weak alone, made for combining |
-| **Burden** | In the way until you find its use. Oxygen is poison until you have a mitochondrion |
+| **Earning** | A part earns its number, plus 2 for every other part in its suit. Parts on the body and in the society multiply it |
+| **The price of a draw** | The first cell draw each turn is free. Then each draw costs 2.6 times the last, and larger decks cost more |
+| **Deeds follow the suit** | Food eats (energy now), Thread drifts (the world draws), Code copies, Bag stores (a cheaper draw with one more card). Learned once, true in every layer |
+| **Dots** | A part gets one dot for each turn it has sat there, up to five. They make its deed stronger |
+| **Up** | Only a part that has lived in the cell can go up. It counts its number and its dots, and a plain card stays behind ([D24](../questions.md#d24)) |
+| **Waking the next layer** | Send up 36 to get a creature, 180 for a society, and more for the singularity |
+| **Combining** | Every pair does something. Most make the part 1 or 2 bigger and eat the card. 31 special pairs make one of 23 new cards |
+| **Which suit helps** | Bag against something hungry, Food against something quick, Thread against something poisonous, Code against something in the way: 4 more |
+| **Winning** | By 0 to 2: the card grows by 2. By 5 or more: it gets lazy and loses 1. Too weak: the rival shrinks by your number, and your card loses 1 |
+| **Feeding** | The rival grows by your card's number and keeps it. Beat it, and the winner grows by 3 for each card fed, and those come back 4 stronger |
+| **Generations** | When the cell deck is shuffled, the world draws |
+| **Ages** | Every six turns, everything out there grows and draws cost half as much again |
+| **Oxygen** | Joins the cell deck in the second age. Poison, until it meets a mitochondrion |
+| **Genes** | Paid for what you sent up, with less for each extra bit |
 
-## Encounters: a circle of four suits (proposed)
+## What the simulated player found
 
-**Skin stops teeth, teeth catch legs, legs outrun poison, poison gets through skin.** Bag beats Food, Food beats Thread, Thread beats Code, Code beats Bag. Across the circle, or in the same suit, the higher number wins. A card with two suits counts as the one you choose.
+Numbers from `lab/e10-cards/bot.mjs`. It plays one move ahead, so people may do better or worse.
 
-It holds in every layer. In a society, full stores outlast hunger, hunger stops armies, roads outrun rulers, and ideas get through walls.
+- **The strongest card isn't always right.** With three cards where one is clearly highest, it was the right one in 62% of draws. It was 96% while cards could go up straight from the hand.
+- **Easy wins cost, close wins pay.** That rule, together with suits counting for more, is what brought it down. It keeps the agreed "number, with help from the suit". The circle of suits isn't needed.
+- **Every place is used.** Encounters and sending up take a quarter each, the rest is spread out.
+- **Other ways of playing do worse:** always the highest card gives 34 genes in a first run against 43, never meeting the world gives 8, and random play 5.
+- **All four suits can carry a first run,** Code best and Food weakest.
+- **Pace:** a first run is about 28 turns and 75 cards, with a creature around turn 11. A society comes within reach on the second or third run. **This is fast on purpose:** the agreed pace is a first creature after about a week ([M2](../questions.md#m2)).
+- **Four things broke on the way** and were fixed: free draws that found more free draws, copies merged back into their original, a deck too small to send anything up, and one suit that beat the others.
 
-An encounter is a row of rival cards. You see them, and you place a card opposite each. Win most places and you win.
+## What an independent tester found in E10
 
-**Why not only strength?** Simulated: three rounds, three cards to choose from, rivals tuned so that careful play wins about two places of three. Counted in hands where the choice mattered.
+An agent that had not seen the design played four runs on a phone screen. They would play another run. The three things that worked: building the world, the first unknown pair, and the moment a creature wakes. What didn't, and what [the playable version](playable.md) does about it:
 
-| System | The highest number was right | Places won by careful play | By always playing the highest |
-|---|---|---|---|
-| One number | 100% | 2.06 | 2.06 |
-| Attack and defence | 100% | 2.06 | 2.06 |
-| The right suit adds 4 | 93% | 2.02 | 1.88 |
-| Circle, plus or minus 4 | 87% | 2.24 | 1.97 |
-| **Circle decides, then the number** | **59%** | **2.40** | **1.50** |
+| Found | Now |
+|---|---|
+| A fast second tap hit the button that had just appeared | Taps are ignored for a third of a second after every move |
+| "Deed", "ground", "visitor" and the five dots explain nothing | The screens say what happens instead of naming it, and a page explains the dots |
+| Feeding was never worth it, and the simulated player agreed | A fed enemy makes the winner stronger, and three stars make it great |
+| Things joined the deck or the world without a word | Every arrival is said out loud |
+| The preview was wrong in two cases | Previews now play the move on a copy of the run and show the difference |
+| Saving energy in a Granary could grow without end | Interest is at most one turn's income |
+| Nothing said what earns genes | "This run" shows it, and so does the preview of sending up |
+| The first four turns are weak | Still true to some degree. Watch this one |
 
-The simulation knows nothing of what the card could have done elsewhere, which makes the real choice harder still.
+## The brainstorm ideas one by one
 
-## The world deck (proposed)
+The owner asked for each idea in the light of the other answers. They are questions of their own, with an example each.
 
-**One world for all layers, and size decides who meets a card.**
-
-| Size | Who meets it | Example |
+| Idea | What it would add here | Suggested |
 |---|---|---|
-| Tiny | The cells, first in the water and later inside the body | A germ, something bigger than you |
-| Large | The creature | A rival, prey |
-| Everyone | All layers, each in its own way | Iron, drought, an ice age |
-
-- In the cell stage the deck holds tiny cards and things for everyone. Each new age shuffles bigger cards in.
-- That keeps the cells alive: when a germ is drawn, only cell cards can fight it.
-- **What one layer does, the next one lives with.** Oxygen from the first cells rusts the iron out of the sea, and your society digs it up as ore.
-- **Hoping for iron:** a reset unlocks it, and from then on it can be in your world deck. Five cards are drawn at the start and more when you make the world draw. A card drawn doesn't come back until the deck is empty, so iron always turns up in the end. With 18 cards it is among the first five in 28% of runs.
-- **Treasure brings trouble.** For every two good cards you add between runs, you also choose a troublesome one ([D10](../questions.md#d10)).
-
-## What happens to a part (proposed)
-
-**Push out:** the cell has about six places. When it is full, a new card pushes out a part of your choice. The part does its deed on the way out, stronger for every turn it has sat there, and returns to the deck. So the deck never runs dry, and each play asks two things: what do I want in, and what do I want to go off? ([D12](../questions.md#d12))
-
-**Using cards up:** two cards become one better, and a plain card in a suit you choose fills the gap. The deck keeps its size and gets better ([D14](../questions.md#d14)).
-
-## Resets as a roguelite (proposed)
-
-- **The egg.** You pack a few cards, and they are your next opening hand. An animal does restart as a single cell, running on what its mother left there.
-- **Lay it in time.** Every age is harder. Lay the egg and everything in it comes along, or die out and keep only what you have discovered ([R10](../questions.md#r10)).
-- **What lasts:** the encyclopedia, the kinds of cards you can start with, the world cards you have unlocked, and the trees.
+| **Copies drift** ([D19](../questions.md#d19)) | A copied card changes a little at every shuffle, and some wake up as creature cards | Keep |
+| **The bill for what you gave up** ([D20](../questions.md#d20)) | Throw a card away for a lot now, and a trouble only that suit can solve joins the world deck | Keep |
+| **Rob the dead** ([D21](../questions.md#d21)) | A rival you have fed drops a small hand, and you keep one card | Only for fed rivals |
+| **Fusing** ([D22](../questions.md#d22)) | Join any two cards: one gives what it does on the board, the other its deed | Late, from the tree |
+| **Only cells can fight it** ([D23](../questions.md#d23)) | A plague as strong as your society, which only cell cards can reach | Keep |
+| **A run becomes a card** | Falls away: the owner didn't want a pressed run ([D13](../questions.md#d13)) | — |
 
 ## Cards between layers
 
 | From | To | For example |
 |---|---|---|
-| Cell | Creature | A flagellum leads to fins, an old virus to placenta |
-| Cell | Science | Yeast leads to beer and bread, mould to antibiotics |
+| Cell | Creature | A flagellum leads to long legs, a quiet virus to a placenta |
+| Creature | Science | Skin leads to houses, memory to writing |
 | Creature | Cell | A bite sends an infection |
-| Creature | Science | Night life leads to astronomy, herds to laws |
 | Science | Creature | Fire shrinks the jaws, a granary brings a cat |
 | Science | Cell | Antibiotics clear out every guest, also the ones you liked |
 
-## What it puts in doubt
+The prototype only has the first two.
 
-These answers were given for an idle game. They stand until I5, I6 and R10 are answered.
+## What this replaced
 
-| Agreed | In a game of turns |
-|---|---|
-| Full speed while away, up to a day ([K8](../questions.md#k8)) | Nothing happens while away |
-| An active player is two to three times faster ([K7](../questions.md#k7)) | Progress is the turns you play |
-| It never dies out by itself ([C6](../questions.md#c6)) | It could, but only in a turn you play |
-| Half a year or more ([I2](../questions.md#i2)) | Must come from things to discover, not from waiting. Six visits of three minutes a day is about 55 hours in half a year |
-
-**Replaced:** buying and growing parts, steering actions ([M8](../questions.md#m8), E9), and puddles. **Kept:** Kin's suits as the engine, and the unlock trees.
+- Full speed while away ([K8](../questions.md#k8)) and an active player being two to three times faster ([K7](../questions.md#k7)): progress is now the turns you play.
+- Buying and growing parts, steering actions ([M8](../questions.md#m8), E9), and puddles.
+- **Still standing:** half a year or more ([I2](../questions.md#i2)). It must now come from things to discover, not from waiting. Six visits of three minutes a day is about 55 hours in half a year.
 
 ## Risks
 
 - **You know your card before reading the hand.** The most important thing to test.
 - **Too many places.** Only places that take the card light up, and the first turns have two of them.
 - **It stops being an engine.** The owner wants to be proudest of the engine ([V2](../questions.md#v2)), so the cell stays the biggest thing on the screen.
-- **Discovery against openness.** Effects are shown before you choose ([K11](../questions.md#k11)), but combinations are to be discovered ([D4](../questions.md#d4)).
+- **Discovery runs out.** 31 special pairs are found in a few evenings. Fusing ([D22](../questions.md#d22)) and many more cards must carry the rest.
 - **Many effects to read.** One card has up to five lines. The face shows only suit and number, and a place shows its line when you hold the card over it.
 
 ## Where the ideas came from
@@ -147,3 +146,4 @@ The owner's outline, a first proposal, and [five theorycrafters](../../research/
 |---|---|
 | 2026-12-28 | The owner's outline, a first proposal, a world deck, and the theorycrafters' findings |
 | 2026-12-28 | First points agreed. Rewritten for turns, with a circle of suits, sizes for world cards, and the egg |
+| 2026-12-28 | Second round of answers: turns, encounters by number and suit, nothing carried over but what is unlocked. First prototype |
