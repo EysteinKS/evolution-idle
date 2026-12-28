@@ -20,7 +20,8 @@ iframe{border:0;width:100%;height:100%;display:block;background:var(--sunk)}
 <script type="module">
 import { load, save } from '../shared/util.js';
 import { openVerdict } from '../shared/verdict.js';
-const LOOKS = [['deep', 'Deep sea'], ['plate', 'Ink plate', 'Natural history, ink'], ['folio', 'Old plate', 'Natural history, old plate'], ['water', 'Sunlit', 'Sunlit water'], ['pixel', 'Pixel art']], SCREENS = [['cell', 'Cell'], ['creature', 'Body'], ['tree', 'Tree']];
+const READY = ['deep', 'plate', 'pixel']; // the others are still being drawn
+const LOOKS = [['deep', 'Deep sea'], ['plate', 'Ink plate', 'Natural history, ink'], ['folio', 'Old plate', 'Natural history, old plate'], ['water', 'Sunlit', 'Sunlit water'], ['pixel', 'Pixel art']].filter(([id]) => READY.includes(id)), SCREENS = [['cell', 'Cell'], ['creature', 'Body'], ['tree', 'Tree']];
 const $ = (s) => document.querySelector(s), frame = $('iframe'), pick = $('select'), seg = $('.seg');
 let [look, screen] = location.hash.slice(1).split('/'); const old = load('e1') || {};
 look = LOOKS.some(([l]) => l === look) ? look : old.look || 'deep'; screen = SCREENS.some(([s]) => s === screen) ? screen : old.screen || 'cell';
