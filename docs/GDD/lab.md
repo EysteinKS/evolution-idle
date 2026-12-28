@@ -42,7 +42,7 @@ If no version is worth another run, the question goes back to the drawing board.
 - **Light follows the place.** One drawn world, from sunlit surface to dark deep, depending on where the species lives.
 - **What never changes:** the shapes of the parts, the lettering, the controls, and the colour that means "you can do this".
 
-**E2, first verdict (2026-12-28):** Kin is the best so far, and could inherit from the other two. It isn't enough on its own for the cell stage. The proposal for more depth is in [the cell stage](features/cell.md).
+**E2, first verdict (2026-12-28):** Kin is the best so far, and could inherit from the other two. It isn't enough on its own for the cell stage. The proposal for more depth is in [the cell stage](features/cell.md). An independent player's findings are in [the E2 notes](../../lab/e2-engine/README.md).
 
 ## How a round runs
 

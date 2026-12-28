@@ -85,3 +85,4 @@ nav [aria-current]::after{content:"";position:absolute;bottom:2px;width:30px;hei
 .plain .say{visibility:hidden}.plain #tree .scene,.plain #tree .panel{visibility:hidden}
 .plain [data-glass]{background:#07363c;border-radius:18px}.plain [data-glass=gold]{background:var(--gold)}.plain .tag{border-radius:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.price.in{color:#fff8dc;font-size:12px}

@@ -52,3 +52,10 @@ One page per version, `<version>/index.html`, which shows a screen by `#cell`, `
 - Everything stays inside the version's folder.
 
 `<version>/NOTES.md`, at most a page: the idea in one paragraph, the palette and fonts, what was hard, how well it would carry a hundred parts and creatures made of many combinations, how it was drawn and what that means for the technique of the real game, and what you doubt.
+
+## Known faults (independent test, 2026-12-28)
+
+- **Large text (130%) at 360 px** overlaps or runs off the screen in Deep sea, Ink plate and Sunlit. Pixel art ignores the phone's text size.
+- **Pixel art:** words cross their buttons on some screen densities. `check-screen.mjs` can't see it, because the text is part of the picture.
+- **Deep sea:** light still pulses with reduced motion on.
+- **Weakest screens:** Body in Deep sea and Ink plate, Tree in Pixel art and Sunlit.

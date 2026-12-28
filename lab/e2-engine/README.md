@@ -63,3 +63,18 @@ node .claude/skills/mobile-game-ui/scripts/check-screen.mjs "http://localhost:<p
 ```
 
 The simulated player is simple. It values a choice by what it adds right now, so it can miss a choice that pays off later. A target it misses is a reason to look closer. If a target conflicts with a better game, choose the better game and say so in `NOTES.md`.
+
+## What an independent player found (2026-12-28)
+
+| | Set off | Uncover | Kin |
+|---|---|---|---|
+| First reset, played by hand | 52 min | 98 min, partly the script waiting | 91 min |
+| Best moment | Moving one part doubled energy | A merge that doubled the ribosome bonuses | Swapping in a golgi body: growth 5.8 to 10 |
+| Dullest stretch | 35 to 51 min, levels only | 20 min or more in stage 4 | 19 to 53 min. For a strong player also the last 11 to 19 |
+| Weighed decisions in a run | 7 | About 17 | 7, plus some 40 small "grow" taps |
+| Second run | Same three parts | Truly a different puzzle | Nearly the same end cell |
+
+- **The comparison wasn't quite fair.** Kin started with far more energy, and had words and colours where the others had grey symbols. Set off was shorter. Only Uncover dealt a new board.
+- **Worth taking into Kin:** Set off's gain on every button, Uncover's new board in each run.
+- **For all three:** genes run out after two to four resets, and then every day is the same.
+- **Faults left as they are,** since the first verdict is in: Uncover shows only losses around stage 4 when the gain is two moves deep; Set off hides its free rebuild and promises the best place's number in the picker; large text breaks the panels.

@@ -42,7 +42,9 @@ export function play({ key, title, question, versions, stages, resetStage }) {
   const busy = () => !!document.querySelector('dialog[open]');
 
   const intro = () => { save(`${key}:seen:${cur.rules.id}`, 1); dialog(`<h2>${cur.rules.name}</h2><p>${cur.rules.idea}</p><p>${cur.rules.tryThis || ''}</p><p><small>Plain shapes on purpose. Play past the first reset, try the other versions, then press Verdict. Time only passes while this page is open.</small></p><div class="row"><button class="grow" data-do="again">Start over</button><button class="grow go" data-do="close" autofocus>Play</button></div>${leap()}`, (a, d) => {
-    if (a === 'again') { games[at] = fresh(cur.rules); d.close(); open(at); } if (a === 'leap') jump(d); }); };
+    if (a === 'again') { d.close(); again(); } if (a === 'leap') jump(d); }); };
+  const again = () => { const wipe = () => { games[at] = fresh(cur.rules); open(at); store(); }, { runs } = games[at].lasting; if (!runs.length && games[at].state.t < 60) { wipe(); return; }
+    dialog(`<h2>Start over from nothing?</h2><p>This removes everything in ${cur.rules.name}: ${runs.length ? `${runs.length} finished ${runs.length === 1 ? 'run' : 'runs'}, all genes and` : ''} this cell. The other versions stay as they are.</p><div class="row"><button class="grow" data-do="wipe">Remove it</button><button class="grow go" data-do="close" autofocus>Keep it</button></div>`, (a, d) => { if (a === 'wipe') { d.close(); wipe(); } }); };
   const leap = () => { const l = cur.rules.leap; return l?.ok(games[at].state) ? `<button data-do="leap" class="item"><span><b>${l.name}</b><small>${l.text}</small></span></button>` : ''; };
   const jump = (d) => { const g = games[at]; g.before = JSON.parse(JSON.stringify(g.state)); cur.rules.leap.go(g.state); d.close(); open(at); store(); };
   function between() {
