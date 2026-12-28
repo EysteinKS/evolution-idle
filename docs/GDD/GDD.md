@@ -2,7 +2,7 @@
 
 **Status:** Idea · **Updated:** 2026-12-28
 
-This page holds what applies to every system. [The brief](#the-brief) and [the first answers](#agreed-so-far) are agreed. Everything marked "proposed" waits for answers in [questions.md](questions.md).
+This page holds what applies to every system. [The brief](#the-brief) and [the answers so far](#agreed-so-far) are agreed. Everything marked "proposed" waits for answers in [questions.md](questions.md) or for a test in [the lab](lab.md).
 
 ## The brief
 
@@ -29,6 +29,8 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - You are life itself, carrying on as species come and go. (V1)
 - What you should be proudest of is the engine you built. The creature is part of that engine. (V2)
 - You guide a species as a whole, not a single animal. (C2)
+- Real science with dry humour, perhaps a little alien. Real terms, loose rules. (V3, V4)
+- Made for the owner first, then for players like them. (V5)
 
 **Runs**
 
@@ -36,32 +38,55 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - The first reset comes after one to two hours. Several more follow before the first creature. (K4)
 - Upgrades between runs can later automate parts of a layer or speed up catching up. (L2)
 - Production never stalls. (K5)
-- Builds exist to reach goals that unlock something lasting. Early builds specialise, later ones generalise. (R1, R2)
+- A reset pays into the tree of every layer you reached. That is how each layer has its own prestige. (L6)
+- How long a run lasts depends on how far you go and on your upgrades. (R4)
+- Builds exist to reach goals that unlock something lasting. Early builds specialise, later ones generalise, because later goals ask for more at once. Rewards and speed count too. (R1, R2, R8)
+- Effects are shown before you buy, and no goal is secret or missable. (K11)
+
+**Pace**
+
+- About a week as cells, and science after about a month. Version one lasts half a year or more and reaches the singularity. (M2, S4, I2, S3)
+- Four to eight short visits a day. An active player is two to three times faster. (I1, K7)
+- No repeated tapping, nothing an autoclicker could solve. (M3)
+- Full speed while away, up to a day. (K8)
+- New systems arrive one at a time. (K6)
+- Numbers grow big, then start small again in the next layer. (I4)
 
 **Layers**
 
 - Within a run the layers are nested and all alive at once: cells inside the creature, creatures inside the society. (L1)
 - In the cell layer you build a cell. No petri dish theme, except perhaps around the middle of the science layer. (M1)
 - What you accomplish as cells decides which creature you get and sets the direction for the creature and science layers. (C1, C5)
-- You then design the creature's start, and mutations shape it as it lives. Cells may help it adapt, but make no large changes to what it is. (C1)
+- You then design the creature's start, and mutations shape it as it lives. Cells then help it adapt, but make no large changes to what it is. (C1, L3)
+- Creatures differ by way of life: hunter, herd, swarm, rooted. (C3)
+- One species at a time, and each leaves a fossil for later runs. It never dies out by itself. (C4, C6)
+- The body opens and closes paths for the society. (S2)
+- Science reaches back into the living creature mainly through new actions. (L4)
+- There is room for a metaphysical layer, but no design yet. (L7)
 - A species settles habitats, faces rivals and runs a food web. (C2)
 
 **Screens**
 
 - Nothing is placed on a map. (K3)
-- Tabs move you between layers. (U1)
+- Tabs for layers, upgrades and goals. (U1, U5)
+- The body is the engine: you see the parts at work. (U3)
+- Upright phone first. Scrolling is avoided, not banned. (K9, U2)
+
+**Trees**
+
+- About 100 nodes each, perhaps more, with a few either-or forks. (T2, T4)
+- Some nodes cost another layer's currency. (T5)
 
 ## Where the answers pull against each other
 
-Each one has a question that settles it.
+Each one has a question or a lab experiment that settles it.
 
 | Tension | Settled by |
 |---|---|
-| A reset wipes everything, but earlier idle games lost their appeal when every run felt like the same game from the start | R5, I3 |
-| A reset wipes everything, but the brief asks for a prestige per layer | L6 |
-| Cells may last a week or two, but the brief has them mainly as the way to creatures | M2 |
-| Cells may keep the creature alive, but visits must not turn into repairs, and nothing stalls | L3 |
-| Later builds generalise, but builds should stay different from each other | R8 |
+| A reset wipes everything, but runs must not feel like the same game from the start every time | R5, I3 |
+| Version one should last half a year and reach the singularity, but each loop is to be played before the next is added | P3 |
+| No tapping, but an active player should be two to three times faster, so the gain has to come from choices | E2 in [the lab](lab.md) |
+| Layers should feed into each other, but how is still open | E5, E6 |
 
 ## Pitch (proposed)
 
@@ -83,10 +108,10 @@ A feature that fights a pillar gets cut.
 
 | Layer | Agreed | Still open |
 |---|---|---|
-| Micro | You build a cell, over several resets, and it decides which creature you get | How long it lasts (M2), what makes its engine work (R6), what cells do later (L3) |
-| Creature | You guide one species, designed at the start and shaped by mutations | How a cell run opens it (C7), how habitats, rivals and food fit together (C8), what sets two apart (C3) |
-| Science | Grows out of language and culture; reaches back into living creatures | Where it starts (L5), how it plays (S1), what it can change (L4), when you first get there (S4) |
-| Metaphysical | Maybe later | Whether to leave room for it now (L7) |
+| Micro | You build a cell, over several resets, and it decides which creature you get | What makes its engine work (R6), what limits it (R7), what makes runs differ (R5) |
+| Creature | You guide one species, designed at the start and shaped by mutations | How a cell run opens it (C7), how habitats, rivals and food fit together (C8) |
+| Science | Grows out of language and culture; reaches back into living creatures | Where it starts (L5), how it plays (S1) |
+| Metaphysical | Maybe later, with room left for it | Everything |
 
 If the recommended answers hold, a run looks like this:
 
@@ -102,12 +127,12 @@ flowchart BT
 
 ## Proposed guardrails
 
-Several of these are habits from an earlier project. They stay only if K11 says so.
+The owner has kept the third and fifth (K11). The rest are suggestions.
 
 - **No layer adds its own controls.** The same few gestures and panels work in all three. This is the main lesson from [Spore](../research/inspirations.md#spore).
-- **One in, one own, one out.** A new system uses something you already make, makes at most one thing of its own, and pays back into an older system.
+- **No lonely systems.** A new system uses something you already make and pays back into an older one.
 - **Every part says what it does.** Show the change before the purchase, the payout before the reset, and the condition before the unlock.
-- **It works while you are away.** A system without defined offline behaviour is not finished.
+- **Away is defined.** Every system says what it does while you are away. It may differ from being there.
 - **Simulate before tuning.** Run lengths come from a simulated player, not from guesses.
 - **Save by lifetime.** Every piece of state is marked with the reset that clears it, from day one.
 
@@ -123,6 +148,7 @@ Working names.
 | Build | The set of choices a run is played with |
 | Engine | The parts you have put together that make things, and set each other off |
 | Example | A small interactive page that shows one agreed rule working |
+| Experiment | A page in the lab that compares versions of an undecided rule |
 
 ## Changelog
 
@@ -130,3 +156,4 @@ Working names.
 |---|---|
 | 2026-12-28 | First draft from the brief |
 | 2026-12-28 | First answers recorded; pitch, pillars and layer diagram redrawn around the engine and the full reset |
+| 2026-12-28 | Remaining answers recorded; the lab proposed for what needs testing |

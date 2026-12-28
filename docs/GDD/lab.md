@@ -1,0 +1,58 @@
+# The lab
+
+**Status:** Idea (proposed, not agreed) · **Updated:** 2026-12-28
+
+A set of small playable experiments that settle what can't be decided on paper. It serves the answers to [K10](questions.md#k10), [P1](questions.md#p1) and [P2](questions.md#p2).
+
+## What an experiment is
+
+One question, one page, two to four versions of the answer. You switch between them, play each for a few minutes, and say which one you would play again.
+
+- **Same start for every version.** Same parts, same goal, same length. Only the rule under test differs.
+- **Rules and looks are tested apart.** Rule experiments use plain shapes. Look experiments have no rules. Otherwise the prettiest version wins.
+- **Time can be sped up.** Buttons for faster time and for "away for eight hours", so a week fits in one sitting.
+- **Resets are part of the test.** A version counts only after the second and third run, since that is where runs must feel different.
+- **A simulated player goes first.** It plays every version many times and removes broken ones before you spend time on them.
+- **Made to be thrown away.** The rule and what we learned move on to the design document. The code does not move on to the game.
+
+## What decides it
+
+1. **You:** keep, change or drop each version, with a note. The main question is always "would you start one more run?"
+2. **The simulated player:** how many builds are nearly as good as the best one, how much choices matter compared with random ones, the longest wait between two choices, and how much faster an active player gets (the target is two to three times, [K7](questions.md#k7)).
+
+If no version is worth another run, the question goes back to the drawing board. We don't rescue it with more systems.
+
+## Experiments
+
+| Id | Experiment | Versions | Settles | Needs |
+|---|---|---|---|---|
+| E1 | **The look:** the same three pictures in each style: a cell at work, a creature, a piece of a tree | Sunlit water, natural history plate, deep sea, pixel art | U4, then K12 | — |
+| E2 | **The cell engine:** the same parts under three rules, with a reset | Parts set each other off, growing uncovers more, parts count each other | R6 | — |
+| E3 | **Limits:** the winning engine under each limit, with a chosen or an empty start | Energy, slots, points | R7, R3 | E2 |
+| E4 | **The next run:** five runs in a row, squeezed into minutes | Way of living, world, random parts, upgrades only; and three ways back to where you were | R5, I3 | E3 |
+| E5 | **From cell to body:** finish a cell and see which creatures it opens | Traits open plans, goals open plans, both | C7 | E3 |
+| E6 | **One habitat:** a species meets climate, food and rivals | One system, or your way of life decides the emphasis | C8, then L5 | E5 |
+| E7 | **The unlock tree:** pan, zoom and buy on a phone | One tree per layer, several small trees; levels, unlocks or a mix | T1, T3 | — |
+| E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
+
+## How a round runs
+
+1. **Brief.** One page per experiment: the question, the fixed parts, what each version must show.
+2. **Build.** One agent per version, in parallel, so each version gets its best form instead of being the leftover of a favourite.
+3. **Test.** An agent that built none of them plays everything on a phone-sized screen, runs the simulated player and reports what is broken, dull or unfair.
+4. **Fix and publish.** The versions go into one page in the lab.
+5. **Verdict.** The owner plays and decides. The answer goes into [questions.md](questions.md), and the next round starts from it.
+
+**Rounds:** E1 and E2 first, then E3 and E7, then E4 and E5, then E6, then E8.
+
+## Technique
+
+- Plain web pages without a framework or a build step, so an experiment is one folder.
+- Each version's rules sit in a file of their own, without any screen code, so the simulated player and the page run the same rules.
+- The technique for the real game ([K12](questions.md#k12)) is chosen after E1.
+
+## Changelog
+
+| Date | Change |
+|---|---|
+| 2026-12-28 | First proposal |

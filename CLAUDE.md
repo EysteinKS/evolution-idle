@@ -5,11 +5,12 @@
 ## How we work
 
 1. Agree on the design in `docs/GDD/`, starting at [GDD.md](docs/GDD/GDD.md) and [questions.md](docs/GDD/questions.md).
-2. Show every agreed rule in a small interactive example.
-3. Build the prototype from rules that have a good example. It is published on GitHub Pages.
+2. Try what can't be decided on paper as small throwaway prototypes in [the lab](docs/GDD/lab.md), then record the owner's verdict.
+3. Show every agreed rule in a small interactive example.
+4. Build the prototype from rules that have a good example. It is published on GitHub Pages.
 
 - **Nothing is agreed until the owner says so.** Recommendations, "proposed" sections and habits from earlier projects are not decisions. When something undecided matters, ask or look in `questions.md`; don't assume.
-- **No game code before its rule is agreed.**
+- **No game code before its rule is agreed.** Lab prototypes are not game code.
 - **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill.
 - The technical setup is undecided (question K12).
 
@@ -20,6 +21,6 @@ In `.claude/skills/`: `gdd`, `idle-game-design`, `mobile-game-ui`, `idle-balance
 ## Rules
 
 - This repository is **public**. Don't copy details from private repositories into it.
-- Screens are designed for a phone and should fit without scrolling. Check them with `check-screen.mjs` from the `mobile-game-ui` skill.
+- Screens are designed for an upright phone. Avoid scrolling, and use it only where it feels natural. Check them with `check-screen.mjs` from the `mobile-game-ui` skill.
 - Work on a branch. Never force-push `main`.
 - Ask questions with an id, options and a recommendation.

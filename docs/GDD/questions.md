@@ -1,44 +1,35 @@
 # Questions
 
-**Updated:** 2026-12-28 · 65 questions · 15 agreed · 0 deferred
+**Updated:** 2026-12-28 · 67 questions · 52 agreed · 11 to test · 2 deferred · 2 open
 
-Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts, and choices from earlier projects are reviewed here first (section K) instead of being assumed.
+Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
-- **Statuses:** `Open`, `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`.
+- **Statuses:** `Open`, `To test` (with the [lab experiment](lab.md) that should settle it), `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`.
 - **Ids** never change and are never reused. The wording of an open question can change when another answer affects it, and is then marked "reworded".
 
-## Up next
+## Open
 
-These 10 matter most after the first answers. The rest can wait.
+- [R9](#r9) How do goals and milestones differ?
+- [P3](#p3) What is the first version people can play?
 
-- [R5](#r5) What makes the next run different?
-- [L6](#l6) What does a full reset pay?
-- [I3](#i3) How do you get back to where you were?
-- [M2](#m2) How long until the first creature?
-- [C7](#c7) How does a cell run decide your creature?
-- [L3](#l3) What do cells become once you have a creature?
-- [R6](#r6) What makes the engine fun to build?
-- [R7](#r7) How do the three build limits come in?
-- [C8](#c8) How do habitats, rivals and food fit together?
-- [P2](#p2) Which example should I build first?
+## To test
 
-## Agreed
+- [C7](#c7) How does a cell run decide your creature? (E5)
+- [C8](#c8) How do habitats, rivals and food fit together? (E6)
+- [S1](#s1) How does the science layer play? (E8)
+- [R3](#r3) When do you put a build together? (E3)
+- [R5](#r5) What makes the next run different? (E4)
+- [R6](#r6) What makes the engine fun to build? (E2)
+- [R7](#r7) How do the three build limits come in? (E3)
+- [T1](#t1) One unlock tree or several? (E7)
+- [T3](#t3) What do nodes give you? (E7)
+- [I3](#i3) How do you get back to where you were? (E4)
+- [U4](#u4) What should it look like? (E1)
 
-- [K1](#k1) What felt wrong in your space game?
-- [K3](#k3) Do you place anything on a map?
-- [K4](#k4) How soon is the first reset?
-- [K5](#k5) Can production stall?
-- [V1](#v1) Who is the player?
-- [V2](#v2) What should a player be proudest of?
-- [L1](#l1) How do the three layers fit together?
-- [L2](#l2) What does a prestige wipe?
-- [M1](#m1) What do you do in the cell layer?
-- [C1](#c1) How do you make a creature?
-- [C2](#c2) What does a creature do all day?
-- [C5](#c5) Do early choices carry upwards?
-- [R1](#r1) What limits a build?
-- [R2](#r2) What are different builds for?
-- [U1](#u1) How do you move between layers?
+## Deferred
+
+- [K12](#k12) Same technical setup?
+- [L5](#l5) Where does the science layer begin?
 
 ## Old habits (K)
 
@@ -69,7 +60,7 @@ Status: Agreed 2026-12-28. The map took over, visits were repairs, resets fell f
 - The look
 - Nothing much
 
-Status: Open
+Status: Agreed 2026-12-28. Nothing worth copying as it was. The ideas may still be sound, but how they turned out was not.
 
 ### K3
 
@@ -109,7 +100,7 @@ Status: Agreed 2026-12-28. Never.
 - A steady stream: Something new in every session.
 - Most of it early: Experienced players find their own way.
 
-Status: Open
+Status: Agreed 2026-12-28. One at a time.
 
 ### K7
 
@@ -119,7 +110,7 @@ Status: Open
 - Clearly **(pick)**: Two to three times.
 - As much as they earn: No limit.
 
-Status: Open
+Status: Agreed 2026-12-28. Clearly: two to three times.
 
 ### K8
 
@@ -129,7 +120,7 @@ Status: Open
 - Full speed, no limit: Leave it for a month if you like.
 - Reduced speed: Being there matters more.
 
-Status: Open
+Status: Agreed 2026-12-28. Full speed, up to a day.
 
 ### K9
 
@@ -139,7 +130,7 @@ Status: Open
 - Desktop: The phone gets a reduced version.
 - Both equally: Two layouts from day one.
 
-Status: Open
+Status: Agreed 2026-12-28. Upright phone.
 
 ### K10
 
@@ -149,7 +140,7 @@ Status: Open
 - Design it all, then build: One coherent plan, tested late.
 - Build fast, fix later: Find the fun in the full game.
 
-Status: Open
+Status: Agreed 2026-12-28. Play each loop before adding the next, and build fast. Single parts are tried as small prototypes before the real game is built ([the lab](lab.md)).
 
 ### K11
 
@@ -161,7 +152,7 @@ Status: Open
 - A simulated player checks the timing: Before we tune by feel.
 - Away works exactly like being there
 
-Status: Open
+Status: Agreed 2026-12-28. Kept: show the effect before you buy, no secret or missable goals, a simulated player checks the timing. Dropped: at most one new resource per system, and away working exactly like being there.
 
 ### K12
 
@@ -171,7 +162,7 @@ Status: Open
 - Plain TypeScript: No framework.
 - Something else: Tell me in the note.
 
-Status: Open
+Status: Deferred. Until the look is chosen ([U4](#u4)), since the graphics decide much of it.
 
 ### K13
 
@@ -181,7 +172,7 @@ Status: Open
 - Cosmetics or a tip jar: Never power or time.
 - Decide much later: We balance as if the answer is no.
 
-Status: Open
+Status: Agreed 2026-12-28. Decide much later. Balance as if the answer is no.
 
 ## Vision (V)
 
@@ -216,7 +207,7 @@ Status: Agreed 2026-12-28. The engine they built. The creature is part of that e
 - Quiet awe: A nature documentary.
 - Strange and a little eerie: Life as something alien.
 
-Status: Open
+Status: Agreed 2026-12-28. Real science, dry humour, and perhaps a little alien. Personality matters.
 
 ### V4
 
@@ -226,7 +217,7 @@ Status: Open
 - Accurate enough to teach: You could learn real biology from it.
 - Invented alien life: No Earth biology to respect.
 
-Status: Open
+Status: Agreed 2026-12-28. Real terms, loose rules.
 
 ### V5
 
@@ -236,7 +227,7 @@ Status: Open
 - A broad mobile audience: Simpler start, depth much later.
 - Just you: No compromises, no onboarding.
 
-Status: Open
+Status: Agreed 2026-12-28. The owner, then players like them.
 
 ### V6
 
@@ -246,7 +237,7 @@ Status: Open
 - Choose a name now: I research a shortlist next.
 - Keep it for good: Accept the overlap.
 
-Status: Open
+Status: Agreed 2026-12-28. Keep it as a working title.
 
 ## Layers (L)
 
@@ -280,7 +271,7 @@ From earlier answers: You suggested they help it live and adapt, without changin
 - Keep it alive: Neglect them and the creature weakens.
 - Work by themselves: You can watch, but there is nothing to decide.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. Help it adapt.
 
 ### L4
 
@@ -292,7 +283,7 @@ From earlier answers: You want no large changes from the cells once a creature e
 - Strong bonuses: Research multiplies what the lower layers make.
 - Upgrades for later runs: What you learn is kept when you reset.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. New actions first. Bonuses and upgrades for later runs are fine too.
 
 ### L5
 
@@ -302,7 +293,7 @@ Status: Open (reworded 2026-12-28)
 - At tools: Language comes later, inside the layer.
 - Culture is its own layer: Four layers: cells, creatures, culture, science.
 
-Status: Open
+Status: Deferred. Until we know how much the creature layer holds before science ([E6](lab.md)).
 
 ### L6
 
@@ -315,7 +306,7 @@ From earlier answers: One reset wipes everything, but your brief asks for a pres
 - One shared currency: Any run pays for any node in any tree.
 - Small resets as well: Cells can also reset alone, in the middle of a run.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. Every layer you reached. The layers should also feed into each other; how is still open.
 
 ### L7
 
@@ -326,7 +317,7 @@ Status: Open (reworded 2026-12-28)
 - Design it now: As the fourth layer.
 - Drop it: Three layers and done.
 
-Status: Open
+Status: Agreed 2026-12-28. Leave the door open.
 
 ## Cells (M)
 
@@ -350,7 +341,7 @@ From earlier answers: You guessed a week or two. That makes cells a full game, n
 - About a week **(pick)**: Long enough to master one engine before it grows a body.
 - About two weeks: Cells get as much depth as creatures.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. About a week.
 
 ### M3
 
@@ -360,7 +351,7 @@ Status: Open (reworded 2026-12-28)
 - None: Choices only, from the first second.
 - Always useful: Active players keep an edge by tapping.
 
-Status: Open
+Status: Agreed 2026-12-28. None. Nothing an autoclicker could solve.
 
 ## Creatures (C)
 
@@ -392,7 +383,7 @@ Status: Agreed 2026-12-28. All of them. The player guides the species as a whole
 - Parts alone: The style emerges from what you fit.
 - Stats: Same rules, different strengths.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. Ways of life.
 
 ### C4
 
@@ -404,7 +395,7 @@ From earlier answers: You said you guide one species as a whole, not a single an
 - A small ecosystem: Three to five at once, each with a role.
 - Strictly one: Past species are only records.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. One, and it leaves a fossil. A small ecosystem may come later, as helper animals or a second species you help evolve. Not early.
 
 ### C5
 
@@ -414,7 +405,7 @@ Status: Open (reworded 2026-12-28)
 - As a bonus: Each layer leaves one perk behind, as in Spore.
 - No: Every layer starts fresh.
 
-Status: Agreed 2026-12-28, from the note on [C1](#c1). Strongly. The cell stage sets the direction for the creature and science layers.
+Status: Agreed 2026-12-28. Strongly. The cell stage sets the direction for the creature and science layers.
 
 ### C6
 
@@ -426,7 +417,7 @@ From earlier answers: You said nothing should ever stall.
 - It can shrink: Bad matches cost population, never the run.
 - It can go extinct: The run ends early with a smaller payout.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. No.
 
 ### C7
 
@@ -438,7 +429,7 @@ From earlier answers: You said that what you accomplish as cells decides what cr
 - It becomes the creature: No choice at the end. The cell you built is the body you get.
 - Goals open plans: Reach a goal as a cell, and that plan is yours in every later run.
 
-Status: Open (new 2026-12-28)
+Status: To test in [E5](lab.md#experiments). Leaning towards opening body plans, perhaps together with goals that open plans.
 
 ### C8
 
@@ -450,7 +441,7 @@ From earlier answers: You wanted all of them, for a whole species.
 - One after another: Find a home, then secure food, then face rivals.
 - Your way of life decides: Hunters mostly face rivals, herds mostly settle habitats.
 
-Status: Open (new 2026-12-28)
+Status: To test in [E6](lab.md#experiments). Leaning towards one system. Way of life deciding the emphasis may also matter.
 
 ## Science (S)
 
@@ -462,7 +453,7 @@ Status: Open (new 2026-12-28)
 - A small civilisation: Jobs, buildings and food.
 - A timeline: Ages come in order, each with one big choice.
 
-Status: Open
+Status: To test in [E8](lab.md#experiments). No leaning yet.
 
 ### S2
 
@@ -472,7 +463,7 @@ Status: Open
 - It gives bonuses: Every society can reach everything.
 - No: The layers are separate here.
 
-Status: Open
+Status: Agreed 2026-12-28. It opens and closes paths.
 
 ### S3
 
@@ -483,7 +474,7 @@ Status: Open
 - Spaceflight: New worlds to seed.
 - The singularity: The full arc.
 
-Status: Open
+Status: Agreed 2026-12-28. The singularity.
 
 ### S4
 
@@ -495,7 +486,7 @@ From earlier answers: You said early players would be far away from unlocking sc
 - After about two months: Creatures are the main game.
 - After three months or more: A late reveal.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. After about a month.
 
 ## Builds (R)
 
@@ -517,7 +508,7 @@ Status: Agreed 2026-12-28. No single limit chosen: all three stay in play, and [
 - Different rewards: Each build is best at earning one thing.
 - Speed: The best build is the fastest one.
 
-Status: Agreed 2026-12-28, from the note on [R1](#r1). Builds exist to reach goals that unlock something lasting. Whether every goal is visible is part of [K11](#k11).
+Status: Agreed 2026-12-28. Named goals, but rewards and speed also count.
 
 ### R3
 
@@ -527,7 +518,7 @@ Status: Agreed 2026-12-28, from the note on [R1](#r1). Builds exist to reach goa
 - All of it during the run: Every run starts empty, and the order you build in is the strategy.
 - All of it before the run: Set it up, then see how it does.
 
-Status: Open (reworded 2026-12-28)
+Status: To test in [E3](lab.md#experiments). Between choosing a start and growing it, and building everything during the run.
 
 ### R4
 
@@ -537,7 +528,7 @@ Status: Open (reworded 2026-12-28)
 - Always about a day: The early parts shrink as you reach further.
 - Always several days: Few resets, each a big event.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. It depends how far you go, and on your upgrades.
 
 ### R5
 
@@ -550,7 +541,7 @@ From earlier answers: You said runs felt like the same game from the start, and 
 - The parts on offer: Each run offers a random few, and you build with those.
 - Only your upgrades: The same start, but faster and further.
 
-Status: Open (new 2026-12-28)
+Status: To test in [E4](lab.md#experiments). All four stay possible until tried.
 
 ### R6
 
@@ -560,7 +551,7 @@ Status: Open (new 2026-12-28)
 - Growing uncovers more: Each part you put into play uncovers income beneath it. As in Terra Mystica.
 - Parts count each other: A part gets stronger with others of its kind. As in Terraforming Mars.
 
-Status: Open (new 2026-12-28)
+Status: To test in [E2](lab.md#experiments). No leaning. Too hard to judge from short descriptions.
 
 ### R7
 
@@ -572,7 +563,7 @@ From earlier answers: You found an energy budget, slots and points all workable.
 - One at a time: Slots for cells, energy for bodies, points for late upgrades.
 - Energy all the way: One limit in every layer. The other two go.
 
-Status: Open (new 2026-12-28)
+Status: To test in [E3](lab.md#experiments). All three limits are tried in the first example.
 
 ### R8
 
@@ -583,6 +574,18 @@ From earlier answers: You see early builds specialising and later ones generalis
 - Goals ask for more at once **(pick)**: First “reach land without eyes”, later “reach language as a blind hunter”.
 - You never get everything: Late builds cover two or three strengths, not all of them.
 - They may merge: The end of the game is one great engine.
+
+Status: Agreed 2026-12-28. Goals ask for more at once. How goals differ from milestones within a run is [R9](#r9).
+
+### R9
+
+**How do goals and milestones differ?** Both sit on the way forward, so players need to tell them apart at a glance.
+
+From earlier answers: You asked to discuss lasting goals and milestones within a run.
+
+- A goal is a milestone with a condition **(pick)**: Milestones are the same steps in every run, such as “first word”. A goal adds how: “first word, as a blind hunter”. Reached once, it unlocks something for good.
+- Two separate lists: Milestones open parts of this run. Goals are their own challenges.
+- One list: Every milestone unlocks something lasting the first time.
 
 Status: Open (new 2026-12-28)
 
@@ -596,7 +599,7 @@ Status: Open (new 2026-12-28)
 - One giant map: Every layer on a single tree you zoom around.
 - Many small trees: One per system.
 
-Status: Open
+Status: To test in [E7](lab.md#experiments). Between one tree per layer and many small trees.
 
 ### T2
 
@@ -606,7 +609,7 @@ Status: Open
 - About 100 nodes **(pick)**: Room for real side branches.
 - 250 or more: CIFI scale.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. About 100 nodes, perhaps more, depending on what the prototypes show.
 
 ### T3
 
@@ -616,7 +619,7 @@ Status: Open (reworded 2026-12-28)
 - Unlocks only: Every node changes something.
 - Mostly numbers: New rules come from milestones instead.
 
-Status: Open
+Status: To test in [E7](lab.md#experiments). All three may have a place.
 
 ### T4
 
@@ -626,7 +629,7 @@ Status: Open
 - Buy everything: Order is the only choice.
 - Choices everywhere: With a respec.
 
-Status: Open
+Status: Agreed 2026-12-28. A few either-or forks. Late upgrades might open both sides.
 
 ### T5
 
@@ -636,7 +639,7 @@ Status: Open
 - Never: Each tree only uses its own currency.
 - Often: The trees are one economy.
 
-Status: Open
+Status: Agreed 2026-12-28. Some nodes.
 
 ## Pace (I)
 
@@ -648,7 +651,7 @@ Status: Open
 - Once or twice a day: A calm game.
 - Long active sessions: Rewarding to sit with.
 
-Status: Open
+Status: Agreed 2026-12-28. Four to eight short visits a day.
 
 ### I2
 
@@ -658,7 +661,7 @@ Status: Open
 - Two to three months **(pick)**: Room for all three layers.
 - Half a year or more: A long-term game from the start.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. Half a year or more.
 
 ### I3
 
@@ -670,7 +673,7 @@ From earlier answers: You suggested that upgrades bring automation and catch-up 
 - Catch-up speed: Everything you have passed before runs many times faster.
 - A later start: Upgrades let you begin with a grown cell, or even a creature.
 
-Status: Open (reworded 2026-12-28)
+Status: To test in [E4](lab.md#experiments). All three seem good, perhaps combined.
 
 ### I4
 
@@ -680,7 +683,7 @@ Status: Open (reworded 2026-12-28)
 - Readable throughout: Thousands and millions, like real populations.
 - Absurd: 1e1000 and beyond.
 
-Status: Open
+Status: Agreed 2026-12-28. Big, then small again.
 
 ## Screen (U)
 
@@ -702,7 +705,7 @@ Status: Agreed 2026-12-28. Tabs.
 - Lists may scroll: Only inside a panel, never the page.
 - Where it feels natural: Avoid it, don’t ban it.
 
-Status: Open
+Status: Agreed 2026-12-28. Where it feels natural: avoid scrolling, don’t ban it.
 
 ### U3
 
@@ -713,7 +716,7 @@ Status: Open
 - A symbol: One silhouette per way of life.
 - No: Names and numbers.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. Yes, the body is the engine.
 
 ### U4
 
@@ -726,7 +729,7 @@ From earlier answers: You want to stay away from the petri dish, so I swapped ou
 - Deep sea: Glowing life in the dark.
 - Pixel art: Like your space game.
 
-Status: Open (reworded 2026-12-28)
+Status: To test in [E1](lab.md#experiments). Needs to be seen.
 
 ### U5
 
@@ -738,7 +741,7 @@ From earlier answers: You chose tabs.
 - Layers only: Trees and goals open from inside each layer.
 - Every layer from the start: Creatures and science wait as locked tabs.
 
-Status: Open (new 2026-12-28)
+Status: Agreed 2026-12-28. Layers, upgrades and goals.
 
 ## Making it (P)
 
@@ -750,7 +753,7 @@ Status: Open (new 2026-12-28)
 - A playable design document: The whole document as a website with examples in the text.
 - Private Claude pages: Quick to make, not in the repository.
 
-Status: Open
+Status: Agreed 2026-12-28. A lab on GitHub Pages.
 
 ### P2
 
@@ -763,4 +766,16 @@ From earlier answers: You are proudest of the engine, and cells now fill the fir
 - The creature builder: A body plan, its parts and one habitat to match.
 - A piece of an unlock tree: Panning, zooming and buying on a phone.
 
-Status: Open (reworded 2026-12-28)
+Status: Agreed 2026-12-28. The cell engine.
+
+### P3
+
+**What is the first version people can play?** Half a year of play up to the singularity is the whole game. It needs a first stop on the way.
+
+From earlier answers: You want version one to last half a year or more and reach the singularity.
+
+- The cell week **(pick)**: Cells, their tree, goals and resets. It ends as the first creature appears.
+- Cells and creatures: About the first month.
+- All three layers, thin: The whole arc early, with little depth.
+
+Status: Open (new 2026-12-28)

@@ -39,7 +39,7 @@ For each reset, write down what it wipes, what it keeps, what it pays, what it o
 
 ## Interplay between layers
 
-- **One in, one own, one out.** A system uses something the player already makes, makes at most one thing of its own, and pays back into an older system.
+- **No lonely systems.** A system uses something the player already makes and pays back into an older system. New resources are allowed, but each one has to earn its place.
 - **Links go both ways.** Down: science changes a living creature. Up: the body limits which society can form.
 - **Prefer links that change rules** to links that multiply. "Unlocks a third slot" beats "+20%".
 - **Test for side games.** If a layer could be removed and only a multiplier would be missed, it isn't connected.

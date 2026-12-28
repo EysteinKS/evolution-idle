@@ -4,6 +4,7 @@
 |---|---|---|
 | [GDD.md](GDD.md) | Idea | Master: the brief, what is agreed so far, proposed pitch, pillars and guardrails, the layers, glossary |
 | [questions.md](questions.md) | — | Every question with options, a pick and its answer, and which ones are up next |
+| [lab.md](lab.md) | Idea | Proposal for testing undecided rules and looks as small prototypes |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 
 ## Conventions
@@ -14,6 +15,6 @@
 - **One fact, one home.** Link to the page that owns a fact; don't repeat it.
 - **Questions** have fixed ids (`L1`, `C2`). Ids are never reused.
   - Record an answer in [questions.md](questions.md), then write the decision into the page it belongs to.
-  - A deferred question names what would make it ready.
+  - A deferred question names what would make it ready. A question marked `To test` names its [lab](lab.md) experiment.
 - **Examples.** Everything agreed gets a small interactive example. The page links to it in its header.
 - **Numbers** live in config once code exists. Pages explain the shape.
