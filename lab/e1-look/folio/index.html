@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Old plate · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// the painters are called before anything else, so that they have mixed their colours when the first order comes
+window.painters = []; try { for (let i = 0; i < (navigator.hardwareConcurrency >= 6 ? 3 : 2); i++) { const w = new Worker('painter.js', { type: 'module' }); w.onmessage = () => { w.ready = true; }; w.onerror = () => { w.lost = true; }; painters.push(w); } } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<div id="sheet">
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <section class="screen" id="s-cell"></section>
+  <section class="screen" id="s-creature" hidden></section>
+  <section class="screen" id="s-tree" hidden></section>
+  <nav aria-label="Layers">
+    <button data-go="cell">Cells</button><button data-go="creature">Creature</button><button data-go="tree">Science</button><button>Upgrades</button><button>Goals</button>
+  </nav>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
