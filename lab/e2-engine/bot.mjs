@@ -18,7 +18,8 @@ function rank(s, taste, rand) {
   if (list.length > 45) { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } list = list.slice(0, 45); }
   for (const c of list) {
     const s2 = clone(s); s2.energy = Math.max(s2.energy, c.cost) + 1e-6; if (R.choose(s2, c.id) === false) continue;
-    const r = R.rates(s2), gain = (r.energy - r0.energy) / Math.max(r0.energy, 1e-9) * taste.energy + (r.growth - r0.growth) / Math.max(r0.growth, 1e-9) * taste.growth;
+    const r = R.rates(s2), up = (a, b) => (c.cost > 0 ? (a - b) / Math.max(b, 1e-9) : Math.log(Math.max(a, 1e-9) / Math.max(b, 1e-9))), // free moves in logs, so swapping back and forth never pays
+        gain = up(r.energy, r0.energy) * taste.energy + up(r.growth, r0.growth) * taste.growth;
     const wait = Math.max(0, (c.cost - s.energy) / Math.max(r0.energy, 1e-9)), pay = c.cost / Math.max(r0.energy, 1e-9);
     out.push({ c, gain, score: (gain * (taste.parts?.[c.part] ?? 1)) / (pay + wait + 20) });
   }
@@ -33,7 +34,7 @@ function run(lasting, { taste = PLAIN, mode = 'best', seed = 1, until, step = 5,
     let guard = 0;
     while (guard++ < 30) {
       const ok = R.choices(s).filter((c) => c.ok && legal(c)); if (!ok.length) break;
-      if (log.affordable.at(-1) !== s.t) log.affordable.push(s.t);
+      if (log.affordable.at(-1) !== s.t && ok.some((c) => c.cost > 0)) log.affordable.push(s.t); // free moves don't count
       let c;
       if (mode === 'random') { const paid = ok.filter((x) => x.cost > 0); c = paid.length ? paid[Math.floor(rand() * paid.length)] : rand() < 0.02 ? ok[Math.floor(rand() * ok.length)] : null; }
       else { const top = rank(s, taste, rand)[0]; if (!top) break; c = top.c.ok ? top.c : null; if (c && c.cost === 0 && moves++ > 200) c = null; }
@@ -64,7 +65,7 @@ const first = run(none(), { until: canReset }); const T = first.log.firstReset;
 say('First reset, sensible player', min(T), '60 to 90 min', T >= 60 * MIN && T <= 90 * MIN);
 say('Purchases until then', first.log.buys.length, '25 to 60', first.log.buys.length >= 25 && first.log.buys.length <= 60);
 { const early = first.log.buys.filter((b) => b.t <= 15 * MIN).length; say('Purchases in the first 15 min', early, '8 to 20', early >= 8 && early <= 20);
-  const ts = [0, ...first.log.affordable, T ?? first.s.t], gap = Math.max(...ts.slice(1).map((t, i) => t - ts[i])); say('Longest wait with nothing to buy', min(gap), 'at most 10 min', gap <= 10 * MIN);
+  const ts = [0, ...first.log.affordable, T ?? first.s.t], gap = Math.max(...ts.slice(1).map((t, i) => t - ts[i])); const bt = [0, ...first.log.buys.filter((b) => b.cost > 0).map((b) => b.t), T ?? first.s.t], bgap = Math.max(...bt.slice(1).map((t, i) => t - bt[i])); say('Longest wait with nothing to buy', min(gap), 'at most 10 min', gap <= 10 * MIN); say('Longest time between two purchases', min(bgap), 'at most 15 min', bgap <= 15 * MIN);
   say('Stages reached at', first.log.stages.slice(1).map((t) => (t / 60).toFixed(0)).join(', ') + ' min', 'spread out', null);
   say('Lowest energy rate', first.log.minRate.toFixed(3), 'above 0', first.log.minRate > 0); }
 
