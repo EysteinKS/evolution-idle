@@ -29,6 +29,7 @@ export const STATS = {
   gift: (n) => `Gifts arrive with +${n}`, prize: (n) => `Every win gives ${n}% more energy`,
   genes: (n) => `${n}% more genes`, instincts: (n) => `${n}% more instincts`, ideas: (n) => `${n}% more ideas`,
   need1: (n) => `A creature needs ${n}% less`, need2: (n) => `A society needs ${n}% less`, need3: (n) => `The singularity needs ${n}% less`,
+  ups0: (n) => `${1 + n} parts of the cell can go up each turn`, ups1: (n) => `${1 + n} parts of the body can go up each turn`, ups2: (n) => `${1 + n} parts of the society can go up each turn`,
   up0: (n) => `Cards going up from the cell get +${n}`, up1: (n) => `Cards going up from the body get +${n}`, up2: (n) => `Ideas count ${n} more towards the singularity`,
   ground: (n) => `Ground arrives with +${n}`, lay: (n) => `Cards laid on the ground count ${n} more`,
   mild: (n) => `Things out there grow ${n}% less from age to age`, hungry: (n) => `Hungry things take ${n}% less`,
@@ -65,7 +66,7 @@ export const KEYS = {
   big: 'The body has one place less, and its parts earn 60% more.', small: 'The body has one more place, and its cards count 1 less in encounters.',
   reflex: 'The cell can play its free draws by itself. You can switch it off.', habit: 'The creature can play its first draw by itself. You can switch it off.',
   bones: 'Your last species can turn up as old bones, with a card of its own.', museum: 'Fossils count double.',
-  down: 'A society card can be sent down, and is used up. The strongest part on the body, or in the cell, grows by its number.', domestic: 'A visitor you win over with a society card joins the body’s deck as well.',
+  down: 'A society card can be sent down, and is used up. The strongest part on the body, or in the cell, grows by half its number.', domestic: 'A visitor you win over with a society card joins the body’s deck as well.',
   open: 'Strangers turn up twice as often, and bring cards with +3.', closed: 'Weather can no longer reach you.',
   patent: 'You keep 40% more ideas.', commons: 'Society draws cost a third less.',
   both: 'Both sides of every either-or can be yours.', outside: 'Something outside looks back. This is as far as the game goes, for now.',
@@ -73,13 +74,13 @@ export const KEYS = {
 };
 
 const CELL = [['F', 'Appetite', 'F', `
-1 Amylase | enzyme | 5 | startF 1
+1 Amylase | enzyme | 3 | startF 1
 2 Lipase | enzyme | 5 | earnF 12 | 1:2
 3 Engulf | | | card engulf | 1:2
 4 Hunger | hungry | 5 | eat 15 | 2:2
 5 Starch | | | card starch | 2:3
 6 Packed lunch | vacuole | 5 | energy 8 | 1:1
-7 Pepsin | enzyme | 5 | startF 1 | 4:2
+7 Pepsin | enzyme | 3 | startF 1 | 4:2
 8 Second helping | engulf | | key eater | 4:3 | or=9
 9 Sunbathing | light | | key sunny | 4:3 | or=8
 10 Lysosome | | | card lysosome | 7:2
@@ -91,13 +92,13 @@ const CELL = [['F', 'Appetite', 'F', `
 16 Waste not | waste | | key bill | 12:3
 17 Combustion | breather | 10 | earn0 10 | 14:2`],
 ['T', 'Movement', 'T', `
-1 Actin | fibre | 5 | startT 1
+1 Actin | fibre | 3 | startT 1
 2 Tubulin | fibre | 5 | earnT 12 | 1:2
 3 Flagellum | | | card flagellum | 1:2
 4 Drifting | river | 2 | drift 1 | 2:2
 5 False foot | | | card foot | 2:3
 6 Kinesin | legs | 5 | cheap0 4 | 1:1
-7 Dynein | fibre | 5 | startT 1 | 5, 2:4
+7 Dynein | fibre | 3 | startT 1 | 5, 2:4
 8 River | | | world river | 4, 6:3
 9 Early riser | light | | key free | 6:3
 10 Spindle | | | card spindle | 7:2
@@ -109,31 +110,31 @@ const CELL = [['F', 'Appetite', 'F', `
 16 Tailwind | sails | 5 | earnT 30 | 13, 14
 17 Up before the sun | light | | key free | 12:4, 15 | x2`],
 ['C', 'Inheritance', 'C', `
-1 Base pairs | gene | 5 | startC 1
+1 Base pairs | gene | 3 | startC 1
 2 Codons | gene | 5 | earnC 12 | 1:2
 3 Ribosome | | | card ribosome | 1:2
 4 Proofreading | gene | 4 | copy 1 | 2:2
 5 Plasmid | | | card plasmid | 2:3
 6 Reading aloud | ribosome | 2 | first 1 | 3, 4:2
-7 Introns | gene | 5 | startC 1 | 4:2
+7 Introns | gene | 3 | startC 1 | 4:2
 8 A fourth letter | memory | | key show0 | 5, 6
 9 Tide pool | | | world pool | 6:2
 10 Receptor | | | card receptor | 8
 11 Splicing | plasmid | 5 | earnC 20 | 7:3
-12 Copies drift | virus | | key mutate | 7:4, 11:2
+12 Copies drift | virus | | key mutate | 7:3, 11:2
 13 Nucleus | | | card nucleus | 11:3
 14 Hybrid vigour | stray | | key fuse | 12, 13
 15 Quiet virus | | | card quiet | 12 | goal=quiet
 16 Non-coding region | gene | 5 | earnC 30 | 13, 11:4
 17 Good library | nucleus | 4 | combo 1 | 8`],
 ['B', 'Membranes', 'B', `
-1 Lipids | bubble | 5 | startB 1
+1 Lipids | bubble | 3 | startB 1
 2 Bilayer | membrane | 5 | earnB 12 | 1:2
 3 Vacuole | | | card vacuole | 1:2
 4 Hold one back | | | key hold | 2:1
 5 Thick membrane | | | card membrane | 2:3
 6 Cholesterol | bubble | 4 | hungry 5 | 1:3
-7 Channels | pump | 5 | startB 1 | 2:4, 5
+7 Channels | pump | 3 | startB 1 | 2:4, 5
 8 Reserves | vacuole | 3 | keep 5 | 4
 9 Slime | | | card slime | 6:2
 10 Pump | | | card pump | 7:2
@@ -192,18 +193,18 @@ const CELL = [['F', 'Appetite', 'F', `
 10 Instinct for it | nerves | 5 | instincts 10 | 9 | pay=instincts
 11 Many small steps | legs | 10 | genes 10 | 7:3
 12 Well begun | flagellum | 4 | ahead 4 | 8:3 | pay=instincts
-13 Embryo | eggs | 2 | up0 1 | 9:2, 3:3
+13 Embryo | eggs | 1 | ups0 1 | 9:2, 3:3
 14 Reflexes | nerves | | key reflex | 12, 11:3 | pay=instincts
 15 An idea of itself | brain | 5 | ideas 10 | 10:3 | pay=ideas
 16 Old and well read | nucleus | 10 | genes 20 | 11:5 | pay=ideas`]];
 
 const CREATURE = [['F', 'Teeth and claws', 'F', `
-1 Enamel | teeth | 5 | newF 1
+1 Enamel | teeth | 3 | newF 1
 2 Bite | jaws | 5 | bodyF 12 | 1:2
 3 Sharp corners | claws | 4 | force1 1 | 1:1
 4 Jaws | | | card jaws | 2:2
 5 Claws | | | card claws | 3:2
-6 Canines | teeth | 5 | newF 1 | 4, 2:4
+6 Canines | teeth | 3 | newF 1 | 4, 2:4
 7 Second wind | stamina | 5 | prize 25 | 3:3
 8 Gut | | | card gut | 6:2
 9 Venom | | | card venom | 5, 7:2
@@ -217,12 +218,12 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 17 Cold blood | tail | | key coldblood | 12 | or=16
 18 Apex | jaws | 10 | share1 6 | 14, 13:2`],
 ['T', 'Limbs', 'T', `
-1 Joints | legs | 5 | newT 1
+1 Joints | legs | 3 | newT 1
 2 Stride | longlegs | 5 | bodyT 12 | 1:2
 3 Warming up | legs | 5 | cheap1 4 | 1:1
 4 Long legs | | | card longlegs | 2:2
 5 Fins | | | card fins | 3:2
-6 Tendons | legs | 5 | newT 1 | 4, 2:4
+6 Tendons | legs | 3 | newT 1 | 4, 2:4
 7 Shortcuts | roads | 5 | step 3 | 3:3
 8 Tail | | | card tail | 5, 6:2
 9 Something to hold | tail | | key hold | 7:2
@@ -235,12 +236,12 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 16 One draw ahead | light | | key free | 9, 13:2 | x2
 17 Tireless | stamina | 5 | dear 3 | 7:4, 11:2`],
 ['C', 'Nerves', 'C', `
-1 Synapses | nerves | 5 | newC 1
+1 Synapses | nerves | 3 | newC 1
 2 Startle | nerves | 5 | bodyC 12 | 1:2
 3 Eyes | | | card eyes | 1:2
 4 Memory | | | card memory | 2:2
 5 Ears | | | card ears | 3
-6 Myelin | nerves | 5 | newC 1 | 4, 2:4
+6 Myelin | nerves | 3 | newC 1 | 4, 2:4
 7 A fifth glance | eyes | | key show1 | 4
 8 Song | | | card song | 5, 6:2
 9 Learning | memory | 2 | first 1 | 7
@@ -253,12 +254,12 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 16 Copies of copies | gene | 3 | copy 1 | 9
 17 Second thoughts | brain | | key hold | 14:2, 15 | pay=ideas`],
 ['B', 'Hide', 'B', `
-1 Keratin | skin | 5 | newB 1
+1 Keratin | skin | 3 | newB 1
 2 Layers | fur | 5 | bodyB 12 | 1:2
 3 Fur | | | card fur | 1:2
 4 Fat | | | card fat | 2:2
 5 Winter stores | fat | 5 | energy 25 | 1:1
-6 Scales | shell | 5 | newB 1 | 3, 2:4
+6 Scales | shell | 3 | newB 1 | 3, 2:4
 7 Shell | | | card shell | 6:2
 8 Eggs | | | card eggs | 4, 6:2
 9 Hibernation | burrow | 3 | keep 5 | 5:3
@@ -303,17 +304,17 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 12 Long childhood | eggs | 5 | need2 4 | 7:3
 13 Two ways to live | swarm | | key twoways | 8, 11:3 | x2 goal=ways
 14 What the cells remember | gene | 10 | genes 12 | 5:3
-15 Grandparents | memory | 2 | up1 1 | 3:3, 12
+15 Grandparents | memory | 1 | ups1 1 | 3:3, 12
 16 The first idea | idea | 5 | ideas 12 | 12:2 | pay=ideas
 17 Instinct | brain | 10 | instincts 12 | 11:3`]];
 
 const SOCIETY = [['F', 'Hearth', 'F', `
-1 Embers | fire | 5 | lateF 1
+1 Embers | fire | 3 | lateF 1
 2 Hearth | fire | 5 | townF 12 | 1:2
 3 Cooking | | | card cooking | 1:2
 4 Farming | | | card farming | 2:2
 5 Seconds | cooking | 5 | eat 25 | 3
-6 Charcoal | fire | 5 | lateF 1 | 4, 2:4
+6 Charcoal | fire | 3 | lateF 1 | 4, 2:4
 7 Crop rotation | farming | 5 | earnF 40 | 4
 8 Mine | | | card mine | 6:2
 9 Harvest home | farming | 5 | energy 80 | 5:2
@@ -325,12 +326,12 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 15 Compost | waste | 3 | lay 1 | 11
 16 The grid | steam | 10 | share2 8 | 13:2`],
 ['T', 'Roads', 'T', `
-1 Footpaths | roads | 5 | lateT 1
+1 Footpaths | roads | 3 | lateT 1
 2 Milestones | roads | 5 | townT 12 | 1:2
 3 Wheel | | | card wheel | 1:2
 4 Market | | | card market | 2:2
 5 Haggling | market | 5 | sell 10 | 4
-6 Paving | roads | 5 | lateT 1 | 3, 2:4
+6 Paving | roads | 3 | lateT 1 | 3, 2:4
 7 Tolls | roads | 5 | cheap2 4 | 3
 8 Post | | | card post | 6:2
 9 Sails | | | card sails | 4, 6:2 | goal=sails
@@ -343,12 +344,12 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 16 On top of the pile | post | | key recall | 8
 17 Rush hour | wheel | 5 | dear 3 | 11:3, 15`],
 ['C', 'Letters', 'C', `
-1 Gossip | stories | 5 | lateC 1
+1 Gossip | stories | 3 | lateC 1
 2 Handwriting | writing | 5 | townC 12 | 1:2
 3 Writing | | | card writing | 1:2
 4 Medicine | | | card medicine | 2:2
 5 Footnotes | writing | | key show2 | 3
-6 Grammar | stories | 5 | lateC 1 | 3, 2:4
+6 Grammar | stories | 3 | lateC 1 | 3, 2:4
 7 School | | | card school | 5, 6:2
 8 Printing press | | | card printing | 6:3 | goal=printing
 9 Spelling | writing | 5 | townC 20 | 6:3
@@ -361,12 +362,12 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 16 Search | computer | | key show2 | 14
 17 Encyclopedia | writing | 5 | townC 30 | 9:4, 14`],
 ['B', 'Walls', 'B', `
-1 Doors | houses | 5 | lateB 1
+1 Doors | houses | 3 | lateB 1
 2 Bricks | houses | 5 | townB 12 | 1:2
 3 Granary | | | card granary | 1:2
 4 Laws | | | card laws | 2:2
 5 Savings | granary | 4 | keep 5 | 3
-6 Mortar | houses | 5 | lateB 1 | 4, 2:4
+6 Mortar | houses | 3 | lateB 1 | 4, 2:4
 7 Walls | | | card walls | 6:2
 8 Watchmen | walls | 5 | force2 1 | 1:1
 9 Another street | houses | | key place2 | 2:2
@@ -406,12 +407,12 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 7 A choice of paths | travellers | | key choosepath | 2:2
 8 Institutions | laws | 4 | need2 5 | 3:2
 9 Cell to society | cilia | 4 | ahead 4 | 8:2 | pay=genes
-10 Big ideas | idea | 3 | up2 2 | 5:3
+10 Big ideas | idea | 1 | ups2 1 | 5:3
 11 Think tanks | brain | 5 | ideas 15 | 5:3
 12 Long view | telescope | 5 | need3 3 | 6:3
 13 Another hour | light | | key age | 11:2
-14 Common sense | herd | 10 | ideas 12 | 11:3
-15 Rehearsal | computer | 5 | need3 4 | 12:3, 10:2
+14 Common sense | herd | 5 | up2 3 | 11:3
+15 Rehearsal | computer | 5 | need3 4 | 12:3, 10
 16 Outside | star | | key outside | 15:3 | goal=end x2`]];
 
 // ── from lines to nodes ──

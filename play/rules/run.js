@@ -5,7 +5,7 @@ import { extras } from './meta.js';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
-export const PACE = { need: [80, 380, 1800], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5 };
+export const PACE = { need: [90, 400, 1800], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5 };
 const S = (G, k) => G.S[k] || 0, pct = (G, k) => 1 + S(G, k) / 100;
 
 // ── chance ──
@@ -33,6 +33,7 @@ export const need = (G, l) => Math.round(PACE.need[l] * (l === 2 ? PACE.again **
 export const holds = (G) => S(G, 'hold') + (any(G, 'burrow') ? 1 : 0);
 
 // ── the start ──
+export const BORN = 2;                          // a cell begins with this many parts already in place
 export function newRun(M, seed) {
   const s = sumUp(M); for (const [k, n] of Object.entries(extras(M))) s[k] = (s[k] || 0) + n;
   const big = s.big ? -1 : 0, small = s.small ? 1 : 0, chal = M.chal || null;
@@ -45,7 +46,7 @@ export function newRun(M, seed) {
   if (chal === 'mono') { const n = { F: 0, T: 0, C: 0, B: 0 }; for (const [k, c] of first) n[KINDS[k].s[0]] += c; const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; first = [[PLAIN[0][top], 12]]; }
   for (const [k, n] of first) for (let i = 0; i < n; i++) G.lay[0].deck.push(mk(G, k, KINDS[k].v + S(G, 'start' + KINDS[k].s[0])));
   shuffle(G, G.lay[0].deck);
-  for (let i = 0; i < Math.min(S(G, 'grown'), 4); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = S(G, 'dots0'); G.lay[0].board[i] = c; } }
+  for (let i = 0; i < Math.min(BORN + S(G, 'grown'), G.lay[0].board.length - 1); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = 1 + S(G, 'dots0'); G.lay[0].board[i] = c; } }
   [[1, M.deck1, 'new', 'wake'], [2, M.deck2, 'late', 'wake2']].forEach(([l, d, a, b]) => { let room = S(G, 'seed' + l); for (const [k, n] of Object.entries(d || {})) for (let i = 0; i < n && room > 0; i++, room--) G.lay[l].disc.push(mk(G, k, KINDS[k].v + S(G, a + KINDS[k].s[0]) + S(G, b))); });
   G.lay[0].sent = Math.round(need(G, 0) * Math.min(45, S(G, 'ahead')) / 100);
   const w = ['hungry', ...(s.calm ? [] : ['hungry']), 'quick', 'toxic', 'stubborn', 'cold', 'dry', 'vent'];
@@ -149,9 +150,9 @@ function reshuffle(G, l) {
 function take(G, l, n) { const L = G.lay[l], out = []; while (out.length < n) { if (!L.deck.length) { if (!L.disc.length) break; reshuffle(G, l); if (!L.deck.length) break; } out.push(L.deck.pop()); } return out; }
 export function draw(G, l) {
   if (!canDraw(G, l)) return false; const L = G.lay[l], n = shows(G, l), p = price(G, l); G.energy -= p; if (p === 0) G.free--; else G.paid++; G.drawn++; L.drawn = true; if (G.more > 0) G.more--;
-  G.hand = { l, cards: [...take(G, l, n), ...L.held.splice(0)] }; return true; }
+  G.hand = { l, cards: [...take(G, l, n), ...L.held.splice(0)] }; if (!G.hand.cards.length) G.hand = null; return true; }
 export const canAgain = (G) => !!G.hand && G.again > 0 && !G.hand.kept;
-export function again(G) { if (!canAgain(G)) return false; const { l, cards } = G.hand; G.again--; const n = cards.length, L = G.lay[l], fresh = take(G, l, n); L.disc.push(...cards); G.hand = { l, cards: fresh.length ? fresh : take(G, l, n) }; return true; }
+export function again(G) { if (!canAgain(G)) return false; const { l, cards } = G.hand; G.again--; const n = cards.length, L = G.lay[l], fresh = take(G, l, n); L.disc.push(...cards); G.hand = { l, cards: fresh.length ? fresh : take(G, l, n) }; if (!G.hand.cards.length) G.hand = null; return true; }
 const isNew = (G, l, c, top) => { c.v += Math.floor(ground(G, 'pool') / 3) + (any(G, 'teach') ? 3 : 0); if (top) G.lay[l].deck.push(c); else G.lay[l].disc.push(c); return c; };
 
 // ── where a card can go ──
@@ -163,7 +164,8 @@ export const deedOf = (c) => KINDS[c.k].deed || DEED_OF[suits(c)[0]];
 export const blocked = (G, l) => !any(G, 'over') && !any(G, 'wall') && visitors(G, l).some((w) => w.k === 'stubborn');
 export const canMeet = (G, l, c, w) => (w.stuck ? false : w.k === 'plague' ? l === 0 : w.k === 'bill' ? w.z === l && helped(c, w) : !isVisitor(w) || w.z === l || (l === 0 && w.z === 1 && !!G.S.immune));
 export const SETTLED = 2;                       // dots a part needs before it can go up
-export const canRise = (G, l, b) => !!KINDS[b.k].up && !b.now && b.p >= SETTLED && !blocked(G, l);
+export const ups = (G, l) => 1 + S(G, 'ups' + l) - (G.lay[l].rose || 0);   // how many more may go up from this layer this turn
+export const canRise = (G, l, b) => ups(G, l) > 0 && !!KINDS[b.k].up && !b.now && b.p >= SETTLED && !blocked(G, l);
 export const melts = (c, w) => w.k === 'iron' && KINDS[c.k].l === 2 && suits(c).includes('F');
 export function places(G, idx) {
   const { l, cards } = G.hand, c = cards[idx], K = KINDS[c.k], L = G.lay[l], out = [], spare = size(G, l) > FLOOR[l];
@@ -177,7 +179,7 @@ export function places(G, idx) {
   for (const w of here(G, l)) {
     if (WORLD[w.k].type === 'Ground') { if (spare && (suits(c).includes(WORLD[w.k].s) || melts(c, w))) out.push({ to: 'lay', id: w.id }); continue; }
     if (canMeet(G, l, c, w)) out.push({ to: 'meet', id: w.id });
-    if (isVisitor(w) && w.z === l && w.fed.length < 3 && w.k !== 'bill' && w.k !== 'plague') out.push({ to: 'feed', id: w.id }); }
+    if (spare && isVisitor(w) && w.z === l && w.fed.length < 3 && w.k !== 'bill' && w.k !== 'plague') out.push({ to: 'feed', id: w.id }); }
   if (L.held.length < holds(G)) out.push({ to: 'hold' });
   return out;
 }
@@ -239,13 +241,13 @@ export function play(G, M, idx, o) {
   if (o.to === 'hold') { L.held.push(c); G.hand.kept = 1; if (!cards.length) G.hand = null; return true; }   // holding one back does not use up the play
   if (o.to === 'slot') place(o.i);
   if (o.to === 'push') { const b = L.board[o.i]; deed(G, l, b, b.p, b); L.board[o.i] = null; out(b); place(o.i); }
-  if (o.to === 'rise') { rise(G, l, L.board[o.i]); L.board[o.i] = null; place(o.i); }
+  if (o.to === 'rise') { L.rose = (L.rose || 0) + 1; rise(G, l, L.board[o.i]); L.board[o.i] = null; place(o.i); }
   if (o.to === 'merge') { const b = L.board[o.i], x = mix(G, b, c), key = pair(b.k, c.k); G.st.merges++;
     if (x.r) { const n = mk(G, x.r, x.v); n.p = b.p; if (b.g || c.g) n.g = 1; L.board[o.i] = n; G.st.made[x.r] = 1; if (!M.known[key]) { M.known[key] = x.r; G.st.found = x.r; } M.met[x.r] = 1; say(G, `${KINDS[x.r].n}!`); }
     else { b.v = x.v; if (c.g) b.g = 1; if (x.x) { b.x = x.x; G.st.fused = (G.st.fused || 0) + 1; say(G, `${KINDS[b.k].n} and ${KINDS[c.k].n.toLowerCase()} are one now.`); } else if (!b.x && !c.x && M.known[key] === undefined) M.known[key] = 0; } }
   if (o.to === 'act') { deed(G, l, c, 0); L.disc.push(c); }
   if (o.to === 'quit') { const e = earn(G).total * 5; G.energy += e; G.wdeck.splice(Math.floor(rnd(G) * (G.wdeck.length + 1)), 0, { k: 'bill', z: l, help: suits(c)[0], once: true }); G.st.gave = (G.st.gave || 0) + 1; say(G, `${K.n} is gone for good. ${e} energy.`); }
-  if (o.to === 'down') { const b = strongest(G, 1) || strongest(G, 0); if (b) { b.v += c.v; say(G, `${KINDS[b.k].n} grows to ${b.v}.`); } }
+  if (o.to === 'down') { const b = strongest(G, 1) || strongest(G, 0); if (b) { b.v += Math.ceil(c.v / 2); say(G, `${KINDS[b.k].n} grows to ${b.v}.`); } }
   if (o.to === 'meet') { const f = force(G, l, c, w); if (f >= w.v) beat(G, l, w, c, f - w.v); else { w.v = Math.max(1, w.v - wearing(G, c)); c.v = after(G, c, w, -1); say(G, `${WORLD[w.k].n} shrinks to ${w.v}.`); } L.disc.push(c); }
   if (o.to === 'feed') { if (c.k === 'parasite') { w.v = Math.max(1, Math.floor(w.v / 2)); say(G, `${WORLD[w.k].n} does not feel well.`); } else { w.v += c.v; w.fed.push(c); say(G, `${WORLD[w.k].n} grows to ${w.v}.`); } }
   if (o.to === 'lay') { if (melts(c, w)) { isNew(G, 2, mk(G, 'irontools', Math.max(11, c.v + 4))); G.st.made.irontools = 1; M.met.irontools = 1; say(G, 'Iron tools!'); } else w.v += c.v + S(G, 'lay'); }
@@ -286,7 +288,7 @@ export function endTurn(G) {
   if (!any(G, 'clean')) for (const w of G.row) if (w.k === 'toxic') { const b = strongest(G, w.z); if (b && b.v > 1) b.v--; }
   for (const w of G.row) if (w.k === 'many') w.v++;
   const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free'); G.again = G.S.again ? 1 : 0;
-  G.lay.forEach((L, l) => { L.drawn = false; const most = maxDots(G, l), third = G.turn % 3 === 0;
+  G.lay.forEach((L, l) => { L.drawn = false; L.rose = 0; const most = maxDots(G, l), third = G.turn % 3 === 0;
     for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1)); if (third && fxs(c).includes('fills')) c.v++; }
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
   G.energy += earn(G).total; if (age(G) > old) newAge(G);
