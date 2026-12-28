@@ -1,15 +1,28 @@
 # Questions
 
-**Updated:** 2026-12-28 · 58 questions · 0 agreed · 0 deferred
+**Updated:** 2026-12-28 · 65 questions · 15 agreed · 0 deferred
 
-Every open design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts, and choices from earlier projects are reviewed here first (section K) instead of being assumed.
+Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts, and choices from earlier projects are reviewed here first (section K) instead of being assumed.
 
 - **Statuses:** `Open`, `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`.
-- **Ids** never change and are never reused.
+- **Ids** never change and are never reused. The wording of an open question can change when another answer affects it, and is then marked "reworded".
 
-## Start here
+## Up next
 
-These 13 decide the core. The rest can wait.
+These 10 matter most after the first answers. The rest can wait.
+
+- [R5](#r5) What makes the next run different?
+- [L6](#l6) What does a full reset pay?
+- [I3](#i3) How do you get back to where you were?
+- [M2](#m2) How long until the first creature?
+- [C7](#c7) How does a cell run decide your creature?
+- [L3](#l3) What do cells become once you have a creature?
+- [R6](#r6) What makes the engine fun to build?
+- [R7](#r7) How do the three build limits come in?
+- [C8](#c8) How do habitats, rivals and food fit together?
+- [P2](#p2) Which example should I build first?
+
+## Agreed
 
 - [K1](#k1) What felt wrong in your space game?
 - [K3](#k3) Do you place anything on a map?
@@ -22,7 +35,9 @@ These 13 decide the core. The rest can wait.
 - [M1](#m1) What do you do in the cell layer?
 - [C1](#c1) How do you make a creature?
 - [C2](#c2) What does a creature do all day?
+- [C5](#c5) Do early choices carry upwards?
 - [R1](#r1) What limits a build?
+- [R2](#r2) What are different builds for?
 - [U1](#u1) How do you move between layers?
 
 ## Old habits (K)
@@ -40,7 +55,7 @@ What to keep from an earlier space game, and what to leave behind.
 - Resets fell flat: The next run felt like the same run.
 - I didn’t care about it: Nothing I made felt like mine.
 
-Status: Open
+Status: Agreed 2026-12-28. The map took over, visits were repairs, resets fell flat and the result didn’t feel like their own. The core complaint about resets: there was no real variation between runs, so it felt like the same game from the start every time.
 
 ### K2
 
@@ -64,7 +79,7 @@ Status: Open
 - One small board: A few fixed spaces, always in full view.
 - A free map: As before, with a better layout.
 
-Status: Open
+Status: Agreed 2026-12-28. Nothing is placed. A world shown between runs, which you could build for, is a loose idea and not decided. It continues in [R5](#r5).
 
 ### K4
 
@@ -74,7 +89,7 @@ Status: Open
 - One to two hours: A first evening.
 - The first day or later: A long first run, then a big moment.
 
-Status: Open
+Status: Agreed 2026-12-28. One to two hours. Several cell resets come before the first creature. How many days that takes continues in [M2](#m2).
 
 ### K5
 
@@ -84,7 +99,7 @@ Status: Open
 - It slows: A shortage costs speed, but nothing stops.
 - Yes, that is the puzzle: Finding the bottleneck is the game.
 
-Status: Open
+Status: Agreed 2026-12-28. Never.
 
 ### K6
 
@@ -179,7 +194,7 @@ Status: Open
 - A planet: You grow your own life. A reset is a new era.
 - A distant descendant: You are what life becomes, seeding your own past. This leads into a metaphysical layer.
 
-Status: Open
+Status: Agreed 2026-12-28. Life itself.
 
 ### V2
 
@@ -190,7 +205,7 @@ Status: Open
 - The collection: Every species they have ever made, kept and displayed.
 - How far life got: From one cell to a thinking society.
 
-Status: Open
+Status: Agreed 2026-12-28. The engine they built. The creature is part of that engine. Engine-building board games are a possible source of ideas ([R6](#r6)), and the other three options deserve some attention too.
 
 ### V3
 
@@ -243,7 +258,7 @@ Status: Open
 - One after another: Each layer replaces the last within a run, as in Spore.
 - Side by side: Three separate games that share bonuses, closer to Cell to Singularity.
 
-Status: Open
+Status: Agreed 2026-12-28. Nested, all alive at once. How closely cells and creature stay connected after the creature is made is still to be discussed ([L3](#l3)).
 
 ### L2
 
@@ -253,27 +268,31 @@ Status: Open
 - Only that layer: Everything else carries on, above and below.
 - Everything: One big reset that pays out for all layers.
 
-Status: Open
+Status: Agreed 2026-12-28. Everything. Upgrades between runs can later automate parts of a layer or speed up catching up ([I3](#i3)).
 
 ### L3
 
-**What do cells become once you have a creature?** The first layer should stay useful without needing constant care.
+**What do cells become once you have a creature?** You wanted to discuss this one. If cells keep the creature alive, looking after them could become the repairs you disliked.
 
-- The creature’s body **(pick)**: Your strains become its tissues: muscle, nerve, gut.
-- A supplier: Cells keep making resources the creature spends.
-- Finished: The layer is automated and put away.
+From earlier answers: You suggested they help it live and adapt, without changing what it is.
 
-Status: Open
+- Help it adapt **(pick)**: Shift cells between a few jobs, such as warmth, healing and growth. Neglect never hurts.
+- Keep it alive: Neglect them and the creature weakens.
+- Work by themselves: You can watch, but there is nothing to decide.
+
+Status: Open (reworded 2026-12-28)
 
 ### L4
 
 **How does science reach back into a living creature?** You named this as a goal. The question is whether it adds actions or numbers.
 
-- New actions **(pick)**: Medicine, breeding, gene editing. Each changes a living creature in a way you couldn’t before.
-- Strong bonuses: Research multiplies what the lower layers make.
-- Automation: Science runs the lower layers for you.
+From earlier answers: You want no large changes from the cells once a creature exists. Science could be what makes them.
 
-Status: Open
+- New actions **(pick)**: Medicine, breeding, gene editing. The only way to change what a living creature is.
+- Strong bonuses: Research multiplies what the lower layers make.
+- Upgrades for later runs: What you learn is kept when you reset.
+
+Status: Open (reworded 2026-12-28)
 
 ### L5
 
@@ -287,13 +306,16 @@ Status: Open
 
 ### L6
 
-**What does each layer’s prestige pay?** Too many currencies confuse. Too few make the layers feel the same.
+**What does a full reset pay?** Too many currencies confuse. Too few make the layers feel the same.
 
-- One currency per layer **(pick)**: Each buys its own tree.
-- One shared currency: Any reset moves everything forward.
-- One per layer, plus a shared one: The shared one comes only from milestones.
+From earlier answers: One reset wipes everything, but your brief asks for a prestige per layer. This is how both can be true.
 
-Status: Open
+- Every layer you reached **(pick)**: One reset that pays into each layer’s own tree, by how far you got there.
+- The layer you end in: Stop as a cell, a creature or a society. Only that tree is paid.
+- One shared currency: Any run pays for any node in any tree.
+- Small resets as well: Cells can also reset alone, in the middle of a run.
+
+Status: Open (reworded 2026-12-28)
 
 ### L7
 
@@ -316,17 +338,19 @@ Status: Open
 - Grow a culture: Strains compete for space and food in one dish.
 - Run a chain: Molecules make proteins, proteins make cells. The classic generator stack.
 
-Status: Open
+Status: Agreed 2026-12-28. Build a cell. No petri dish theme, except perhaps around the middle of the science layer.
 
 ### M2
 
-**How long until the first creature?** You see this layer mainly as the way to creatures, so I lean short.
+**How long until the first creature?** At two resets a day, two weeks is 28 runs, and each one has to add something.
 
-- One sitting: Under an hour, with one reset or none.
-- Same day **(pick)**: A few hours, after two or three resets.
-- Day two or three: Cells are a full game first.
+From earlier answers: You guessed a week or two. That makes cells a full game, not only the way in.
 
-Status: Open
+- Two or three days: Cells are the opening act.
+- About a week **(pick)**: Long enough to master one engine before it grows a body.
+- About two weeks: Cells get as much depth as creatures.
+
+Status: Open (reworded 2026-12-28)
 
 ### M3
 
@@ -348,7 +372,7 @@ Status: Open
 - Mutation picks: Each stage of life offers three mutations. You take one.
 - Both **(pick)**: You design the start, then mutations shape it as it lives.
 
-Status: Open
+Status: Agreed 2026-12-28. Both. What you accomplish as cells decides what creature you get, and sets the direction for the creature and science layers. After that, cells may help the creature live and adapt, but make no large changes to what it is.
 
 ### C2
 
@@ -358,27 +382,29 @@ Status: Open
 - Fights its way up: Automatic battles against rivals, stage by stage.
 - Runs a food web: Eating, growing and breeding as a production chain.
 
-Status: Open
+Status: Agreed 2026-12-28. All of them. The player guides the species as a whole, not a single animal. How the three fit together is [C8](#c8).
 
 ### C3
 
 **What makes two creatures play differently?** Evolve’s beginner guide says its species choice “doesn’t make a huge difference”. We can do better.
 
-- Ways of life **(pick)**: Hunter, herd, swarm, rooted. Each has its own rules, like Realm Grinder’s factions.
+- Ways of life **(pick)**: Hunter, herd, swarm, rooted. Each has its own rules, and your cells decide which you can reach.
 - Parts alone: The style emerges from what you fit.
 - Stats: Same rules, different strengths.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### C4
 
-**One species at a time, or several?** Several gives more to combine, but splits the attention on a small screen.
+**One species at a time, or several?** A reset wipes everything, so an old species only lives on as something you keep.
 
-- One, plus its ancestors **(pick)**: One living species. Retired ones stay in the world and help.
+From earlier answers: You said you guide one species as a whole, not a single animal.
+
+- One, and it leaves a fossil **(pick)**: Each past species leaves something a later run can use.
 - A small ecosystem: Three to five at once, each with a role.
 - Strictly one: Past species are only records.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### C5
 
@@ -388,17 +414,43 @@ Status: Open
 - As a bonus: Each layer leaves one perk behind, as in Spore.
 - No: Every layer starts fresh.
 
-Status: Open
+Status: Agreed 2026-12-28, from the note on [C1](#c1). Strongly. The cell stage sets the direction for the creature and science layers.
 
 ### C6
 
 **Can a species fail?** Risk adds tension, but nobody likes losing something overnight.
 
-- It stalls, never dies **(pick)**: You choose when to end it.
+From earlier answers: You said nothing should ever stall.
+
+- No **(pick)**: Growth levels off, and you choose when to end it.
 - It can shrink: Bad matches cost population, never the run.
 - It can go extinct: The run ends early with a smaller payout.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
+
+### C7
+
+**How does a cell run decide your creature?** It should feel earned, and you should see it coming while you play.
+
+From earlier answers: You said that what you accomplish as cells decides what creature you end up with.
+
+- It opens body plans **(pick)**: A hunting cell with a tail opens swimmers. You choose among the plans you opened.
+- It becomes the creature: No choice at the end. The cell you built is the body you get.
+- Goals open plans: Reach a goal as a cell, and that plan is yours in every later run.
+
+Status: Open (new 2026-12-28)
+
+### C8
+
+**How do habitats, rivals and food fit together?** As three separate systems they would need three screens and split your attention.
+
+From earlier answers: You wanted all of them, for a whole species.
+
+- As one system **(pick)**: Each habitat has its own climate, food and rivals. Your species has to answer all three.
+- One after another: Find a home, then secure food, then face rivals.
+- Your way of life decides: Hunters mostly face rivals, herds mostly settle habitats.
+
+Status: Open (new 2026-12-28)
 
 ## Science (S)
 
@@ -435,13 +487,15 @@ Status: Open
 
 ### S4
 
-**When does a typical player first reach it?** It sets how much creature play we need first.
+**When does a typical player first reach it?** With a week or two of cells first, the first week is no longer possible.
 
-- Within the first week **(pick)**: Early, then it deepens.
-- After two or three weeks: A proper mid-game reward.
-- After a month or more: A late-game reveal.
+From earlier answers: You said early players would be far away from unlocking science.
 
-Status: Open
+- After about a month **(pick)**: Creatures get two or three weeks first.
+- After about two months: Creatures are the main game.
+- After three months or more: A late reveal.
+
+Status: Open (reworded 2026-12-28)
 
 ## Builds (R)
 
@@ -453,7 +507,7 @@ Status: Open
 - Slots: You run out of places to put things.
 - Points: You spend a fixed sum before each run.
 
-Status: Open
+Status: Agreed 2026-12-28. No single limit chosen: all three stay in play, and [R7](#r7) settles how. Early builds specialise and later builds generalise, always to reach goals that unlock something lasting. Science is far away when the first creature arrives.
 
 ### R2
 
@@ -463,27 +517,74 @@ Status: Open
 - Different rewards: Each build is best at earning one thing.
 - Speed: The best build is the fastest one.
 
-Status: Open
+Status: Agreed 2026-12-28, from the note on [R1](#r1). Builds exist to reach goals that unlock something lasting. Whether every goal is visible is part of [K11](#k11).
 
 ### R3
 
-**Can you change a build during a run?** Locked builds feel weighty, but a mistake can waste a day.
+**When do you put a build together?** In an engine builder you start small and add parts as you play. A loadout is finished before the run begins.
 
-- Small changes, at a cost **(pick)**: Swap a part now and then. The plan stays.
-- Locked until reset: You live with what you made.
-- Freely: Adapt whenever you like.
+- Choose a start, then grow it **(pick)**: A few parts before the run, the rest along the way. Swapping one costs a little.
+- All of it during the run: Every run starts empty, and the order you build in is the strategy.
+- All of it before the run: Set it up, then see how it does.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### R4
 
-**How long is a run once you know the game?** The three layers can beat at different speeds, so there is always something due.
+**How long is a run once you know the game?** Every run now starts from a cell, so the layers can’t run on separate clocks.
 
-- Minutes, half a day, a week or more **(pick)**: For cells, creatures and science in that order.
-- Short everywhere: Many quick resets.
-- Long everywhere: Few resets, each a big event.
+- It depends how far you go **(pick)**: An hour or two as cells, a day or more as a creature, about a week to reach science.
+- Always about a day: The early parts shrink as you reach further.
+- Always several days: Few resets, each a big event.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
+
+### R5
+
+**What makes the next run different?** I would settle this first, since every reset now goes back to a single cell. Pick more than one if you like. *Several answers fit.*
+
+From earlier answers: You said runs felt like the same game from the start, and wondered about a world to build for.
+
+- How your cell lives **(pick)**: Sunlight, minerals or hunting. Each has its own rules from the first minute.
+- The world you land in: Shown before you reset. It favours other parts and other unlocks.
+- The parts on offer: Each run offers a random few, and you build with those.
+- Only your upgrades: The same start, but faster and further.
+
+Status: Open (new 2026-12-28)
+
+### R6
+
+**What makes the engine fun to build?** You asked about the great engine builders. These are the three ideas I think fit an idle game best.
+
+- Parts set each other off **(pick)**: One part’s work triggers the next, so order matters. As in Wingspan and Gizmos.
+- Growing uncovers more: Each part you put into play uncovers income beneath it. As in Terra Mystica.
+- Parts count each other: A part gets stronger with others of its kind. As in Terraforming Mars.
+
+Status: Open (new 2026-12-28)
+
+### R7
+
+**How do the three build limits come in?** All three at once is a lot to learn, and one may simply feel better than the others.
+
+From earlier answers: You found an energy budget, slots and points all workable.
+
+- Try them first **(pick)**: The first example lets you switch between them. Then you decide.
+- One at a time: Slots for cells, energy for bodies, points for late upgrades.
+- Energy all the way: One limit in every layer. The other two go.
+
+Status: Open (new 2026-12-28)
+
+### R8
+
+**What keeps late builds different?** If a late build can do everything, there is one best build again.
+
+From earlier answers: You see early builds specialising and later ones generalising.
+
+- Goals ask for more at once **(pick)**: First “reach land without eyes”, later “reach language as a blind hunter”.
+- You never get everything: Late builds cover two or three strengths, not all of them.
+- They may merge: The end of the game is one great engine.
+
+Status: Open (new 2026-12-28)
 
 ## Trees (T)
 
@@ -499,13 +600,13 @@ Status: Open
 
 ### T2
 
-**How large is each tree in version one?** Any size can start small. This is the target we plan the shape for.
+**How large is each tree in version one?** Any size can start small, but the cell tree has to last until the first creature, a week or two in.
 
 - About 50 nodes: Every node is a big deal.
 - About 100 nodes **(pick)**: Room for real side branches.
 - 250 or more: CIFI scale.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### T3
 
@@ -551,23 +652,25 @@ Status: Open
 
 ### I2
 
-**How long should version one last?** It sets how much content we need before it feels complete.
+**How long should version one last?** With a week or two of cells first, a two-week version would barely reach creatures.
 
-- About two weeks: Small and finished.
-- One to two months **(pick)**: Room for all three layers.
+- About a month: Cells and the first creatures. Science comes in an update.
+- Two to three months **(pick)**: Room for all three layers.
 - Half a year or more: A long-term game from the start.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### I3
 
-**Where does automation come from?** It is one of the best rewards an idle game has.
+**How do you get back to where you were?** Without a good answer here, every reset repeats what you have already mastered.
 
-- The layer above **(pick)**: Creatures automate cells. Science automates creatures.
-- The same layer’s tree: You buy it when you are tired of doing it.
-- It is there from the start: Only strategy is left to you.
+From earlier answers: You suggested that upgrades bring automation and catch-up speed.
 
-Status: Open
+- An old plan plays itself **(pick)**: Save a run’s choices. Stretches you have mastered then follow the plan in minutes.
+- Catch-up speed: Everything you have passed before runs many times faster.
+- A later start: Upgrades let you begin with a grown cell, or even a creature.
+
+Status: Open (reworded 2026-12-28)
 
 ### I4
 
@@ -589,7 +692,7 @@ Status: Open
 - Tabs: One tab per layer at the bottom.
 - Stacked: All three visible at once, and the one you touch grows.
 
-Status: Open
+Status: Agreed 2026-12-28. Tabs.
 
 ### U2
 
@@ -603,24 +706,39 @@ Status: Open
 
 ### U3
 
-**Do you see your creature?** You expect mostly menus. A picture that reacts to choices could still be the centre of one.
+**Do you see what you are building?** You are proudest of the engine, so it should get the best place on the screen.
 
-- Yes, drawn from its parts **(pick)**: Simple shapes that change as you build.
+- Yes, the body is the engine **(pick)**: Parts sit where they work, and you watch them set each other off.
+- Yes, next to the engine: A picture that changes beside the numbers.
 - A symbol: One silhouette per way of life.
 - No: Names and numbers.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
 
 ### U4
 
 **What should it look like?** You haven’t decided, so deferring is fine. I can draw samples to compare.
 
-- Microscope slide **(pick)**: Stained, see-through cells with dark outlines.
-- Old natural history plate: Fine ink drawings with labels.
+From earlier answers: You want to stay away from the petri dish, so I swapped out the microscope slide.
+
+- Sunlit water: See-through cells in open water, no lab in sight.
+- Old natural history plate **(pick)**: Fine ink drawings with labels, like the cards in a good board game.
 - Deep sea: Glowing life in the dark.
 - Pixel art: Like your space game.
 
-Status: Open
+Status: Open (reworded 2026-12-28)
+
+### U5
+
+**What sits on the tabs?** There is only one layer for the first week or two, so layers alone would mean a single tab.
+
+From earlier answers: You chose tabs.
+
+- Layers, upgrades and goals **(pick)**: Something to switch to from the first day.
+- Layers only: Trees and goals open from inside each layer.
+- Every layer from the start: Creatures and science wait as locked tabs.
+
+Status: Open (new 2026-12-28)
 
 ## Making it (P)
 
@@ -638,9 +756,11 @@ Status: Open
 
 **Which example should I build first?** It should test the riskiest idea, not the easiest.
 
-- The creature builder **(pick)**: Parts, an energy budget and a habitat to match.
-- Zooming between layers: The feel of moving between scales.
-- Cells to the first reset: The first quarter of an hour.
+From earlier answers: You are proudest of the engine, and cells now fill the first week or more.
+
+- The cell engine **(pick)**: A few parts that work together, and one reset to see if the second run feels different.
+- From cell to creature: How a finished cell decides the body.
+- The creature builder: A body plan, its parts and one habitat to match.
 - A piece of an unlock tree: Panning, zooming and buying on a phone.
 
-Status: Open
+Status: Open (reworded 2026-12-28)

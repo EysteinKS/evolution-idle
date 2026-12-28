@@ -59,7 +59,7 @@ Long text or enlarged system fonts may still overflow. Let a panel scroll as a l
 ## Look and feel
 
 - Every action answers within 100 ms: a press state, then the change.
-- Motion explains: a part flies to its slot, a layer zooms into the next. Respect reduced motion.
+- Motion explains: a part flies to its slot, a cell grows into a body. Respect reduced motion.
 - One accent colour for "you can act here". Layers may differ in mood, never in what a colour means.
 - Text contrast at least 4.5:1. Never colour alone.
 - Use the player's words. A button says what happens: "Fit gills", not "Confirm".

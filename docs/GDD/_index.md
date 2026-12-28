@@ -2,8 +2,8 @@
 
 | Page | Status | Contents |
 |---|---|---|
-| [GDD.md](GDD.md) | Idea | Master: the brief, pitch, proposed pillars and guardrails, the layers, glossary |
-| [questions.md](questions.md) | — | Every open question with options and a recommendation, and the answers as they come |
+| [GDD.md](GDD.md) | Idea | Master: the brief, what is agreed so far, proposed pitch, pillars and guardrails, the layers, glossary |
+| [questions.md](questions.md) | — | Every question with options, a pick and its answer, and which ones are up next |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 
 ## Conventions

@@ -70,6 +70,19 @@ The closest existing game: primordial soup, a species choice, a civilisation, th
 | Unlocks that ask for a certain kind of run (H) | Secret goals you can miss for good (M) |
 | Stacking identities over time: up to three at once late in the game (H) | Weeks per reset before a new layer (L) |
 
+## Engine-building board games
+
+Players start with one or two simple actions and end with many that set each other off (M). That is also what a good idle run feels like.
+
+| Game | Idea | What it could be here |
+|---|---|---|
+| Wingspan | Using a row triggers its birds one after another, right to left (H) | The cell works in a cycle, and the order of its parts matters |
+| Gizmos | One action sets off others, but each part fires at most once a turn, so nothing loops for ever (M) | A safe limit for parts that set each other off |
+| Terra Mystica | Placing a building uncovers the income printed beneath it (M) | Growing shows more of the engine, and the next gain is visible beforehand |
+| Terraforming Mars | Cards carry tags that other cards count, require or make cheaper (H) | Parts of a kind strengthen each other, which gives a build its identity |
+
+**Avoid:** a board game engine ends after an hour or two, just as it peaks. An idle engine keeps running, so each run needs a point where stopping is the better choice.
+
 ## Pacing to calibrate against
 
 | Game | First reset | Later |
@@ -96,4 +109,9 @@ A shape that recurs: the first clear of a layer is long, the second is far faste
 - Idle Evolution on Steam: https://store.steampowered.com/app/577730
 - CIFI on Namu wiki (Korean): https://namu.moe/w/CIFI
 - Idle Obelisk Miner on the App Store: https://apps.apple.com/us/app/-/id6448125670
+- Wingspan rules appendix: https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Wingspan%20~%20Appendix.pdf
+- What is engine building (Tabletop Gaming): https://tabletopgaming.co.uk/features/what-is-engine-building-in-games
+- Engine building and Gizmos (Zatu): https://zatu.com/en-us/blogs/features/board-game-mechanics-engine-building
+- Terra Mystica rules summary: https://lehi-innovation.github.io/boardgame-rules/rules/terra-mystica/
+- Terraforming Mars tags (official rules app): https://rules.dized.com/terraforming-mars/rule/concepts/tags
 - The CIFI, Idle Obelisk Miner and Realm Grinder rows condense earlier genre research from October 2026, which read store pages, Steam threads and wiki excerpts. Several wikis blocked direct reading.
