@@ -6,7 +6,8 @@
 | [questions.md](questions.md) | — | Every question with options, a pick and its answer, and which ones are up next |
 | [lab.md](lab.md) | — | How undecided rules and looks are tested as small prototypes, and the list of experiments |
 | [features/cell.md](features/cell.md) | Idea | The cell stage: a proposal for more to do as a cell, built on traits, actions, identity and surroundings, and for keeping it alive inside a creature |
-| [features/cards.md](features/cards.md) | Idea | Cards and decks: the owner's outline, and a proposal for kinds of card, what is on them, and where they can be used, and one world deck shared by all layers |
+| [features/cards.md](features/cards.md) | Idea | How the layers are played: four decks, where a card can go, turns, encounters and the world. Partly agreed |
+| [features/card-examples.md](features/card-examples.md) | Idea | 33 example cards for the four decks |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 
 ## Conventions

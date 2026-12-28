@@ -4,7 +4,7 @@
 
 **Everything on this page is proposed.** What is agreed about cells is in [GDD.md](../GDD.md#agreed-so-far). It starts from the owner's verdict: Kin is the best engine so far, but the stage needs more than placing and upgrading parts, and it has to stay alive once there is a creature.
 
-> **The owner is now considering [cards](cards.md)** as the way to play a layer. Traits, visitors, obstacles and puddles below would carry over. Actions and identity would become cards.
+> **Replaced in part.** The layers are now played with [cards](cards.md). Traits have become suits, identity a kind of card, and visitors and obstacles world cards. This page stays as the background for them.
 
 ## Goal
 

@@ -1,29 +1,40 @@
 # Questions
 
-**Updated:** 2026-12-28 · 85 questions · 53 agreed · 14 to test · 3 deferred · 15 open
+**Updated:** 2026-12-28 · 94 questions · 53 agreed · 14 to test · 6 deferred · 21 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
 - **Statuses:** `Open`, `To test` (with the [lab experiment](lab.md) that should settle it), `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`.
 - **Ids** never change and are never reused. The wording of an open question can change when another answer affects it, and is then marked "reworded".
 
-## Open
+## Up next
+
+Asked on the board 2026-12-28.
+
+- [I5](#i5) What happens while the game is closed?
+- [I6](#i6) What is one turn?
+- [R10](#r10) What ends a run?
+- [D9](#d9) How does one world fit a cell, a creature and a society?
+- [D3](#d3) What happens to the cell deck once there is a creature?
+- [D15](#d15) What decides an encounter?
+- [D12](#d12) What happens to a part when a new card takes its place?
+- [D14](#d14) What keeps the deck from shrinking?
+- [D16](#d16) Where else can a card go?
+- [D18](#d18) What from the brainstorm should we keep?
+
+## Open, can wait
 
 - [R9](#r9) How do goals and milestones differ?
-- [P3](#p3) What is the first version people can play?
 - [D1](#d1) What do the cards replace?
 - [D2](#d2) What happens to the two cards you don’t play?
-- [D3](#d3) What pays for the draws once there are three decks?
 - [D4](#d4) How much do you know before you try a combination?
 - [D5](#d5) How do cards work in a fight?
 - [D6](#d6) What do you keep of the cards you found in a run?
 - [D7](#d7) Can the layers send each other bad cards?
-- [D8](#d8) What keeps a long absence from giving a hundred draws?
-- [D9](#d9) Is there one world for all layers?
 - [D10](#d10) Who decides what is in the world deck?
 - [D11](#d11) When does the world draw a card?
-- [D12](#d12) What happens to a part when a new card takes its place?
 - [D13](#d13) What do you bring from one run to the next?
+- [P3](#p3) What is the first version people can play?
 
 ## To test
 
@@ -47,6 +58,9 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 - [K12](#k12) Same technical setup?
 - [L5](#l5) Where does the science layer begin?
 - [M6](#m6) What does the cell's shape do?
+- [R11](#r11) How long is a run, in turns?
+- [D8](#d8) What keeps a long absence from giving a hundred draws?
+- [D17](#d17) How do you build a creature and command it with the same deck?
 
 ## Old habits (K)
 
@@ -657,6 +671,28 @@ From earlier answers: You asked to discuss lasting goals and milestones within a
 
 Status: Open (new 2026-12-28)
 
+### R10
+
+**What ends a run?** A roguelite needs something at stake. We agreed that a species never dies out by itself ([C6](#c6)). In turns, it could only happen while you play.
+
+Example: It is turn 40, the ice is coming, and your egg has room for one more card. Lay it now, or go for the iron first?
+
+- You lay the egg, or you die out **(pick)**: Each age is harder. Laid in time, the egg brings what you packed. Die out, and you keep only what you discovered.
+- You decide: Nothing can kill you. The world gets harder until going on isn’t worth it.
+- Something you can see coming: A comet, say, in 60 turns. The run is about how far you get before it lands.
+
+Status: Open (new 2026-12-28)
+
+### R11
+
+**How long is a run, in turns?** It was one to two hours for the first reset, and longer the further you go ([K4](#k4), [R4](#r4)). Turns may change that.
+
+- One sitting: 20 to 40 minutes, saved whenever you close it.
+- As long as you get far **(pick)**: Half an hour as a cell, several evenings to reach science.
+- Long: A run lasts weeks, and resets are rare.
+
+Status: Deferred. Until a playable test shows how long a turn takes.
+
 ## Decks (D)
 
 New 2026-12-28, after the owner’s outline in [cards and decks](features/cards.md).
@@ -684,16 +720,15 @@ Status: Open (new 2026-12-28)
 
 ### D3
 
-**What pays for the draws once there are three decks?** Four to eight short visits a day must hold all three.
+**What happens to the cell deck once there is a creature?** With a deck per layer, nobody wants three of everything in every turn.
 
-- One supply, made by the cells **(pick)**: Every draw is a choice between three decks, and the cells stay the source of it all.
-- Each layer its own: Three supplies, three rounds of draws in every visit.
-- Only the top layer draws: The decks below play the cards you pick for them now and then.
-- One card from each deck: You draw three, one per layer, and play one. Choosing the card is choosing the layer.
+Example: Your creature is cold and a germ got in. The next draw can find fur, or a cell that eats germs. Not both.
 
-It touches the agreed “big, then small again” ([I4](#i4)): with one supply, each deck needs its own price.
+- You choose which deck to draw from **(pick)**: One supply of energy, three decks. Every draw asks who needs it most.
+- One card from each deck: You see one per layer and play one. Choosing the card is choosing the layer.
+- Only when something gets in: The cells rest until a germ or a meal calls them.
 
-Status: Open (new 2026-12-28)
+Status: Open (reworded 2026-12-28)
 
 ### D4
 
@@ -743,17 +778,19 @@ Status: Open (new 2026-12-28)
 - The supply has a limit: It fills in some hours. Easy to grasp, but it asks you to come back.
 - A fixed price: Everything you earned can be played. Long sessions after a night.
 
-Status: Open (new 2026-12-28)
+Status: Deferred. Until [I5](#i5) is answered. In a game of turns it falls away.
 
 ### D9
 
-**Is there one world for all layers?** The owner likes world cards, and iron means something to a cell, a creature and a society.
+**How does one world fit a cell, a creature and a society?** You asked how a world deck can serve both the cell and the creature stage.
 
-- One world **(pick)**: Made at the start of the run and lived in by all layers. What the cells do to it, the society finds.
-- One per layer: A puddle, a habitat and a land, each with its own deck.
-- One world, own surprises: The ground is shared, but visitors and rivals come from a deck per layer.
+Example: Iron lies there from turn 1. It speeds up the cell, reddens the creature’s blood, and becomes tools 200 turns later.
 
-Status: Open (new 2026-12-28)
+- One deck, and size decides who meets it **(pick)**: A germ goes to the cells, a wolf to the creature, an ice age to all. New ages add bigger cards.
+- The layer above is the world: The creature is the cells’ world. Only the outermost layer has a world deck.
+- One world deck per layer: A puddle, a habitat and a land. Simple, but iron then means something in one place only.
+
+Status: Open (reworded 2026-12-28)
 
 ### D10
 
@@ -779,6 +816,8 @@ Status: Open (new 2026-12-28)
 
 **What happens to a part when a new card takes its place?** It decides whether the cell is something you keep or something that flows, and whether the deck runs dry.
 
+Example: A lysosome has earned quietly for six turns. You push it out with a flagellum, and on its way it devours the visitor outside.
+
 - It does its deed on the way out, and you choose which one **(pick)**: Stronger the longer it has sat there. Then it returns to the deck.
 - The oldest falls out by itself: A belt of six places. The same deed, but the timing is the puzzle.
 - It is simply replaced: Parts stay until you change them, and deeds are cards of their own.
@@ -792,6 +831,66 @@ Status: Open (new 2026-12-28)
 - An egg **(pick)**: Before the reset you pack a few cards from the run. They are your next opening hand.
 - A pressed run: The whole cell becomes one card that does a small version of it.
 - Only the collection: You choose freely from every kind you have found.
+
+Status: Open (new 2026-12-28)
+
+### D14
+
+**What keeps the deck from shrinking?** You want cards to be used up, and still a deck that never shrinks. Then something has to fill the gap.
+
+Example: Engulf and a stray bacterium become a mitochondrion. The bacterium’s place in the deck goes to a plain Thread card.
+
+- A plain card fills it **(pick)**: Two cards become one better, plus a fresh plain one in a suit you choose. Same size, better cards, and always something for the next combination.
+- There is a smallest size: The deck may shrink to twelve. Making it lean is then a strategy, as in most deckbuilders.
+- Nothing is used up: Combining adds a card and keeps both. Kind, but the deck clogs up.
+
+Status: Open (new 2026-12-28)
+
+### D15
+
+**What decides an encounter?** I simulated fights with cards of 1 to 9. With one number, or with attack and defence, the highest number was always the right card.
+
+Example: The rival shows Food 8, a big set of teeth. Your vacuole is only Bag 2, but thick skin stops teeth. You win the place.
+
+- A circle, then the number **(pick)**: Skin stops teeth, teeth catch legs, legs outrun poison, poison gets through skin. Otherwise the highest wins. The highest card was right in 59% of hands.
+- The number, with help from the suit: The right suit adds 4. Milder, but the highest card was still right in 87%.
+- Attack and defence: Familiar from other games, but two numbers to read on every card.
+
+Status: Open (new 2026-12-28)
+
+### D16
+
+**Where else can a card go?** Besides on the body, combined, in an action slot and in an encounter. *Several answers fit.*
+
+- Up to the next deck **(pick)**: It leaves here and grows up there.
+- Into the world **(pick)**: Laid on a world card. Fire melts the ice.
+- Into the egg **(pick)**: Packed for the next run.
+- Held back: Kept for the next turn.
+- Given to the rival: A card you pass on makes them stronger.
+- Paid for another: Throw away two to play a big one.
+
+Status: Open (new 2026-12-28)
+
+### D17
+
+**How do you build a creature and command it with the same deck?** You want the deck to do both. The question is whether the same cards do.
+
+- Every card can do both **(pick)**: Jaws on the head are a part, jaws in the action slot are a bite. At birth you fill the body, and the rest of the deck is what it can do.
+- Two kinds of cards: Body cards are used at birth. Command cards take their place in the deck.
+- The body is locked after birth: Only mutations change it, and all cards are commands from then on.
+
+Status: Deferred. Until the cell stage has a playable test.
+
+### D18
+
+**What from the brainstorm should we keep?** The egg and charged parts have questions of their own. *Several answers fit.*
+
+- Spare copies drift: They change at every shuffle. Some wake up.
+- The vitamin C bill: A card dropped now is a crisis later.
+- Rob the dead: Draw from a beaten rival’s cards.
+- A run becomes a card: Your old cell, small, as one card.
+- Fusing: Two cards become one with both sides.
+- Only cells can fight it: A plague as big as your biggest town.
 
 Status: Open (new 2026-12-28)
 
@@ -890,6 +989,30 @@ Status: To test in [E4](lab.md#experiments). All three seem good, perhaps combin
 - Absurd: 1e1000 and beyond.
 
 Status: Agreed 2026-12-28. Big, then small again.
+
+### I5
+
+**What happens while the game is closed?** You lean towards turns and away from managing time. This decides whether it is still an idle game, and may replace the answer on being away ([K8](#k8)).
+
+Example: You put the phone away in the middle of a fight. On Thursday it is still your move.
+
+- Nothing **(pick)**: The game waits for you. Play one turn or fifty. Nothing fills up, runs out or nags.
+- A small gift: A rested cell starts with a little extra energy, the same after an hour or a week.
+- Still idle: Your parts earn as before, and turns are what you spend it on.
+
+Status: Open (new 2026-12-28)
+
+### I6
+
+**What is one turn?** Your rule is: energy draws three cards, and you play one. The question is how many times before the world moves.
+
+Example: In turn 3 you can afford one draw. In turn 40 you can afford six, and the fifth one completes a combination.
+
+- As many draws as you can pay for **(pick)**: Parts make energy at the start of the turn, and each draw costs more than the last. Growing means longer, richer turns.
+- One draw, one play: The world moves after every card. Quick and clear, but growth only makes numbers bigger.
+- Always three plays: Easy to plan, and every turn takes the same time.
+
+Status: Open (new 2026-12-28)
 
 ## Screen (U)
 

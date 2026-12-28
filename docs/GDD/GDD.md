@@ -24,6 +24,11 @@ Agreed 2026-12-28.
 
 Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](questions.md).
 
+**Cards** (the latest, and it changes some of what follows)
+
+- The layers are played with cards, in at least four decks: cell, creature, science and world. What is agreed about them is in [cards and decks](features/cards.md#agreed-2026-12-28).
+- The owner leans towards turns instead of time. The answers below on pace and on being away stand until that is decided ([I5](questions.md#i5)).
+
 **The player**
 
 - You are life itself, carrying on as species come and go. (V1)
@@ -87,6 +92,8 @@ Each one has a question or a lab experiment that settles it.
 | Version one should last half a year and reach the singularity, but each loop is to be played before the next is added | P3 |
 | No tapping, but an active player should be two to three times faster, so the gain has to come from choices | E2 in [the lab](lab.md) |
 | Layers should feed into each other, but how is still open | E5, E6 |
+| An incremental idle game, but the owner leans towards turns and away from managing time | I5, I6 |
+| A species never dies out by itself, but a roguelite needs something at stake | R10 |
 
 ## Pitch (proposed)
 
@@ -157,3 +164,4 @@ Working names.
 | 2026-12-28 | First draft from the brief |
 | 2026-12-28 | First answers recorded; pitch, pillars and layer diagram redrawn around the engine and the full reset |
 | 2026-12-28 | Remaining answers recorded; the lab proposed for what needs testing |
+| 2026-12-28 | Cards agreed as the way to play the layers |
