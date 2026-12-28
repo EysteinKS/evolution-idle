@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-28 · 72 questions · 53 agreed · 14 to test · 3 deferred · 2 open
+**Updated:** 2026-12-28 · 83 questions · 53 agreed · 14 to test · 3 deferred · 13 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,6 +11,17 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 - [R9](#r9) How do goals and milestones differ?
 - [P3](#p3) What is the first version people can play?
+- [D1](#d1) What do the cards replace?
+- [D2](#d2) What happens to the two cards you don’t play?
+- [D3](#d3) What pays for the draws once there are three decks?
+- [D4](#d4) How much do you know before you try a combination?
+- [D5](#d5) How do cards work in a fight?
+- [D6](#d6) What do you keep of the cards you found in a run?
+- [D7](#d7) Can the layers send each other bad cards?
+- [D8](#d8) What keeps a long absence from giving a hundred draws?
+- [D9](#d9) Is there one world for all layers?
+- [D10](#d10) Who decides what is in the world deck?
+- [D11](#d11) When does the world draw a card?
 
 ## To test
 
@@ -404,6 +415,7 @@ Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agr
 - One thing at a time **(pick)**: The cell does what you chose until you choose something else. Clear, and suits short visits.
 - Split the effort: All four run at once, and you divide the cell between them. As energy in NGU Idle.
 - Answer what turns up: Visitors and events come to you, and your cell decides which answers you have.
+- Cards: You draw three and play one, and the place decides what it does. Suggested by the owner 2026-12-28, see [cards and decks](features/cards.md).
 
 Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
 
@@ -640,6 +652,122 @@ From earlier answers: You asked to discuss lasting goals and milestones within a
 - A goal is a milestone with a condition **(pick)**: Milestones are the same steps in every run, such as “first word”. A goal adds how: “first word, as a blind hunter”. Reached once, it unlocks something for good.
 - Two separate lists: Milestones open parts of this run. Goals are their own challenges.
 - One list: Every milestone unlocks something lasting the first time.
+
+Status: Open (new 2026-12-28)
+
+## Decks (D)
+
+New 2026-12-28, after the owner’s outline in [cards and decks](features/cards.md).
+
+### D1
+
+**What do the cards replace?** A deck on top of everything else would be one system too many.
+
+- Parts, actions and the gene shop **(pick)**: Everything you do in a layer is a card. The unlock trees stay.
+- Actions only: Parts are still bought with energy, and cards are what the cell does.
+- The trees as well: Unlocks are cards you win, and the collection is the whole progression.
+
+Status: Open (new 2026-12-28)
+
+### D2
+
+**What happens to the two cards you don’t play?** You pass over twice as many cards as you play, so this decides how the deck feels.
+
+- Discarded, but you may keep one **(pick)**: One place in the bag holds a card for later. More places can be opened.
+- Back under the deck: Nothing is skipped for long, and you can remember what is coming.
+- They are used up a little: Each gives something small for its suit, so passing over is also a choice.
+
+Status: Open (new 2026-12-28)
+
+### D3
+
+**What pays for the draws once there are three decks?** Four to eight short visits a day must hold all three.
+
+- One supply, made by the cells **(pick)**: Every draw is a choice between three decks, and the cells stay the source of it all.
+- Each layer its own: Three supplies, three rounds of draws in every visit.
+- Only the top layer draws: The decks below play the cards you pick for them now and then.
+
+It touches the agreed “big, then small again” ([I4](#i4)): with one supply, each deck needs its own price.
+
+Status: Open (new 2026-12-28)
+
+### D4
+
+**How much do you know before you try a combination?** Effects are shown before you choose ([K11](#k11)), but combinations are to be discovered. The two pull against each other.
+
+- It glows, and trying is safe **(pick)**: You see that something will happen, not what. It is never worse than the ordinary use.
+- Everything is shown: The encyclopedia fills in as you do it, but holds no surprises.
+- Nothing is shown: Finding combinations is a game of its own, with hints in the encyclopedia.
+
+Status: Open (new 2026-12-28)
+
+### D5
+
+**How do cards work in a fight?** The owner suggested that cards could have a value in events.
+
+- Both sides fill a row **(pick)**: You draw and play as always, the rival’s side is turned over from the world deck.
+- Same as any other row: The rival is only a number and some suits to beat.
+- A game of its own: Hands, turns and life points.
+
+Status: Open (new 2026-12-28)
+
+### D6
+
+**What do you keep of the cards you found in a run?** A reset wipes everything except what you buy between runs ([L2](#l2)).
+
+- The kind **(pick)**: Once found, it can be picked for a starting deck, at its lowest strength.
+- The card itself: With its strength and marks. A collection of treasures, but numbers can run away.
+- Only the knowledge: The encyclopedia remembers, the deck starts from the basics.
+
+Status: Open (new 2026-12-28)
+
+### D7
+
+**Can the layers send each other bad cards?** It decides whether the link between layers is only a bonus or also something to think about.
+
+- Yes, and every one has a use **(pick)**: A burden is in the way until you find what it is good for, or get rid of it.
+- No, only good ones: Links are always welcome.
+- Only when you choose it: A risk you take for something better.
+
+Status: Open (new 2026-12-28)
+
+### D8
+
+**What keeps a long absence from giving a hundred draws?** Energy grows at full speed for up to a day ([K8](#k8)).
+
+- Each draw costs more than the last **(pick)**: About 4 draws after 20 minutes, 16 after a night.
+- The supply has a limit: It fills in some hours. Easy to grasp, but it asks you to come back.
+- A fixed price: Everything you earned can be played. Long sessions after a night.
+
+Status: Open (new 2026-12-28)
+
+### D9
+
+**Is there one world for all layers?** The owner likes world cards, and iron means something to a cell, a creature and a society.
+
+- One world **(pick)**: Made at the start of the run and lived in by all layers. What the cells do to it, the society finds.
+- One per layer: A puddle, a habitat and a land, each with its own deck.
+- One world, own surprises: The ground is shared, but visitors and rivals come from a deck per layer.
+
+Status: Open (new 2026-12-28)
+
+### D10
+
+**Who decides what is in the world deck?** It decides whether the world is luck, a difficulty setting or a second build.
+
+- You do, and treasure brings trouble **(pick)**: For every two good cards you also choose a troublesome one.
+- It grows by itself: Everything you have unlocked is in it. Simple, but each card gets rarer.
+- You choose between three worlds: Ready-made decks, as with the puddles in [E9](lab.md#experiments).
+
+Status: Open (new 2026-12-28)
+
+### D11
+
+**When does the world draw a card?** The owner suggested both the start of the run and something you do to make it happen.
+
+- At the start, and when you make it **(pick)**: Drifting, breaking an obstacle and some deeds draw a card. You press your luck when you want to.
+- After every few cards you play: The world answers you, and every play has a price.
+- By the clock: Something new waits when you come back.
 
 Status: Open (new 2026-12-28)
 

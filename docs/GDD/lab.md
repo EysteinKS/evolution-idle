@@ -36,6 +36,8 @@ If no version is worth another run, the question goes back to the drawing board.
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
+**Proposed, not approved: E10, cards.** A cell stage played with [cards](features/cards.md): draw three, play one, a world of five cards, and about 40 cards in all. It reuses E9's cell, and settles D2, D4, D5 and D11.
+
 **E1, first reactions (2026-12-28, from unfinished pictures):** the owner likes deep sea and natural history best, and sunlit water too. They would rather combine them than settle on a single mood. Proposed for the combined version, not agreed:
 
 - **Life is in the water, knowledge is on paper.** Cells and creature live in the water. Upgrades, goals and the collection of past species are plates in a naturalist's book.

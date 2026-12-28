@@ -4,6 +4,8 @@
 
 **Everything on this page is proposed.** What is agreed about cells is in [GDD.md](../GDD.md#agreed-so-far). It starts from the owner's verdict: Kin is the best engine so far, but the stage needs more than placing and upgrading parts, and it has to stay alive once there is a creature.
 
+> **The owner is now considering [cards](cards.md)** as the way to play a layer. Traits, visitors, obstacles and puddles below would carry over. Actions and identity would become cards.
+
 ## Goal
 
 > Your cell becomes *somebody*, and does things. What you build decides what it can do, and what it does changes what you build. Serves pillars 1 to 3.
@@ -110,4 +112,5 @@ Every run starts from one cell again, so the stage is played many times over hal
 | Date | Change |
 |---|---|
 | 2026-12-28 | First proposal, after the owner's first verdict on the engines |
+| 2026-12-28 | Note added: cards may take over actions and identity |
 | 2026-12-28 | Colony dropped by the owner. Rebuilt around actions, with three tests for every addition; shape parked |
