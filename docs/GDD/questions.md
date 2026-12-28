@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-28 · 83 questions · 53 agreed · 14 to test · 3 deferred · 13 open
+**Updated:** 2026-12-28 · 85 questions · 53 agreed · 14 to test · 3 deferred · 15 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -22,6 +22,8 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 - [D9](#d9) Is there one world for all layers?
 - [D10](#d10) Who decides what is in the world deck?
 - [D11](#d11) When does the world draw a card?
+- [D12](#d12) What happens to a part when a new card takes its place?
+- [D13](#d13) What do you bring from one run to the next?
 
 ## To test
 
@@ -676,6 +678,7 @@ Status: Open (new 2026-12-28)
 - Discarded, but you may keep one **(pick)**: One place in the bag holds a card for later. More places can be opened.
 - Back under the deck: Nothing is skipped for long, and you can remember what is coming.
 - They are used up a little: Each gives something small for its suit, so passing over is also a choice.
+- They get a fate: One goes back to the deck, one goes to the world, where rivals grow from it.
 
 Status: Open (new 2026-12-28)
 
@@ -686,6 +689,7 @@ Status: Open (new 2026-12-28)
 - One supply, made by the cells **(pick)**: Every draw is a choice between three decks, and the cells stay the source of it all.
 - Each layer its own: Three supplies, three rounds of draws in every visit.
 - Only the top layer draws: The decks below play the cards you pick for them now and then.
+- One card from each deck: You draw three, one per layer, and play one. Choosing the card is choosing the layer.
 
 It touches the agreed “big, then small again” ([I4](#i4)): with one supply, each deck needs its own price.
 
@@ -735,7 +739,7 @@ Status: Open (new 2026-12-28)
 
 **What keeps a long absence from giving a hundred draws?** Energy grows at full speed for up to a day ([K8](#k8)).
 
-- Each draw costs more than the last **(pick)**: About 4 draws after 20 minutes, 16 after a night.
+- Each draw costs more than the last, and the price falls again over time **(pick)**: About 17 draws after a night, and 37 to 72 a day whatever your rhythm.
 - The supply has a limit: It fills in some hours. Easy to grasp, but it asks you to come back.
 - A fixed price: Everything you earned can be played. Long sessions after a night.
 
@@ -768,6 +772,26 @@ Status: Open (new 2026-12-28)
 - At the start, and when you make it **(pick)**: Drifting, breaking an obstacle and some deeds draw a card. You press your luck when you want to.
 - After every few cards you play: The world answers you, and every play has a price.
 - By the clock: Something new waits when you come back.
+
+Status: Open (new 2026-12-28)
+
+### D12
+
+**What happens to a part when a new card takes its place?** It decides whether the cell is something you keep or something that flows, and whether the deck runs dry.
+
+- It does its deed on the way out, and you choose which one **(pick)**: Stronger the longer it has sat there. Then it returns to the deck.
+- The oldest falls out by itself: A belt of six places. The same deed, but the timing is the puzzle.
+- It is simply replaced: Parts stay until you change them, and deeds are cards of their own.
+
+Status: Open (new 2026-12-28)
+
+### D13
+
+**What do you bring from one run to the next?** The first deck is built between runs. This is about what the last run adds to it.
+
+- An egg **(pick)**: Before the reset you pack a few cards from the run. They are your next opening hand.
+- A pressed run: The whole cell becomes one card that does a small version of it.
+- Only the collection: You choose freely from every kind you have found.
 
 Status: Open (new 2026-12-28)
 

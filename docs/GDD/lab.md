@@ -36,7 +36,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
-**Proposed, not approved: E10, cards.** A cell stage played with [cards](features/cards.md): draw three, play one, a world of five cards, and about 40 cards in all. It reuses E9's cell, and settles D2, D4, D5 and D11.
+**Proposed, not approved: E10, the cell as cards.** The same small deck, a world with iron, "away for a night" and an egg at the reset, in three versions that differ in what happens to a card: *push out* (you choose which part leaves and does its deed), *the belt* (the oldest falls out), *three fates* (one played, one sent up, one to the rival). Settles D12, D2 and D4. See [cards](features/cards.md#what-fresh-eyes-found).
 
 **E1, first reactions (2026-12-28, from unfinished pictures):** the owner likes deep sea and natural history best, and sunlit water too. They would rather combine them than settle on a single mood. Proposed for the combined version, not agreed:
 

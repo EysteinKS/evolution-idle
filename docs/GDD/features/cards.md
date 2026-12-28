@@ -156,15 +156,16 @@ A card from another layer lands in the discard pile and turns up after the next 
 
 ## Numbers
 
-- **Each draw costs more than the last.** Parts raise the income, the price follows. This is what keeps visits short. If a draw takes three minutes to earn and each costs a quarter more than the last:
+- **Each draw costs a quarter more than the last, and the price falls one step every 15 minutes.** Both are needed. If it never falls, play stops after a few days. If it resets at every visit, checking constantly gives 232 draws a day. Calculated for a first draw that takes three minutes to earn:
 
-| Away for | Draws waiting | With a fixed price |
+| Habit | Draws a day | Most at once |
 |---|---|---|
-| 20 minutes | 4 | 6 |
-| 2 hours | 10 | 40 |
-| 8 hours | 16 | 160 |
-| 24 hours | 21 | 480 |
+| Two visits | 37 | 19 |
+| Four visits | 56 | 17 |
+| Eight visits | 68 | 17 |
+| Every 20 minutes | 72 | 16 |
 
+- **Effects are written as time or shares,** such as "two hours of energy" or "double this part", so cards don't go stale as numbers grow.
 - **Small decks.** With twelve cards you have seen them all after four draws, so you play a deck you know. A cell that grows takes parts out of the deck, finds and burdens put cards in.
 
 ## While away
@@ -184,6 +185,28 @@ The parts make energy at full speed ([K8](../questions.md#k8)). Nothing is drawn
 
 **Kept:** Kin's shared suits as the engine, and the unlock trees, which can open cards, places, habits and larger draws.
 
+## What fresh eyes found
+
+Five theorycrafters, one of them told to be critical, looked at this. Their ideas are in [deckbuilding ideas](../../research/deckbuilding-ideas.md).
+
+**Weak in the proposal above**
+
+- **The cell eats the deck.** Parts leave it, so the good cards vanish and you pay to draw leftovers. In a small simulation, 63% of hands around draw 13 to 16 held nothing that improved the cell.
+- **Slots turn into a bin** for cards you didn't want, since rows wait forever and losing costs nothing.
+
+**The answer I would try first: push out.** The cell has about six places. When it is full, a new card pushes out a part of your choice. **The part does its deed on the way out,** stronger the longer it has sat there, and returns to the deck. So:
+
+- every part is also a deed, and the deck never drains;
+- a night away charges the parts instead of piling up draws;
+- each play asks two things: what do I want in, and what do I want to go off?
+
+**Two rivals to it**
+
+- **The belt:** the same, but the newest always goes in front and the oldest falls out. Timing instead of choice.
+- **Three fates:** parts stay. Of the three cards you draw, one is played, one rises to the next layer's deck, and one feeds the rival.
+
+**The egg,** for the reset: you pack a few cards that become the next run's opening hand.
+
 ## Risks
 
 - **Three decks in one short visit.** The biggest one. See [D3](../questions.md#d3).
@@ -195,11 +218,12 @@ The parts make energy at full speed ([K8](../questions.md#k8)). Nothing is drawn
 
 ## Open questions
 
-[D1 to D11](../questions.md#decks-d). They also touch [R3](../questions.md#r3), [R5](../questions.md#r5), [C7](../questions.md#c7), [S1](../questions.md#s1) and [M8](../questions.md#m8).
+[D1 to D13](../questions.md#decks-d). They also touch [R3](../questions.md#r3), [R5](../questions.md#r5), [C7](../questions.md#c7), [S1](../questions.md#s1) and [M8](../questions.md#m8).
 
 ## Changelog
 
 | Date | Change |
 |---|---|
 | 2026-12-28 | The owner's outline, and a first proposal for kinds, attributes and places |
+| 2026-12-28 | Draw price corrected: it must also fall over time. Added what five theorycrafters found, and "push out" |
 | 2026-12-28 | World cards added to the outline, and a proposal for one world deck shared by all layers |
