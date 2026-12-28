@@ -33,4 +33,5 @@ dialog .row{margin-top:12px}
 .item b{display:block}.item .price{white-space:nowrap;font-weight:650;flex:none}
 .item.owned{border-style:dashed}
 textarea{width:100%;height:64px;border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:8px 10px;font-size:16px;resize:none}
+@media(max-height:700px){dialog{padding:14px;max-height:97dvh}dialog h2{font-size:19px;margin-bottom:5px}dialog p{margin-bottom:7px}dialog .row{margin-top:8px}.list{gap:4px}.item{padding:4px 11px;line-height:1.18}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
