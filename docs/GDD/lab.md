@@ -26,7 +26,7 @@ If no version is worth another run, the question goes back to the drawing board.
 
 | Id | Experiment | Versions | Settles | Needs |
 |---|---|---|---|---|
-| E1 | **The look:** the same three screens in each style, one per layer: a cell at work, a creature, a piece of the science tree | Sunlit water, natural history plate, deep sea, pixel art | U4, then K12 | — |
+| E1 | **The look:** the same three screens in each style, one per layer: a cell at work, a creature, a piece of the science tree | Sunlit water, natural history plate, old painted plate, deep sea, pixel art; then one that combines the favourites | U4, then K12 | — |
 | E2 | **The cell engine:** the same parts under three rules, with a reset | Parts set each other off, growing uncovers more, parts count each other | R6 | — |
 | E3 | **Limits:** the winning engine under each limit, with a chosen or an empty start | Energy, slots, points | R7, R3 | E2 |
 | E4 | **The next run:** five runs in a row, squeezed into minutes | Way of living, world, random parts, upgrades only; and three ways back to where you were | R5, I3 | E3 |
@@ -34,6 +34,12 @@ If no version is worth another run, the question goes back to the drawing board.
 | E6 | **One habitat:** a species meets climate, food and rivals | One system, or your way of life decides the emphasis | C8, then L5 | E5 |
 | E7 | **The unlock tree:** pan, zoom and buy on a phone | One tree per layer, several small trees; levels, unlocks or a mix | T1, T3 | — |
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
+
+**E1, first reactions (2026-12-28, from unfinished pictures):** the owner likes deep sea and natural history best, and sunlit water too. They would rather combine them than settle on a single mood. Proposed for the combined version, not agreed:
+
+- **Life is in the water, knowledge is on paper.** Cells and creature live in the water. Upgrades, goals and the collection of past species are plates in a naturalist's book.
+- **Light follows the place.** One drawn world, from sunlit surface to dark deep, depending on where the species lives.
+- **What never changes:** the shapes of the parts, the lettering, the controls, and the colour that means "you can do this".
 
 ## How a round runs
 

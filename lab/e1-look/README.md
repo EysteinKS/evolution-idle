@@ -2,12 +2,13 @@
 
 **Question:** in which world would you like to spend half a year? (U4)
 
-Four styles of the same three screens. No rules, no real numbers. The pictures should move a little and answer a touch, so that they feel like a game and not a poster.
+Five styles of the same three screens. No rules, no real numbers. The pictures should move a little and answer a touch, so that they feel like a game and not a poster.
 
 | Version | Direction |
 |---|---|
 | `water`: "Sunlit water" | See-through life in open water, light from above. No laboratory in sight |
 | `plate`: "Natural history" | Fine ink drawings with labels, like old plates or the cards in a good board game |
+| `folio`: "Old plate" | A hand-painted sheet from around 1600: watercolour over faint drawing on old paper, numbered specimens, names in brown ink. Added at the owner's request while the others were being drawn |
 | `deep`: "Deep sea" | Glowing life in the dark |
 | `pixel`: "Pixel art" | Real pixels on a coarse grid, few colours, drawn with care |
 
