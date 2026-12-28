@@ -1,0 +1,63 @@
+# The playable version
+
+**Status:** Idea · **Updated:** 2026-12-29 · **Play:** [on the site](https://eysteinks.github.io/evolution-idle/play/) · **Code and technique:** [play/](../../../play/README.md)
+
+The owner asked for a playable version with deeper gameplay, better screens and trees with hundreds of nodes. It grew out of experiment [E10](../../../lab/e10-cards/README.md). It shows every agreed rule that can be shown, and it had to fill a lot of gaps. **Nothing in the second half of this page is agreed.** It is there to be played, kept, changed or thrown out.
+
+## Agreed rules, and where to see them
+
+| Rule | Where |
+|---|---|
+| Energy draws three cards, you play one, the rest go to the discard pile ([D2](../questions.md#d2)) | Every turn |
+| As many draws as you can pay for, and nothing happens while the game is closed ([I6](../questions.md#i6), [I5](../questions.md#i5)) | The price on each deck |
+| Four decks: cell, creature, society, world ([D3](../questions.md#d3), [D1](../questions.md#d1)) | The three decks at the bottom, and the row at the top |
+| Untried pairs are not explained, tried ones light up, and every move is shown before you confirm it ([D4](../questions.md#d4)) | Choose a card, then tap a lit place |
+| Only knowledge survives a run. You build the first deck from what you have unlocked ([D6](../questions.md#d6), [D13](../questions.md#d13)) | Life, First deck |
+| You build the world, and treasure brings trouble ([D10](../questions.md#d10), [D11](../questions.md#d11)) | Life, Your world |
+| A part pushed out does its deed on the way ([D12](../questions.md#d12)) | "Swap, and eat" |
+| Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed |
+| Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
+| Holding a card back is unlocked later, with more room later still ([D16](../questions.md#d16)) | "Hold one back" in the cell tree, and three nodes after it |
+| You decide when a run ends. Challenges change a rule, one of them has a comet ([R10](../questions.md#r10)) | This run, and Challenge |
+| The cell decides the way of life, then you choose what the creature is born with ([C1](../questions.md#c1), [C3](../questions.md#c3)) | When a creature wakes |
+| The body decides which societies are possible ([S2](../questions.md#s2)) | When a society wakes |
+| Every creature leaves a fossil ([C4](../questions.md#c4)) | Shelf |
+| A reset pays into the tree of every layer you reached ([L2](../questions.md#l2), [L6](../questions.md#l6)) | This run |
+| About a hundred nodes a tree, a few either-or choices, a late node that opens both sides, and nodes that cost another layer's currency ([T2](../questions.md#t2), [T4](../questions.md#t4), [T5](../questions.md#t5)) | Trees: 117, 103 and 100 nodes |
+| Later upgrades play part of a layer by themselves ([I3](../questions.md#i3)) | Reflexes in the cell tree, Habits in the creature tree |
+| The singularity ends this version ([S3](../questions.md#s3)) | The society's bar |
+
+**One thing is not as agreed: the pace.** The agreed pace is a week as a cell and a month to science ([M2](../questions.md#m2)). Here a creature comes in the first run and a society after about four runs, so that all of it can be tried in an evening or two.
+
+## Filled in, not agreed
+
+**The run**
+
+- **One part a turn goes up from each layer.** Without a limit, sending up was half of all plays. Late nodes allow two.
+- **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, later ones half. That asks for variety.
+- **A cell begins with two parts in place,** so that swapping and combining matter from the first turn.
+- **All decks share one price,** which climbs with every draw and is reset every turn. At most twelve draws a turn.
+- **An age is six turns.** Then everything out there grows, and draws cost half as much again.
+- **Body and society multiply the cell.** The cell earns, the other two make it worth more.
+- **Winning by 0 to 2 makes the card stronger, winning by 5 or more makes it weaker.** Feeding three cards to an enemy makes the winner "great": it earns double.
+- **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
+
+**Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
+
+**Around the run**
+
+- **All 320 nodes,** their prices and what they do, 85 cards and 142 special pairs.
+- **36 goals.** They pay, and some open a node.
+- **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying.
+- **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
+- **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
+
+**The look,** "water and paper", is still the proposal from [the lab](../lab.md). The world is wet, everything you know is paper and ink, and red means you can do something.
+
+## Known weak spots
+
+@@WEAK@@
+
+## Changelog
+
+- 2026-12-29 — First version.

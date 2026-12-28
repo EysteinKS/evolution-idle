@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts the site's front page and the lab on the gh-pages branch, as one ordinary commit.
+# Puts the site's front page, the playable version and the lab on the gh-pages branch, as one ordinary commit.
 # Usage: scripts/publish-lab.sh [--front-only]
 set -euo pipefail
 root=$(git rev-parse --show-toplevel); cd "$root"
@@ -15,8 +15,14 @@ else
   rm -rf "$work"/lab/*/example "$work/lab/package.json" "$work/lab/e9-actions" # only needed for building, or set aside
   find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' \) -delete
 fi
+rm -rf "$work/play"; git archive HEAD play | tar -x -C "$work"
+find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
+# one name per version for every file, so a browser never mixes old and new ones
+v=$(git log -1 --format=%h HEAD -- play)
+find "$work/play" -name '*.js' -exec sed -i -E "s#((from|import\() ?'\./[a-z/]*\.js|from '\.\./[a-z/]*\.js)'#\1?v=$v'#g" {} +
+sed -i -E "s#(ui/(style|tree)\.css|ui/main\.js)\"#\1?v=$v\"#g" "$work/play/index.html"
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi
-git -C "$work" commit -q -m "Publish the lab from $(git rev-parse --short HEAD)" -m "${PUBLISH_TRAILER:-}"
+git -C "$work" commit -q -m "Publish the site from $(git rev-parse --short HEAD)" -m "${PUBLISH_TRAILER:-}"
 git -C "$work" push -q origin gh-pages
 echo "Published $(git -C "$work" rev-parse --short HEAD): $(find "$work" -type f -not -path '*/.git*' | wc -l) files"
