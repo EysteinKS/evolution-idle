@@ -5,6 +5,7 @@
 | [GDD.md](GDD.md) | Idea | Master: the brief, what is agreed so far, proposed pitch, pillars and guardrails, the layers, glossary |
 | [questions.md](questions.md) | — | Every question with options, a pick and its answer, and which ones are up next |
 | [lab.md](lab.md) | — | How undecided rules and looks are tested as small prototypes, and the list of experiments |
+| [features/cell.md](features/cell.md) | Idea | The cell stage: a proposal for more depth around traits, identity, surroundings, shape and a colony |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 
 ## Conventions

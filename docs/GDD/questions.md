@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-28 · 67 questions · 52 agreed · 11 to test · 2 deferred · 2 open
+**Updated:** 2026-12-28 · 71 questions · 52 agreed · 14 to test · 2 deferred · 3 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,9 +11,13 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 - [R9](#r9) How do goals and milestones differ?
 - [P3](#p3) What is the first version people can play?
+- [M7](#m7) What does a cell run leave behind?
 
 ## To test
 
+- [M4](#m4) What does your cell's identity do? (E9)
+- [M5](#m5) How does the cell meet its surroundings? (E9)
+- [M6](#m6) What does the cell's shape do? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
 - [C8](#c8) How do habitats, rivals and food fit together? (E6)
 - [S1](#s1) How does the science layer play? (E8)
@@ -353,6 +357,46 @@ Status: Agreed 2026-12-28. About a week.
 
 Status: Agreed 2026-12-28. None. Nothing an autoclicker could solve.
 
+### M4
+
+**What does your cell's identity do?** In Kin, "Hunter" or "Mail room" is only a name.
+
+- One rule, one action, one cost **(pick)**: A hunter swallows visitors, a mail room trades. As factions in Realm Grinder.
+- A bonus: Hunters earn more from Food. Easy to read, little to do.
+- A key: It changes nothing by itself, but goals and creatures ask for it.
+
+Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+
+### M5
+
+**How does the cell meet its surroundings?** The owner asked for this after playing Kin. Nothing is placed on a map ([K3](#k3)).
+
+- Waters and visitors **(pick)**: You choose a water, and visitors wait for you there. Each visit has a decision.
+- Conditions only: Light and food change over the day, and some builds suit them better.
+- A gate only: One large obstacle at a time, worn down over many visits.
+
+Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+
+### M6
+
+**What does the cell's shape do?** Real cells are flat, long or folded because they feed through their surface.
+
+- Edge and inside **(pick)**: The shape decides how many places touch the outside and how many sit among relatives.
+- Neighbours: The shape decides which parts touch each other, and only neighbours count.
+- A bonus: Each shape is good at one thing.
+
+Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+
+### M7
+
+**What does a cell run leave behind?** Different builds need a lasting reason. A reset wipes everything except what you bought ([L2](#l2)), and a species leaves a fossil ([C4](#c4)).
+
+- A daughter in a colony **(pick)**: Each finished cell stays, helps a little, and the right mix becomes the first body.
+- Only currency: As agreed today. The identity affects how much, and for which tree.
+- A record: The collection remembers it, and goals ask for certain identities.
+
+Status: Open (new 2026-12-28). The pick stretches L2, so it needs the owner's word.
+
 ## Creatures (C)
 
 ### C1
@@ -551,7 +595,7 @@ Status: To test in [E4](lab.md#experiments). All four stay possible until tried.
 - Growing uncovers more: Each part you put into play uncovers income beneath it. As in Terra Mystica.
 - Parts count each other: A part gets stronger with others of its kind. As in Terraforming Mars.
 
-Status: To test in [E2](lab.md#experiments). No leaning. Too hard to judge from short descriptions.
+Status: To test in [E2](lab.md#experiments). Leaning towards parts that count each other (Kin): the best so far, 2026-12-28. It could inherit things from the other two, and the cell stage needs more depth than this one system.
 
 ### R7
 
