@@ -6,12 +6,12 @@ root=$(git rev-parse --show-toplevel); cd "$root"
 work=$(mktemp -d); trap 'git worktree remove --force "$work" 2>/dev/null || true; rm -rf "$work"' EXIT
 if git fetch -q origin gh-pages 2>/dev/null; then git worktree add -q -B gh-pages "$work" FETCH_HEAD
 else git worktree add -q --detach "$work"; git -C "$work" switch -q --orphan gh-pages; fi
-cp scripts/site/index.html "$work/index.html"; touch "$work/.nojekyll"
+git show HEAD:scripts/site/index.html > "$work/index.html"; touch "$work/.nojekyll"
 rm -rf "$work/lab"
 if [ "${1:-}" = --front-only ]; then
   sed -i 's|<!--LAB-->.*<!--/LAB-->|<p>The lab opens when its first experiments are ready.</p>|' "$work/index.html"
 else
-  cp -r lab "$work/lab"
+  git archive HEAD lab | tar -x -C "$work" # only what is committed, never half-finished work
   rm -rf "$work/lab/e2-engine/example" "$work/lab/package.json" # only needed for building
   find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' \) -delete
 fi
