@@ -518,7 +518,7 @@ export function treeView(host, { trees, api, onBack }) {
     if (tabs.was !== html) { const f = document.activeElement?.closest?.('.tv-tabs [data-i]')?.dataset.i; tabs.was = tabs.innerHTML = html; if (f) tabs.querySelector(`[data-i="${f}"]`)?.focus(); }
     const t = trees[T], lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
     $('.tv-tools').hidden = !!t.locked; const c = t.locked ? null : cheapest(), reach = t.locked || S.can ? 0 : t.nodes.filter((k, i) => S.s[i] === 'poor' && within(k)).length; nx.classList.toggle('tv-go', S.can > 0); nx.disabled = !S.can && !c;
-    fill(S.can ? `<b>Next to buy</b><small>${S.can} ready</small>` : reach ? `<b>In reach</b><small>${reach}, but not now</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
+    fill(S.can ? `<b>Next to buy</b><small>${S.can} ready</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
   }
   const within = (k) => { const p = api.price(k); return p.n <= api.money(p.cur); };      // paid for, but not now: the host says so in `note`
   const cheapest = () => { if (!G[T]) return null; let b = null, low = Infinity; snap[T].s.forEach((s, i) => { if (s === 'poor') { const p = api.price(trees[T].nodes[i]), d = p.n - api.money(p.cur); if (d < low) { low = d; b = G[T].nodes[i]; } } }); return b; };
