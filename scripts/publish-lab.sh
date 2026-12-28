@@ -12,7 +12,7 @@ if [ "${1:-}" = --front-only ]; then
   sed -i 's|<!--LAB-->.*<!--/LAB-->|<p>The lab opens when its first experiments are ready.</p>|' "$work/index.html"
 else
   git archive HEAD lab | tar -x -C "$work" # only what is committed, never half-finished work
-  rm -rf "$work"/lab/*/example "$work/lab/package.json" # only needed for building
+  rm -rf "$work"/lab/*/example "$work/lab/package.json" "$work/lab/e9-actions" # only needed for building, or set aside
   find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' \) -delete
 fi
 git -C "$work" add -A
