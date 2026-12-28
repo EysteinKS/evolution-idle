@@ -70,6 +70,16 @@ The closest existing game: primordial soup, a species choice, a civilisation, th
 | Unlocks that ask for a certain kind of run (H) | Secret goals you can miss for good (M) |
 | Stacking identities over time: up to three at once late in the game (H) | Weeks per reset before a new layer (L) |
 
+### Others, for things to do and for variety
+
+| Game | Take |
+|---|---|
+| Melvor Idle | You mostly train one skill at a time and it carries on while you are away; each skill feeds others (M) |
+| NGU Idle | One pool of energy that you divide between things that all run at once (M) |
+| Evolve | Challenge genes: a run with something taken away, such as trade, pays a lasting bonus (M) |
+| Realm Grinder | Challenges give perks for later runs with the same faction (M) |
+| Idle Loops | You plan a list of actions, and it repeats (M) |
+
 ## Engine-building board games
 
 Players start with one or two simple actions and end with many that set each other off (M). That is also what a good idle run feels like.
@@ -106,6 +116,13 @@ A shape that recurs: the first clear of a layer is long, the second is far faste
 - Cell to Singularity player thread on the reset wall: https://steamcommunity.com/app/977400/discussions/0/1742229167209580742
 - Cell to Singularity patch notes: https://steamdb.info/patchnotes/17682861
 - Evolve beginner guide: https://wooledge.org/~greg/evolve/guide.html
+- Melvor Idle on Steam: https://store.steampowered.com/app/1267910/Melvor_Idle
+- Melvor Idle beginner's guide: https://store.epicgames.com/news/melvor-idle-beginners-guide
+- NGU Idle guide: https://sayolove.github.io/ngu-guide/en/chapters/chapter-1
+- Evolve on TV Tropes (challenge genes): https://www.tvtropes.org/pmwiki/pmwiki.php/VideoGame/EvolveIdle
+- Realm Grinder guide: https://www.pcgamer.com/realm-grinder-guide/2
+- IdleLoops Predictor (how the action list works): https://gh.r-mj.com/Quiaaaa/IdleLoops-Predictor
+- Viral share of the human genome: https://pubmed.ncbi.nlm.nih.gov/19474286/
 - Idle Evolution on Steam: https://store.steampowered.com/app/577730
 - CIFI on Namu wiki (Korean): https://namu.moe/w/CIFI
 - Idle Obelisk Miner on the App Store: https://apps.apple.com/us/app/-/id6448125670

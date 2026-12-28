@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-28 · 71 questions · 52 agreed · 14 to test · 2 deferred · 3 open
+**Updated:** 2026-12-28 · 72 questions · 53 agreed · 14 to test · 3 deferred · 2 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,13 +11,12 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 - [R9](#r9) How do goals and milestones differ?
 - [P3](#p3) What is the first version people can play?
-- [M7](#m7) What does a cell run leave behind?
 
 ## To test
 
 - [M4](#m4) What does your cell's identity do? (E9)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
-- [M6](#m6) What does the cell's shape do? (E9)
+- [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
 - [C8](#c8) How do habitats, rivals and food fit together? (E6)
 - [S1](#s1) How does the science layer play? (E8)
@@ -34,6 +33,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 - [K12](#k12) Same technical setup?
 - [L5](#l5) Where does the science layer begin?
+- [M6](#m6) What does the cell's shape do?
 
 ## Old habits (K)
 
@@ -361,7 +361,7 @@ Status: Agreed 2026-12-28. None. Nothing an autoclicker could solve.
 
 **What does your cell's identity do?** In Kin, "Hunter" or "Mail room" is only a name.
 
-- One rule, one action, one cost **(pick)**: A hunter swallows visitors, a mail room trades. As factions in Realm Grinder.
+- It bends one action, at a cost **(pick)**: A hunter eats prey bigger than itself, a mail room trades. As factions in Realm Grinder.
 - A bonus: Hunters earn more from Food. Easy to read, little to do.
 - A key: It changes nothing by itself, but goals and creatures ask for it.
 
@@ -385,17 +385,27 @@ Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
 - Neighbours: The shape decides which parts touch each other, and only neighbours count.
 - A bonus: Each shape is good at one thing.
 
-Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+Status: Deferred (new 2026-12-28). Shape is more placing, and the owner wants more to do. Ready when E9 has shown which actions are worth keeping.
 
 ### M7
 
 **What does a cell run leave behind?** Different builds need a lasting reason. A reset wipes everything except what you bought ([L2](#l2)), and a species leaves a fossil ([C4](#c4)).
 
-- A daughter in a colony **(pick)**: Each finished cell stays, helps a little, and the right mix becomes the first body.
+- A daughter in a colony: Each finished cell stays, helps a little, and the right mix becomes the first body.
 - Only currency: As agreed today. The identity affects how much, and for which tree.
 - A record: The collection remembers it, and goals ask for certain identities.
 
-Status: Open (new 2026-12-28). The pick stretches L2, so it needs the owner's word.
+Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agreed in L2.
+
+### M8
+
+**How do you steer what the cell does?** The owner wants more to do than placing and upgrading parts. Four actions are proposed, one per trait: eat, move, store and copy. See [the cell stage](features/cell.md).
+
+- One thing at a time **(pick)**: The cell does what you chose until you choose something else. Clear, and suits short visits.
+- Split the effort: All four run at once, and you divide the cell between them. As energy in NGU Idle.
+- Answer what turns up: Visitors and events come to you, and your cell decides which answers you have.
+
+Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
 
 ## Creatures (C)
 

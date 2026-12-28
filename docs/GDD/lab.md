@@ -34,7 +34,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E6 | **One habitat:** a species meets climate, food and rivals | One system, or your way of life decides the emphasis | C8, then L5 | E5 |
 | E7 | **The unlock tree:** pan, zoom and buy on a phone | One tree per layer, several small trees; levels, unlocks or a mix | T1, T3 | — |
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
-| E9 | **A deeper cell (proposed):** Kin with one addition per version | Identity that does something, waters and visitors, shapes; then the ones worth keeping together | M4, M5, M6 | E2 |
+| E9 | **What the cell does (proposed):** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E1, first reactions (2026-12-28, from unfinished pictures):** the owner likes deep sea and natural history best, and sunlit water too. They would rather combine them than settle on a single mood. Proposed for the combined version, not agreed:
 
@@ -66,4 +66,4 @@ If no version is worth another run, the question goes back to the drawing board.
 |---|---|
 | 2026-12-28 | First proposal |
 | 2026-12-28 | Agreed. Round one started: E1 and E2 |
-| 2026-12-28 | First verdict on E2; E9 proposed |
+| 2026-12-28 | First verdict on E2; E9 proposed, then rebuilt around actions |
