@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The cell engine · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<script type="module">
+import { play } from '../shared/play.js';
+import { STAGES, RESET_STAGE } from './parts.js';
+// ?only=<id> loads one version, so versions can be built and tested apart.
+const ids = new URLSearchParams(location.search).get('only')?.split(',') || ['chain', 'uncover', 'kin'];
+const versions = await Promise.all(ids.map(async (id) => ({ rules: await import(`./${id}/rules.js`), view: await import(`./${id}/view.js`) })));
+play({ key: ids.length > 1 ? 'e2' : 'e2-' + ids[0], title: 'E2 The cell engine', question: 'Which one would you start another run of?', versions, stages: STAGES, resetStage: RESET_STAGE });
+</script>
+</body>
+</html>

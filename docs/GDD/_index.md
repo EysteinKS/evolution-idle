@@ -4,7 +4,7 @@
 |---|---|---|
 | [GDD.md](GDD.md) | Idea | Master: the brief, what is agreed so far, proposed pitch, pillars and guardrails, the layers, glossary |
 | [questions.md](questions.md) | — | Every question with options, a pick and its answer, and which ones are up next |
-| [lab.md](lab.md) | Idea | Proposal for testing undecided rules and looks as small prototypes |
+| [lab.md](lab.md) | — | How undecided rules and looks are tested as small prototypes, and the list of experiments |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 
 ## Conventions

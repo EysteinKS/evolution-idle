@@ -1,6 +1,6 @@
 # The lab
 
-**Status:** Idea (proposed, not agreed) · **Updated:** 2026-12-28
+**Status:** Agreed way of working, round one in progress · **Updated:** 2026-12-28
 
 A set of small playable experiments that settle what can't be decided on paper. It serves the answers to [K10](questions.md#k10), [P1](questions.md#p1) and [P2](questions.md#p2).
 
@@ -26,7 +26,7 @@ If no version is worth another run, the question goes back to the drawing board.
 
 | Id | Experiment | Versions | Settles | Needs |
 |---|---|---|---|---|
-| E1 | **The look:** the same three pictures in each style: a cell at work, a creature, a piece of a tree | Sunlit water, natural history plate, deep sea, pixel art | U4, then K12 | — |
+| E1 | **The look:** the same three screens in each style, one per layer: a cell at work, a creature, a piece of the science tree | Sunlit water, natural history plate, deep sea, pixel art | U4, then K12 | — |
 | E2 | **The cell engine:** the same parts under three rules, with a reset | Parts set each other off, growing uncovers more, parts count each other | R6 | — |
 | E3 | **Limits:** the winning engine under each limit, with a chosen or an empty start | Energy, slots, points | R7, R3 | E2 |
 | E4 | **The next run:** five runs in a row, squeezed into minutes | Way of living, world, random parts, upgrades only; and three ways back to where you were | R5, I3 | E3 |
@@ -56,3 +56,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | Date | Change |
 |---|---|
 | 2026-12-28 | First proposal |
+| 2026-12-28 | Agreed. Round one started: E1 and E2 |
