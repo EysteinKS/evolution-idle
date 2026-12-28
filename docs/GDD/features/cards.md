@@ -84,7 +84,7 @@ Numbers from `lab/e10-cards/bot.mjs`. It plays one move ahead, so people may do 
 
 ## What an independent tester found in E10
 
-An agent that had not seen the design played four runs on a phone screen. They would play another run. The three things that worked: building the world, the first unknown pair, and the moment a creature wakes. What didn't, and what [the playable version](playable.md) does about it:
+An agent that had not built it played a first run to turn 18 and eight turns of a second, partly by hand and partly with a helper script. They would play one more run, because the first upgrades visibly changed things, but doubted a fifth: the small tree would be used up. Best were trying unknown pairs, one part growing over three close wins, and choosing between eating a part now and sending it up. They counted about one real choice a turn. What didn't work, and what [the playable version](playable.md) does about it:
 
 | Found | Now |
 |---|---|
@@ -95,7 +95,8 @@ An agent that had not seen the design played four runs on a phone screen. They w
 | The preview was wrong in two cases | Previews now play the move on a copy of the run and show the difference |
 | Saving energy in a Granary could grow without end | Interest is at most one turn's income |
 | Nothing said what earns genes | "This run" shows it, and so does the preview of sending up |
-| The first four turns are weak | Still true to some degree. Watch this one |
+| In the first four turns you just take the biggest number | Still partly true. Watch this one |
+| A pair that makes nothing special vanished without a word | The preview says which card is used up, and by how much the other grows |
 
 ## The brainstorm ideas one by one
 
