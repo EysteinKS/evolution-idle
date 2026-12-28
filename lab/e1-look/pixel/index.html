@@ -1,1 +1,21 @@
-<!DOCTYPE html><title>pixel</title><p>Being drawn
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixel art · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#271f47;-webkit-tap-highlight-color:transparent}
+#phone{position:absolute;top:0;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+#keys button{position:absolute;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+#keys button:focus{outline:none}
+#keys button:focus-visible{outline:3px solid #fffef2;outline-offset:0;box-shadow:0 0 0 6px #271f47}
+#said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="phone"><canvas aria-hidden="true"></canvas><div id="keys"></div><p id="said" aria-live="polite"></p></main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

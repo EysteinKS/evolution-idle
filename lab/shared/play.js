@@ -32,7 +32,7 @@ export function play({ key, title, question, versions, stages, resetStage }) {
   }
   function drawFrame() {
     const g = games[at], s = g.state, pay = cur.rules.payout(s), ready = s.stage >= resetStage && pay > 0;
-    $('#clock').innerHTML = `Run ${g.lasting.runs.length + 1}, ${time(s.t)}<small>${stages[s.stage].name}, stage ${s.stage + 1} of ${stages.length}</small>`;
+    $('#clock').innerHTML = `Run ${g.lasting.runs.length + 1}, ${time(s.t)}<small>${stages[s.stage].name}, ${s.stage + 1} of ${stages.length}</small>`;
     $('#reset').disabled = !ready; $('#reset').className = ready ? 'go' : '';
     $('#reset').textContent = ready ? `Reset for ${pay} ${pay === 1 ? 'gene' : 'genes'}` : `Reset opens at stage ${resetStage + 1}`;
     for (const b of $('#speeds').children) b.setAttribute('aria-pressed', +b.dataset.s === speed);

@@ -22,7 +22,7 @@ small{font-size:13px;color:var(--soft)}
 .seg{display:flex;flex:1;gap:4px}.seg button{flex:1;padding:4px;font-size:14px;line-height:1.15}
 #stage{min-height:0;position:relative;overflow:hidden}
 #foot{display:grid;gap:6px}
-#clock{flex:1;line-height:1.2}#clock small{display:block}
+#clock{flex:1;line-height:1.2;white-space:nowrap}#clock small{display:block;letter-spacing:-.01em}
 dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(94vw,440px);max-height:94dvh;box-shadow:0 12px 50px #0007}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:21px;line-height:1.15;margin-bottom:8px}
@@ -30,7 +30,7 @@ dialog p{margin-bottom:10px}
 dialog .row{margin-top:12px}
 .list{display:grid;gap:6px}
 .item{display:flex;align-items:center;gap:10px;text-align:left;justify-content:space-between;width:100%;padding:7px 11px;line-height:1.25}
-.item b{display:block}.item .price{white-space:nowrap;font-weight:650}
+.item b{display:block}.item .price{white-space:nowrap;font-weight:650;flex:none}
 .item.owned{border-style:dashed}
 textarea{width:100%;height:64px;border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:8px 10px;font-size:16px;resize:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
