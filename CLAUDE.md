@@ -10,6 +10,7 @@
 
 - **Nothing is agreed until the owner says so.** Recommendations, "proposed" sections and habits from earlier projects are not decisions. When something undecided matters, ask or look in `questions.md`; don't assume.
 - **No game code before its rule is agreed.**
+- **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill.
 - The technical setup is undecided (question K12).
 
 ## Skills
