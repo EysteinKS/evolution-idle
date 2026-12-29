@@ -62,7 +62,7 @@ export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id])
 export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
-export const TARGETS = ['Wake a creature', 'Wake a society', 'Reach the singularity'];
+export const TARGETS = ['Wake a society', 'Again, when waking anything takes twice as much', 'And again, when it takes four times as much'];
 const c = (id, icon, n, t, line, gives, text) => ({ id, icon, n, t, line, gives, text });
 export const CHALLENGES = [
   c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of a creature already sent up'),
@@ -84,7 +84,7 @@ export const shelfBonus = (M, s = sumUp(M)) => Object.keys(M.shelf).length * (3 
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.05, 0.028, 0.016], pow: [1.25, 1.25, 1.25] };
+export const PAY = { k: [0.045, 0.027, 0.017], pow: [1.25, 1.25, 1.25] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.35 : 1) * (cur === 'ideas' && s.patent ? 1.4 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.

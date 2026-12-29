@@ -36,7 +36,7 @@ export const KINDS = {
   ribosome: k(0, 'Ribosome', P, 'C', 3, 'memory', 'The first card you place each turn gets +1', 'first', 'Reads genes aloud, in protein.'),
   lysosome: k(0, 'Lysosome', P, 'FB', 4, 'gut', '3 more for every visitor here', 'perVisitor', 'A stomach the size of nothing.'),
   plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Deeds in the cell count 2 more dots', 'deedplus', 'A spare gene, passed around like gossip.'),
-  starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth', 'interest10', 'Sunshine, for later.'),
+  starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth, by a turn’s income at most', 'interest10', 'Sunshine, for later.'),
   foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell', 'grab', 'It is not a foot. It is just going that way.'),
   spindle: k(0, 'Spindle', P, 'CT', 3, 'eggs', 'Your strongest part here gets a copy every age', 'ageCopy', 'Pulls until there are two of you.'),
   skeleton: k(0, 'Skeleton', P, 'T', 4, 'tail', 'The weakest part here grows by 1 every turn', 'raise', 'Bones, for somebody who hasn’t any.'),
@@ -108,9 +108,9 @@ export const KINDS = {
   vaccine: k(2, 'Vaccine', P, 'CB', 11, 'idea', 'Burdens earn their number, like anybody else', 'tame', 'A wanted poster for your blood.', { deed: 'heal' }),
   computer: k(2, 'Computer', P, 'C', 15, 'idea', 'Code earns double, in every layer', 'compute', 'Sand that we tricked into thinking.'),
   geneedit: k(2, 'Gene editing', P, 'CT', 14, 'idea', 'Cards you send up get +4', 'edit', 'Learned from the bacteria in yogurt.', { deed: 'edit' }),
-  granary: k(2, 'Granary', P, 'B', 8, 'idea', 'Energy you keep grows by a quarter', 'interest25', 'You store the grain. The mice hear about it.'),
+  granary: k(2, 'Granary', P, 'B', 8, 'idea', 'Energy you keep grows by a quarter, by a turn’s income at most', 'interest25', 'You store the grain. The mice hear about it.'),
   walls: k(2, 'Walls', P, 'B', 10, 'idea', 'Hungry things take half as much, and nothing can block the way up', 'wall', 'Keeps them out, or you in. Views differ.'),
-  bank: k(2, 'Bank', P, 'B', 12, 'idea', 'Energy you keep grows by half', 'interest50', 'A granary for things you can’t eat.'),
+  bank: k(2, 'Bank', P, 'B', 12, 'idea', 'Energy you keep grows by half, by a turn’s income at most', 'interest50', 'A granary for things you can’t eat.'),
   laws: k(2, 'Laws', H, 'B', 9, 'idea', 'Shared suits count 1 more in the cell', 'kinAll', 'Queues, invented.'),
   superstition: k(2, 'Superstition', X, 'C', 4, null, 'Earns nothing', 'none', 'It works if you believe it. It doesn’t work.', { deed: 'spread' }),
   smoke: k(2, 'Smoke', X, 'F', 3, null, 'Food in the cell earns a fifth less', 'soot', 'The smell of progress.', { deed: 'burn' }),
@@ -193,16 +193,16 @@ export const RARE = [['mito', 'chloroplast', 'nucleus', 'cilia', 'skeleton'], ['
 
 // ── what kind of creature, and what kind of society ──
 export const WAYS = {
-  hunter: { n: 'Hunter', s: 'F', plus: 'Every win feeds you one turn more, and the body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
-  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half, and every card you place on the body leaves a smaller copy in the deck.', minus: 'Its cards count 2 less in encounters.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
+  hunter: { n: 'Hunter', s: 'F', plus: 'After every win of the body, the next creature draw is free. The body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
+  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half. Every card you place on the body leaves a smaller copy in the deck, and in encounters a card counts 2 more for each of its kind in place.', minus: 'A kind that isn’t there counts 3 less.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
   herd: { n: 'Herd', s: 'C', plus: 'Shared suits on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take 1.5 times as much.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
   rooted: { n: 'Rooted', s: 'B', plus: 'Body parts gather dots twice as fast, up to eight, and earn 1 more for each.', minus: 'A body part can’t be swapped out before it has three dots.', line: 'Not lazy. Committed.', genus: 'Sedens' } };
 export const WAY_OF = { F: 'hunter', T: 'swarm', C: 'herd', B: 'rooted' };
 export const PATHS = {
   farmers: { n: 'Farmers', needs: ['gut', 'fat', 'stamina', 'eggs'], card: 'farming', plus: 'Food earns 1.5 times as much, in every layer.', line: 'Up early, and not quiet about it.' },
   builders: { n: 'Builders', needs: ['fur', 'shell', 'burrow', 'claws'], card: 'walls', plus: 'The society has one more place.', line: 'It will be finished by autumn.' },
-  travellers: { n: 'Travellers', needs: ['longlegs', 'fins', 'tail', 'wings', 'stamina'], card: 'sails', plus: 'Draws from the society deck cost half.', line: 'Home is wherever the soup is.' },
-  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card.', line: 'It was this big, and it had wings.' },
+  travellers: { n: 'Travellers', needs: ['longlegs', 'fins', 'tail', 'wings', 'stamina'], card: 'sails', plus: 'Draws from the society deck cost half. When you make the world draw, the next one is free.', line: 'Home is wherever the soup is.' },
+  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card. Every special pair you make, anywhere, also counts half its number as ideas.', line: 'It was this big, and it had wings.' },
   warriors: { n: 'Warriors', needs: ['jaws', 'claws', 'venom', 'nightlife'], card: 'mine', plus: '+4 in every encounter, and every win feeds you one turn more.', line: 'Peaceful people. Ask anyone who is left.' },
   muddlers: { n: 'Muddlers', needs: [], card: 'superstition', plus: 'Every society card you place gets +1.', line: 'Nobody is sure how, but it works.' } };
 // The second half of a species’ name, from its most telling part.

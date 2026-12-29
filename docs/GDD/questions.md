@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-28 · 100 questions · 73 agreed · 15 to test · 4 deferred · 8 open
+**Updated:** 2026-12-29 · 100 questions · 73 agreed · 15 to test · 4 deferred · 8 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,7 +9,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-Best answered after a run or two of [the prototype](https://eysteinks.github.io/evolution-idle/lab/e10-cards/).
+Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows the game after 15 or 30 runs.
 
 - [D24](#d24) What does it take to send a card up?
 - [D17](#d17) How do you build a creature and command it with the same deck?
@@ -672,7 +672,7 @@ Status: Agreed 2026-12-28. You decide. Nothing can kill you, and the world gets 
 
 ### R11
 
-**How long should a run be, now that it is turns?** It was one to two hours for the first reset, and longer the further you go ([K4](#k4), [R4](#r4)). In the prototype a first run is about 28 turns, so you can feel it yourself.
+**How long should a run be, now that it is turns?** It was one to two hours for the first reset, and longer the further you go ([K4](#k4), [R4](#r4)). In the playable version a first run gives most per turn somewhere between turn 20 and 40, and "This run" shows when it is past its best.
 
 Example: Six short visits a day with five turns each is 30 turns. That is one run a day.
 
@@ -680,7 +680,7 @@ Example: Six short visits a day with five turns each is 30 turns. That is one ru
 - One sitting: Ten to fifteen turns, several runs a day.
 - About a week: 150 turns or more. Few resets, and each one matters.
 
-Status: Open. Ready now that there is something to play.
+Status: Open, reworded 2026-12-29. Ready now that there is something to play.
 
 ## Decks (D)
 
@@ -911,7 +911,7 @@ Status: Open
 
 ### D21
 
-**Should a beaten rival leave its cards?** Bacteria pick up genes from dead neighbours. In the prototype, every rival brings one gift you can see. A rival you have fed could have a small hand, and you take your pick when it falls.
+**Should a beaten rival leave its cards?** Bacteria pick up genes from dead neighbours. In the playable version, every rival brings one gift you can see. A rival you have fed could have a small hand, and you take your pick when it falls.
 
 Example: You feed something hungry twice. When you beat it, it drops three cards. You keep one: its teeth, your own fibre grown stronger, or something you have never seen.
 
@@ -947,15 +947,15 @@ Status: Open
 
 ### D24
 
-**What does it take to send a card up?** When cards could go up straight from the hand, the highest one was right 96% of the time in simulation. So in the prototype, only a part that has lived in the cell can go up. It leaves a plain card behind.
+**What does it take to send a card up?** When cards could go up straight from the hand, the highest one was right 96% of the time in simulation. In the playable version a part must have lived in place for two turns. One goes up from each layer each turn for free, and more cost energy. The first of its kind counts double.
 
-Example: Your best earner has sat there for five turns. Send it up now and earn less, or let it work and wait for the creature?
+Example: Your best earner has sat there for five turns. Send it up now and earn less, or let it work and send something new instead?
 
-- It has to live here first **(pick)**: You give up a part of your engine to grow. The highest card is right 62% of the time.
-- From the hand as well: Simpler, but less to think about.
+- It has to live here first, one a turn is free and more cost energy **(pick)**: You give up a part of your engine to grow. Without a limit, half of all plays were sending things up. With a hard limit, energy had nothing to buy late in a run.
+- It has to live here first, without a limit: Faster, but it crowds out everything else.
 - Only at a turning point: When a creature wakes, the whole cell goes up as it stands.
 
-Status: Open
+Status: Open, reworded 2026-12-29
 
 ## Trees (T)
 

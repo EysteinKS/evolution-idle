@@ -33,11 +33,13 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 
 **The run**
 
-- **One part a turn goes up from each layer.** Without a limit, sending up was half of all plays. Late nodes allow two.
 - **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, later ones half. That asks for variety.
+- **One part a turn goes up for free from each layer. More cost energy:** two turns of income for the second, then four, then eight. Late nodes make the second one free. Without a limit, sending up was half of all plays; with a hard limit, energy had nothing to buy.
+- **Family helps.** A part going up counts 2 more for every other part in its suit on the body. That makes a deck in one suit worth building.
 - **A cell begins with two parts in place,** so that swapping and combining matter from the first turn.
 - **All decks share one price,** which climbs with every draw and is reset every turn. At most twelve draws a turn.
-- **An age is six turns.** Then everything out there grows, and draws cost half as much again.
+- **An age is six turns.** Then everything out there grows, and draws cost 1.5 times as much.
+- **An age changes you.** When it ends you choose one of three cards, or none. They follow from what you did ("You ate a lot: gut") and from what is out there ("It got cold: fur"). It builds on the agreed idea that what you do fills the next deck. Before this, the creature deck held about five kinds of card for a whole run.
 - **Body and society multiply the cell.** The cell earns, the other two make it worth more.
 - **Winning by 0 to 2 makes the card stronger, winning by 5 or more makes it weaker.** Feeding three cards to an enemy makes the winner "great": it earns double.
 - **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
@@ -48,7 +50,8 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 
 - **All 320 nodes,** their prices and what they do, 85 cards and 142 special pairs.
 - **36 goals.** They pay, and some open a node.
-- **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying.
+- **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
+- **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest.
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
 - **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
 

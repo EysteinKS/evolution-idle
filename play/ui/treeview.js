@@ -516,19 +516,22 @@ export function treeView(host, { trees, api, onBack }) {
   function frameUi() {
     const tabs = $('.tv-tabs'), S = snap[T], html = trees.map((t, i) => `<button role="tab" aria-selected="${i === T}" data-act="tab" data-i="${i}" class="${t.locked ? 'tv-far' : ''}"><b>${esc(t.name)}</b><small>${t.locked ? I.lock + 'not yet' : `${fmt(api.money(t.cur))} ${esc(t.cur)}`}</small>${!t.locked && snap[i].can ? '<i class="tv-dot" aria-label="Something to buy"></i>' : ''}</button>`).join('');
     if (tabs.was !== html) { const f = document.activeElement?.closest?.('.tv-tabs [data-i]')?.dataset.i; tabs.was = tabs.innerHTML = html; if (f) tabs.querySelector(`[data-i="${f}"]`)?.focus(); }
-    const t = trees[T], lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
+    const t = trees[T], list = S.can ? advised() : [], best = list[(list.findIndex((x) => x.q.i === sel) + 1) % (list.length || 1)] || null, lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
     $('.tv-tools').hidden = !!t.locked; const c = t.locked ? null : cheapest(), reach = t.locked || S.can ? 0 : t.nodes.filter((k, i) => S.s[i] === 'poor' && within(k)).length; nx.classList.toggle('tv-go', S.can > 0); nx.disabled = !S.can && !c;
-    fill(S.can ? `<b>Next to buy</b><small>${S.can} ready</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
+    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc(best.why || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
   }
   const within = (k) => { const p = api.price(k); return p.n <= api.money(p.cur); };      // paid for, but not now: the host says so in `note`
   const cheapest = () => { if (!G[T]) return null; let b = null, low = Infinity; snap[T].s.forEach((s, i) => { if (s === 'poor') { const p = api.price(trees[T].nodes[i]), d = p.n - api.money(p.cur); if (d < low) { low = d; b = G[T].nodes[i]; } } }); return b; };
 
   /* doing things */
-  function pick(i, go = true) { sel = i; view = 'node'; stale = true; show(); if (go) fly(spotOf(G[T].nodes[i])); live.textContent = ''; }
-  function unpick() { sel = -1; view = null; want = null; show(); const q = tame(cam); if (hypot(q.x - cam.x, q.y - cam.y) * cam.z > 1) fly(q, 240); redraw(); }
+  function pick(i, go = true) { sel = i; view = 'node'; stale = true; show(); frameUi(); if (go) fly(spotOf(G[T].nodes[i])); live.textContent = ''; }
+  function unpick() { sel = -1; view = null; want = null; show(); frameUi(); const q = tame(cam); if (hypot(q.x - cam.x, q.y - cam.y) * cam.z > 1) fly(q, 240); redraw(); }
   function travel(id) { const q = byId(id); if (!q || trees[q.i].locked) return; if (q.i !== T) { want = null; tab(q.i, q.j); } else pick(q.j); }
+  // what is ready, the best advice first. The host may say why: api.advice(node) gives { at, why }, and the lowest `at` wins
+  function advised() { if (!G[T]) return []; const S = snap[T]; return G[T].nodes.filter((q) => S.s[q.i] === 'can').map((q) => ({ q, at: q.i, ...api.advice?.(q.k) })).sort((a, b) => a.at - b.at); }
   function next() {
-    const g = G[T], S = snap[T], list = g.nodes.filter((q) => (S.can ? S.s[q.i] === 'can' : S.s[q.i] === 'poor' && within(q.k))); if (!list.length) { const c = cheapest(); if (c) { want = null; pick(c.i); } return; }
+    const g = G[T], S = snap[T]; if (S.can && api.advice) { const a = advised(), i = a.findIndex((x) => x.q.i === sel); want = null; return pick(a[(i + 1) % a.length].q.i); }
+    const list = g.nodes.filter((q) => (S.can ? S.s[q.i] === 'can' : S.s[q.i] === 'poor' && within(q.k))); if (!list.length) { const c = cheapest(); if (c) { want = null; pick(c.i); } return; }
     // round the regions in a fixed order, starting from where you are
     const at = sel >= 0 ? sel : list.reduce((a, q) => (hypot(q.x - cam.x, q.y - cam.y) < hypot(a.x - cam.x, a.y - cam.y) ? q : a)).i - 1; want = null; pick((list.find((q) => q.i > at) || list[0]).i);
   }
