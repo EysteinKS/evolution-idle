@@ -13,7 +13,7 @@ if [ "${1:-}" = --front-only ]; then
 else
   git archive HEAD lab | tar -x -C "$work" # only what is committed, never half-finished work
   rm -rf "$work"/lab/*/example "$work/lab/package.json" "$work/lab/e9-actions" # only needed for building, or set aside
-  find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' \) -delete
+  find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' -o -name 'states.mjs' \) -delete
 fi
 rm -rf "$work/play"; git archive HEAD play | tar -x -C "$work"
 find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
@@ -21,6 +21,11 @@ find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
 v=$(git log -1 --format=%h HEAD -- play)
 find "$work/play" -name '*.js' -exec sed -i -E "s#((from|import\() ?'\./[a-z/]*\.js|from '\.\./[a-z/]*\.js)'#\1?v=$v'#g" {} +
 sed -i -E "s#(ui/(style|tree)\.css|ui/main\.js)\"#\1?v=$v\"#g" "$work/play/index.html"
+# the field guide runs on the rules in play/: the same names there, or every rule would be loaded twice
+if [ -d "$work/lab/e13-guide" ]; then
+  g=$(git log -1 --format=%h HEAD -- lab/e13-guide)
+  find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.js)'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
+fi
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi
 git -C "$work" commit -q -m "Publish the site from $(git rev-parse --short HEAD)" -m "${PUBLISH_TRAILER:-}"

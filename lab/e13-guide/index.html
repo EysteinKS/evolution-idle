@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The whole game as a field guide</title>
+<meta name="description" content="Every page of Evolution Idle in the Field Guide look, on the game's own rules. Tap a picture to open that page and play on from there.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17161c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui/kit.css">
+<style>
+html,body{overflow:auto;height:auto;background:var(--paper)}main{max-width:760px;margin:auto}
+.cov{background:var(--ink);color:var(--paper);padding:22px 14px 0}.cov h1{font-size:clamp(46px,14vw,84px);line-height:.88;letter-spacing:-.035em}.cov p{font-size:16px;line-height:1.36;margin-top:14px;max-width:34em}
+.two{display:grid;grid-template-columns:1fr 1fr;margin:20px -14px 0}.two>*{min-height:72px;padding:12px 14px;display:grid;align-content:center;gap:3px;text-decoration:none;color:var(--ink);text-align:left;line-height:1.2}.two .h{font-size:20px}.two a{background:var(--yellow)}.two button{background:var(--blue)}.two button:disabled{background:var(--soft);color:var(--paper)}
+.inks{display:grid;grid-template-columns:repeat(5,1fr)}.inks p{padding:9px 6px 11px 9px;font-size:13px;line-height:1.2;border-bottom:2.5px solid var(--ink)}.inks b{display:block;font:800 15px/1.1 var(--serif);margin-bottom:2px}
+section>h2{font-size:27px;padding:15px 14px 13px;position:sticky;top:0;z-index:2}section>h2.on-paper{border-top:2.5px solid var(--ink)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;padding:14px 14px 28px}.set a{color:inherit;text-decoration:none;display:grid;gap:6px;align-content:start;line-height:1.2;font-size:14px}.set img{width:100%;height:auto;aspect-ratio:390/844;display:block;background:var(--grey);outline:2px solid var(--ink)}.set .h{font-size:16px}.set a:focus-visible img{outline-width:5px}
+@media(max-width:480px){.inks{grid-template-columns:repeat(6,1fr)}.inks p{grid-column:span 2}.inks p:nth-child(n+4){grid-column:span 3}}
+.end{padding:18px 14px 40px;border-top:2.5px solid var(--ink);display:grid;gap:10px;font-size:15px;line-height:1.38}.end a{color:inherit;font-weight:700;display:inline-block;padding:12px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="cov"><h1 class="h">Evolution, a field guide</h1><p>Every page of the game in this look, on the game’s own rules. Tap a picture to stand there. Everything works, so you can play on. Nothing you do from a picture is saved.</p>
+    <div class="two"><a href="play.html"><b class="h">Play</b>from the first cell, or where you were</a><button id="mine"><b class="h">Your own game</b><span>a copy, in this look</span></button></div></div>
+  <div class="inks" role="list" aria-label="What the colours of a page mean"><p class="on-blue" role="listitem"><b>Blue</b>out there</p><p class="on-black" role="listitem"><b>Black</b>inside you</p><p class="on-paper" role="listitem"><b>White</b>you decide</p><p class="on-yellow" role="listitem"><b>Yellow</b>time, and this life</p><p class="on-red" role="listitem"><b>Red</b>endings</p></div>
+  <div id="parts"></div>
+  <div class="end"><p>The look is a proposal, and so are the words. The rules are those of the playable version, where nothing can kill you yet. How a life ends is being tried on its own.</p><a href="../index.html">All experiments</a></div>
+</main>
+<script type="module">
+import { PARTS } from './see.js';
+document.querySelector('#parts').innerHTML = PARTS.map(([n, ink, l]) => `<section><h2 class="h on-${ink}">${n}</h2><div class="set">${l.map((x) => `<a href="play.html?see=${x.id}"><img src="shots/${x.id}.webp" alt="" loading="lazy" width="390" height="844"><span><b class="h">${x.n}</b><br>${x.q}</span></a>`).join('')}</div></section>`).join('');
+// a copy of the game you have been playing: the game itself is only read, never changed
+const b = document.querySelector('#mine'), say = (t) => { b.querySelector('span').textContent = t; }; let mine = null, had = null, sure = false; try { mine = localStorage.getItem('evolution-idle:save'); had = localStorage.getItem('evolution-idle:guide'); } catch { /* no storage here */ }
+if (!mine) { b.disabled = true; say('there is none on this phone'); }
+b.onclick = () => { if (had && had !== mine && !sure) { sure = true; return say('replaces the one you have here. Tap again'); } localStorage.setItem('evolution-idle:guide', mine); location.href = 'play.html'; };
+</script>
+</body>
+</html>
