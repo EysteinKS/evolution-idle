@@ -74,7 +74,7 @@ export const TARGETS = ['Wake a creature', 'Wake a society', 'Wake a society whe
 export const passed = (G) => !!G.chal && G.lay[G.rank === 1 ? 1 : 2].open;
 const c = (id, icon, n, t, line, gives, text, card) => ({ id, icon, n, t, line, gives, text, card });      // the first rank opens a card you can't get in any other way
 export const CHALLENGES = [
-  c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of the way to a creature', 'irontools'),
+  c('comet', 'comet', 'Comet', 'The run ends after turn 24.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of the way to a creature', 'irontools'),
   c('snow', 'cold', 'Snowball Earth', 'Cold never leaves, and nothing keeps it out.', 'White from pole to pole. Good for contrast.', { cheap0: 6, cheap1: 6, cheap2: 6 }, 'All draws cost 6% less', 'oxygen'),
   c('mono', 'gene', 'Monoculture', 'Your first deck is one plain card, twelve times.', 'What could go wrong, all at once?', { combo: 1 }, 'Special pairs arrive with +1', 'parasite'),
   c('queen', 'quick', 'The Red Queen', 'Things out there grow nearly twice as fast.', 'You run, to stay where you are.', { mild: 6 }, 'Things out there grow 6% less', 'virus'),

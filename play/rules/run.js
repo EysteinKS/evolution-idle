@@ -229,7 +229,7 @@ export const novelty = (G, l, c) => [2, G.S.twice ? 2 : 1][G.sent[l][kindOf(c)] 
 // Family helps: every other part in its chain adds to what a part is worth on its way up.
 export const family = (G, l, c) => PACE.family * Math.max(0, (chain(G, l)[G.lay[l].board.indexOf(c)] || 1) - 1);
 export const weight = (G, l, c) => Math.max(1, Math.round((c.v + c.p + family(G, l, c) + lift(G, l) + (G.path === 'farmers' && suits(c).includes('F') ? 6 : 0)) * novelty(G, l, c) * (G.water === 'ice' ? QUIET.up : 1)));
-export const QUIET = { up: 1.5, v: 1.25 };              // under the ice nobody comes by, and there is time to grow
+export const QUIET = { up: 1.25, v: 1.25 };              // under the ice nobody comes by, and there is time to grow
 export const upValue = (G, l, c) => { const u = KINDS[c.k].up; return l === 2 ? 0 : KINDS[u].v + Math.floor(c.v / PACE.small) + lift(G, l) + S(G, (l ? 'late' : 'new') + KINDS[u].s[0]); };
 
 // Two of a kind is enough up there. From the third on, a part makes the weaker of the two stronger instead of adding a card.
@@ -277,7 +277,7 @@ function work(G, l, a) {
   const L = G.lay[l], c = L.act[a]; if (!c) return; const en = G.energy, said = G.log.length; deed(G, l, c, 0, null, works(c)[a]); const news = G.log.splice(said);
   c.v -= wear(G, l, c.v); (G.worked ??= []).push({ l, a, k: c.k, e: G.energy - en, t: news.filter((t) => !/energy\.$/.test(t)), over: c.v <= 0 });
   if (c.v > 0) return; L.act[a] = null; back(G, l, mk(G, left(l, a))); const now = G.worked.at(-1);
-  if (!(G.used ??= {})[l + a]) { G.used[l + a] = 1; const n = leaves(G, l, DOES[a].c[l + 1], DOES[a].t); if (n) now.t.push(`${KINDS[n.k].n} joins the ${LAYERS[l + 1].id} deck.`); }
+  if (!(G.used ??= {})[l + a]) { G.used[l + a] = 1; const n = leaves(G, l, DOES[a].c[l + 1], DOES[a].t); if (n) now.t.push(`The ${LAYERS[l + 1].id} gets ${KINDS[n.k].n.toLowerCase()}.`); }
   if (l) { const s = suits(c)[0], k = PLAIN[l - 1][s], n = isNew(G, l - 1, mk(G, k, Math.max(KINDS[k].v, half(c.from || 1)))); now.t.push(`The ${LAYERS[l - 1].id} gets ${KINDS[k].n.toLowerCase()} ${n.v}.`); }
   if (AFTER[a] && !(a === 'drift' && G.chal === 'alone')) G.wdeck.splice(Math.floor(rnd(G) * (G.wdeck.length + 1)), 0, { k: AFTER[a], z: l, once: true }); }
 // What the slots will bring in energy when this turn ends.
@@ -419,7 +419,7 @@ export function endTurn(G) {
     if (any(G, 'cellar')) for (const c of L.held) c.v += 3;
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
   G.energy += due.total; G.worked = []; G.pays = due; G.lay.forEach((L, l) => { for (const a of SLOTS) work(G, l, a); }); delete G.pays; if (age(G) > old) newAge(G, here);
-  if (G.chal === 'comet' && G.turn > 20) { G.over = true; say(G, 'The comet lands.'); }
+  if (G.chal === 'comet' && G.turn > 24) { G.over = true; say(G, 'The comet lands.'); }
   return true;
 }
 // What is left alone until an age ends leaves a burden, and half the time in the layer below: the layers send each other bad cards.

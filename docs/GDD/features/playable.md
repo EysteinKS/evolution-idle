@@ -19,7 +19,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Decks don't shrink. Playing a card gives one back to your hand, except on an empty place and in an action ([D14](../questions.md#d14)) | The small card on the deck, and in your next hand |
 | An action is a slot that takes a card and works until the card is used up. Encounters are kept clearly apart ([D25](../questions.md#d25)) | Actions: a brass tray at the bottom that asks for a sign. Encounters: blue banners at the top that ask for a number |
 | Parts that count each other are the best engine so far ([R6](../questions.md#r6)) | Chains: threads between neighbours |
-| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 11 or 12 and its first society in run 43 or 44. At two resets a day that is a little under a week, and about three weeks. "Jump ahead" in the settings shows later stages |
+| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 7 to 11, its first society in run 39 to 45, and reaches the singularity in run 50 to 52. At two resets a day that is four to six days, and about three weeks. "Jump ahead" in the settings shows later stages |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
 | One world deck for all layers, where size decides who meets what ([D9](../questions.md#d9)) | The same row: numbers climb with your cards |
 | Bad cards have a use too, and layers send each other theirs ([D7](../questions.md#d7)) | Let oxygen loose on visitors, compost waste, mix a virus into a gene |
@@ -81,12 +81,12 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Crowded pond | The world draws two cards at a time, and whoever you beat leaves one card more |
 | Tidal flat | Every other turn hands show 2 cards more, and in between 1 less |
 | Salt lake | Parts settle twice as fast, but every layer has one place less |
-| Under the ice | The world doesn't draw when your deck runs out, but what comes is 1.25 times as strong. What goes up counts 1.5 times |
+| Under the ice | The world doesn't draw when your deck runs out, but what comes is 1.25 times as strong. What goes up counts 1.25 times |
 | Mudbank | What you mix in comes back as a plain card, and special pairs arrive with +4 for every age. The cell has one place less |
 | Dark deep | Every different kind in place adds 5% to everything. Two of a kind in one layer earn half |
 | Rain pool | Ages are two turns shorter, and you may take two of the changes they bring |
 
-Over runs of the same length, the simulated player gets within about 12% of the open sea in all of them, so none is simply the best. The first creature and the first society in each water give 4% more of everything you keep.
+Over ten runs each, after 12 and after 24 lives, the simulated player gets between 0.7 and 1.5 times what the open sea gives. Luck is a good part of that, and none is best at both stages. The first creature and the first society in each water give 4% more of everything you keep.
 
 **Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
 

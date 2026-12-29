@@ -382,13 +382,13 @@ Status: Agreed 2026-12-28. None. Nothing an autoclicker could solve.
 
 ### M4
 
-**What does your cell's identity do?** The owner asked: "What does it entail that I am 'hunter' or 'mail room' or whatever?" In the playable version a cell only leans towards one of four ways of life, and that matters when a creature wakes. Before that, it means nothing.
+**What does your cell's identity do?** You asked what it entails to be a "hunter" or a "mail room". In the playable version a cell only leans towards a way of life, and that means nothing before a creature wakes.
 
-Example: Three Food parts and one Thread make you a hunter. Easy wins no longer make your cards weaker, but you earn a fifth less.
+Example: Three Food parts and one Thread make you a hunter. Easy wins don't weaken your cards, but you earn a fifth less.
 
-- It bends one rule, at a cost **(pick)**: You see it coming, and can build towards it or away from it. As factions in Realm Grinder.
-- A bonus: Hunters earn more from Food. Easy to read, little to do.
-- A key: It changes nothing by itself, but goals, pairs and creatures ask for it.
+- It bends one rule, at a cost **(pick)**: You can build towards it.
+- A bonus: Hunters earn more from Food.
+- A key: Goals, pairs and creatures ask for it.
 - Nothing until the creature: The lean is enough.
 
 Status: Open, reworded for cards 2026-12-29
@@ -527,14 +527,14 @@ Status: To test in the [playable version](features/playable.md) (planned as E5).
 
 ### C8
 
-**What does a creature do, besides growing?** You wanted all of it for a whole species: habitats, rivals and a food web ([C2](#c2)). The playable version has only rivals. Its creature is played like the cell, with other cards.
+**What does a creature do, besides growing?** You wanted habitats, rivals and a food web ([C2](#c2)). The playable version has only rivals, and its creature plays like the cell.
 
-Example: Your herd moves to the ice. Fur counts double there, legs count half, and something large eats what you need.
+Example: Your herd moves to the ice. Fur counts double there, legs half.
 
-- As one system **(pick)**: You choose a habitat, and it brings a climate, food and rivals, as cards from the world deck. Your body has to answer all three. The owner leaned this way.
-- Your way of life decides: Hunters mostly face rivals, herds mostly settle habitats. The owner found this relevant too, perhaps together with the first.
-- One after another: Find a home, then secure food, then face rivals.
-- Keep it as it is: Same rules as the cell, other cards.
+- As one system **(pick)**: A habitat brings climate, food and rivals as world cards. You leaned this way.
+- Your way of life decides: Hunters face rivals, herds settle habitats. You found this relevant too.
+- One after another: Find a home, then food, then face rivals.
+- Keep it as it is: The cell's rules with other cards.
 
 Status: Open, reworded for cards 2026-12-29. The owner said it needs a prototype.
 
@@ -722,14 +722,14 @@ Status: Open, reworded 2026-12-29. Ready now that there is something to play.
 
 ### R12
 
-**How do you learn which world comes next, and can you build for it?** Resets felt like the same game over again ([K1](#k1)), and you had an idea about a globe shown between runs ([K3](#k3)). In the playable version you choose one of three waters from the third run on, each with one rule.
+**How do you learn which world comes next, and can you build for it?** You had an idea about a globe between runs ([K3](#k3)). Now you choose one of three waters, each with one rule.
 
-Example: The globe shows a frozen sea with iron under it. You put fire and fur in your first deck, because iron is what you are after this time.
+Example: The globe shows a frozen sea with iron under it. You want iron, so you pack fire.
 
-- One of three, each with its own rule **(pick)**: Every run starts with a choice you can build for. It is there to try.
-- The world decides: You see a globe with the next world before you start over, what is rare there and what is plentiful, and build for it.
-- Both: Three globes, and you choose one. More to read before each run.
-- Always the same sea: The variation comes from your way of life, your decks and your world.
+- One of three waters **(pick)**: Every run starts with a choice.
+- One globe: You see what is rare in the next world, and build for it.
+- Three globes: You choose one. More to read.
+- Always the same sea: Your builds bring the variation.
 
 Status: Open, reworded 2026-12-29
 
@@ -1049,12 +1049,12 @@ Status: Open
 
 **Which card comes back to your hand?** That one comes back is agreed ([D14](#d14)). Which one, and when, is filled in.
 
-Example: You mix a fibre of 6 into a bubble. Do you get a plain fibre of 3, the fibre as it was, or whatever is on top of the deck?
+Example: You mix a fibre of 6 into a bubble. Do you get a plain fibre of 3, the same one, or the top card?
 
-- What is left of the one you played **(pick)**: A plain card with half its number when it became part of something. The card itself, a little changed, after an encounter. The old part when you swapped.
-- The card itself: Nothing is ever used up, so growing a part costs only the turn.
+- What is left of the one you played **(pick)**: Mixed in, a plain card with half its number. After an encounter, the card itself. After a swap, the old part.
+- The card itself: Nothing is ever used up.
 - The top card of the deck: Always a surprise, and you can keep going.
-- One you choose from the discards: The strongest, and the most to think about every time.
+- One you choose from the discards: Strongest, and the most to think about.
 
 When: in the playable version it waits in your hand for the next draw from that deck, at most three of them. It could also be playable at once, so one good move leads to another.
 
@@ -1062,14 +1062,14 @@ Status: Open (new 2026-12-29)
 
 ### D29
 
-**What keeps a growing deck from becoming a heap?** Decks no longer shrink. The simulated player starts with 12 cell cards, ends its first run with 19 to 29 and later ones with 60 to 160. After fifty runs a creature deck can hold 150 to 300, and then you never see most of it twice.
+**What keeps a growing deck from becoming a heap?** Decks no longer shrink. Late in the game a creature deck can pass 150 cards, and most of them you never see twice.
 
-Example: You combined your way to a wonderful tail in turn 4. In turn 30 it is one of 140 cards.
+Example: The wonderful tail you made in turn 4 is one of 140 cards in turn 30.
 
-- Two of a kind, then they merge **(pick)**: A third one makes the weakest stronger instead of joining. The playable version does this for cards sent up, but not for others.
-- You send cards away: Up to the next layer, into the world, to a rival. Every way out gives something.
+- Two of a kind, then they merge **(pick)**: A third makes the weakest stronger.
+- You send cards away: Every way out gives something.
 - Bigger hands: The larger the deck, the more cards you draw at a time.
-- It is fine: A large deck is a sign of a rich life, and what you want most stays in play anyway.
+- It is fine: What you want most stays in play anyway.
 
 Status: Open (new 2026-12-29)
 

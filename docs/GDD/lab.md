@@ -39,7 +39,7 @@ If no version is worth another run, the question goes back to the drawing board.
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
 
-**E10, three decks (2026-12-28).** The cards as agreed, with all three layers, thin: turns, one world deck, encounters, and a first deck and world built between runs. One version, not three, because the answers left few forks. It settles D5, D17, D24 and R11, and gives E4 and E5 something to build on. What it fills in and what the simulated player found is in [cards](features/cards.md#what-the-prototype-fills-in-not-agreed).
+**E10, three decks (2026-12-28).** The cards as agreed, with all three layers, thin: turns, one world deck, encounters, and a first deck and world built between runs. One version, not three, because the answers left few forks. It settles D5, D17, D24 and R11, and gives E4 and E5 something to build on. What it fills in and what the simulated player found is in [cards](features/cards.md#what-the-first-prototype-filled-in-not-agreed).
 
 **E9 is finished but overtaken.** All three versions work and are kept in `lab/e9-actions/`, unpublished. The cards replaced the steering they compare.
 

@@ -216,7 +216,7 @@ export const WATERS = {
   pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and whoever you beat leaves one card more.' },
   tide: { at: 'on a tidal flat', n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
   salt: { at: 'in a salt lake', n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
-  ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world doesn’t draw when your deck runs out, but what comes is 1.25 times as strong. What goes up counts 1.5 times.' },
+  ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world doesn’t draw when your deck runs out, but what comes is 1.25 times as strong. What goes up counts 1.25 times.' },
   mud: { at: 'on a mudbank', n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back whole, and special pairs arrive with +4 for every age. The cell has one place less.' },
   deep: { at: 'in the dark deep', n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
   rain: { at: 'in a rain pool', n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },

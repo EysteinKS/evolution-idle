@@ -26,7 +26,7 @@ function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return;
 function tale(G) {                                          // what is worth telling about a run
   let all = G.lay.flatMap((L) => [...L.board.filter(Boolean), ...L.deck, ...L.disc]).filter((c) => !R.isBurden(c)).sort((a, b) => b.v - a.v)[0]; const made = G.st.pairs || 0, went = G.sent.reduce((a, x) => a + Object.values(x).reduce((p, q) => p + q, 0), 0);
   if (G.st.top?.v > (all?.v || 0)) all = G.st.top;
-  return [`${G.over && G.chal === 'comet' ? 20 : G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')} made`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
+  return [`${G.over && G.chal === 'comet' ? 24 : G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')} made`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
 const over = () => { const t = tale(S.G); S.end = { ...Me.finish(S.G, S.M), tale: t }; S.G = null; board.hide(); keep(); view.open('end'); };
 // ── the phone's own back button goes one screen up, and leaves the game only from the top ──
 // Going back takes the browser a moment, so a new wish waits until the last one is done.
@@ -48,7 +48,7 @@ function loot(l) {
 // The cell has grown up a stage: a line at the top. What is new on the table is pointed out where it is.
 function grew(list) { const n = (k) => list.filter((i) => R.STAGES[i].gives === k).length, p = n('place'), f = n('gift'); toast({ icon: 'cell', h: R.STAGES[list.at(-1)].n, t: [p && `It has ${p > 1 ? `${p} more places` : 'one more place'}${f ? `, and gets ${f > 1 ? `${f} gifts` : 'a gift'}` : ''}.`, !p && f && 'It gets a gift.', n('grow') && 'Everything in it grows by 3.', ...waits()].filter(Boolean).join(' ') }); }
 // what you did left a card for the layer that comes next
-const waits = () => (S.G?.left || []).splice(0).filter(() => S.M.runs || S.G.stage > 1).filter((x) => x.why !== 'It stood in place').slice(0, 1).map((x) => `${x.why}: ${low(KINDS[x.k].n)} ${S.G.lay[x.l + 1].open ? 'joins the deck of' : 'waits for'} the ${LAYERS[x.l + 1].id}.`);
+const waits = () => (S.G?.left || []).splice(0).filter(() => S.M.runs || S.G.stage > 1).filter((x) => x.why !== 'It stood in place').slice(0, 1).map((x) => (S.G.lay[x.l + 1].open ? `${x.why}: the ${LAYERS[x.l + 1].id} gets ${low(KINDS[x.k].n)}.` : `${x.why}: ${low(KINDS[x.k].n)} for the ${LAYERS[x.l + 1].id} to come.`));
 const board = table(app, S, { grew, depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
   const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.v === V ? R.mend(t.G) : null; }
