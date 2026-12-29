@@ -1,0 +1,25 @@
+/* In plain sight. Print is what is. Pencil is what would be. */
+:root{--pond:#d3dc78;--deep:#c2cd60;--in:#fffdf3;--ink:#221a2c;--pencil:#1a3fd6;--yolk:#ffc31f;
+  --print:"Special Gothic","Arial Narrow",Arial,sans-serif;--hand:"Covered By Your Grace","Segoe Print","Bradley Hand",cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#b9c45a}
+body{font:400 14px/1.25 var(--print);font-stretch:88%;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#sheet{position:relative;width:100%;height:100dvh;margin:auto;overflow:hidden;background:var(--pond)}
+#sheet.end{background:#1f1720}
+@media (min-width:600px){body{display:grid;place-items:center}#sheet{width:390px;height:min(844px,100dvh)}}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#map text{font-family:var(--print);fill:var(--ink)}
+#map text.h{font-family:var(--hand);fill:var(--pencil);font-stretch:100%}
+#map .suit.sT,#map .suit.sB{stroke-width:3.6}
+/* a lump waits a moment, until it is on its way */
+.lump{animation:show .01s .12s both}@keyframes show{from{opacity:0}}
+#ui{position:absolute;inset:0;pointer-events:none}
+#ui>*{position:absolute}
+button{pointer-events:auto;font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:4px;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+button.hit:active{background:#1a3fd626}
+.note{font:400 19px/1.08 var(--hand);color:var(--pencil);text-wrap:balance}
+.ink{background:var(--ink);color:var(--in);font-weight:700;font-size:20px;text-align:center;font-stretch:88%;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);border-radius:0}
+.ink:active{background:var(--pencil)}
+.rub{font:400 21px/1 var(--hand);color:var(--pencil);text-align:center}
+@media (min-height:760px){.note{font-size:21px}}
