@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 102 questions · 73 agreed · 15 to test · 4 deferred · 10 open
+**Updated:** 2026-12-29 · 103 questions · 73 agreed · 15 to test · 4 deferred · 11 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -24,7 +24,7 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 
 ## Open, can wait
 
-None.
+- [I7](#i7) What is energy for, late in a run?
 
 ## To test
 
@@ -1102,6 +1102,18 @@ Example: In turn 3 you can afford one draw. In turn 40 you can afford six, and t
 - Always three plays: Easy to plan, and every turn takes the same time.
 
 Status: Agreed 2026-12-28. As many draws as you can pay for.
+
+### I7
+
+**What is energy for, late in a run?** It pays for draws ([I6](#i6)), and in the playable version twelve draws a turn is the most. After about fifteen runs you can always afford them, and twice the income then makes no difference. After five runs it is worth 13% more.
+
+Example: Your cell earns a billion a turn and all twelve draws cost a tenth of it. What is the rest for?
+
+- Growth **(pick)**: Surplus energy makes a part stronger, at a price that climbs. The cell matters all the way, and a turn takes no more taps.
+- Handing over: Energy fades and instincts and ideas take over. Each layer has its time.
+- No ceiling: As many draws as you can pay for, even thirty. Habits play most of them.
+
+Status: Open (new 2026-12-29)
 
 ## Screen (U)
 

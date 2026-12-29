@@ -292,10 +292,10 @@ function climb(G, l, n) { const L = G.lay[l]; L.sent += n; L.got += n; if (l ===
 function finished(G) { if (G.lay[2].sent >= need(G, 2) && !G.won) { G.won = true; G.wonAt = G.turn; } discover(G); }
 // ── discoveries: a society that has come far enough chooses one of three, for the rest of the run ──
 export const era = (G) => G.eras || 0, nextEra = (G) => ERAS[era(G)] && { ...ERAS[era(G)], sent: Math.ceil(need(G, 2) * ERAS[era(G)].at) };
-const news = (G, id) => { const F = FINDS[id]; return !(id === 'alphabet' && [0, 1, 2].every((l) => shows(G, l) > 5)) && !G.finds?.includes(id) && !(F.fx && any(G, F.fx)) && !(F.gives && Object.keys(F.gives).every((k) => ['strangers', 'twice'].includes(k) && G.S[k])); };
+const news = (G, id) => { const F = FINDS[id]; return !(id === 'alphabet' && [0, 1, 2].every((l) => shows(G, l) > 5)) && !G.finds?.includes(id) && !G.passed?.includes(id) && !(F.fx && any(G, F.fx)) && !(F.gives && Object.keys(F.gives).every((k) => ['strangers', 'twice'].includes(k) && G.S[k])); };
 function discover(G) { const e = nextEra(G); if (G.still || G.find || !e || G.lay[2].sent < e.sent) return;
   const tier = era(G) < 2 ? 0 : 1, ids = shuffle(G, Object.keys(FINDS).filter((id) => news(G, id))).sort((a, b) => (FINDS[b].tier === tier) - (FINDS[a].tier === tier)).slice(0, 3); G.eras = era(G) + 1; if (ids.length) G.find = { n: e.n, ids }; }
-export function takeFind(G, i) { const id = G.find?.ids[i]; if (!id) return; const F = FINDS[id]; G.find = null; (G.finds ??= []).push(id); if (F.fx) (G.fx ??= []).push(F.fx); for (const [k, n] of Object.entries(F.gives || {})) G.S[k] = (G.S[k] || 0) + n; F.room?.forEach((n, l) => { for (let j = 0; j < n; j++) G.lay[l].board.push(null); }); discover(G); }
+export function takeFind(G, i) { const id = G.find?.ids[i]; if (!id) return; const F = FINDS[id]; (G.passed ??= []).push(...G.find.ids); G.find = null; (G.finds ??= []).push(id); if (F.fx) (G.fx ??= []).push(F.fx); for (const [k, n] of Object.entries(F.gives || {})) G.S[k] = (G.S[k] || 0) + n; F.room?.forEach((n, l) => { for (let j = 0; j < n; j++) G.lay[l].board.push(null); }); discover(G); }
 // What goes up leaves something plain behind, in its first suit and a share of its number, so a deck never falls back to nothing.
 const young = (G, l, b) => { const k = PLAIN[l][suits(b)[0]]; return mk(G, k, Math.max(KINDS[k].v, Math.ceil(b.v * PACE.young))); };
 function rise(G, l, b) {
@@ -326,10 +326,13 @@ export function settle(G, choice, start = [], second = null) {
 // How many turns the next layer is away, at the pace of the last few turns. Nothing until there is a pace to speak of.
 export function eta(G) { const t = G.trail || [], l = t[0]?.l; if (t.length < 3 || (l === 2 && G.won)) return null; const each = (t.at(-1).n - t[0].n) / (t.length - 1), left = need(G, l) - G.lay[l].sent; return each > 0 && left > 0 ? { l, n: Math.ceil(left / each) } : null; }
 
+// What energy you keep grows by when the turn ends: never more than a turn's income.
+export const interest = (G) => Math.floor(Math.min(G.energy * (Math.max(any(G, 'interest50') ? 0.5 : 0, any(G, 'interest25') ? 0.25 : 0, any(G, 'interest10') ? 0.1 : 0) + S(G, 'keep') / 100), earn(G).total));
+
 // ── the end of a turn, and of an age ──
 export function endTurn(G) {
   if (G.hand) skip(G); G.log = []; if (G.ask || G.find || G.over) return false;
-  const keep = Math.max(any(G, 'interest50') ? 0.5 : 0, any(G, 'interest25') ? 0.25 : 0, any(G, 'interest10') ? 0.1 : 0) + S(G, 'keep') / 100; if (keep) G.energy += Math.floor(Math.min(G.energy * keep, earn(G).total)); if (G.water === 'vents') G.energy = Math.ceil(G.energy / 2); if (G.chal === 'poor') G.energy = 0;
+  G.energy += interest(G); if (G.water === 'vents') G.energy = Math.ceil(G.energy / 2); if (G.chal === 'poor') G.energy = 0;
   if (!any(G, 'clean')) for (const w of G.row) if (w.k === 'toxic') { const b = strongest(G, w.z); if (b && b.v > 1) b.v--; }
   for (const w of G.row) if (w.k === 'many') w.v++;
   const top = [0, 1, 2].map((l) => strongest(G, l)).filter(Boolean).sort((a, b) => b.v - a.v)[0]; if (top && top.v > (G.st.top?.v || 0)) G.st.top = { k: top.k, v: top.v };
@@ -337,6 +340,7 @@ export function endTurn(G) {
   const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 1 : 0); G.again = S(G, 'again');
   G.lay.forEach((L, l) => { L.drawn = false; L.rose = 0; const most = maxDots(G, l), third = G.turn % 3 === 0;
     for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1) * (G.water === 'salt' ? 2 : 1)); if (third && fxs(c).includes('fills')) c.v++; }
+    if (any(G, 'cellar')) for (const c of L.held) c.v += 3;
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
   G.energy += earn(G).total; if (age(G) > old) newAge(G);
   if (G.chal === 'comet' && G.turn > 20) { G.over = true; say(G, 'The comet lands.'); }

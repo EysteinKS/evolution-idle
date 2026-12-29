@@ -58,7 +58,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Water | Its rule |
 |---|---|
 | Vent field | One more cell draw is free every turn, but half the energy you don't use is lost |
-| Crowded pond | The world draws two cards at a time, and everything you beat leaves one card more |
+| Crowded pond | The world draws two cards at a time, and whoever you beat leaves one card more |
 | Tidal flat | Every other turn hands show 2 cards more, and in between 1 less |
 | Salt lake | Parts settle twice as fast, but every layer has one place less |
 | Under the ice | The world only draws when an age begins, but what comes is 1.5 times as strong |
@@ -70,21 +70,22 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 
 **Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
 
-**Discoveries** ([S5](../questions.md#s5)). Both testers found that nothing new happens once a society has woken. So its road to the singularity now has five marks: the fields, the alphabet, the press, the engine and the grid. At each it chooses one of three discoveries, which last for the run. There are 17. Some examples:
+**Discoveries** ([S5](../questions.md#s5)). Both testers found that nothing new happens once a society has woken. So its road to the singularity now has five marks: the fields, the alphabet, the press, the engine and the grid. At each it chooses one of three discoveries, which last for the run. There are 17, and what you pass over doesn't come back. Some examples:
 
 | Discovery | What it does |
 |---|---|
 | Fermentation | Eating and burning give three times as much |
 | Coins | Cards you don't choose are sold for energy |
-| Pottery | Every deck can hold back one more card |
+| Pottery | Every deck can hold back one more card, and what you hold back grows by 3 a turn |
 | Evolution | The second of a kind counts double too on its way up |
 | Germ theory | Burdens earn their number, like anybody else |
 | Concrete | The society gets two more places |
 
 **Around the run**
 
+- **A singularity gives 10% more of everything you keep, for good,** and the next one takes 2.5 times as much.
 - **All 321 nodes,** their prices and what they do, 85 cards and 142 special pairs.
-- **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit never tries an unknown pair and stops when there is something to choose.
+- **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit fills empty places first, never tears down what earns, never tries an unknown pair and stops when there is something to choose.
 - **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
 - **36 goals.** They pay, and some open a node.
 - **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
@@ -96,10 +97,12 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 
 ## Known weak spots
 
-Two independent testers played seven runs through the screens, and a simulated player played hundreds more. What they found first is fixed. These are left:
+Three independent testers played eleven runs through the screens, a reader compared every text with its rule, and a simulated player played hundreds of runs. Most of what they found is fixed. These are left:
 
-- **Many taps.** Every card takes four: draw, card, place, confirm. After five runs that is 25 to 30 a turn. Dragging saves one, and the trees take over parts of it, but not before the fifth run or so.
-- **Sending up is still about half of all plays.** It is the right move more often than any other.
+- **Energy stops mattering.** Late in a run you can always pay for the twelve draws a turn that are allowed. After fifteen runs, twice the income makes no difference ([I7](../questions.md#i7)).
+- **Many taps.** Every card takes four: draw, card, place, confirm. After five runs that is 25 to 30 a turn, and late in a long run up to 50. Dragging saves one, and habits do nearly as well as careful play with about four.
+- **Sending up is more than half of all plays.** It is the right move more often than any other.
+- **Discoveries change a run less than hoped.** The last tester called one of three a real choice. They come earlier since then, and the empty one has been rewritten.
 - **The first layers become short.** After fifteen runs a creature wakes around turn 2 and a society around turn 4. That fits "later upgrades let you catch up", but the cell stage is then hardly a stage.
 - **Late runs are best kept short.** After fifteen runs a run gives most per turn around turn 10. The game says so, but nothing makes you stop.
 - **The first rank of a challenge is nearly free.** The second and third are not.
@@ -108,4 +111,4 @@ Two independent testers played seven runs through the screens, and a simulated p
 
 ## Changelog
 
-- 2026-12-29 — First version, and a second one the same night after two testers had played it.
+- 2026-12-29 — First version, and a second one the same night, after testers had played it.

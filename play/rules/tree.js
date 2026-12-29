@@ -154,14 +154,14 @@ const CELL = [['F', 'Appetite', 'F', `
 5 Folding | skeleton | 2 | merge 1 | 3:1
 6 Practice | flagellum | 3 | deed 1 | 3:2
 7 Kinship | cilia | | stat | 4:3 | kin0 1
-8 Room for two more | bubble | | key place0 | 7, 5:2
+8 A third room | bubble | | key place0 | 7, 5:2
 9 Deep roots | spindle | 3 | settle 1 | 6:2
 10 Quick life | flagellum | | key quicklife | 9 | or=11
 11 Slow life | spore | | key slowlife | 9 | or=10
 12 Maturity | vacuole | | key mature | 9:3
 13 Division of labour | cilia | 10 | earn0 10 | 8, 7
 14 Kinship again | cilia | | stat | 13:4 | kin0 1
-15 Room for three more | bubble | | key place0 | 14, 12 | x2 pay=instincts
+15 A fourth room | bubble | | key place0 | 14, 12 | x2 pay=instincts
 16 Long afternoons | light | | key age | 10, 11, 12`],
 ['O', 'Out there', '', `
 1 Curiosity | receptor | 3 | force0 1
@@ -405,7 +405,7 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 4 Heirlooms | granary | 3 | wake2 1 | 2
 5 Archives | writing | 5 | ideas 12 | 1:3
 6 Forecasts | telescope | 5 | need3 2 | 5:2
-7 A choice of paths | travellers | | key choosepath | 2:2
+7 Crossroads | travellers | | key choosepath | 2:2
 8 Institutions | laws | 4 | need2 3 | 3:2
 9 Cell to society | cilia | 4 | ahead 2 | 8:2 | pay=genes
 10 Big ideas | idea | 1 | ups2 1 | 5:3
