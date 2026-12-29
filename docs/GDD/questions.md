@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 111 questions · 74 agreed · 14 to test · 3 deferred · 20 open
+**Updated:** 2026-12-29 · 112 questions · 74 agreed · 15 to test · 3 deferred · 20 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -40,6 +40,7 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 E3 to E6, E8 and E9 were planned for a game without cards. These are now tried in the [playable version](features/playable.md), and a verdict on it answers them.
 
 - [R13](#r13) What ends a run? (E12)
+- [R14](#r14) Where should the damage go? (E12)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
@@ -759,6 +760,18 @@ The pick is now the mix: every encounter has a number and a timer. At zero it hi
 Not solved: cell decks hold about 25 cards in a first life and about 90 after eight, so running out would almost never happen unless attacks also eat cards, or decks get smaller.
 
 Status: To test in [E12](lab.md#experiments). The owner wants running out of cards to be possible, and is imagining timers and health. The rest is open.
+
+### R14
+
+**Where should the damage go?** Goes with [R13](#r13), if encounters attack when their timer reaches zero.
+
+Example: Something hungry has 6 left when its timer runs out.
+
+- A health number **(pick)**: You lose 6 of your health. Easy to read, and what the owner described. The pick is to start here.
+- The parts of the body: It takes 6 off the part it is aiming at. No extra number, but a bad turn can snowball.
+- Your cards: It eats your weakest card. Makes running out of cards a real danger.
+
+Status: To test in [E12](lab.md#experiments) (new 2026-12-29)
 
 ## Decks (D)
 

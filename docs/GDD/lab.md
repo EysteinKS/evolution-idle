@@ -36,7 +36,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
 | E10 | **Three decks:** the card game, thin | One | D5, D17, D24, R11 | — |
 | E11 | **A direction:** the same five moments drawn three ways, around the card pictures, suits and trees we keep | Black plates, field guide, in plain sight | U4 | — |
-| E12 | **How a life ends:** ten ways to lose, each a small game of about ten turns with the same cell and visitors | Timers, cards, body, ice, hunger, waste, sick, crowd, age, a mix | R13, D30 | — |
+| E12 | **How a life ends:** ten ways to lose, each a small game of about ten turns with the same cell and visitors | Timers, cards, body, ice, hunger, waste, sick, crowd, age, a mix | R13, R14, D30 | — |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
