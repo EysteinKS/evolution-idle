@@ -118,6 +118,8 @@ button.card:active{transform:scale(.97)}
 .bottom{display:grid;gap:6px;grid-auto-flow:column;grid-template-rows:minmax(0,1fr)}
 .hand{grid-auto-columns:minmax(0,104px);justify-content:center}
 .hand .card{transition:transform .14s;cursor:grab;touch-action:none}.hand .card .nm{font-size:15px;line-height:14px}.hand .card .v{font-size:21px;line-height:18px}
+/* on a small phone a crowded cell shows one number a place, the rest is on its sheet */.crowd .tags:has(.up):not(.better) .tag:not(.up),.crowd .tags.better .tag.up{display:none}
+@media (max-height:700px){.hand .card[aria-pressed=true]{transform:translateY(-3px)!important}}
 .hand .card[aria-pressed=true]{transform:translateY(-7px);box-shadow:inset 0 0 0 2.500px var(--act),0 6px 12px #04181d99}
 .hand .card.gone{opacity:.25}
 /* six cards or more: two rows of low cards, number and picture side by side above the name */
@@ -143,6 +145,7 @@ button.card:active{transform:scale(.97)}
 .opt>.g{width:24px;height:24px}.opt b{display:block;font-size:19px;line-height:21px}.opt span span{font-size:15px;line-height:17px}.opt b,.opt .suit{color:inherit}
 .opt .out{font:600 20px/18px var(--name);text-align:right;white-space:nowrap}.opt .out em{display:block;font-style:normal;margin-top:4px}.opt .out small{display:block;font:500 13.500px/15px var(--text)}
 .opt+.opt{margin-top:0}.opt:active{transform:scale(.985)}
+.opt.quiet{background:none;color:var(--ink,#2a1a10);box-shadow:inset 0 0 0 2px var(--act)}.opt.quiet>.g{color:var(--act)}
 .opt.cant{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.500px #cdb993;min-height:48px}
 .facts{display:grid;gap:7px;font-size:16px;line-height:19px}
 

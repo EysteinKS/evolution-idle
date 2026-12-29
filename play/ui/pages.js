@@ -89,7 +89,7 @@ export function pages(app, S, on) {
   // how far below the top screen this page is, and the way up: the phone's own back button uses both
   const SUB = ['decks', 'help', 'sure', 'deck', 'wait', 'world', 'challenge'], deep = () => (now === 'end' || (now === 'life' && !S.G) ? 0 : S.G && SUB.includes(now) ? 2 : 1);
   const up = () => { const d = deep(); if (d === 2) { now = 'run'; render(); } else if (d) { if (S.G) on.back(); else { now = 'life'; render(); } } };
-  const n1 = (x) => (x < 10 ? x.toFixed(1) : fmt(x)), pacing = (s, m) => { const r = Me.pace(s, m), p = s.peak; return !p || s.turn < 8 ? '' : r >= p.r ? `That is <b>${n1(r)} a turn, and still rising</b>.` : r > p.r * 0.93 ? `That is ${n1(r)} a turn, about as good as it has been.` : `That is ${n1(r)} a turn. <b>It was best on turn ${p.t}, with ${n1(p.r)}.</b>`; };
+  const n1 = (x) => (x < 10 ? x.toFixed(1) : fmt(x)), pacing = (s, m) => { const r = Me.pace(s, m), p = s.peak; return !p || s.turn < 8 ? '' : r >= p.r ? `Growing pays <b>${n1(r)} a turn, and that is still rising</b>.` : r > p.r * 0.93 ? `Growing pays ${n1(r)} a turn, about as good as it has been.` : `Growing pays ${n1(r)} a turn. <b>It was best on turn ${p.t}, with ${n1(p.r)}.</b>`; };
   const badge = () => { const n = nav.querySelector('[data-to=trees]'); n?.classList.toggle('new', !S.G && affordable()); };
   const UNSEEN = ['wait', 'world', 'challenge'], isNew = (m, k) => (m.seen?.[k] ? '' : '<i class="fresh" role="img" aria-label="new"></i>');      // a door that has just opened says so, until you have been through it
   function render() {

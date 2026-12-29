@@ -20,7 +20,7 @@ export const treasures = (M) => TREES.flatMap((t) => t.nodes).filter((n) => n.wo
 const made = (k) => (G) => !!G.st.made[k], full = (G, l) => G.lay[l].board.every(Boolean);
 const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
-  g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
+  g('first', 0, 'Somewhere to start', 'Send a part up, so that the cell grows.', 3, (G) => Object.keys(G.sent[0]).length > 0),
   g('chain', 0, 'Holding hands', 'Have a chain of five in the cell.', 5, (G) => Math.max(...chain(G, 0)) >= 5),
   g('seven', 0, 'Seven beginnings', 'Combine cards into something new, seven times.', 5, (G, M) => foundPairs(M) >= 7),
   g('busy', 0, 'All hands', 'Have four actions busy at once.', 6, (G) => G.lay.some((L) => Object.values(L.act).filter(Boolean).length > 3)),

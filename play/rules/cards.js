@@ -37,7 +37,7 @@ export const KINDS = {
   lysosome: k(0, 'Lysosome', P, 'FB', 4, 'gut', '3 more for every visitor here', 'perVisitor', 'A stomach the size of nothing.'),
   plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Cards at work in the cell are used up half as fast', 'deedplus', 'A spare gene, passed around like gossip.'),
   starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth, by a turn’s income at most', 'interest10', 'Sunshine, for later.'),
-  foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell', 'grab', 'It is not a foot. It is just going that way.'),
+  foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell, however many there are', 'grab', 'It is not a foot. It is just going that way.'),
   spindle: k(0, 'Spindle', P, 'CT', 3, 'eggs', 'Your strongest part here gets a copy every age', 'ageCopy', 'Pulls until there are two of you.'),
   skeleton: k(0, 'Skeleton', P, 'T', 4, 'tail', 'The weakest part here grows by 1 every turn', 'raise', 'Bones, for somebody who hasn’t any.'),
   membrane: k(0, 'Thick membrane', P, 'B', 4, 'fur', 'Hungry things take half as much', 'half', 'Skin, before there was anybody to wear it.'),
