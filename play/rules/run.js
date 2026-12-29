@@ -37,7 +37,7 @@ export const BORN = 2;                          // a cell begins with this many 
 export function newRun(M, seed, water = waterOf(M)) {
   const s = sumUp(M); for (const [k, n] of Object.entries(extras(M))) s[k] = (s[k] || 0) + n;
   const big = s.big ? -1 : 0, small = s.small ? 2 : 0, chal = M.chal || null, rank = chal ? Math.min(3, (M.ranks[chal] || 0) + 1) : 1;
-  const G = { sing: M.sing || 0, r: seed | 0, next: 1, turn: 1, len: Math.max(3, PACE.age + (s.age || 0) + (s.slowlife ? 2 : 0) - (s.quicklife ? 2 : 0) - (water === 'rain' ? 2 : 0)), S: s, water, chal, rank, energy: 8 + (s.energy || 0), paid: 0, drawn: 0, free: 1 + (s.free || 0) + (water === 'vents' ? 2 : 0), more: 0, placed: 0, again: s.again || 0,
+  const G = { sing: M.sing || 0, r: seed | 0, next: 1, turn: 1, len: Math.max(3, PACE.age + (s.age || 0) + (s.slowlife ? 2 : 0) - (s.quicklife ? 2 : 0) - (water === 'rain' ? 2 : 0)), S: s, water, chal, rank, energy: 8 + (s.energy || 0), paid: 0, drawn: 0, free: 1 + (s.free || 0) + (water === 'vents' ? 1 : 0), more: 0, placed: 0, again: s.again || 0,
     lay: [5 + (s.place0 || 0) - (water === 'mud' ? 1 : 0), 5 + (s.place1 || 0) + big + small, 5 + (s.place2 || 0)].map((n) => n - (water === 'salt' ? 1 : 0)).map((n, l) => ({ open: l === 0, deck: [], disc: [], held: [], board: Array(n).fill(null), sent: 0, got: 0 })),
     row: [], wdeck: [], wdisc: [], hand: null, lean: { F: 0, T: 0, C: 0, B: 0 }, way: null, way2: null, path: null, ask: null, did: {}, log: [], won: false, over: false,
     sent: [{}, {}, {}], bones: M.fossils.at(-1)?.parts?.filter((k) => KINDS[k].type !== 'Burden') || [],
@@ -193,7 +193,7 @@ const fuses = (G, b, c) => !!G.S.fuse && !b.x && !c.x && b.k !== c.k && !isPlain
 // What combining two cards would do: a new kind, a joined card, or only growth.
 export function mix(G, b, c) {
   const r = !b.x && !c.x && combo(b.k, c.k), top = Math.max(b.v, c.v), more = S(G, 'merge') + Math.min(8, Math.floor(ground(G, 'clay') / 5));
-  if (r) return { r, v: Math.max(KINDS[r].v, top + 1) + S(G, 'combo') + (G.water === 'mud' ? 4 : 0) }; if (fuses(G, b, c)) return { x: c.k, v: top + 1 + more };
+  if (r) return { r, v: Math.max(KINDS[r].v, top + 1) + S(G, 'combo') + (G.water === 'mud' ? 4 * age(G) : 0) }; if (fuses(G, b, c)) return { x: c.k, v: top + 1 + more };
   return { v: top + (share(b, c) ? 2 : 1) + more }; }
 const lift = (G, l) => S(G, 'up' + l) + (has(G, 1, 'birth') ? 2 : 0) + (has(G, 2, 'edit') ? 4 : 0);
 // The first time a kind goes up it counts double, the second time once, and after that half. A joined card is a kind of its own.
@@ -304,7 +304,7 @@ export function endTurn(G) {
   const keep = Math.max(any(G, 'interest50') ? 0.5 : 0, any(G, 'interest25') ? 0.25 : 0, any(G, 'interest10') ? 0.1 : 0) + S(G, 'keep') / 100; if (keep) G.energy += Math.floor(Math.min(G.energy * keep, earn(G).total)); if (G.water === 'vents') G.energy = Math.ceil(G.energy / 2); if (G.chal === 'poor') G.energy = 0;
   if (!any(G, 'clean')) for (const w of G.row) if (w.k === 'toxic') { const b = strongest(G, w.z); if (b && b.v > 1) b.v--; }
   for (const w of G.row) if (w.k === 'many') w.v++;
-  const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 2 : 0); G.again = S(G, 'again');
+  const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 1 : 0); G.again = S(G, 'again');
   G.lay.forEach((L, l) => { L.drawn = false; L.rose = 0; const most = maxDots(G, l), third = G.turn % 3 === 0;
     for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1) + (G.water === 'salt' ? 1 : 0)); if (third && fxs(c).includes('fills')) c.v++; }
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
