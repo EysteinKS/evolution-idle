@@ -11,11 +11,14 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Energy draws three cards, you play one, the rest go to the discard pile ([D2](../questions.md#d2)) | Every turn |
 | As many draws as you can pay for, and nothing happens while the game is closed ([I6](../questions.md#i6), [I5](../questions.md#i5)) | The price on each deck |
 | Four decks: cell, creature, society, world ([D3](../questions.md#d3), [D1](../questions.md#d1)) | The three decks at the bottom, and the row at the top |
-| Untried pairs are not explained, tried ones light up, and every move is shown before you confirm it ([D4](../questions.md#d4)) | Choose a card, then tap a lit place |
+| Untried pairs are not explained, tried ones light up, and every move is shown before you confirm it ([D4](../questions.md#d4)) | Choose a card, then tap a lit place. What you know about a part is listed when you tap it |
 | Only knowledge survives a run. You build the first deck from what you have unlocked ([D6](../questions.md#d6), [D13](../questions.md#d13)) | Life, First deck |
 | You build the world, and treasure brings trouble ([D10](../questions.md#d10), [D11](../questions.md#d11)) | Life, Your world |
 | A part pushed out does its deed on the way ([D12](../questions.md#d12)) | "Swap, and eat" |
-| Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed |
+| Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed, and actions |
+| An action is a slot that takes a card and works until the card is used up. Encounters are kept apart from it ([D25](../questions.md#d25)) | The dark slots below the body. What turns up is at the top |
+| Parts that count each other are the best engine so far ([R6](../questions.md#r6)) | Chains: threads between neighbours |
+| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 9 to 14, and its first society around run 30. "Jump ahead" in the settings shows later stages |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
 | One world deck for all layers, where size decides who meets what ([D9](../questions.md#d9)) | The same row: numbers climb with your cards |
 | Bad cards have a use too ([D7](../questions.md#d7)) | Let oxygen loose on visitors, compost waste, mix a virus into a gene |
@@ -33,23 +36,29 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | A goal is a milestone with a condition, and none are secret or missable ([R9](../questions.md#r9), [K11](../questions.md#k11)) | Goals, and the flag above the decks |
 | The singularity ends this version ([S3](../questions.md#s3)) | The society's bar |
 
-**One thing is not as agreed: the pace.** The agreed pace is a week as a cell and a month to science ([M2](../questions.md#m2)). Here a creature comes in the first run and a society after about four runs, so that all of it can be tried in an evening or two.
-
 ## Filled in, not agreed
+
+**The table**
+
+- **Parts lie in a ring,** four places to begin with. Neighbours that share a suit are linked, and linked parts form a chain. A part earns its number, and 2 more for every other part in its chain ([D27](../questions.md#d27)). A part with two suits can hold two chains together, and a burden breaks one.
+- **Four actions for each layer:** Eat takes Food and gives energy, Store takes Bag and gives a free draw, Drift takes Thread, leaves the oldest trouble behind and lets the world draw, and Copy takes Code and copies your strongest part. A card works at once and at the end of every turn.
+- **A card at work loses a third of its number each turn.** What is left is a plain card: food leaves an empty bag, a bag leaves string, thread leaves code, and a copied gene feeds something. Burdens are gone for good ([D26](../questions.md#d26)).
+- **The cell grows up in stages** at 15, 60, 180, 500 and 1,200 growth, and becomes a creature at 2,500 ([M9](../questions.md#m9)). A stage gives a place, a gift or +3 for everything in it. The first four also open an action, for good.
+- **The first run is a guided one.** It begins with one part, no actions and nobody else around. New things are pointed out where they are, once.
 
 **The run**
 
 - **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, later ones half. That asks for variety.
 - **One part a turn goes up for free from each layer. More cost energy,** and the price climbs steeply: about 150, 1,600 and 33,000 for the second, third and fourth part of the cell in a first age. Late nodes make more of them free. The first try priced them in turns of income, and then a better cell made them dearer, so energy hardly mattered. Now the nodes that only raise income are worth about what they cost.
 - **What goes up leaves a plain card behind,** with half its number. Without that a deck shrinks to tiny cards late in a run.
-- **Family helps.** A part going up counts 2 more for every other part in its suit on the body. That makes a deck in one suit worth building.
+- **Family helps.** A part going up counts 2 more for every other part in its chain.
 - **A cell begins with two parts in place,** so that swapping and combining matter from the first turn.
 - **All decks share one price,** which climbs with every draw and is reset every turn. At most twelve draws a turn.
 - **An age is six turns.** Then everything out there grows, and draws cost 1.5 times as much.
 - **An age changes you.** When it ends you choose one of three cards, or none. They follow from what you did ("You ate a lot: gut") and from what is out there ("It got cold: fur"). It builds on the agreed idea that what you do fills the next deck. Before this, the creature deck held about five kinds of card for a whole run.
 - **Body and society multiply the cell.** The cell earns, the other two make it worth more.
 - **What turns up measures itself against you:** between 0.7 and 1.3 times your best part, or more when an age has made the world stronger, but never out of reach. Before this, nearly every encounter was easy after five runs.
-- **What you beat counts its number towards the next layer.** So a hunter can fight its way up. Moves became more varied at every stage.
+- **What you beat counts its number as growth.** So a hunter can fight its way up. Moves became more varied at every stage.
 - **A narrow win makes the card stronger, an easy one makes it weaker.** Narrow is 0 to 2 while everything is small, and grows with what you meet. Feeding three cards to an enemy makes the winner "great": it earns double.
 - **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
 
@@ -87,7 +96,7 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 - **All 321 nodes,** their prices and what they do, 85 cards and 142 special pairs.
 - **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit fills empty places first, never tears down what earns, never tries an unknown pair and stops when there is something to choose.
 - **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
-- **36 goals.** They pay, and some open a node.
+- **39 goals.** They pay, and some open a node.
 - **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
 - **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest. It also says how many turns the next layer is away, because the best moment often comes just after it.
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
@@ -111,4 +120,5 @@ Three independent testers played eleven runs through the screens, a reader compa
 
 ## Changelog
 
+- 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided.
 - 2026-12-29 — First version, and a second one the same night, after testers had played it.

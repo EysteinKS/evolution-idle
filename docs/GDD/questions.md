@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 103 questions · 73 agreed · 15 to test · 4 deferred · 11 open
+**Updated:** 2026-12-29 · 107 questions · 74 agreed · 15 to test · 4 deferred · 14 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,8 +9,11 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows the game after 15 or 30 runs.
+Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows later stages.
 
+- [D26](#d26) How is a card in an action used up?
+- [D27](#d27) Which parts count each other?
+- [M9](#m9) What happens in the week before the first creature?
 - [D24](#d24) What does it take to send a card up?
 - [D17](#d17) How do you build a creature and command it with the same deck?
 - [R11](#r11) How long should a run be, now that it is turns?
@@ -423,6 +426,16 @@ Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agr
 - Cards: You draw three and play one, and the place decides what it does. Suggested by the owner 2026-12-28, see [cards and decks](features/cards.md).
 
 Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+
+### M9
+
+**What happens in the week before the first creature?** The agreed pace is about a week, or some fourteen runs ([M2](#m2)). That is a long time with one bar.
+
+- The cell grows up in stages: each gives a place, a gift or a new action, and the last one opens its eyes **(pick)**: Something is always close, and most runs reach a stage further than the last.
+- The trees carry it: the cell stays the same, and what you buy between runs makes the difference.
+- Small tasks: each run has a goal of its own, and it takes a number of them to become a creature.
+
+Status: Open
 
 ## Creatures (C)
 
@@ -982,6 +995,37 @@ Example: Your best earner has sat there for five turns. Send it up now and earn 
 - Only at a turning point: When a creature wakes, the whole cell goes up as it stands.
 
 Status: Open, reworded 2026-12-29
+
+### D25
+
+**What is an action?** You wanted a clearer divide between actions and encounters.
+
+- A slot that takes a card: the card keeps working there until it can give no more **(pick)**: You see what is working, and for how long.
+- A button that uses a card up at once: Quick, but it looks like every other move.
+
+Status: Agreed 2026-12-29. "Actions should take a card into it (clearly slotted), which keeps on working until the card cannot provide more." Encounters stay apart from them, as cards that turn up at the top.
+
+### D26
+
+**How is a card in an action used up?** This decides whether high cards belong in the engine, in an encounter or at work.
+
+Example: An enzyme of 8 in Eat gives energy for 8, then 5, 3, 2 and 1, and leaves an empty bag in the deck.
+
+- It loses a third of its number every turn, and what is left becomes a plain card of another suit **(pick)**: High cards last longer and give more. The remains keep the deck turning over ([D14](#d14)).
+- It works for a fixed number of turns, whatever its number: Simple, but then only the worst card is ever sent to work.
+- It works for as long as you leave it there, and takes up a place: An action becomes one more part.
+
+Status: Open
+
+### D27
+
+**Which parts count each other?** Kin was the best of the engines you tried ([R6](#r6)). In the first playable version every part of a suit counted every other one, wherever it was, so where you put a card hardly mattered.
+
+- Neighbours in a ring: parts that touch and share a suit form a chain, and each earns more for every other part in it **(pick)**: Where you put a card matters, parts with two suits hold chains together, and you can see it as threads.
+- Every part in the same suit, wherever it is: Easy to count. It asks only which suit, never where.
+- Chosen threads: you draw a few links yourself, and they can cross the cell: The most freedom, and the most to handle on a phone.
+
+Status: Open
 
 ## Trees (T)
 

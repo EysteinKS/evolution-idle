@@ -22,6 +22,7 @@ const SAFE = ['slot', 'push', 'rise', 'merge', 'act', 'meet'];
 export function habit(G, M, l) {
   if (!R.draw(G, l)) return null; const { cards } = G.hand, before = R.earn(G).total; let top = -Infinity, best = null;
   cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to) || (o.to === 'rise' && R.riseCost(G, l) > G.energy * 0.2)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
+    if (o.to === 'act' && G.lay[l].act[o.a]) continue;
     if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
     const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const wakes = H.ask && !G.ask; if (o.i !== undefined && !wakes && R.earn(H).total < before * 0.85) continue; const v = worth(H) + (o.to === 'slot' ? 25 : 0) + (wakes ? 1e6 : 0); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
   if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }

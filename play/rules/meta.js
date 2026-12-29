@@ -1,4 +1,5 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
+import { chain } from './run.js';
 import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js';
 import { NODE, TREES, levelOf, sumUp } from './tree.js';
 
@@ -21,15 +22,18 @@ const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
   g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
   g('seven', 0, 'Seven beginnings', 'Find seven special pairs.', 5, (G, M) => foundPairs(M) >= 7),
+  g('chain', 0, 'Holding hands', 'Have a chain of five in the cell.', 5, (G) => Math.max(...chain(G, 0)) >= 5),
+  g('busy', 0, 'All hands', 'Have four actions busy at once.', 6, (G) => G.lay.some((L) => Object.values(L.act).filter(Boolean).length > 3)),
+  g('colony', 0, 'Quite a crowd', 'Grow the cell into a colony.', 8, (G) => G.stage > 3),
   g('munch', 0, 'Worthy opponent', 'Beat something you have fed.', 5, (G) => G.st.fedWin > 0),
   g('mito', 0, 'The lodger', 'Make a mitochondrion. Somebody has to move in.', 6, made('mito')),
-  g('creature', 0, 'First creature', 'Send enough up from the cell.', 8, (G) => G.lay[1].open),
+  g('creature', 0, 'First creature', 'Grow the cell until something wakes up.', 8, (G) => G.lay[1].open),
   g('green', 0, 'Lunch from above', 'Make a chloroplast. It moved in the same way.', 10, made('chloroplast')),
   g('breath', 0, 'Deep breath', 'Turn oxygen into breathing.', 12, made('breather')),
   g('quiet', 0, 'Peace talks', 'Make a quiet virus.', 12, made('quiet')),
   g('nofood', 0, 'Living on air', 'Wake a creature with no Food in the cell.', 20, (G) => G.lay[1].open && G.st.nofood),
   g('munch3', 0, 'You made it worse', 'Beat something you have fed three times.', 25, (G) => G.st.fedWin > 2),
-  g('early', 0, 'Early bird', 'Wake a creature before turn 9.', 40, (G) => G.at1 && G.at1 < 9),
+  g('early', 0, 'Early bird', 'Wake a creature before turn 14.', 40, (G) => G.at1 && G.at1 < 14),
   g('mono', 0, 'One idea, many times', 'Fill the cell with a single suit.', 40, (G) => full(G, 0) && [...'FTCB'].some((s) => G.lay[0].board.every((c) => (KINDS[c.k].s + (c.x ? KINDS[c.x].s : '')).includes(s)))),
   g('hunter', 1, 'Top of the menu', 'As a hunter, win five encounters of the body in one run.', 6, (G) => is(G, 'hunter') && G.st.bodyWins >= 5),
   g('swarm', 1, 'We are many', 'As a swarm, have 20 cards in the creature deck.', 6, (G) => is(G, 'swarm') && deckSize(G, 1) >= 20),
@@ -95,7 +99,7 @@ export const waterBonus = (M) => WATER_PAY * Object.values(M.waters || {}).reduc
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.008, 0.024, 0.015], pow: [1.25, 1.25, 1.25] };
+export const PAY = { k: [0.008, 0.016, 0.015], pow: [1.25, 1.25, 1.25] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.

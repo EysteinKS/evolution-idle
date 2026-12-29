@@ -52,7 +52,7 @@ export function rules() {
     { const H = slot('gene', 6), n = R.size(H, 0); R.play(H, N, 0, { to: 'act', a: 'copy' }); is(R.size(H, 0) === n + 1, 'a card in Copy copies'); }
     { const H = slot('fibre', 6); H.row = [{ id: 901, k: 'hungry', z: 0, v: 50, fed: [], help: 'B', gift: 'bubble' }]; R.play(H, N, 0, { to: 'act', a: 'drift' }); is(!H.row.some((w) => w.id === 901), 'a card in Drift leaves trouble behind'); }
     { const H = slot('enzyme', 8); R.play(H, N, 0, { to: 'act', a: 'eat' }); H.hand = { l: 0, cards: [{ id: 7001, k: 'enzyme', v: 4, p: 0 }] }; R.play(H, N, 0, { to: 'act', a: 'eat' }); is(H.lay[0].act.eat.id === 7001 && H.lay[0].disc.some((c) => c.id === 7000), 'a card that is relieved goes back to the deck'); }
-    { const H = slot('waste', 2), n = R.size(H, 0); R.play(H, N, 0, { to: 'act', a: 'eat' }); is(!H.lay[0].act.eat && R.size(H, 0) === n - 1, 'D7: a burden that is used up is gone'); } }
+    { const H = slot('waste', 1), n = R.size(H, 0); R.play(H, N, 0, { to: 'act', a: 'eat' }); is(!H.lay[0].act.eat && R.size(H, 0) === n - 1, 'D7: a burden that is used up is gone'); } }
   { // chains: neighbours that share a suit
     const H = R.newRun(Me.newMeta(), 5, 'sea'), put = (ks) => { H.lay[0].board = ks.map((k, i) => k && { id: 600 + i, k, v: 3, p: 0 }); return R.chain(H, 0).join(''); };
     is(put(['enzyme', 'enzyme', 'gene', 'gene', 'enzyme']) === '33223', 'a chain runs round the ring', put(['enzyme', 'enzyme', 'gene', 'gene', 'enzyme'])); is(put(['enzyme', 'gene', 'enzyme', 'gene', null]) === '11110', 'the same suit apart is no chain'); is(put(['enzyme', 'waste', 'enzyme', null, null]).startsWith('101'), 'what earns nothing breaks a chain');

@@ -20,7 +20,7 @@ export const STATS = {
   copy: (n) => `Copies arrive with +${n}`,
   drift: (n) => `The world draws from ${more(n, 'card')}, and takes the best`,
   dots0: (n) => `Parts in the cell start with ${n} dot${n === 1 ? '' : 's'}`, dots1: (n) => `Parts on the body start with ${n} dot${n === 1 ? '' : 's'}`, dots2: (n) => `Parts in the society start with ${n} dot${n === 1 ? '' : 's'}`,
-  deed: (n) => `Cards at work lose a ${['quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] || `${4 + n}th`} of their number at a time, not a quarter`,
+  deed: (n) => `Cards at work lose a ${['third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] || `${3 + n}th`} of their number at a time, not a third`,
   merge: (n) => `Ordinary combining gives ${n} more`, combo: (n) => `Special pairs arrive with +${n}`,
   force0: (n) => `+${n} in encounters of the cell`, force1: (n) => `+${n} in encounters of the body`, force2: (n) => `+${n} in encounters of the society`,
   help: (n) => `The right suit counts ${n} more in encounters`, win: (n) => `A close win gives ${n} more`, close: (n) => `A win by up to ${2 + n} still counts as close`,

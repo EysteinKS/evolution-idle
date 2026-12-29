@@ -7,7 +7,7 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | Path | Holds |
 |---|---|
 | `rules/` | The game without any screen. `cards.js` the cards and the world, `run.js` one run, `tree.js` the three trees, `meta.js` what survives a run, `habit.js` how good a position is. No DOM, no `Math.random`, no clock |
-| `ui/` | The screens. `table.js` a run being played, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `main.js` start and save |
+| `ui/` | The screens. `table.js` a run being played, `body.js` where parts sit, the cell around them and the threads between them, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `main.js` start and save |
 | `bot.mjs` | The simulated player: whole careers, ways of playing, tuning. Its first lines list what it can do |
 | `test.mjs` | Checks of the data and the rules, with thousands of random moves |
 
@@ -24,20 +24,22 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 - Suits: Food `#a9480c` with wash `#eab27c`, Thread `#a01c5c` / `#e2a3bd`, Code `#4338a8` / `#b9b1e6`, Bag `#0d6656` / `#a2cdbd`. Their marks: triangle, wave, diamond, ring. Colour never stands alone.
 - Lettering: names and numbers in Grenze 600, text in Alegreya Sans 500. Never below 13 px.
 - Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, one flat wash behind, slightly funny. Real biology, dry humour.
+- On the table, a card is paper only while it is a card: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number, its dots on the left and what it earns below.
 - Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
 
 ## Contracts between the parts
 
 **Pictures** (`ui/art.js`): `art(key)` returns an SVG string. Every card, world card and glyph has a key. `glyph(key)` is for signs in one colour (`currentColor`).
 
-**The living picture** (`ui/living.js`): the middle of the board, between two columns of parts. Shows the cell, the creature or the society at work.
+**The living picture** (`ui/living.js`): the middle of the board on the creature and the society, with the parts around it. The cell is drawn by `body.js`.
 
 ```js
 const L = living(host)            // host: a positioned element, about 124 x 250 px on a small phone, larger on others
 L.show({ layer, way, form, parts, weather, calm })
-// layer 0 cell, 1 creature, 2 society · way 'hunter' | 'herd' | 'swarm' | 'rooted' (creature and society)
+// layer 0 cell (unused now), 1 creature, 2 society · way 'hunter' | 'herd' | 'swarm' | 'rooted' (creature and society)
 // parts: array of { k, s, v, p } or null, in the order of the places · weather: array of 'cold' | 'dry' | 'storm' | 'dark' | 'flood'
 L.pulse(i, kind)                  // place i just did something: 'earn' | 'new' | 'up' | 'win' | 'hurt'
+L.spot(i)                         // where part i is drawn, in pixels, for the thin line that points at it
 L.still()                         // stop drawing (another screen is open); show() starts again
 portrait(state, size)             // a still picture of a creature as an SVG string or canvas data URL, for the fossil shelf
 ```

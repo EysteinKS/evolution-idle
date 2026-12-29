@@ -136,6 +136,7 @@ export const art = (k) => { const [w, i = '', b, u = ''] = A[k] || LOST; return 
 // Signs in one colour, in a 24 x 24 box, for 18 px and up: [lines, solid shapes].
 const G = {
   __proto__: null,
+  cell: ['M12 2.5c6.500 0 9.500 4 9.500 9.500S18.500 21.500 12 21.500 2.500 18 2.500 12 5.500 2.500 12 2.500zM9 15.500q3 2.500 6 0', o(8.6, 11, 1.7) + o(15.4, 11, 1.7)],
   energy: ['', 'M14 1.5L4 13.5h6.5L9 22.5l11-13h-7z'],
   draw: ['M6.5 2h11A1.5 1.5 0 0 1 19 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2zM12 8v8M8.5 12h7'],
   price: ['M3 3h8.5L21.5 13 13 21.5 3 11.5z', o(7.8, 7.8, 1.9)],

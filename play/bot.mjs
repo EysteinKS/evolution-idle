@@ -67,8 +67,8 @@ if (process.argv[1] === me) {
     let z = +b || 1; const rr = () => ((z = (z * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let best = { ...PLAN }, top = score(best, 6), t0 = Date.now(); const first = top;
     while (Date.now() - t0 < (+a || 60) * 1000) { const q = { ...best }; for (const k of Object.keys(q)) if (rr() < 0.3) q[k] = +(q[k] * Math.exp((rr() - 0.5) * 1.8)).toFixed(3); const v = score(q, 6); if (v > top) { top = v; best = q; } } console.log(first.toFixed(3), top.toFixed(3), JSON.stringify(best)); }
   if (what === 'save') console.log(JSON.stringify(career(+b || 3, +a || 10)));
-  if (what === 'later') { // the states behind "Jump ahead": what the last run paid is still unspent
-    const { writeFileSync } = await import('node:fs'), out = {}; for (const [n, s] of [[5, 2], [15, 4], [30, 1]]) { const M = career(s, n - 1), o = run(M, 4242 + n); Me.finish(o.G, M); out[n] = M; }
+  if (what === 'later') { // the states behind "Jump ahead", all from one player: what the last run paid is still unspent
+    const { writeFileSync } = await import('node:fs'), at = [5, 14, 34, 52], out = {}; career(+a || 2, at.at(-1) - 1, (k, o, p, M) => { if (process.env.LOUD) console.log(k + 1, o.G.turn, o.G.at1 || '-', o.G.at2 || '-', o.G.wonAt || '-', JSON.stringify(p.pay)); if (at.includes(k + 2)) { const N = clone(M); Me.finish(run(N, 4242 + k).G, N); out[k + 2] = N; } });
     writeFileSync(new URL('ui/later.js', import.meta.url), `// Written by "node bot.mjs later". Where a player may be after so many runs.\nconst S = ${JSON.stringify(out)};\nexport const LATER = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, () => JSON.parse(JSON.stringify(v))]));\n`); }
   if (what === 'table') { const M = career(+b || 2, +a || 10), G = run(M, 99, { stop: false, last: +process.argv[5] || 18 }).G; console.log(JSON.stringify({ v: 1, M, G })); }   // in the middle of a run
 }

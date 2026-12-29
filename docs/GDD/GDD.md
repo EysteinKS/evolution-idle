@@ -28,6 +28,7 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 
 - The layers are played with cards, in at least four decks: cell, creature, science and world. What is agreed about them is in [cards and decks](features/cards.md#agreed-2026-12-28).
 - It is played in turns, and nothing happens while it is closed. You decide when a run ends, and nothing can kill you. (I5, I6, R10)
+- An action is a slot that takes a card and keeps working until the card can give no more. Actions and encounters are kept clearly apart. (D25, agreed 2026-12-29)
 - It can be tried in [the playable version](https://eysteinks.github.io/evolution-idle/play/). [Its page](features/playable.md) says what in it is agreed and what isn't.
 
 **The player**

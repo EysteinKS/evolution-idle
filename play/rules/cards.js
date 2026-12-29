@@ -9,7 +9,7 @@ export const LAYERS = [
   { id: 'creature', name: 'Creature', into: 'the body', cur: 'instincts', next: 'a society' },
   { id: 'society', name: 'Society', into: 'the society', cur: 'ideas', next: 'the singularity' }];
 export const DEEDS = {
-  eat: { n: 'Eat', t: 'energy now', w: 'energy' },
+  eat: { n: 'Eat', t: 'energy now', w: 'energy, more for a higher number' },
   drift: { n: 'Drift', t: 'the world draws a card', w: 'the oldest trouble is left behind, and the world draws a card' },
   copy: { n: 'Copy', t: 'your strongest part here gets a copy in the deck', w: 'your strongest part here gets a copy in the deck' },
   store: { n: 'Store', t: 'one more draw is free', w: 'one more draw is free' },

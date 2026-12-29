@@ -37,6 +37,10 @@ The heart of the game, since 2026-12-28. The first section is agreed. After it c
 - You build it, and treasure brings trouble. What you do in a run may add to it ([D10](../questions.md#d10)).
 - It is drawn at the start and when you make it draw ([D11](../questions.md#d11)).
 
+**Actions** (agreed 2026-12-29)
+
+- An action is a slot that takes a card, and the card keeps working there until it can give no more. It is kept clearly apart from encounters ([D25](../questions.md#d25)). How a card is used up is open ([D26](../questions.md#d26)).
+
 **Encounters**
 
 - Not full combat, but something that fits more than fighting. The number decides, and the right suit helps ([D15](../questions.md#d15)).
@@ -149,5 +153,6 @@ The owner's outline, a first proposal, and [five theorycrafters](../../research/
 |---|---|
 | 2026-12-28 | The owner's outline, a first proposal, a world deck, and the theorycrafters' findings |
 | 2026-12-28 | First points agreed. Rewritten for turns, with a circle of suits, sizes for world cards, and the egg |
+| 2026-12-29 | An action is a slot that uses its card up ([D25](../questions.md#d25)) |
 | 2026-12-28 | Second round of answers: turns, encounters by number and suit, nothing carried over but what is unlocked. First prototype |
 | 2026-12-29 | An independent test of E10, and the playable version that grew out of it |

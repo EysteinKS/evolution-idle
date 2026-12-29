@@ -5,7 +5,7 @@ import { extras, waterOf } from './meta.js';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
-export const PACE = { need: [2500, 1200, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, young: 0.5, eat: 2, stage: [0, 15, 60, 180, 500, 1200] };
+export const PACE = { need: [2500, 6000, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, young: 0.5, eat: 2, stage: [0, 15, 60, 180, 500, 1200] };
 const S = (G, k) => G.S[k] || 0, pct = (G, k) => 1 + S(G, k) / 100;
 
 // ── chance ──
@@ -232,8 +232,8 @@ export const SLOTS = ['eat', 'store', 'drift', 'copy'];
 const SLOT = { eat: 'eat', burn: 'eat', engulf: 'eat', compost: 'eat', drift: 'drift', release: 'drift', copy: 'copy', spread: 'copy', edit: 'copy', store: 'store', heal: 'store', cleanse: 'store' };
 // Which slots a card fits, and what it does there: its own deed first, then what its suits do.
 export const works = (c) => { const own = KINDS[c.k].deed, out = own ? { [SLOT[own]]: own } : {}; if (!isBurden(c) && KINDS[c.k].type !== 'Deed') for (const s of suits(c)) out[DEED_OF[s]] ??= DEED_OF[s]; return out; };
-// Working uses up a quarter of the number, and never less than two.
-export const wear = (G, l, v) => { const n = Math.max(2, Math.ceil(v / (4 + S(G, 'deed')))); return l === 0 && has(G, 0, 'deedplus') ? Math.ceil(n / 2) : n; };
+// Working uses up a third of the number, rounded up.
+export const wear = (G, l, v) => { const n = Math.ceil(v / (3 + S(G, 'deed'))); return l === 0 && has(G, 0, 'deedplus') ? Math.ceil(n / 2) : n; };
 export const lasts = (G, l, v) => { let n = 0; while (v > 0 && n < 99) { v -= wear(G, l, v); n++; } return n; };
 // What is left of a card depends on how it was used: eaten food is an empty bag, an empty bag is mostly string, and so on.
 export const LEAVES = { eat: 'B', store: 'T', drift: 'C', copy: 'F' };
