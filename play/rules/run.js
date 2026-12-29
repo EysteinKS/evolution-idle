@@ -373,21 +373,21 @@ export function endTurn(G) {
   for (const w of G.row) if (w.k === 'many') w.v++;
   const top = [0, 1, 2].map((l) => strongest(G, l)).filter(Boolean).sort((a, b) => b.v - a.v)[0]; if (top && top.v > (G.st.top?.v || 0)) G.st.top = { k: top.k, v: top.v };
   const up = G.lay[2].open ? 2 : G.lay[1].open ? 1 : 0; G.trail = [...(G.trail?.[0]?.l === up ? G.trail : []), { l: up, n: G.lay[up].sent }].slice(-6);
-  const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 1 : 0); G.again = S(G, 'again');
+  const old = age(G), here = G.next; G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 1 : 0); G.again = S(G, 'again');
   if (G.first) { if (G.turn === FIRST.world) { const w = arrive(G, { k: 'hungry', z: 0 }); w.v = 3; } if (G.turn === FIRST.world + 2) arrive(G, { k: 'stranger', z: 0 }); }
   G.lay.forEach((L, l) => { L.drawn = false; L.rose = 0; const most = maxDots(G, l), third = G.turn % 3 === 0;
     for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1) * (G.water === 'salt' ? 2 : 1)); if (third && fxs(c).includes('fills')) c.v++; }
     if (any(G, 'cellar')) for (const c of L.held) c.v += 3;
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
-  G.energy += earn(G).total; G.worked = []; G.lay.forEach((L, l) => { for (const a of SLOTS) work(G, l, a); }); if (age(G) > old) newAge(G);
+  G.energy += earn(G).total; G.worked = []; G.lay.forEach((L, l) => { for (const a of SLOTS) work(G, l, a); }); if (age(G) > old) newAge(G, here);
   if (G.chal === 'comet' && G.turn > 20) { G.over = true; say(G, 'The comet lands.'); }
   return true;
 }
 const BRINGS = { hungry: ['virus', 'parasite', 'superstition'], toxic: ['waste', 'wound', 'superstition'] };
-function newAge(G) {
+function newAge(G, here) {                              // who turned up just now, stays for the new age
   const a = age(G), grew = harder(G, a) - harder(G, a - 1); G.newAge = a; say(G, 'A new age. Everything out there grows.'); lose(G, S(G, 'burden')); if (G.S.slowlife) for (const L of G.lay) for (const c of L.board) if (c && !isBurden(c)) c.v++;
   for (const w of [...G.row]) { const W = WORLD[w.k]; if (w.stuck) continue; if (W.brief) { G.row = G.row.filter((x) => x !== w); G.wdisc.push({ k: w.k, z: w.z }); continue; } if (W.type === 'Ground') continue;
-    if (W.kind && !W.stays && !G.S.strangers) { for (const f of w.fed) G.lay[KINDS[f.k].l].disc.push(f); leave(G, w); continue; }
+    if (W.kind && !W.stays && !G.S.strangers && w.id < here) { for (const f of w.fed) G.lay[KINDS[f.k].l].disc.push(f); leave(G, w); continue; }
     w.v += grew; if (w.k === 'old' && !w.woke) { w.woke = 1; w.v = Math.round(w.v * 1.6); say(G, 'Something old wakes up.'); }
     if (BRINGS[w.k]) { const n = BRINGS[w.k][w.z]; G.lay[w.z].disc.push(mk(G, n)); say(G, `${W.n} leaves you ${{ virus: 'an old virus', parasite: 'a parasite', wound: 'an old wound' }[n] || KINDS[n].n.toLowerCase()}.`); } }
   G.lay.forEach((L, l) => { if (has(G, l, 'ageCopy')) for (let i = 0; i < 1 + count(G, 'copy2'); i++) { const s = strongest(G, l), n = isNew(G, l, mk(G, s.k, KINDS[s.k].v + S(G, 'copy'))); n.copy = 1; if (s.x) n.x = s.x; }

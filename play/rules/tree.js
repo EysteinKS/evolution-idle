@@ -447,8 +447,8 @@ export function stateOf(M, n) { const l = levelOf(M, n.id); if (l >= n.max) retu
 export function buy(M, n, times = 1) { let k = 0; while (k < times && stateOf(M, n) === 'can') { M.cur[n.cur] -= priceOf(n, levelOf(M, n.id)); M.lv[n.id] = levelOf(M, n.id) + 1; k++; } if (k && n.world && M.world[n.world] === undefined) M.world[n.world] = n.world === 'light' ? 'dark' : 'hungry'; return k; }
 // All the small steps in one tree that you can pay for, cheapest first. Cards, rules and either-ors are yours to choose. Without `real` it only counts.
 export function buySmall(M, tree, real) {
-  const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur); let times = 0;
-  for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, n: had - N.cur[tree.cur] }; times++; } }
+  const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur), what = {}; let times = 0;
+  for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, what, n: had - N.cur[tree.cur] }; times++; what[best.n] = (what[best.n] || 0) + 1; } }
 export function textOf(n, level) {
   if (n.card) return `${title(n.card)} can go in ${KINDS[n.card].l ? `what waits for ${KINDS[n.card].l === 1 ? 'a creature' : 'a society'}` : 'your first deck'}. ${KINDS[n.card].here ? KINDS[n.card].here + '.' : 'A deed: it swallows the biggest visitor it can manage.'}`;
   if (n.world) return `It can turn up in your world. ${WORLD[n.world].t}. ${WORLD[n.world].type === 'Ground' ? 'Treasure brings trouble, and you choose which.' : ''}`.trim();

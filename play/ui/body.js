@@ -51,6 +51,8 @@ export function body(host) {
       if (key !== drawn) { drawn = key; $('.skin').innerHTML = layer ? '' : skin(w, h, S, stage); $('.top').innerHTML = layer ? '' : face(c[0], c[1] - 9 - (S.lift || 0), min(1.35, S.ry / 74)); }
       $('.threads').innerHTML = links.map((x) => thread(layer, S.at[x.i], S.at[x.j], c, x.s, x.ghost, w)).join('');
       this.calls(S, calls || []); },
+    // somebody touched it
+    poke() { if (calm()) return; for (const q of ['.skin', '.top']) $(q).animate([{ transform: 'none' }, { transform: 'scale(1.04,.95)' }, { transform: 'scale(.975,1.035)' }, { transform: 'scale(1.01,.99)' }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); },
     // thin lines from a part to where it sits on the creature, as in an old plate
     calls(S, calls) { $('.call').innerHTML = calls.map((p, i) => { const a = S.at[i]; if (!p || !a) return ''; const d = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, u = (p[0] - a[0]) / d, v = (p[1] - a[1]) / d, k = S.t / 2 + 2; return d < k + 8 ? '' : `<path d="M${r1(a[0] + u * k)} ${r1(a[1] + v * k)}L${r1(p[0])} ${r1(p[1])}" stroke="#f6eed8" stroke-width="1.300" opacity=".75"/><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="2.400" fill="#f6eed8" stroke="${INK}" stroke-width="1"/>`; }).join(''); } };
 }

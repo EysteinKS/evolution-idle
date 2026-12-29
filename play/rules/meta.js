@@ -21,8 +21,8 @@ const made = (k) => (G) => !!G.st.made[k], full = (G, l) => G.lay[l].board.every
 const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
   g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
-  g('seven', 0, 'Seven beginnings', 'Find seven special pairs.', 5, (G, M) => foundPairs(M) >= 7),
   g('chain', 0, 'Holding hands', 'Have a chain of five in the cell.', 5, (G) => Math.max(...chain(G, 0)) >= 5),
+  g('seven', 0, 'Seven beginnings', 'Combine cards into something new, seven times.', 5, (G, M) => foundPairs(M) >= 7),
   g('busy', 0, 'All hands', 'Have four actions busy at once.', 6, (G) => G.lay.some((L) => Object.values(L.act).filter(Boolean).length > 3)),
   g('colony', 0, 'Quite a crowd', 'Grow the cell into a colony.', 8, (G) => G.stage > 3),
   g('munch', 0, 'Worthy opponent', 'Beat something you have fed.', 5, (G) => G.st.fedWin > 0),
@@ -56,7 +56,7 @@ export const GOALS = [
   g('edit', 2, 'Full circle', 'Make gene editing.', 15, made('geneedit')),
   g('towns', 2, 'Every kind of town', 'Have been all six kinds of society.', 25, (G, M) => new Set(Object.keys(M.shelf).map((k) => k.split(':')[1]).filter((p) => p && p !== 'none')).size >= 6),
   g('all', 2, 'Three layers deep', 'Fill the cell, the body and the society.', 25, (G) => G.lay[2].open && full(G, 0) && full(G, 1) && full(G, 2)),
-  g('pairs', 2, 'Taking notes', 'Find sixty special pairs.', 30, (G, M) => foundPairs(M) >= 60),
+  g('pairs', 2, 'Taking notes', 'Combine cards into something new, sixty times.', 30, (G, M) => foundPairs(M) >= 60),
   g('end', 2, 'The singularity', 'Send enough up from the society.', 100, (G) => G.won),
   g('end2', 2, 'It was in a hurry', 'Reach the singularity before turn 30.', 300, (G) => G.won && G.wonAt < 30)];
 const is = (G, w) => G.way === w || G.way2 === w, deckSize = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length; };
@@ -65,7 +65,7 @@ export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
 // A goal this run can no longer reach is not worth pointing at.
 const gone = (q, G) => !!G && ((G.way && WAYS[q.id] && !is(G, q.id)) || (G.lay[1].open && ['nofood', 'early'].includes(q.id)) || (q.id === 'early' && G.turn > 8) || (q.id === 'end2' && G.turn > 29) || (G.chal === 'pure' && /^Make /.test(q.t)));
 export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && !gone(q, G) && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
-export function checkGoals(G, M) { const got = []; M.acts = [...new Set([...(M.acts || []), ...G.acts])]; M.stage = Math.max(M.stage || 0, G.stage); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
+export function checkGoals(G, M) { const got = []; M.acts = [...new Set([...(M.acts || []), ...G.acts])]; M.stage = Math.max(M.stage || 0, G.stage); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; (G.prize ??= {})[c] = (G.prize[c] || 0) + q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
 export const TARGETS = ['Wake a society', 'Again, when waking anything takes twice as much', 'And again, when it takes four times as much'];
@@ -113,5 +113,5 @@ export function finish(G, M) {
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
-  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
+  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, prize: G.prize || {}, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }

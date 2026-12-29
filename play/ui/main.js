@@ -34,7 +34,7 @@ function depth(d) { want = d; step(); }
 function step() { if (busy) return; while (have < want) history.pushState({ d: ++have }, ''); if (have > want) { busy = setTimeout(arrived, 500); history.go(want - have); } }
 function arrived() { clearTimeout(busy); busy = 0; have = history.state?.d || 0; step(); }
 addEventListener('popstate', (e) => { if (busy) return arrived(); const d = e.state?.d || 0, back = d < have; have = want = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
-function begin() { const M = S.M, seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); if (S.G.grew) { grew(S.G.grew); delete S.G.grew; } if (S.G.loot) loot(S.G.loot); }
+function begin() { const M = S.M; M.was = { ...M.lv }; const seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); if (S.G.grew) { grew(S.G.grew); delete S.G.grew; } if (S.G.loot) loot(S.G.loot); }
 const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); const c = l === 2 && S.G.chal && Me.CHALLENGES.find((x) => x.id === S.G.chal); if (c && S.G.rank > (S.M.ranks[c.id] || 0)) toast({ icon: 'goal', h: `${c.n}: done`, t: `Rank ${S.G.rank}. ${c.text}, for good, once you start over.` }); }); };
 function age(a, news) {
   const M = S.M; M.tips ??= {}; if (a === 2 && !M.tips.age) { M.tips.age = 1; return moment({ art: 'oxygen', h: 'A new age', t: 'Everything out there grows, and draws cost 1.5 times as much. The air is changing too: <b>oxygen</b> has joined your cell deck. It is poison, until you find its use.', b: 'Lovely' }); }
@@ -45,7 +45,7 @@ function loot(l) {
   moment(l.age ? { rows: l.cards, why: l.why, h: `Age ${l.age}`, t: l.two ? 'Short ages leave room for one more. Which one?' : `It gets harder out there, and the ${LAYERS[l.l].id} has changed. Which change stays?`, then } : { cards: l.cards, h: l.stage ? `${R.STAGES[S.G.stage].n}: a gift` : 'It leaves something behind', t: l.stage ? 'The cell has grown up a little. Choose a card. It lies on top of the deck.' : 'Choose one. It joins your deck.', then }); }
 
 // The cell has grown up a stage: a line at the top. What is new on the table is pointed out where it is.
-function grew(list) { const what = { place: 'It has one more place.', gift: 'It gets a gift.', grow: 'Everything in it grows by 3.' }; toast({ icon: 'cell', h: R.STAGES[list.at(-1)].n, t: list.map((i) => what[R.STAGES[i].gives]).join(' ') }); }
+function grew(list) { const n = (k) => list.filter((i) => R.STAGES[i].gives === k).length, p = n('place'), f = n('gift'); toast({ icon: 'cell', h: R.STAGES[list.at(-1)].n, t: [p && `It has ${p > 1 ? `${p} more places` : 'one more place'}${f ? `, and gets ${f > 1 ? `${f} gifts` : 'a gift'}` : ''}.`, !p && f && 'It gets a gift.', n('grow') && 'Everything in it grows by 3.'].filter(Boolean).join(' ') }); }
 const board = table(app, S, { grew, depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
   const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.v === V ? t.G : null; }
