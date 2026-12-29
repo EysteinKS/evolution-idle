@@ -25,6 +25,8 @@ sed -i -E "s#(ui/(style|tree)\.css|ui/main\.js)\"#\1?v=$v\"#g" "$work/play/index
 if [ -d "$work/lab/e13-guide" ]; then
   g=$(git log -1 --format=%h HEAD -- lab/e13-guide)
   find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.js)'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
+  h=$(git log -1 --format=%h HEAD -- lab/e15-bodies)
+  [ -d "$work/lab/e15-bodies" ] && find "$work/lab/e15-bodies" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/rules/[a-z]*\.js)'#\1?v=$v'#g; s#(e13-guide/ui/[a-z]*\.js)'#\1?v=$g'#g; s#(e13-guide/ui/[a-z]*\.css)\"#\1?v=$g\"#g; s#((from|import\() ?'\./[a-z]*\.js)'#\1?v=$h'#g; s#\"(page\.css|main\.js)\"#\"\1?v=$h\"#g" {} +
 fi
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi

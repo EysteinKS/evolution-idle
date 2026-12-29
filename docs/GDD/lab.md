@@ -39,6 +39,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E12 | **How a life ends:** ten ways to lose, each a small game of about ten turns with the same cell and visitors | Timers, cards, body, ice, hunger, waste, sick, crowd, age, a mix | R13, R14, D30 | — |
 | E13 | **The whole game as a field guide:** the look the owner wanted more of, on every screen, with the rules of the playable version. A contents page opens each one | One | U4 | E11 |
 | E14 | **Three layers, three endings:** a cell that is attacked, a creature that runs short, a society that chokes itself, and all three together with links both ways | Cell, creature, society, all three | R13, R14, C9, S6, L8, L9 | E12 |
+| E15 | **The bodies:** how a cell, a creature and a society are drawn on the field guide's pages. Parts can be tapped on and off, and the body changes | Cut paper, works, colony | U6 | E13 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
@@ -85,3 +86,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-29 | E12, ten ways to lose, after the owner proposed timers, health and running out of cards |
 | 2026-12-29 | E13, the field guide on every screen, at the owner's request |
 | 2026-12-29 | E14, three endings, after the owner liked the three in one for the cell and wanted the other stages to end in other ways |
+| 2026-12-29 | E15, the bodies, at the owner's request |

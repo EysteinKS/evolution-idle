@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 123 questions · 75 agreed · 18 to test · 3 deferred · 27 open
+**Updated:** 2026-12-29 · 124 questions · 75 agreed · 19 to test · 3 deferred · 27 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -69,6 +69,7 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 - [T3](#t3) What do nodes give you? (E7)
 - [I3](#i3) How do you get back to where you were? (E4)
 - [U4](#u4) What should it look like? (E11, E13)
+- [U6](#u6) How should the living thing itself be drawn? (E15)
 
 ## Deferred
 
@@ -1498,6 +1499,18 @@ From earlier answers: You chose tabs.
 - Every layer from the start: Creatures and science wait as locked tabs.
 
 Status: Agreed 2026-12-28. Layers, upgrades and goals.
+
+### U6
+
+**How should the living thing itself be drawn?** The pages now look like one book ([U4](#u4)). The cell, the creature and the society in the middle of them don't: a black lump, a cartoon and a pile of clip art.
+
+Example: You put jaws on a hunter. In the first it gets a long snout, in the second a new room lights up inside it, and in the third a mouth is strung onto it.
+
+- Cut paper: From outside. Flat shapes and patterns, after Charley Harper. An animal you know at once, and the clearest when small. The most to draw.
+- Works **(pick)**: From inside. A black body cut open, where a part is a room and a chain is a pipe, after Fritz Kahn. It shows why it earns, and all three layers are clearly the same life. Some parts can't be seen from outside.
+- Colony: From its parts. No body, only organs in good order, after Haeckel's siphonophores. The strangest one, and every build draws itself. Hard to love at first sight, and weak for societies.
+
+Status: To test in [E15](lab.md#experiments) (new 2026-12-29)
 
 ## Making it (P)
 
