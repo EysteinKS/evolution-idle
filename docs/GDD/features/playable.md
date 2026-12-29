@@ -47,7 +47,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **The first run is a guided one.** It begins with one part, no actions and nobody else around. New things are pointed out where they are, once.
 - **A part is not a card.** A card in the hand has a frame, a name and its family. In the body only the thing itself is left, in a bubble with its number, what it earns and how settled it is. Threads show who counts whom, and a dashed one shows what a card would join.
 - **Everything out there says what it does right now** ("Eats 20%", "Food ½", "Has a gift"). Its name is on its sheet.
-- **Every choice says what it costs too.** Sending a part up shows the growth and the income you lose. Tapping the energy shows where it comes from and what takes it.
+- **Every choice says what it costs too.** Sending a part up shows the growth and the income you lose. A slot shows all it would bring before the card is used up. Tapping the energy shows where it comes from and what takes it, and a turn pays exactly what "End turn" says.
 - **What a run pays is a plain share of its growth:** one gene for every 18, plus what goals pay. The game says when a life has slowed down.
 
 **The run**
@@ -101,7 +101,7 @@ Over runs of the same length, the simulated player gets within about 12% of the 
 - **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit fills empty places first, never tears down what earns, never tries an unknown pair and stops when there is something to choose.
 - **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
 - **39 goals.** They pay, and some open a node.
-- **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
+- **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The first rank asks for a creature, the second for a society, and in the third waking anything takes twice as much.
 - **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest. It also says how many turns the next layer is away, because the best moment often comes just after it.
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
 - **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
@@ -116,11 +116,10 @@ Five independent testers have played it through the screens, the last two as fir
 - **Nothing presses you.** One of them ended two turns without drawing and lost little.
 - **Energy piles up.** Early on it only pays for draws, so there is often plenty. Late in a run you can always pay for the twelve draws a turn that are allowed ([I7](../questions.md#i7)).
 - **Actions are a side dish.** About one play in ten puts a card to work. Eating pays early and when no place would get better. Whether that is enough depends on how much you want actions to matter ([D26](../questions.md#d26)).
-- **Between the first creature and the first society there are about thirty runs.** New waters, challenges, fossils and three trees fill them, but nobody has played that stretch by hand.
+- **Between the first creature and the first society there are about thirty runs.** New waters, challenges, fossils and two trees fill them. One tester has played a single run of that stretch by hand.
 - **Many taps.** Every card takes four: draw, card, place, confirm. Dragging saves one, and habits do nearly as well as careful play with about four a turn.
 - **Sending up is the most common play.** It is the right move more often than any other.
 - **Discoveries change a run less than hoped.** A tester called one of three a real choice.
-- **The first rank of a challenge is nearly free.** The second and third are not.
 - **Nobody has played this for a week.** Whether it is fun for that long is an open question.
 
 ## Changelog

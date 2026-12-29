@@ -14,12 +14,12 @@ function next() {
     : `<dialog class="moment" aria-label="${m.h}"><div class="big k${KINDS[m.art]?.s[0] || 'B'}">${m.icon ? `<span class="art gl">${glyph(m.icon)}</span>` : art(m.art)}</div><h1>${m.h}</h1><p>${m.t}</p>${m.small ? `<p class="soft">${m.small}</p>` : ''}${m.two ? `<button class="act" data-i="0">${m.two[0]}</button><button class="act quiet" data-i="1">${m.two[1]}</button>` : `<button class="act">${m.b || 'Good'}</button>`}</dialog>`);
   const born = performance.now(); d.addEventListener('cancel', (e) => (m.cards || m.rows || m.finds || m.two) && e.preventDefault()); d.onclose = () => { d.remove(); m.then?.(d.returnValue); next(); };
   d.onclick = (e) => { const b = e.target.closest('button'); if (b && performance.now() - born > 300) d.close(b.dataset.i || ''); }; document.body.append(d); d.showModal(); }
-// ── toasts: over the bar that shows how far you have grown, gone by themselves ──
+// ── toasts, gone by themselves: a goal where the goal was written, anything else over the bar that shows how far you have grown ──
 const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.body.append(toasts);
 const waiting = []; let showing = 0;                                     // one at a time, so they never cover more than one line
 function toast(t) { waiting.push(t); if (waiting.length > 4) waiting.shift(); if (!showing) nextToast(); }
 function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return; }
-  const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`), sit = () => { const r = document.querySelector('.play:not([hidden]) .layers')?.getBoundingClientRect(); toasts.style.top = r?.height ? `${r.top + r.height / 2 - n.offsetHeight / 2}px` : ''; }, still = setInterval(sit, 150),
+  const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`), sit = () => { const q = (x) => document.querySelector(`.play:not([hidden]) ${x}`), s = t.icon === 'goal' && !q('.sheet') && q('.strip'), r = (s || q('.layers'))?.getBoundingClientRect(), b = s && [...s.children].find((x) => x.matches('button')); toasts.style.top = r?.height ? `${r.top + r.height / 2 - n.offsetHeight / 2}px` : ''; toasts.style.maxWidth = b ? `${b.getBoundingClientRect().left - r.left - 6}px` : ''; }, still = setInterval(sit, 150),
     gone = () => { clearInterval(still); clearTimeout(showing); n.remove(); nextToast(); };
   n.onclick = gone; toasts.append(n); requestAnimationFrame(sit); showing = setTimeout(gone, waiting.length ? 1900 : 3000); }
 
@@ -36,7 +36,7 @@ function step() { if (busy) return; while (have < want) history.pushState({ d: +
 function arrived() { clearTimeout(busy); busy = 0; have = history.state?.d || 0; step(); }
 addEventListener('popstate', (e) => { if (busy) return arrived(); const d = e.state?.d || 0, back = d < have; have = want = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
 function begin() { const M = S.M; M.was = { ...M.lv }; const seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); if (S.G.grew) { grew(S.G.grew); delete S.G.grew; } if (S.G.loot) loot(S.G.loot); }
-const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); const c = l === 2 && S.G.chal && Me.CHALLENGES.find((x) => x.id === S.G.chal); if (c && S.G.rank > (S.M.ranks[c.id] || 0)) toast({ icon: 'goal', h: `${c.n}: done`, t: `Rank ${S.G.rank}. ${c.text}, for good, once you start over.` }); }); };
+const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); const c = S.G.chal && l === (S.G.rank === 1 ? 1 : 2) && Me.CHALLENGES.find((x) => x.id === S.G.chal); if (c && S.G.rank > (S.M.ranks[c.id] || 0)) toast({ icon: 'goal', h: `${c.n}: done`, t: `Rank ${S.G.rank}. ${c.text}, for good, once you start over.` }); }); };
 function age(a, news) {
   const M = S.M; M.tips ??= {}; if (a === 2 && !M.tips.age) { M.tips.age = 1; return moment({ art: 'oxygen', h: 'A new age', t: 'Everything out there grows, and draws cost 1.5 times as much. The air is changing too: <b>oxygen</b> has joined your cell deck. It is poison, until you find its use.', b: 'Lovely' }); }
   if (!S.G.loot) toast({ icon: 'age', h: `Age ${a}`, t: news[0] || 'Everything out there grows.' }); }

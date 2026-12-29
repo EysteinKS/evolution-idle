@@ -590,6 +590,8 @@ export function treeView(host, { trees, api, onBack }) {
     if (twice) { tapped = null; if (cam.z < 1.35) zoomAt(p.x, p.y, max(home(), cam.z * 1.5), true); else fly(whole()); return; }
     if (view && !q) unpick();
   }
+  // The panel opens under the finger that tapped a node, and the same tap would press whatever button lands there.
+  el.addEventListener('click', (e) => { if (e.detail && tapped && e.timeStamp - tapped.t < 350 && !map.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
   map.addEventListener('pointerup', lift); map.addEventListener('pointercancel', lift);
   map.addEventListener('wheel', (e) => { e.preventDefault(); if (trees[T].locked || !G[T]) return; const p = at(e); zoomAt(p.x, p.y, cam.z * exp(-clamp(e.deltaY * (e.deltaMode ? 24 : 1), -240, 240) * (e.ctrlKey ? .008 : .0016))); }, { passive: false });
   map.addEventListener('keydown', (e) => {

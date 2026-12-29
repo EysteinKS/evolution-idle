@@ -29,7 +29,7 @@ export const KINDS = {
   // ── cell ──
   enzyme: k(0, 'Enzyme', P, 'F', 3, 'teeth', '', '', 'Cuts food into smaller food.'),
   fibre: k(0, 'Fibre', P, 'T', 2, 'legs', '', '', 'A thread with ambitions.'),
-  gene: k(0, 'Loose gene', P, 'C', 2, 'nerves', '', '', 'Knows one thing, and says it often.'),
+  gene: k(0, 'Snippet', P, 'C', 2, 'nerves', '', '', 'Knows one thing, and says it often.'),
   bubble: k(0, 'Bubble', P, 'B', 2, 'skin', '', '', 'An inside and an outside. A good start.'),
   flagellum: k(0, 'Flagellum', P, 'T', 3, 'longlegs', '2 more for every Food here', 'perFood', 'A bundle of threads that rows towards lunch.'),
   vacuole: k(0, 'Vacuole', P, 'B', 3, 'fat', 'Grows by 1 every third turn', 'fills', 'A bag. That is the whole idea.'),
