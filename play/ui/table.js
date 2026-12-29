@@ -242,7 +242,7 @@ export function table(app, S, on) {
   function after() {
     const g = G(); for (const q of Me.checkGoals(g, M())) on.toast({ icon: 'goal', h: q.n, t: `${coin(q.pay, Me.CURS[q.l])} for the ${q.l ? `${LAYERS[q.l].id}’s tree` : 'trees'}`, glow: 1 });
     if (g.grew) { on.grew(g.grew, g); delete g.grew; } if (g.loot) on.loot(g.loot); if (g.find) on.find(g.find); if (g.opened) { tab = g.opened; g.opened = 0; } if (g.ask) { on.keep(); on.wake(); render(); return; }
-    if (g.won && !g.told) { g.told = 1; on.moment({ art: 'geneedit', h: M().sing ? 'Again, and deeper' : 'The singularity', t: `Life understands itself, on turn ${g.turn}. It has notes.`, small: `From now on you keep ${Me.SING_PAY}% more of everything. The next one takes ${R.PACE.again} times as much. You can play on, or start over.` }); }
+    if (g.won && !g.sung) { g.sung = 1; on.moment({ art: 'geneedit', h: M().sing ? 'Again, and deeper' : 'The singularity', t: `Life understands itself, on turn ${g.turn}. It has notes.`, small: `From now on you keep ${Me.SING_PAY}% more of everything. The next one takes ${R.PACE.again} times as much. You can play on, or start over.` }); }
     if (g.over) on.moment({ icon: 'comet', h: 'The comet lands', t: 'It was on time. You keep everything this run has earned.', b: 'Start over', then: () => on.over() });
     on.keep(); render(); }
   // one card after another, so that you see what habit does
