@@ -63,7 +63,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **Body and society multiply the cell.** The cell earns, the other two make it worth more.
 - **What turns up measures itself against you:** between 0.7 and 1.3 times your best part, or more when an age has made the world stronger, but never out of reach. Before this, nearly every encounter was easy after five runs.
 - **What you beat counts its number as growth.** So a hunter can fight its way up. Moves became more varied at every stage.
-- **A narrow win makes the card stronger, an easy one makes it weaker.** Narrow is 0 to 2 while everything is small, and grows with what you meet. Feeding three cards to an enemy makes the winner "great": it earns double.
+- **A narrow win pays the most and makes the card stronger, an easy one pays little and makes it weaker.** A narrow win gives 90% of a turn's income, a clear one half, an easy one a fifth. Before this every win paid the same, and the easiest was always the best. Narrow is 0 to 2 while everything is small, and grows with what you meet. Feeding three cards to an enemy makes the winner "great": it earns double.
 - **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
 
 **Waters.** From the third run on you choose where life begins, among three. There are eight, and you never get the one you just left. It is a first answer to the oldest complaint, that every run starts the same ([K1](../questions.md#k1), [R5](../questions.md#r5), [M5](../questions.md#m5)). You see the next three before you start over.

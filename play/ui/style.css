@@ -96,6 +96,7 @@ button.card:active{transform:scale(.97)}
 .seat .tags{top:auto;bottom:-10px;transform:translateX(-50%);flex-wrap:nowrap}.seat .tags .tag{position:static;transform:none;font-size:14.500px;padding:1px 6px 2px;max-width:none;overflow:visible;flex:none}
 .seat .made{position:absolute;right:-12px;top:2px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#fffbe8,var(--wash));box-shadow:0 0 0 2px #1f6b45,0 0 12px #ffe48c;padding:4px;animation:glad 1.200s ease-in-out infinite alternate}@keyframes glad{to{transform:scale(1.080)}}
 .seat.aim .orb{outline-width:5px}
+.board svg{pointer-events:none}
 .chainnote{position:absolute;left:50%;top:var(--note,50%);transform:translate(-50%,12px);text-align:center;font-size:13.500px;line-height:14px;color:#33514a;white-space:nowrap;pointer-events:none}.chainnote b{display:block;font-size:16px;line-height:16px;color:#17443c}
 .eyes{animation:blink 5.200s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.500%{transform:scaleY(.1)}}
 .flow{animation:flow 1.600s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}.maybe{animation:maybe .9s linear infinite}@keyframes maybe{to{stroke-dashoffset:-13}}
@@ -251,6 +252,14 @@ p.soft{color:var(--soft)}
 .taught{animation:taught 1.100s ease-in-out infinite alternate}@keyframes taught{from{filter:drop-shadow(0 0 0 #ffd76a00)}to{filter:drop-shadow(0 0 9px #ffd76a) brightness(1.080)}}
 .teaching .strip p{visibility:hidden}
 .recipes{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.recipes>span{display:flex;align-items:center;gap:4px;font:600 17px/1 var(--name)}.recipes .art{width:28px;height:28px}.recipes small{font:500 14px/14px var(--text)}
+.tag.up small{font:600 13px/1 var(--name);color:#ffe08a;margin-left:3px}
+.egg{position:relative;width:27px;height:27px;margin-right:-6px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd76a var(--e),#ffffff38 0)}.egg::before{content:'';position:absolute;inset:3px;border-radius:50%;background:#0d3e4d}.egg .g{position:relative;width:16px;height:16px;color:#fff3d8;display:block}
+.layers.one button:has(.egg){grid-template-columns:auto auto 1fr auto}
+.unborn{margin-top:8px;padding-top:8px;border-top:1.500px solid #cdb993}.unborn h3{font:600 19px/1.1 var(--name);margin-bottom:6px}.unborn p{font-size:15px;line-height:18px;margin:8px 0 6px}
+.leans{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.leans>button{text-align:center;position:relative;display:grid;justify-items:center;gap:1px;padding:5px 2px 10px;border-radius:10px;background:#00000009;overflow:hidden;color:var(--soft)}.leans>.can{background:#e2efd8;color:var(--ink);box-shadow:inset 0 0 0 2px #1f6b45}.leans .g{width:22px;height:22px}.leans b{font:600 16px/17px var(--name)}.leans small{font-size:13px;line-height:14px;display:flex;align-items:center;gap:2px}
+.leans [aria-pressed=true]{box-shadow:inset 0 0 0 2.500px var(--act)!important;color:var(--ink)}
+.leans .lean{position:absolute;left:4px;right:4px;bottom:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,#1f6b45 var(--f),#0000001f 0)}
+.waits{display:flex;gap:6px}.waits span{position:relative;width:44px;height:44px;border-radius:50%;background:var(--wash,#e8d6b0);box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}.waits .art{width:28px;height:28px}.waits b{position:absolute;right:-3px;bottom:-3px;min-width:20px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--on);font:600 14px/18px var(--name);text-align:center}.waits .more{background:none;box-shadow:none;font:600 17px/1 var(--name)}
 .stages{display:grid;gap:5px}.stages li{display:grid;grid-template-columns:104px 1fr auto;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:#00000009}.stages li b{font-size:17px}.stages li span b{font-size:16px}.stages .done{opacity:.5}.stages .now{box-shadow:inset 0 0 0 2px #1f6b45;background:#e2efd8}
 .pile button{position:relative}.pile button small{position:absolute;right:3px;bottom:1px;font:700 13px/15px var(--text);background:#fff8e4;color:#2a1a10;border-radius:7px;padding:0 4px}
 .world .chip .suit{color:#ffd9a0}.world .card .tag{inset:auto 2px 2px;transform:none;text-align:center;z-index:3;max-width:none;padding:1px 2px 2px}

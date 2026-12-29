@@ -53,6 +53,8 @@ export function rules() {
     { const H = slot('fibre', 6); H.row = [{ id: 901, k: 'hungry', z: 0, v: 50, fed: [], help: 'B', gift: 'bubble' }]; R.play(H, N, 0, { to: 'act', a: 'drift' }); is(!H.row.some((w) => w.id === 901), 'a card in Drift leaves trouble behind'); }
     { const H = slot('enzyme', 8); R.play(H, N, 0, { to: 'act', a: 'eat' }); H.hand = { l: 0, cards: [{ id: 7001, k: 'enzyme', v: 4, p: 0 }] }; R.play(H, N, 0, { to: 'act', a: 'eat' }); is(H.lay[0].act.eat.id === 7001 && H.lay[0].disc.some((c) => c.id === 7000), 'a card that is relieved goes back to the deck'); }
     { const H = slot('waste', 1), n = R.size(H, 0); R.play(H, N, 0, { to: 'act', a: 'eat' }); is(!H.lay[0].act.eat && R.size(H, 0) === n - 1, 'D7: a burden that is used up is gone'); } }
+  { // a fight that could have gone either way pays the most
+    const H = R.newRun(Me.newMeta(), 3, 'sea'), w = { id: 1, k: 'hungry', z: 0, v: 12, fed: [] }, [close, clear, easy] = [0, 4, 9].map((m) => R.spoils(H, w, m)); is(close > clear && clear > easy && easy > 0, 'a narrow win pays more than a clear one, and an easy one least', [close, clear, easy].join()); }
   { // challenges: first a creature, then a society, then a society that takes twice as much
     const N = Me.newMeta(); N.runs = 9; N.chal = 'pure'; const need = []; for (let r = 0; r < 3; r++) { N.chal = 'pure'; N.ranks.pure = r; const H = R.newRun(N, 9, 'sea'); need.push(R.need(H, 0)); is(!Me.passed(H), 'a challenge is not won by beginning it'); H.lay[1].open = true; is(Me.passed(H) === (r === 0), 'the first rank asks for a creature'); H.lay[2].open = true; is(Me.passed(H), 'a society passes every rank'); }
     is(need[0] === need[1] && need[2] === 2 * need[1], 'only the third rank takes twice as much', need.join()); }

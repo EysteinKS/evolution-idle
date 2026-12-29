@@ -5,7 +5,7 @@ import { extras, waterOf } from './meta.js';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
-export const PACE = { need: [3000, 8000, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, young: 0.5, eat: 5, stage: [0, 15, 60, 180, 500, 1200] };
+export const PACE = { need: [3000, 8000, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, spoils: [0.2, 0.5, 0.9], young: 0.5, eat: 5, stage: [0, 15, 60, 180, 500, 1200] };
 const S = (G, k) => G.S[k] || 0, pct = (G, k) => 1 + S(G, k) / 100;
 
 // ── chance ──
@@ -260,7 +260,7 @@ export function deed(G, l, c, pips, but, slot) {
   if (kind === 'drift') worldDraw(G, 1 + half + (['flagellum', 'cilia'].includes(c.k) ? 1 : 0));
   if (kind === 'copy') { const s = strongest(G, l, but) || c; for (let i = 0; i < 1 + count(G, 'copy2'); i++) { const n = isNew(G, l, mk(G, s.k, Math.max(KINDS[s.k].v, slot ? Math.min(c.v, s.v) : 0) + half + S(G, 'copy'))); n.copy = 1; if (s.x) n.x = s.x; } say(G, `A copy of ${KINDS[s.k].n.toLowerCase()} joins the deck.`); }
   if (kind === 'store') { const n = 1 + Math.floor(p / 4); if (l === 0) G.free += n; else L.gift = (L.gift || 0) + n; say(G, `${n > 1 ? 'Two draws are' : 'One draw is'} free.`); }
-  if (kind === 'engulf') { const w = prey(G, l, c, p); if (w) beat(G, l, w, null, 9); else get(c.v * 2 * E.mult * appetite(G), (e) => `Nobody small enough. ${e} energy.`); }
+  if (kind === 'engulf') { const w = prey(G, l, c, p); if (w) beat(G, l, w, null, 3); else get(c.v * 2 * E.mult * appetite(G), (e) => `Nobody small enough. ${e} energy.`); }
   if (kind === 'release') for (const w of visitors(G, l)) w.v = Math.max(1, w.v - c.v - p);
   if (kind === 'spread') L.disc.push(mk(G, c.k));
   if (kind === 'compost') { const b = L.board.filter((x) => x && x !== c && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) { b.v += 3 + p; say(G, `${KINDS[b.k].n} grows to ${b.v}.`); } }
@@ -274,12 +274,13 @@ function lose(G, n) { for (const M of [...G.lay].reverse()) for (const f of ['di
 export const isClose = (G, m, w) => m >= 0 && m <= Math.max(2, Math.floor(w.v / 12)) + S(G, 'close');
 export const isEasy = (m, w) => m >= Math.max(PACE.easy, Math.floor(w.v / 4));
 export function after(G, c, w, m) { const stars = w.fed.length; if (m < 0) return any(G, 'safe') ? c.v : Math.max(1, c.v - 1); return Math.max(1, c.v + (isClose(G, m, w) ? 2 + S(G, 'win') : isEasy(m, w) && !stars && !G.S.edge ? -1 : 0)) + (PACE.fed + S(G, 'fed')) * stars; }
-export const spoils = (G, w) => earn(G).total * (0.5 + 0.5 * w.fed.length + count(G, 'feast') + (G.path === 'warriors' ? 1 : 0)) * pct(G, 'prize');
+// A fight that could have gone either way brings home the most, an easy one very little.
+export const spoils = (G, w, m = 0) => earn(G).total * (PACE.spoils[isClose(G, m, w) ? 2 : isEasy(m, w) ? 0 : 1] + 0.5 * w.fed.length + count(G, 'feast') + (G.path === 'warriors' ? 1 : 0)) * pct(G, 'prize');
 export const wearing = (G, c) => c.v + S(G, 'wear');
 // What you overcome changes you: a win counts its number towards the next layer.
 export const winWorth = (G, w) => Math.round(w.v * PACE.winUp);
 function beat(G, l, w, c, m) {
-  const W = WORLD[w.k], stars = w.fed.length, z = w.z, e = Math.round(spoils(G, w)); if (c) { c.v = after(G, c, w, m); if (stars >= 3 && !c.g) { c.g = 1; say(G, `${KINDS[c.k].n} is great now.`); } }
+  const W = WORLD[w.k], stars = w.fed.length, z = w.z, e = Math.round(spoils(G, w, m)); if (c) { c.v = after(G, c, w, m); if (stars >= 3 && !c.g) { c.g = 1; say(G, `${KINDS[c.k].n} is great now.`); } }
   climb(G, c ? KINDS[c.k].l : l, winWorth(G, w)); leave(G, w); G.st.wins++; if (c) { const t = isClose(G, m, w) ? 'close' : isEasy(m, w) ? 'easyWins' : 'clear'; G.st[t] = (G.st[t] || 0) + 1; } did(G, 'win'); if (z === 1 || l === 1) { G.st.bodyWins++; if (isWay(G, 'hunter')) G.lay[1].gift = 1; } G.st.fedWin = Math.max(G.st.fedWin, w.k === 'thief' ? stars - 1 : stars);
   for (const f of w.fed) { f.v += PACE.back; G.lay[KINDS[f.k].l].disc.push(f); }
   if (w.gift) { const n = W.kind && (any(G, 'song') || isWay(G, 'herd')) ? 2 : 1, more = G.water === 'pond' ? 1 : 0; for (let i = 0; i < n + more; i++) isNew(G, z, mk(G, i && (w.k === 'stranger' || i >= n) ? pick(G, GIFTS[z]) : w.gift, Math.max(KINDS[w.gift].v, Math.floor(w.v / 3)) + S(G, 'gift') + (W.kind && G.S.open ? 6 : 0)));
