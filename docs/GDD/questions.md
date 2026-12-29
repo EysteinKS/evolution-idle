@@ -366,6 +366,8 @@ Example: A creature is walking about when something eats the last part of its ce
 
 The pick is one rule for all three layers: what a part can't take goes to the next part, and what a layer can't take goes to the layer above. With nothing above, the life is over.
 
+In E14 the rest goes to one more part, and then up. A huge hit therefore never empties a whole cell once there is a body. Going round every part first would be harsher on the cell, and would seldom reach the body.
+
 Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
 ### L9
@@ -588,6 +590,8 @@ Example: Your body eats 14 a turn and the cell brings 11. It has gone hungry for
 
 This would change [C6](#c6), where a species can't fail. The cell is threatened by something from outside. The pick makes the creature a threat to itself, through its size.
 
+Found with the simulated player in E14: always growing and never growing both lose every time. The liveliest part is fattening up, and then eating yourself through the lean season.
+
 Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
 ## Science (S)
@@ -657,6 +661,8 @@ Example: The press earns twice as much with coal. Two more turns like that, and 
 - It falls apart: Parts of different kinds pull in different directions, and too much strain splits it.
 - Another society: A rival with a deck of its own.
 - It can't fall: A society is the reward, and only what is below it can be lost.
+
+Found with the simulated player in E14: all easy, all hard and only planting trees lose every time. With all three layers together the smoke hardly matters yet.
 
 Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
@@ -836,6 +842,8 @@ Example: Something hungry has 6 left when its timer runs out.
 - Your cards: It eats your weakest card. Makes running out of cards a real danger.
 
 **The owner, 2026-12-29:** "Maybe with the parts as health, leftover damage moving to the next part?" So the first part takes what it can, and the rest goes on to the next.
+
+Found with the simulated player in E14: with parts as health a careful player gets through ten turns in 84% of lives, a random one in 1%. Only fighting gets through in 53%, so mending and letting it hit matter too.
 
 Status: To test in [E14](lab.md#experiments). Leaning towards the parts as health, with what is left over moving on.
 
