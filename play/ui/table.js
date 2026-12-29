@@ -17,7 +17,7 @@ export function table(app, S, on) {
 
   let counted = null, counting = 0;                         // the energy number rolls to its new value
   function roll(to) { const n = $('.energy b span', root), from = counted ?? to; counted = to; cancelAnimationFrame(counting); if (!n || from === to || calm()) return; const t0 = performance.now(), step = (t) => { const q = Math.min(1, (t - t0) / 420), e = 1 - (1 - q) ** 3; n.textContent = fmt(from + (to - from) * e); if (q < 1 && n.isConnected) counting = requestAnimationFrame(step); }; n.textContent = fmt(from); counting = requestAnimationFrame(step); }
-  const l0 = (g) => `Earns its number, and ${g.hand?.l ? 'more' : R.PACE.kin} per other part in its suit.`;
+  const l0 = (g) => `Earns its number, and ${R.kinBonus(g)[g.hand?.l || 0]} per other part in its suit.`;
 
   // ── what would happen ──
   function look(i, o) { const H = clone(G()), N = clone(M()); H.still = true; const inc = R.earn(H).total, en = H.energy; H.log = []; R.play(H, N, i, o); return { H, inc: R.earn(H).total - inc, energy: H.energy - en }; }
@@ -76,7 +76,7 @@ export function table(app, S, on) {
     at('strip').innerHTML = strip;
     const cards = g.hand?.cards; at('bottom').className = `bottom ${g.hand ? 'hand' : 'decks'}${cards?.length > 6 ? ' rows2 low' : cards?.length > 5 ? ' rows2' : cards?.length === 5 ? ' n5' : ''}`; at('bottom').style.setProperty('--n', Math.max(3, Math.ceil((cards?.length || 1) / 2)));
     at('bottom').innerHTML = g.hand ? cards.map((x, i) => `<button class="${cls(x)}" data-hand="${i}" aria-pressed="${sel === i}" aria-label="${nameOf(x)} ${x.v}"><span class="v">${x.v}${suit(R.suits(x))}</span>${pics(x)}<span class="nm">${soft(nameOf(x))}</span></button>`).join('')
-      : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = p === 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${n ? (free ? (l === 0 && g.free > 1 ? `${g.free} free` : 'Free') : g.drawn >= R.MOST ? 'Enough' : `${fmt(p)}${bolt()}`) : 'Empty'}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>${((n) => `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`)(e.total - (g.water === 'vents' ? Math.floor(g.energy / 2) : 0))}${bolt()}</small></button>`;
+      : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = p === 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${!n ? 'Empty' : g.drawn >= R.MOST ? 'Enough' : free ? (l === 0 && g.free > 1 ? `${g.free} free` : 'Free') : `${fmt(p)}${bolt()}`}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>${((n) => `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`)(e.total - (g.water === 'vents' ? Math.floor(g.energy / 2) : 0))}${bolt()}</small></button>`;
     for (const D of g.lay) for (const x of [...D.board, ...(cards || [])]) if (x) seen.add(x.id + x.k); for (const w of g.row) seen.add('w' + w.id);
     $('.sheet', root)?.remove(); $('.shade', root)?.remove(); if (sheet) { const h = sheet(); if (h) root.append(el('<div class="shade" data-do="close"></div>'), el(h)); else sheet = null; }
     if (!root.hidden) on.depth(sheet ? 1 : 0);
@@ -89,7 +89,7 @@ export function table(app, S, on) {
   const cant = (icon, title, text) => `<div class="opt cant"><i class="g">${glyph(icon)}</i><span><b>${title}</b><span>${text}</span></span></div>`;
   const frame = (title, text, body) => `<section class="sheet" role="dialog" aria-label="${title.replace(/<[^>]+>/g, '')}"><header><div><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div><button class="x" data-do="close" aria-label="Back">${glyph('close')}</button></header>${body}</section>`;
   const head = (c) => `${nameOf(c)} ${c.v}${suit(R.suits(c))}`;
-  const newness = (g, l, b) => ({ 2: 'New up there, so it counts double.', 1: 'The second one up there.', 0.5: 'They have seen it before, so it counts half.' })[R.novelty(g, l, b)];
+  const newness = (g, l, b) => ({ 2: `The first ${low(nameOf(b))} to go up, so it counts double.`, 1: `The second ${low(nameOf(b))} to go up.`, 0.5: `Not the first ${low(nameOf(b))}, so it counts half.` })[R.novelty(g, l, b)];
   function slotSheet(i) {
     const g = G(); if (!g.hand || sel === null) return ''; const l = g.hand.l, c = g.hand.cards[sel], b = g.lay[l].board[i], o = (t) => hasOpt(t, i); let h = '';
     if (o('slot')) return frame(head(c), KINDS[c.k].line, opt(o('slot'), 'place', 'Place it here', `${KINDS[c.k].here || 'It earns every turn from now on'}.`, look(sel, o('slot'))));
@@ -98,7 +98,7 @@ export function table(app, S, on) {
     if (o('push')) { const d = look(sel, o('push')), H = clone(g), en = H.energy; H.still = true; R.deed(H, l, H.lay[l].board[i], b.p, H.lay[l].board[i]); const [n, t] = deedText(b, b.p, b, H.energy - en); h += opt(o('push'), R.deedOf(b) in { eat: 1, drift: 1, copy: 1, store: 1 } ? R.deedOf(b) : 'clash', `Swap, and ${low(n)}`, `On its way back to the deck: ${t}.`, d); }
     if (o('merge')) { const x = R.mix(g, b, c), r = known(b, c), d = look(sel, o('merge')), unknown = r === undefined && !b.x && !c.x && !x.x;
       h += unknown ? opt(o('merge'), 'combine', 'Combine', `You have never tried ${low(nm(b.k))} with ${low(nm(c.k))}. One of them is used up.`, null, '?') : opt(o('merge'), 'combine', x.x ? 'Join them' : 'Combine', x.r ? `Both become ${low(nm(x.r))} ${x.v}. ${KINDS[x.r].here ? KINDS[x.r].here + '.' : ''}` : x.x ? `One part, number ${x.v}, that does both things.` : `${nameOf(b)} grows to ${x.v}. ${nm(c.k)} is used up.`, d); }
-    if (!o('rise') && KINDS[b.k].up) h += cant('up', 'Send it up', R.blocked(g, l) ? 'Something is in the way.' : KINDS[c.k].type === 'Deed' ? `${nm(c.k)} can’t take its place.` : R.ready(g, l, b) ? `Something has gone up already. One more this turn costs ${fmt(R.riseCost(g, l))} energy.` : `It has to live here first, until it has ${R.SETTLED} dots.`);
+    if (!o('rise') && KINDS[b.k].up) h += cant('up', 'Send it up', R.blocked(g, l) ? 'Something is in the way.' : KINDS[c.k].type === 'Deed' ? `${nm(c.k)} can’t take its place.` : R.ready(g, l, b) ? `Something has gone up already. One more this turn costs ${fmt(R.riseCost(g, l))} energy.` : b.now ? 'It has only just arrived. Next turn, perhaps.' : `It has to live here first, until it has ${R.SETTLED} dots.`);
     if (!o('push') && KINDS[c.k].type !== 'Deed') h += cant('lock', 'Swap', 'Rooted. It needs three dots before it lets go.');
     if (!o('merge')) h += cant('combine', 'Combine', g.chal === 'pure' ? 'Not in this challenge.' : `The deck is at its smallest, ${R.FLOOR[l]} cards.`);
     return frame(`${head(c)} <span>and</span> ${head(b)}`, '', h); }

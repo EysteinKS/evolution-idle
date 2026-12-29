@@ -23,8 +23,8 @@ function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return;
   n.onclick = gone; toasts.append(n); showing = setTimeout(gone, waiting.length ? 1900 : 3000); }
 
 function tale(G) {                                          // what is worth telling about a run
-  const all = G.lay.flatMap((L) => [...L.board.filter(Boolean), ...L.deck, ...L.disc]).filter((c) => !R.isBurden(c)).sort((a, b) => b.v - a.v)[0], made = Object.keys(G.st.made).length, went = G.sent.reduce((a, x) => a + Object.values(x).reduce((p, q) => p + q, 0), 0);
-  return [`${G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')}`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
+  const all = G.lay.flatMap((L) => [...L.board.filter(Boolean), ...L.deck, ...L.disc]).filter((c) => !R.isBurden(c)).sort((a, b) => b.v - a.v)[0], made = G.st.pairs || 0, went = G.sent.reduce((a, x) => a + Object.values(x).reduce((p, q) => p + q, 0), 0);
+  return [`${G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')} made`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
 const over = () => { const t = tale(S.G); S.end = { ...Me.finish(S.G, S.M), tale: t }; S.G = null; board.hide(); keep(); view.open('end'); };
 // ── the phone's own back button goes one screen up, and leaves the game only from the top ──
 // Going back takes the browser a moment, so a new wish waits until the last one is done.
@@ -39,8 +39,8 @@ function age(a, news) {
   const M = S.M; M.tips ??= {}; if (a === 2 && !M.tips.age) { M.tips.age = 1; return moment({ art: 'oxygen', h: 'A new age', t: 'Everything out there grows, and draws cost 1.5 times as much. The air is changing too: <b>oxygen</b> has joined your cell deck. It is poison, until you find its use.', b: 'Lovely' }); }
   if (!S.G.loot) toast({ icon: 'age', h: `Age ${a}`, t: news[0] || 'Everything out there grows.' }); }
 function loot(l) {
-  const then = (i) => { const c = l.cards[i === '' ? 0 : +i]; R.takeLoot(S.G, i === '' ? 0 : +i); if (l.age) board.say(c ? `${KINDS[c.k].n} lies on top of the ${LAYERS[l.l].id} deck.` : 'Everything stays as it was. Except everything out there.', l.l); keep(); board.render(); };
-  moment(l.age ? { rows: l.cards, why: l.why, h: `Age ${l.age}`, t: `It gets harder out there, and the ${LAYERS[l.l].id} has changed. Which change stays?`, then } : { cards: l.cards, h: 'It leaves something behind', t: 'Choose one. It joins your deck.', then }); }
+  const then = (i) => { const c = l.cards[i === '' ? 0 : +i]; R.takeLoot(S.G, i === '' ? 0 : +i); if (l.age) board.say(c ? `${KINDS[c.k].n} lies on top of the ${LAYERS[l.l].id} deck.` : 'Everything stays as it was. Except everything out there.', l.l); keep(); board.render(); if (S.G.loot) loot(S.G.loot); };
+  moment(l.age ? { rows: l.cards, why: l.why, h: `Age ${l.age}`, t: l.two ? 'Short ages leave room for one more. Which one?' : `It gets harder out there, and the ${LAYERS[l.l].id} has changed. Which change stays?`, then } : { cards: l.cards, h: 'It leaves something behind', t: 'Choose one. It joins your deck.', then }); }
 
 const board = table(app, S, { depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {

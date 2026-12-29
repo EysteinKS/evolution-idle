@@ -58,7 +58,9 @@ export const GOALS = [
 const is = (G, w) => G.way === w || G.way2 === w, deckSize = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length; };
 export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
 // The goal to aim for: the one you chose, or else the first you haven't reached in a layer you have seen.
-export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
+// A goal this run can no longer reach is not worth pointing at.
+const gone = (q, G) => !!G && ((G.way && WAYS[q.id] && !is(G, q.id)) || (G.lay[1].open && ['nofood', 'early'].includes(q.id)) || (q.id === 'early' && G.turn > 8) || (q.id === 'end2' && G.turn > 29) || (G.chal === 'pure' && /^Make /.test(q.t)));
+export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && !gone(q, G) && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
 export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
@@ -103,5 +105,5 @@ export function finish(G, M) {
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
-  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, water: first ? G.water : null, first };
+  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }

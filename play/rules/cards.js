@@ -43,7 +43,7 @@ export const KINDS = {
   membrane: k(0, 'Thick membrane', P, 'B', 4, 'fur', 'Hungry things take half as much', 'half', 'Skin, before there was anybody to wear it.'),
   engulf: k(0, 'Engulf', D, 'F', 4, 'jaws', '', '', 'Dinner is a matter of perspective.', { deed: 'engulf' }),
   receptor: k(0, 'Receptor', P, 'CT', 4, 'eyes', 'You see what the world draws next', 'hear', 'Somebody has to answer the door.'),
-  pump: k(0, 'Pump', P, 'BC', 4, 'stamina', 'Paid draws give back a fifth', 'back', 'In, out, in, out. It has never asked why.'),
+  pump: k(0, 'Pump', P, 'BC', 4, 'stamina', 'Draws cost a fifth less', 'back', 'In, out, in, out. It has never asked why.'),
   slime: k(0, 'Slime', P, 'B', 4, 'shell', 'Poison does nothing to you', 'clean', 'Unpleasant, and proud of it.'),
   spore: k(0, 'Spore', P, 'B', 4, 'burrow', 'With five dots it earns four times as much', 'late', 'It can wait. It is extremely good at waiting.'),
   stray: k(0, 'Stray bacterium', F, 'FC', 1, 'nerves', '', '', 'Lost, small, and full of potential.'),

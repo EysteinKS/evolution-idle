@@ -96,9 +96,11 @@ function leave(G, w) { G.row = G.row.filter((x) => x !== w); if (!w.once) G.wdis
 // ── what everything earns ──
 const near = (i, n) => [i - 2, i + 2, i ^ 1].filter((j) => j >= 0 && j < n);     // two columns: above, below, across
 export const beside = (G, l, i) => near(i, G.lay[l].board.length);
+// What a part gets for every other part in its suit, layer by layer.
+export const kinBonus = (G) => [PACE.kin + S(G, 'kin0') + (any(G, 'kinAll') ? 1 : 0), PACE.kin + S(G, 'kin1') + (has(G, 1, 'kin2') ? 1 : 0) + (isWay(G, 'herd') ? 1 : 0), PACE.kin + S(G, 'kin2')];
 export function earn(G) {
   const code = any(G, 'compute'), farmers = G.path === 'farmers', tame = any(G, 'tame'), hit = ['dry', 'storm', 'dark', 'flood'].filter((k) => weather(G, k)).map((k) => WORLD[k].hits);
-  const base = [PACE.kin + S(G, 'kin0') + (any(G, 'kinAll') ? 1 : 0), PACE.kin + S(G, 'kin1') + (has(G, 1, 'kin2') ? 1 : 0) + (isWay(G, 'herd') ? 1 : 0), PACE.kin + S(G, 'kin2')], stat = ['earn', 'body', 'town'];
+  const base = kinBonus(G), stat = ['earn', 'body', 'town'];
   const slots = G.lay.map((L, l) => {
     const B = L.board, idle = (c) => !c || (!tame && (fxs(c).includes('none') || c.k === 'smoke'));
     const e = B.map((c, i) => {
@@ -137,7 +139,7 @@ export const price = (G, l) => {
   let p = PACE.base[l] * dear ** (age(G) - 1) * step ** (G.paid + G.paid ** 2 * PACE.climb) * (1 - Math.min(80, S(G, 'cheap' + l)) / 100);
   if (weather(G, 'cold')) p *= 1.5; p *= 1 - Math.min(50, ground(G, 'river')) / 100; if (G.S.warm) p *= 1.25; if (G.S.coldblood) p *= 0.7;
   if (l === 1 && isWay(G, 'swarm')) p /= 2; if (l === 2 && G.path === 'travellers') p /= 2; if (l === 2 && G.S.commons) p *= 0.5;
-  if (l && has(G, l, 'cheap') && !G.lay[l].drawn) p /= 2;
+  if (l && has(G, l, 'cheap') && !G.lay[l].drawn) p /= 2; p *= 1 - 0.2 * Math.min(3, count(G, 'back'));
   return Math.max(1, Math.round(p)); };
 export const tide = (G) => (G.water !== 'tide' ? 0 : G.turn % 2 ? 2 : -1);
 export const shows = (G, l) => Math.min(6, Math.max(2, 3 + tide(G) + has(G, 0, 'four') + has(G, 1, 'four') + has(G, 2, 'four') + S(G, 'show' + l) + (l === 2 && G.path === 'storytellers' ? 1 : 0) + (l === 2 && G.S.commons ? 1 : 0) + (G.more > 0 ? 1 : 0) - (G.row.some((w) => w.k === 'quick') && !any(G, 'night') ? 1 : 0) - (G.row.some((w) => w.k === 'bill') ? 1 : 0)));
@@ -259,7 +261,7 @@ export function play(G, M, idx, o) {
   if (o.to === 'push') { const b = L.board[o.i]; deed(G, l, b, b.p, b); L.board[o.i] = null; out(b); place(o.i); }
   if (o.to === 'rise') { G.energy -= riseCost(G, l); L.rose = (L.rose || 0) + 1; rise(G, l, L.board[o.i]); L.board[o.i] = null; place(o.i); }
   if (o.to === 'merge') { const b = L.board[o.i], x = mix(G, b, c), key = pair(b.k, c.k); G.st.merges++; if (G.water === 'mud') L.disc.push(mk(G, PLAIN[l][suits(c)[0]]));
-    if (x.r) { const n = mk(G, x.r, x.v); n.p = b.p; if (b.g || c.g) n.g = 1; L.board[o.i] = n; G.st.made[x.r] = 1; if (!M.known[key]) { M.known[key] = x.r; G.st.found = x.r; } M.met[x.r] = 1; say(G, `${KINDS[x.r].n}!`); if (G.path === 'storytellers') { const n = Math.ceil(x.v / 2); G.lay[2].sent += n; G.lay[2].got += n; say(G, `They tell it for years. ${n} ideas.`); finished(G); } }
+    if (x.r) { const n = mk(G, x.r, x.v); n.p = b.p; if (b.g || c.g) n.g = 1; L.board[o.i] = n; G.st.made[x.r] = 1; G.st.pairs = (G.st.pairs || 0) + 1; if (!M.known[key]) { M.known[key] = x.r; G.st.found = x.r; } M.met[x.r] = 1; say(G, `${KINDS[x.r].n}!`); if (G.path === 'storytellers') { const n = Math.ceil(x.v / 2); G.lay[2].sent += n; G.lay[2].got += n; say(G, `They tell it for years. ${n} ideas.`); finished(G); } }
     else { b.v = x.v; if (c.g) b.g = 1; if (x.x) { b.x = x.x; G.st.fused = (G.st.fused || 0) + 1; say(G, `${KINDS[b.k].n} and ${KINDS[c.k].n.toLowerCase()} are one now.`); } else if (!b.x && !c.x && M.known[key] === undefined) M.known[key] = 0; } }
   if (o.to === 'act') { deed(G, l, c, 0); L.disc.push(c); }
   if (o.to === 'quit') { G.quit = G.turn; const e = earn(G).total * 5; G.energy += e; G.wdeck.splice(Math.floor(rnd(G) * (G.wdeck.length + 1)), 0, { k: 'bill', z: l, help: suits(c)[0], once: true }); G.st.gave = (G.st.gave || 0) + 1; say(G, `${K.n} is gone for good. ${e} energy.`); }
