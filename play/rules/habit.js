@@ -1,7 +1,7 @@
 // How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
-import * as R from './run.js?v=e35528d'; import { KINDS, WORLD, pair } from './cards.js?v=e35528d';
+import * as R from './run.js?v=9a21794'; import { KINDS, WORLD, pair } from './cards.js?v=9a21794';
 const clone = (o) => JSON.parse(JSON.stringify(o));
-export const PLAN = { inc: 3.75, en: 5.4, val: 239, next: 16, card: 1.29, fx: 0.6, thin: 0.008, pips: 0.05, ground: 0.013, bur: 0.68, fed: 0.6, foe: 0.8, open: 4 };
+export const PLAN = { inc: 3.53, en: 0.897, val: 1298, next: 11, card: 0.494, fx: 0.35, thin: 0.022, pips: 0.119, ground: 0.021, bur: 2.28, fed: 0.205, foe: 0.924, open: 4 };
 export const lite = (G) => { const H = clone(G); H.still = true; return H; };
 // How good a position is. Logarithms, so that it judges a first run and a fiftieth by the same measure.
 export function worth(G, p = PLAN) {
@@ -19,7 +19,7 @@ export function worth(G, p = PLAN) {
 const SAFE = ['slot', 'push', 'rise', 'merge', 'act', 'meet'];
 export function habit(G, M, l) {
   if (!R.draw(G, l)) return null; const { cards } = G.hand; let top = -Infinity, best = null;
-  cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
+  cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to) || (o.to === 'rise' && R.ups(G, l) < 1)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
     if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
-    const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k }; } } });
+    const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
   if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }

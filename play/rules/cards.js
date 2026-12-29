@@ -36,7 +36,7 @@ export const KINDS = {
   ribosome: k(0, 'Ribosome', P, 'C', 3, 'memory', 'The first card you place each turn gets +1', 'first', 'Reads genes aloud, in protein.'),
   lysosome: k(0, 'Lysosome', P, 'FB', 4, 'gut', '3 more for every visitor here', 'perVisitor', 'A stomach the size of nothing.'),
   plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Deeds in the cell count 2 more dots', 'deedplus', 'A spare gene, passed around like gossip.'),
-  starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth', 'interest10', 'Sunshine, for later.'),
+  starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth, by a turn’s income at most', 'interest10', 'Sunshine, for later.'),
   foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell', 'grab', 'It is not a foot. It is just going that way.'),
   spindle: k(0, 'Spindle', P, 'CT', 3, 'eggs', 'Your strongest part here gets a copy every age', 'ageCopy', 'Pulls until there are two of you.'),
   skeleton: k(0, 'Skeleton', P, 'T', 4, 'tail', 'The weakest part here grows by 1 every turn', 'raise', 'Bones, for somebody who hasn’t any.'),
@@ -50,7 +50,7 @@ export const KINDS = {
   mito: k(0, 'Mitochondrion', P, 'F', 4, 'stamina', 'The parts beside it earn double', 'beside2', 'Has its own genes and never lets you forget it.', { deed: 'burn' }),
   chloroplast: k(0, 'Chloroplast', P, 'FC', 5, 'gut', '2 more for each of its dots', 'perDot', 'Eats light. Smug about it.', { deed: 'burn' }),
   breather: k(0, 'Breathing', P, 'F', 7, 'stamina', 'The parts beside it earn triple', 'beside3', 'The poison became fuel.', { deed: 'burn' }),
-  nucleus: k(0, 'Nucleus', P, 'C', 5, 'brain', 'Code here earns half as much again', 'code2', 'The library. No food or drinks.'),
+  nucleus: k(0, 'Nucleus', P, 'C', 5, 'brain', 'Code here earns 1.5 times as much', 'code2', 'The library. No food or drinks.'),
   cilia: k(0, 'Cilia', P, 'T', 6, 'fins', '2 more for every other part here', 'perPart', 'Rowing, but as a team.'),
   quiet: k(0, 'Quiet virus', P, 'C', 5, 'placenta', 'Copies are made twice', 'copy2', 'It settled down and learned the language.'),
   oxygen: k(0, 'Oxygen', X, 'C', 5, null, 'The parts beside it earn half', 'beside05', 'Somebody’s waste. Poison, for now.', { deed: 'release' }),
@@ -63,7 +63,7 @@ export const KINDS = {
   skin: k(1, 'Skin', P, 'B', 4, 'houses', '', '', 'Keeps you in.'),
   jaws: k(1, 'Jaws', P, 'F', 6, 'cooking', 'Every win feeds you one turn more', 'feast', 'Lights the room, then closes it.'),
   claws: k(1, 'Claws', P, 'FT', 5, 'mine', '+2 in encounters for every Food on the body', 'claw', 'A handshake you remember.'),
-  gut: k(1, 'Gut', P, 'FB', 5, 'cooking', 'Eating gives half as much again', 'gut', 'Seven metres of patience.'),
+  gut: k(1, 'Gut', P, 'FB', 5, 'cooking', 'Eating gives 1.5 times as much', 'gut', 'Seven metres of patience.'),
   venom: k(1, 'Venom', P, 'FC', 6, 'medicine', '+4 in every encounter of the body', 'venom', 'A short conversation.'),
   stamina: k(1, 'Stamina', P, 'F', 5, 'farming', 'Draw prices rise more slowly', 'slow', 'Not the fastest. Still coming, though.'),
   longlegs: k(1, 'Long legs', P, 'T', 5, 'wheel', 'The first draw from this deck is half price', 'cheap', 'Mostly leg, with some animal on top.'),
@@ -108,9 +108,9 @@ export const KINDS = {
   vaccine: k(2, 'Vaccine', P, 'CB', 11, 'idea', 'Burdens earn their number, like anybody else', 'tame', 'A wanted poster for your blood.', { deed: 'heal' }),
   computer: k(2, 'Computer', P, 'C', 15, 'idea', 'Code earns double, in every layer', 'compute', 'Sand that we tricked into thinking.'),
   geneedit: k(2, 'Gene editing', P, 'CT', 14, 'idea', 'Cards you send up get +4', 'edit', 'Learned from the bacteria in yogurt.', { deed: 'edit' }),
-  granary: k(2, 'Granary', P, 'B', 8, 'idea', 'Energy you keep grows by a quarter', 'interest25', 'You store the grain. The mice hear about it.'),
+  granary: k(2, 'Granary', P, 'B', 8, 'idea', 'Energy you keep grows by a quarter, by a turn’s income at most', 'interest25', 'You store the grain. The mice hear about it.'),
   walls: k(2, 'Walls', P, 'B', 10, 'idea', 'Hungry things take half as much, and nothing can block the way up', 'wall', 'Keeps them out, or you in. Views differ.'),
-  bank: k(2, 'Bank', P, 'B', 12, 'idea', 'Energy you keep grows by half', 'interest50', 'A granary for things you can’t eat.'),
+  bank: k(2, 'Bank', P, 'B', 12, 'idea', 'Energy you keep grows by half, by a turn’s income at most', 'interest50', 'A granary for things you can’t eat.'),
   laws: k(2, 'Laws', H, 'B', 9, 'idea', 'Shared suits count 1 more in the cell', 'kinAll', 'Queues, invented.'),
   superstition: k(2, 'Superstition', X, 'C', 4, null, 'Earns nothing', 'none', 'It works if you believe it. It doesn’t work.', { deed: 'spread' }),
   smoke: k(2, 'Smoke', X, 'F', 3, null, 'Food in the cell earns a fifth less', 'soot', 'The smell of progress.', { deed: 'burn' }),
@@ -160,7 +160,7 @@ export const WORLD = {
   stranger: { n: 'A lost stranger', short: 'Stranger', type: 'Visitor', s: 'B', help: 'F', kind: true, t: 'Harmless. Win it over, or it leaves with the age', as: ['Small, and looking for a home.', 'It follows you, at a polite distance.', 'Traders. They know a man who knows a man.'] },
   bones: { n: 'Old bones', short: 'Old bones', type: 'Visitor', s: 'C', help: 'C', kind: true, stays: true, t: 'Your last species. Win them over and learn one of its cards', as: ['Somebody you used to be.', 'Somebody you used to be.', 'A museum piece. It looks familiar.'] },
   amber: { n: 'Amber', short: 'Amber', type: 'Visitor', s: 'T', help: 'T', kind: true, stays: true, t: 'Something rare is stuck inside. Crack it', as: ['A drop of slow light.', 'It has been holding its breath.', 'Do not clone anything.'] },
-  cold: { n: 'Cold', short: 'Cold', type: 'Weather', s: 'T', help: 'F', t: 'Draws cost half as much again', as: ['It will pass. In a hundred thousand years.'] },
+  cold: { n: 'Cold', short: 'Cold', type: 'Weather', s: 'T', help: 'F', t: 'Draws cost 1.5 times as much', as: ['It will pass. In a hundred thousand years.'] },
   dry: { n: 'Drought', short: 'Drought', type: 'Weather', s: 'F', help: 'B', hits: 'F', t: 'Food earns half', as: ['Everyone meets at the last waterhole.'] },
   storm: { n: 'Storm', short: 'Storm', type: 'Weather', s: 'T', help: 'C', hits: 'T', t: 'Thread earns half', as: ['Hold on to something. No, not that.'] },
   dark: { n: 'Darkness', short: 'Darkness', type: 'Weather', s: 'C', help: 'F', hits: 'C', t: 'Code earns half', as: ['Somebody moved the sun.'] },
@@ -175,22 +175,48 @@ export const WORLD = {
   reef: { n: 'Reef', short: 'Reef', type: 'Ground', s: 'B', t: 'The body adds 2% more for each number', as: ['A city, before there were citizens.'] },
 };
 export const TROUBLES = ['hungry', 'cold', 'dry', 'toxic', 'storm', 'dark', 'flood'];
+// What an age makes of you. `did` is something you did, `out` something that is out there. One card for each layer.
+export const CHANGES = [
+  { did: 'eat', t: 'You ate a lot', c: ['lysosome', 'gut', 'cooking'] }, { did: 'drift', t: 'You kept moving', c: ['flagellum', 'longlegs', 'wheel'] },
+  { did: 'copy', t: 'You made copies', c: ['spindle', 'eggs', 'writing'] }, { did: 'store', t: 'You saved up', c: ['starch', 'fat', 'granary'] },
+  { did: 'win', t: 'You won', c: ['foot', 'venom', 'walls'] }, { did: 'feed', t: 'You fed them', c: ['engulf', 'jaws', 'market'] },
+  { did: 'merge', t: 'You mixed things', c: ['plasmid', 'placenta', 'school'] }, { did: 'lay', t: 'You dug in', c: ['slime', 'burrow', 'mine'] },
+  { did: 'rise', t: 'You sent parts up', c: ['ribosome', 'memory', 'post'] },
+  { out: 'hungry', t: 'Something hungry is about', c: ['membrane', 'claws', 'walls'] }, { out: 'toxic', t: 'Something poisonous is about', c: ['slime', 'shell', 'medicine'] },
+  { out: 'quick', t: 'Something quick is about', c: ['receptor', 'nightlife', 'post'] }, { out: 'stubborn', t: 'Something is in the way', c: ['skeleton', 'wings', 'walls'] },
+  { out: 'many', t: 'There are a lot of them', c: ['foot', 'herd', 'laws'] }, { out: 'stranger', t: 'Somebody came by', c: ['receptor', 'song', 'market'] },
+  { out: 'cold', t: 'It got cold', c: ['spore', 'fur', 'cooking'] }, { out: 'dry', t: 'It got dry', c: ['vacuole', 'stamina', 'granary'] },
+  { out: 'storm', t: 'It got windy', c: ['skeleton', 'tail', 'sails'] }, { out: 'dark', t: 'It got dark', c: ['receptor', 'eyes', 'telescope'] }, { out: 'flood', t: 'The water rose', c: ['foot', 'fins', 'sails'] },
+  { t: 'Nobody knows why', c: ['pump', 'ears', 'farming'] }, { t: 'It was an accident', c: ['vacuole', 'stamina', 'laws'] }, { t: 'It ran in the family', c: ['skeleton', 'wings', 'telescope'] }];
 export const GIFTS = [['stray', 'stray', 'flagellum', 'vacuole', 'ribosome', 'engulf', 'membrane', 'foot'], ['eyes', 'fur', 'longlegs', 'fat', 'memory', 'stamina', 'claws', 'ears'], ['farming', 'granary', 'laws', 'writing', 'medicine', 'wheel', 'market']];
 export const RARE = [['mito', 'chloroplast', 'nucleus', 'cilia', 'skeleton'], ['wings', 'brain', 'song', 'nightlife', 'burrow'], ['steam', 'telescope', 'school', 'printing', 'bank']];
 
 // ── what kind of creature, and what kind of society ──
 export const WAYS = {
-  hunter: { n: 'Hunter', s: 'F', plus: 'Every win feeds you one turn more, and the body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
-  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half, and every card you place on the body leaves a smaller copy in the deck.', minus: 'Its cards count 2 less in encounters.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
-  herd: { n: 'Herd', s: 'C', plus: 'Shared suits on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take half as much again.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
+  hunter: { n: 'Hunter', s: 'F', plus: 'After every win of the body, the next creature draw is free. The body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
+  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half. Every card you place on the body leaves a smaller copy in the deck, and in encounters a card counts 2 more for each of its kind in place.', minus: 'A kind that isn’t there counts 3 less.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
+  herd: { n: 'Herd', s: 'C', plus: 'Shared suits on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take 1.5 times as much.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
   rooted: { n: 'Rooted', s: 'B', plus: 'Body parts gather dots twice as fast, up to eight, and earn 1 more for each.', minus: 'A body part can’t be swapped out before it has three dots.', line: 'Not lazy. Committed.', genus: 'Sedens' } };
 export const WAY_OF = { F: 'hunter', T: 'swarm', C: 'herd', B: 'rooted' };
 export const PATHS = {
-  farmers: { n: 'Farmers', needs: ['gut', 'fat', 'stamina', 'eggs'], card: 'farming', plus: 'Food earns half as much again, in every layer.', line: 'Up early, and not quiet about it.' },
+  farmers: { n: 'Farmers', needs: ['gut', 'fat', 'stamina', 'eggs'], card: 'farming', plus: 'Food earns 1.5 times as much, in every layer.', line: 'Up early, and not quiet about it.' },
   builders: { n: 'Builders', needs: ['fur', 'shell', 'burrow', 'claws'], card: 'walls', plus: 'The society has one more place.', line: 'It will be finished by autumn.' },
-  travellers: { n: 'Travellers', needs: ['longlegs', 'fins', 'tail', 'wings', 'stamina'], card: 'sails', plus: 'Draws from the society deck cost half.', line: 'Home is wherever the soup is.' },
-  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card.', line: 'It was this big, and it had wings.' },
+  travellers: { n: 'Travellers', needs: ['longlegs', 'fins', 'tail', 'wings', 'stamina'], card: 'sails', plus: 'Draws from the society deck cost half. When you make the world draw, the next one is free.', line: 'Home is wherever the soup is.' },
+  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card. Every special pair you make, anywhere, also counts half its number as ideas.', line: 'It was this big, and it had wings.' },
   warriors: { n: 'Warriors', needs: ['jaws', 'claws', 'venom', 'nightlife'], card: 'mine', plus: '+4 in every encounter, and every win feeds you one turn more.', line: 'Peaceful people. Ask anyone who is left.' },
   muddlers: { n: 'Muddlers', needs: [], card: 'superstition', plus: 'Every society card you place gets +1.', line: 'Nobody is sure how, but it works.' } };
 // The second half of a species’ name, from its most telling part.
 export const EPITHETS = { teeth: 'dentatus', legs: 'ambulans', nerves: 'nervosus', skin: 'mollis', jaws: 'mordax', claws: 'unguis', gut: 'edax', venom: 'venenosus', stamina: 'pertinax', longlegs: 'longipes', fins: 'natans', tail: 'caudatus', wings: 'volans', memory: 'memor', eyes: 'videns', ears: 'auritus', song: 'cantans', brain: 'anxius', nightlife: 'nocturnus', fur: 'hirsutus', fat: 'rotundus', shell: 'testudo', eggs: 'ovifer', burrow: 'latens', placenta: 'mirabilis', herd: 'socialis', wound: 'infelix', parasite: 'hospitalis' };
+
+// ── where a life begins: one rule for the whole run, chosen among three ──
+export const WATERS = {
+  sea: { n: 'Open sea', icon: 'flood', line: 'Water, in every direction.', t: 'No rule of its own.' },
+  vents: { n: 'Vent field', icon: 'vent', line: 'Boiling, poisonous, and the best address in town.', t: 'Two more cell draws are free every turn, but half the energy you don’t use is lost.' },
+  pond: { n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and everything you beat leaves one card more.' },
+  tide: { n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
+  salt: { n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
+  ice: { n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
+  mud: { n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back as a plain card, and special pairs arrive with +4. The cell has one place less.' },
+  deep: { n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
+  rain: { n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },
+};
