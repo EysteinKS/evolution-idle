@@ -31,6 +31,10 @@ The five inks and their meanings, all titles and jokes, the fossils in their lay
 | `ui/kit.*` | Shared pieces: plates, discs, keys, tabs, the foot. `kit.html` shows them all |
 | `ui/table.*`, `ui/pages.*` | Playing, and everything between lives |
 
+## Changed since the first round
+
+- Far-off tree nodes show a question mark until something next to them is bought ([T6](../../docs/GDD/questions.md#t6)). The same is done in the playable version.
+
 ## Known weaknesses
 
 - With three layers and seven things out there, the smallest phone (360 x 640) is full. It is readable, not calm.

@@ -93,3 +93,4 @@ html.tall .locate{max-height:340px}.locate{width:100%;max-height:200px;flex:1 1 
 @media(max-width:380px){.play .sock .hole:has(.plate){width:29px!important}.play .sock .hole .plate{--w:29px!important}.play .sock .hole .art{width:86%}.play .sock{gap:4px!important}.decks.n3 .h{font-size:13.5px;letter-spacing:-.045em}}
 /* long texts on a small phone: the picture gives way, never the words */
 .tight .locate{min-height:64px;flex:1 1 64px}.tight .inner{gap:5px;padding-top:4px}.tight.part .inner{gap:8px}.tight .key .pic{min-height:64px}.tight .key .pic>*{zoom:.86}.tight .key>button{gap:4px;padding-top:7px;padding-bottom:7px}.tight .lead{gap:6px 11px;line-height:1.2}.tight .notes{padding-bottom:3px}.tight header .v{font-size:15px}
+.locate{margin-block:auto}html.tall .locate{max-height:380px}

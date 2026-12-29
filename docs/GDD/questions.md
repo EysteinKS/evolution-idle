@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 116 questions · 74 agreed · 19 to test · 3 deferred · 20 open
+**Updated:** 2026-12-29 · 117 questions · 75 agreed · 19 to test · 3 deferred · 20 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -1247,6 +1247,16 @@ Status: Agreed 2026-12-28. A few either-or forks, and a fork can be switched. La
 - Often: The trees are one economy.
 
 Status: Agreed 2026-12-28. Some nodes.
+
+### T6
+
+**What do you see of a node far away?** The trees have about a hundred nodes each, and all of them could be read from the first day.
+
+- Its shape and place, but not what it gives **(the owner's wish)**: It says what it does once something next to it is bought.
+- Everything: You can plan a whole career on the first day.
+- Nothing at all: The tree grows as you go.
+
+Status: Agreed 2026-12-29. "Tree nodes that have no unlocked neighbors should hide what they provide." My filling in, not agreed: you still see whether it is a small step, a card or a rule, and what it opens with. One level in a neighbour is enough, in either direction. Goals that open such a node say "something new".
 
 ## Pace (I)
 

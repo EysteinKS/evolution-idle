@@ -106,6 +106,7 @@ Over ten runs each, after 12 and after 24 lives, the simulated player gets betwe
 - **A singularity gives 10% more of everything you keep, for good,** and the next one takes 2.5 times as much.
 - **All 321 nodes,** their prices and what they do, 85 cards and 142 special pairs.
 - **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit fills empty places first, never tears down what earns, never tries an unknown pair and stops when there is something to choose.
+- **Far-off nodes show a question mark.** A node says what it gives once something next to it is bought ([T6](../questions.md#t6)).
 - **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
 - **39 goals.** They pay, and some open a node.
 - **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The first rank asks for a creature, the second for a society, and in the third waking anything takes twice as much.
@@ -146,6 +147,7 @@ Seven independent testers have played it through the screens, three of them as f
 
 ## Changelog
 
+- 2026-12-29 — Far-off nodes in the trees hide what they give, at the owner's request. The page for the singularity shows again: two parts of the code had used the same mark, so most lives never saw it.
 - 2026-12-29 — Fifth version, after the owner asked for a more refined look: a new look for every screen, from the table to the trees. No rules changed.
 - 2026-12-29 — Fourth version, after the owner had looked for what got lost: playing a card gives one back, actions and encounters are divided in place, colour, shape and wording, mixing shows what you have and haven't tried, trees can be taken back, draws have no limit, and layers send each other more cards.
 - 2026-12-29 — After two more testers: the coming creature shows in the growth bar, encounters pay by how well a card fits, a turn pays exactly what its button says, challenges begin with waking a creature, and the first creature and society say what they are for.
