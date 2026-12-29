@@ -389,7 +389,7 @@ Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
 - Conditions only: Light and food change over the day, and some builds suit them better.
 - A gate only: One large obstacle at a time, worn down over many visits.
 
-Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+Status: To test in [E9](lab.md#experiments) (new 2026-12-28) The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
 
 ### M6
 
@@ -610,7 +610,7 @@ From earlier answers: You said runs felt like the same game from the start, and 
 - The parts on offer: Each run offers a random few, and you build with those.
 - Only your upgrades: The same start, but faster and further.
 
-Status: To test in [E4](lab.md#experiments). All four stay possible until tried.
+Status: To test in [E4](lab.md#experiments). All four stay possible until tried. The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
 
 ### R6
 

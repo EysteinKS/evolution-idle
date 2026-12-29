@@ -44,6 +44,21 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **Winning by 0 to 2 makes the card stronger, winning by 5 or more makes it weaker.** Feeding three cards to an enemy makes the winner "great": it earns double.
 - **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
 
+**Waters.** From the third run on you choose where life begins, among three. There are eight, and you never get the one you just left. It is a first answer to the oldest complaint, that every run starts the same ([K1](../questions.md#k1), [R5](../questions.md#r5), [M5](../questions.md#m5)). You see the next three before you start over.
+
+| Water | Its rule |
+|---|---|
+| Vent field | Two more cell draws are free every turn, but half the energy you don't use is lost |
+| Crowded pond | The world draws two cards at a time, and everything you beat leaves one card more |
+| Tidal flat | Every other turn hands show 2 cards more, and in between 1 less |
+| Salt lake | Parts settle twice as fast, but every layer has one place less |
+| Under the ice | The world only draws when an age begins, but what comes is 1.5 times as strong |
+| Mudbank | What you mix in comes back as a plain card, and special pairs arrive with +4. The cell has one place less |
+| Dark deep | Every different kind in place adds 5% to everything. Two of a kind in one layer earn half |
+| Rain pool | Ages are two turns shorter, and you may take two of the changes they bring |
+
+The simulated player gets within about 20% of the open sea in all of them, so none is simply the best. The first creature and the first society in each water give 4% more of everything you keep.
+
 **Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
 
 **Around the run**

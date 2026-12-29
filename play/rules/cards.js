@@ -207,3 +207,16 @@ export const PATHS = {
   muddlers: { n: 'Muddlers', needs: [], card: 'superstition', plus: 'Every society card you place gets +1.', line: 'Nobody is sure how, but it works.' } };
 // The second half of a species’ name, from its most telling part.
 export const EPITHETS = { teeth: 'dentatus', legs: 'ambulans', nerves: 'nervosus', skin: 'mollis', jaws: 'mordax', claws: 'unguis', gut: 'edax', venom: 'venenosus', stamina: 'pertinax', longlegs: 'longipes', fins: 'natans', tail: 'caudatus', wings: 'volans', memory: 'memor', eyes: 'videns', ears: 'auritus', song: 'cantans', brain: 'anxius', nightlife: 'nocturnus', fur: 'hirsutus', fat: 'rotundus', shell: 'testudo', eggs: 'ovifer', burrow: 'latens', placenta: 'mirabilis', herd: 'socialis', wound: 'infelix', parasite: 'hospitalis' };
+
+// ── where a life begins: one rule for the whole run, chosen among three ──
+export const WATERS = {
+  sea: { n: 'Open sea', icon: 'flood', line: 'Water, in every direction.', t: 'No rule of its own.' },
+  vents: { n: 'Vent field', icon: 'vent', line: 'Boiling, poisonous, and the best address in town.', t: 'Two more cell draws are free every turn, but half the energy you don’t use is lost.' },
+  pond: { n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and everything you beat leaves one card more.' },
+  tide: { n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
+  salt: { n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
+  ice: { n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
+  mud: { n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back as a plain card, and special pairs arrive with +4. The cell has one place less.' },
+  deep: { n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
+  rain: { n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },
+};

@@ -14,12 +14,12 @@ const without = (...to) => (G, M, plan, opts) => { const f = opts.filter((o) => 
 export const STYLES = { careful, random: (G, M, plan, opts, r) => opts[Math.floor(r() * opts.length)], highest: (G, M, plan, opts) => { const c = G.hand.cards, m = Math.max(...c.map((x) => x.v)); return careful(G, M, plan, opts.filter((o) => c[o.i].v === m)); },
   noWorld: without('meet', 'feed', 'lay'), noMerge: without('merge'), noPush: without('push'), noFeed: without('feed'), noAct: without('act') };
 export const value = (G, M) => { const p = Me.payout(G, M); return p.genes + 1.3 * p.instincts + 1.6 * p.ideas; };
-export const FORCE = {};                          // for comparing forms: { 1: a way of life, 2: a society }
+export const FORCE = {};                          // for comparing forms: { 1: a way of life, 2: a society, water: a water }
 export function answer(G, r = () => 0.5, want) { const { l, options: o } = G.ask; const top = G.lay[l].deck.filter((c) => KINDS[c.k].type !== 'Burden').sort((a, b) => b.v + (KINDS[b.k].fx ? 3 : 0) - a.v - (KINDS[a.k].fx ? 3 : 0)).slice(0, 2).map((c) => c.id); const nice = l === 2 ? o.filter((p) => p !== 'muddlers') : o, w = FORCE[l] || (want && o.includes(want)) ? FORCE[l] || want : (nice.length ? nice : o)[Math.floor(r() * 0.999 * (nice.length || o.length))]; R.settle(G, w, top, G.ask?.two ? o.find((x) => x !== w) : null); }
 const choose = (G) => { if (!G.loot) return; const c = G.loot.cards, v = c.map((x) => x.v + (KINDS[x.k].fx ? 1 : 0)); R.takeLoot(G, NOPICK.on ? -1 : v.indexOf(Math.max(...v))); };
 export const NOPICK = { on: false };                 // for comparing: never take what an age offers
 export function run(M, seed, { plan = PLAN, style = 'careful', track, last = 45, stop = true, way } = {}) {
-  const G = R.newRun(M, seed); let x = seed; const r = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let plays = 0, draws = 0, best = 0, most = 0; const curve = [];
+  const G = R.newRun(M, seed, FORCE.water); let x = seed; const r = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let plays = 0, draws = 0, best = 0, most = 0; const curve = [];
   while (G.turn <= last && !G.won && !G.over) {
     for (let g = 0; g < 16; g++) {
       if (G.ask) answer(G, r, way); const ls = [2, 1, 0].filter((l) => R.canDraw(G, l)); if (!ls.length) break;
@@ -44,7 +44,7 @@ export function shop(M) {
   const deck = { enzyme: 2, fibre: 2, gene: 2, bubble: 2 }; let room = Me.DECK - 8; for (const k of Me.unlocked(M, 0).sort((a, b) => rank(b) - rank(a))) { const c = Math.min(2, room); if (c > 0) deck[k] = c; room -= c; } for (const k of ['enzyme', 'gene', 'bubble', 'fibre']) if (room > 0) { deck[k]++; room--; } M.deck = deck;
   for (const l of [1, 2]) { const d = {}; let q = Me.seedRoom(M, l); for (const k of Me.unlocked(M, l).sort((a, b) => rank(b) - rank(a))) if (q > 0) { d[k] = 1; q--; } M['deck' + l] = d; }
   return n; }
-export function career(seed, runs, each) { const M = Me.newMeta(); for (let k = 0; k < runs; k++) { const ways = ['hunter', 'swarm', 'herd', 'rooted'], o = run(M, 1000 * seed + k * 7 + 1, { way: ways[(k + seed) % 4] }); const f = Me.finish(o.G, M), bought = shop(M); each?.(k, o, f, M, bought); } return M; }
+export function career(seed, runs, each) { const M = Me.newMeta(); for (let k = 0; k < runs; k++) { const ways = ['hunter', 'swarm', 'herd', 'rooted']; M.salt = seed + 1; M.water = Me.offer(M)[(k + seed) % 3]; const o = run(M, 1000 * seed + k * 7 + 1, { way: ways[(k + seed) % 4] }); const f = Me.finish(o.G, M), bought = shop(M); each?.(k, o, f, M, bought); } return M; }
 
 if (process.argv[1] === me) {
   const [what = 'career', a, b] = process.argv.slice(2), avg = (x) => x.reduce((p, q) => p + q, 0) / (x.length || 1), f = (x, d = 0) => (x === undefined || isNaN(x) ? '–' : x.toFixed(d));

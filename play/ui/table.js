@@ -1,6 +1,6 @@
 // The table: one run being played. Everything here shows the rules or asks them what would happen; it decides nothing itself.
 import * as R from '../rules/run.js'; import * as Me from '../rules/meta.js'; import { habit } from '../rules/habit.js';
-import { KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, pair } from '../rules/cards.js';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, pair } from '../rules/cards.js';
 import { art, suit, glyph } from './art.js'; import { living } from './living.js';
 import { $, el, clone, fmt, sign, low, cap, many, calm } from './util.js';
 
@@ -54,7 +54,7 @@ export function table(app, S, on) {
   // ── the screen ──
   const TIPS = ['Draw from the cell deck. The first draw of every turn is free.', 'Choose a card. Every place it can go lights up.', 'Tap a lit place to see what would happen there.', 'Draw as long as you can pay. Then end the turn.'];
   function render() {
-    const g = G(); if (!g) return; if (g.hand) tab = g.hand.l; if (!g.lay[tab].open) tab = 0;
+    const g = G(); if (!g) return; root.parentElement.dataset.water = g.water || 'sea'; if (g.hand) tab = g.hand.l; if (!g.lay[tab].open) tab = 0;
     const e = R.earn(g), L = g.lay[tab], row = R.here(g, tab), open = [0, 1, 2].filter((l) => g.lay[l].open), c = g.hand && sel !== null ? g.hand.cards[sel] : null, pay = Me.payout(g, M()), left = R.ageLeft(g);
     root.className = `play l${tab} rows${Math.ceil(L.board.length / 2)}`; root.style.setProperty('--rows', Math.ceil(L.board.length / 2));
     $('header', root).innerHTML = `<button class="clock" data-do="age" aria-label="Turn ${g.turn}, age ${R.age(g)}, ${many(left, 'turn')} left"><svg viewBox="0 0 40 40">${Array.from({ length: g.len }, (_, i) => { const a = (i / g.len) * 360, on = i >= left; return `<path class="${on ? 'gone' : ''}" pathLength="360" d="M20 3a17 17 0 1 1-.01 0" stroke-dasharray="${360 / g.len - 9} 360" stroke-dashoffset="${-a - 4}"/>`; }).join('')}<text x="20" y="26">${R.age(g)}</text></svg><span><b>Turn ${g.turn}</b><small>age ${R.age(g)}</small></span></button>
@@ -75,12 +75,12 @@ export function table(app, S, on) {
     at('strip').innerHTML = strip;
     const cards = g.hand?.cards; at('bottom').className = `bottom ${g.hand ? 'hand' : 'decks'}${cards?.length > 6 ? ' rows2 low' : cards?.length > 5 ? ' rows2' : cards?.length === 5 ? ' n5' : ''}`; at('bottom').style.setProperty('--n', Math.max(3, Math.ceil((cards?.length || 1) / 2)));
     at('bottom').innerHTML = g.hand ? cards.map((x, i) => `<button class="${cls(x)}" data-hand="${i}" aria-pressed="${sel === i}" aria-label="${nameOf(x)} ${x.v}"><span class="v">${x.v}${suit(R.suits(x))}</span>${pics(x)}<span class="nm">${nameOf(x)}</span></button>`).join('')
-      : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = p === 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${n ? (free ? (l === 0 && g.free > 1 ? `${g.free} free` : 'Free') : g.drawn >= R.MOST ? 'Enough' : `${fmt(p)}${bolt()}`) : 'Empty'}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>+${fmt(e.total)}${bolt()}</small></button>`;
+      : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = p === 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${n ? (free ? (l === 0 && g.free > 1 ? `${g.free} free` : 'Free') : g.drawn >= R.MOST ? 'Enough' : `${fmt(p)}${bolt()}`) : 'Empty'}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>${((n) => `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`)(e.total - (g.water === 'vents' ? Math.floor(g.energy / 2) : 0))}${bolt()}</small></button>`;
     for (const D of g.lay) for (const x of [...D.board, ...(cards || [])]) if (x) seen.add(x.id + x.k); for (const w of g.row) seen.add('w' + w.id);
     $('.sheet', root)?.remove(); $('.shade', root)?.remove(); if (sheet) { const h = sheet(); if (h) root.append(el('<div class="shade" data-do="close"></div>'), el(h)); else sheet = null; }
     if (!root.hidden) on.depth(sheet ? 1 : 0);
   }
-  function idle(g, next) { const q = Me.aim(M(), g), t = []; if (next) t.push(`Next out there: ${low(WORLD[next.k].n)}.`); if (R.blocked(g, tab)) t.push('Something is in the way. Nothing here can go up.'); if (q && t.length < 2) t.push(`<i class="g">${glyph('goal')}</i> ${q.t}`); return t.join(' '); }
+  function idle(g, next) { const q = Me.aim(M(), g), t = []; if (g.turn === 1 && !g.drawn && g.water && g.water !== 'sea') return `<b>${WATERS[g.water].n}.</b> ${WATERS[g.water].t}`; if (R.tide(g)) t.push(R.tide(g) > 0 ? 'The tide is in: more to choose from.' : 'The tide is out until next turn.'); if (next) t.push(`Next out there: ${low(WORLD[next.k].n)}.`); if (R.blocked(g, tab)) t.push('Something is in the way. Nothing here can go up.'); if (q && t.length < 2) t.push(`<i class="g">${glyph('goal')}</i> ${q.t}`); return t.join(' '); }
 
   // ── one confirmation, always the same shape ──
   const out = (d, x) => x || [d?.inc ? `${sign(d.inc)}<small>a turn</small>` : '', d?.energy ? `${sign(d.energy)}${bolt()}` : ''].filter(Boolean).join(' ') || '';

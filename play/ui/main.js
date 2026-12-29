@@ -16,16 +16,23 @@ function next() {
   d.onclick = (e) => { const b = e.target.closest('button'); if (b && performance.now() - born > 300) d.close(b.dataset.i || ''); }; document.body.append(d); d.showModal(); }
 // ── toasts: at the top, gone by themselves ──
 const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.body.append(toasts);
-function toast(t) { const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`); n.onclick = () => n.remove(); toasts.append(n); while (toasts.children.length > 3) toasts.firstChild.remove(); setTimeout(() => n.remove(), 3600); }
+const waiting = []; let showing = 0;                                     // one at a time, so they never cover more than the top line
+function toast(t) { waiting.push(t); if (waiting.length > 4) waiting.shift(); if (!showing) nextToast(); }
+function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return; }
+  const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`), gone = () => { clearTimeout(showing); n.remove(); nextToast(); };
+  n.onclick = gone; toasts.append(n); showing = setTimeout(gone, waiting.length ? 1900 : 3000); }
 
 function tale(G) {                                          // what is worth telling about a run
   const all = G.lay.flatMap((L) => [...L.board.filter(Boolean), ...L.deck, ...L.disc]).filter((c) => !R.isBurden(c)).sort((a, b) => b.v - a.v)[0], made = Object.keys(G.st.made).length, went = G.sent.reduce((a, x) => a + Object.values(x).reduce((p, q) => p + q, 0), 0);
   return [`${G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')}`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
 const over = () => { const t = tale(S.G); S.end = { ...Me.finish(S.G, S.M), tale: t }; S.G = null; board.hide(); keep(); view.open('end'); };
 // ── the phone's own back button goes one screen up, and leaves the game only from the top ──
-let have = history.state?.d || 0, skip = 0;
-function depth(d) { while (have < d) history.pushState({ d: ++have }, ''); if (have > d) { const n = have - d; have = d; skip++; history.go(-n); } }
-addEventListener('popstate', (e) => { if (skip) { skip--; return; } const d = e.state?.d || 0, back = d < have; have = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
+// Going back takes the browser a moment, so a new wish waits until the last one is done.
+let have = history.state?.d || 0, want = have, busy = 0;
+function depth(d) { want = d; step(); }
+function step() { if (busy) return; while (have < want) history.pushState({ d: ++have }, ''); if (have > want) { busy = setTimeout(arrived, 500); history.go(want - have); } }
+function arrived() { clearTimeout(busy); busy = 0; have = history.state?.d || 0; step(); }
+addEventListener('popstate', (e) => { if (busy) return arrived(); const d = e.state?.d || 0, back = d < have; have = want = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
 function begin() { const M = S.M, seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); }
 const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); }); };
 function age(a, news) {
