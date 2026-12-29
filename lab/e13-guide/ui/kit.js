@@ -1,5 +1,5 @@
 // The Field Guide kit: every piece that more than one page uses, as HTML. No rules, no state. See kit.html for all of it on one sheet.
-import { art, suit, glyph } from './art.js?v=f93af39'; import { fmt, sign } from './util.js?v=f93af39';
+import { art, suit, glyph } from './art.js?v=db25b88'; import { fmt, sign } from './util.js?v=db25b88';
 import { KINDS } from '../../../play/rules/cards.js?v=f93af39'; import * as R from '../../../play/rules/run.js?v=f93af39';
 export const MINUS = '−';
 // the colours of a card, or of a kind given by name

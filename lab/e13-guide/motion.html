@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it moves</title>
+<meta name="description" content="Every motion of the Field Guide look, as small pictures of the real game. Tap one to play it again, at full or quarter speed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17161c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui/kit.css?v=db25b88">
+<style>
+html,body{overflow:visible;height:auto;background:var(--paper)}main{max-width:820px;margin:auto}
+.cov{background:var(--ink);color:var(--paper);padding:22px 14px 20px}.cov h1{font-size:clamp(46px,14vw,84px);line-height:.88;letter-spacing:-.035em}.cov p{font-size:16px;line-height:1.36;margin-top:14px;max-width:34em}
+.idea{padding:16px 14px 20px;display:grid;gap:9px;font-size:16px;line-height:1.32;counter-reset:i}.idea li{counter-increment:i;padding-left:30px;position:relative;max-width:38em}.idea li::before{content:counter(i);position:absolute;left:0;top:-1px;font:800 21px/1 var(--serif)}
+.len{display:grid;grid-template-columns:repeat(3,1fr);border-top:2.5px solid var(--ink)}.len p{padding:10px 8px 12px 14px;font-size:14px;line-height:1.25}.len b{display:block;font:800 27px/1 var(--serif);margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1.2px 1fr 1fr;background:var(--ink);color:var(--paper)}.bar i{background:var(--soft);margin:12px 0}.bar button{min-height:48px;text-align:center;font:800 16px/1 var(--serif)}.bar [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+section>h2{font-size:27px;padding:15px 14px 13px;border-top:2.5px solid var(--ink)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 12px;padding:14px 14px 30px}.big .set{grid-template-columns:minmax(0,390px);justify-content:center}
+.t{display:grid;gap:8px;align-content:start;line-height:1.26;font-size:14px;text-align:left}.t:active{scale:1!important}.t .h{font-size:18px}.t .h span{display:block;font-size:14px;margin-top:4px}
+.scr{position:relative;display:block;aspect-ratio:390/844;overflow:hidden;background:var(--grey);outline:2px solid var(--ink)}.scr iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}.scr iframe.off{visibility:hidden}
+.scr::after{content:'';position:absolute;right:0;bottom:0;width:46px;height:46px;background:var(--red);clip-path:polygon(100% 0,100% 100%,0 100%)}.t.on .scr::after,.t:not(.set1) .scr::after{display:none}
+.calm{background:var(--yellow);padding:12px 14px;font-size:15px}.end{padding:18px 14px 40px;border-top:2.5px solid var(--ink);display:grid;gap:10px;font-size:15px;line-height:1.38}.end a{color:inherit;font-weight:700;display:inline-block;padding:12px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="cov"><h1 class="h">How it moves</h1><p>Every picture is the real game, a moment before something happens. Tap it. When the red corner is back, you can tap it again.</p></div>
+  <ol class="idea">
+    <li>Everything is paper or ink. Paper slides, turns, folds, and is put down. Ink is struck or wiped on. Nothing glows, bounces or fades in.</li>
+    <li>Things come from where they were. A page is cut out of what you touched, and folds back into it.</li>
+    <li>What is on its way to hit something gathers speed. What is put down leaves fast and stops dead.</li>
+    <li>There are three lengths, and nothing else.</li>
+    <li>Every edge that travels is slanted, like the corner that ends a turn.</li>
+    <li>What you did is already done and saved. Any tap ends every motion and counts at once.</li>
+  </ol>
+  <div class="len"><p class="on-red"><b>90 ms</b>a strike</p><p class="on-blue"><b>160 ms</b>a move</p><p class="on-yellow"><b>260 ms</b>a page</p></div>
+  <p class="calm" hidden>Your phone asks for less motion. The game follows it, so here everything changes at once.</p>
+  <div class="bar" role="group" aria-label="How to show them"><button data-pace="1" aria-pressed="true">Full</button><button data-pace="0.25" aria-pressed="false">Quarter</button><i></i><button data-size="" aria-pressed="true">Small</button><button data-size="big" aria-pressed="false">Large</button></div>
+  <div id="all"></div>
+  <div class="end"><p>This is a proposal. Say which ones you like, which ones are in the way, and where you miss one.</p><a href="play.html">Play</a><a href="index.html">Every page of the game</a></div>
+</main>
+<script type="module">
+import { SEE } from './see.js?v=db25b88';
+// see: where it starts. taps: what is tapped before, and last what makes it move. own: it moves by itself as soon as it is there.
+const H = '[data-hand="{hand}"]', S = '[data-slot="{slot}"]', GO = '[data-go]', way = (k) => ({ see: 'part', taps: [`[data-key="${k}"]`, GO] }), END = '[data-do="end"]', SKIP = '[data-do="skip"]', P = '.pages:not(.mo-old) ', born = ['.born button:nth-child(1)', '.born button:nth-child(2)'];
+const ALL = [
+  ['Playing a card', 'blue', [
+    ['Draw', 370, 'Dealt off the deck, one after the other.', { see: 'hand' }],
+    ['Pick', 220, 'It is pulled up. What it would do is struck on every place it can go.', { see: 'cell' }],
+    ['Ask', 260, 'The choice is cut out of the place you touched.', { see: 'part' }],
+    ['Think again', 160, 'The page folds back into that place.', { see: 'part', taps: ['[data-do="close"]'] }],
+    ['An empty place', 400, 'The card is put down, and becomes a part.', { see: 'hand', taps: ['[data-hand="1"]', '[data-slot="1"]', GO] }],
+    ['Swap', 530, 'It shoves the old one out, which comes back to your hand.', way('push')],
+    ['Send up', 600, 'The old one is pulled out and up, and the measure takes it in.', way('rise')],
+    ['Combine', 580, 'Two inks, printed over each other.', way('merge')],
+    ['Set to work', 440, 'Held over its place, and pushed in.', { see: 'action', taps: [GO] }],
+    ['Win it over', 490, 'The card hits. The stranger walks in, and what you win flies to where it counts.', { see: 'meet', taps: [GO] }],
+    ['Let them go', 270, 'The hand is swept off the table.', { see: 'cell', taps: [SKIP] }]]],
+  ['The end of a turn', 'yellow', [
+    ['The count, one cell', 900, 'Part by part along the chain. Then the total lands, the world moves, and the page turns.', { see: 'cell', taps: [SKIP, END] }],
+    ['The count, two layers', 900, 'The body strikes the sum.', { see: 'body', taps: [SKIP, END] }],
+    ['The count, everything', 900, 'It takes no longer, however much there is. Then habit plays, card by card.', { see: 'three', taps: [END] }],
+    ['Play on', 2900, 'Habit plays the rest of the turn. A tap ends it at once.', { see: 'three', taps: ['[data-do="routine"]'] }]]],
+  ['From page to page', 'paper', [
+    ['Look up', 260, 'Out of the corner you touched.', { see: 'three', taps: ['.purse'] }],
+    ['And back', 160, 'Into the same corner.', { see: 'run', taps: [`${P}.corner`] }],
+    ['Another chapter', 260, 'Pulled out by its tab, over the last one.', { see: 'life', taps: [`${P}nav [data-to="goals"]`] }],
+    ['Another layer', 210, 'Up slides in from the right, down from the left.', { see: 'three', taps: ['[data-tab="1"]'] }],
+    ['The next life', 260, 'The page of the last one is turned.', { see: 'life', taps: ['[data-do="begin"]'] }]]],
+  ['Moments', 'red', [
+    ['You are life', 900, 'The first page.', { see: 'cover', own: 1 }],
+    ['A new pair', 1080, 'Two become one.', { see: 'pair' }],
+    ['Taking a gift', 330, 'The card goes to its deck.', { see: 'gift', taps: ['.moment .go'] }],
+    ['A new age', 1160, 'The turn ends, and the page after it is another one.', { see: 'oxygen' }],
+    ['It opens its eyes', 1100, 'Something looks around.', { see: 'creature', own: 1 }],
+    ['It stands up', 550, 'The page folds into the new body.', { see: 'creature', taps: [...born, '.wake .act'] }],
+    ['A society wakes', 1100, 'Somebody builds a house. So does everybody.', { see: 'society', own: 1 }],
+    ['The singularity', 1350, 'Everything there was goes into one point.', { see: 'star' }],
+    ['The comet', 880, 'It lands.', { see: 'comet' }],
+    ['The end of a life', 820, 'Pressed into the stone, then counted.', { see: 'end' }]]],
+  ['The trees', 'black', [
+    ['Go to a node', 440, 'Leaves fast, stops dead.', { see: 'node' }],
+    ['Buy', 350, 'Stamped. The ink runs on to what it leads to.', { see: 'node', taps: ['[data-act="buy"]'] }],
+    ['Find out', 510, 'A question mark next to it turns over.', { see: 'h1', taps: [`${P}nav [data-to="trees"]`, 'cC6', '[data-act="buy"]'] }],
+    ['The whole tree', 440, 'One step back.', { see: 'whole' }]]],
+  ['Small things', 'paper', [
+    ['No', 160, 'Two short knocks: first choose two.', { see: 'creature', taps: ['.wake .act'] }]]],
+];
+const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)], nap = (ms) => new Promise((ok) => setTimeout(ok, ms)), list = ALL.flatMap(([, , l]) => l); let pace = 1; $('.calm').hidden = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#all').innerHTML = ALL.map(([h, ink, l]) => `<section><h2 class="h on-${ink}">${h}</h2><div class="set">${l.map((x) => `<button class="t" data-t="${list.indexOf(x)}"><span class="scr"></span><b class="h">${x[0]}<span>${x[1]} ms</span></b><span>${x[2]}</span></button>`).join('')}</div></section>`).join('');
+const states = {}, start = async (s) => (states[s] ??= fetch(`states/${s}.json`).then((r) => r.json()));
+const fit = () => { for (const f of $$('.scr iframe')) f.style.transform = `scale(${f.parentNode.clientWidth / 390})`; }; addEventListener('resize', fit);
+
+// Two at a time get ready, so that a phone keeps up.
+let working = 0; const line = [], slot = async () => { if (working >= 2) await new Promise((ok) => line.push(ok)); working++; }, free = () => { working--; line.shift()?.(); };
+const press = (d, q) => { if (/^c[A-Z]\d+$/.test(q)) { const n = d.createElement('button'); n.dataset.act = 'to'; n.dataset.id = q; $('.tv', d).append(n); n.click(); n.remove(); return; } const n = $(q, d); if (n) n.click(); else console.warn('Nothing to tap', q); };
+// the game a moment before it happens, out of sight
+async function load(t, x) {
+  const o = x[3], see = SEE.find((s) => s.id === o.see), f = document.createElement('iframe'); f.className = 'off'; f.inert = true; f.tabIndex = -1; f.title = x[0]; f.setAttribute('aria-hidden', 'true'); f.src = `play.html?see=${o.see}&pace=${pace}${o.taps ? '' : '&but=1'}`; $('.scr', t).append(f); fit();
+  const at = (await start(see.state)).at || {}, q = (o.taps || see.taps || []).map((s) => s.replace(/\{(\w+)\}/g, (_, k) => at[k])); f.last = q.at(-1);
+  if (o.own) { while (f.isConnected && !$('dialog[open]', f.contentDocument || document)) await nap(16); return f; }
+  for (let n = 0; f.isConnected && n < 200 && !f.contentDocument?.documentElement?.dataset.ready; n++) await nap(50);
+  const still = async () => { f.contentWindow?.dispatchEvent(new Event('keydown')); await nap(140); while (f.isConnected && $('.tv-veil:not([hidden])', f.contentDocument || document)) await nap(50); }; await still();
+  if (o.taps) for (const s of q.slice(0, -1)) { if (!f.isConnected) return f; press(f.contentDocument, s); await nap(420); if (f.isConnected) await still(); }
+  return f; }
+const show = (t, f) => { for (const n of $$('iframe', t)) if (n !== f) n.remove(); f.classList.remove('off'); };
+async function ready(t) { if (t.f || t.wait || !t.near) return; t.wait = 1; await slot(); try { if (t.near) { const f = await load(t, list[t.dataset.t]); if (f.isConnected && t.near && f.want !== 0) { t.f = f; show(t, f); t.classList.add('set1'); } else f.remove(); } } finally { t.wait = 0; free(); } if (t.near && !t.f) ready(t); }
+async function play(t) { const x = list[t.dataset.t], o = x[3], run = (t.run = (t.run || 0) + 1); if (!t.f) return; t.classList.add('on'); const long = (x[1] + 900) / pace;
+  if (o.own) { const f = await load(t, x); if (!f.isConnected) return; show(t, f); t.f = f; await nap(long); if (t.run === run) t.classList.remove('on'); return; }
+  press(t.f.contentDocument, t.f.last); await nap(long); if (t.run !== run || !t.near) return t.classList.remove('on'); const f = await load(t, x); if (t.run === run && f.isConnected) { t.f = f; show(t, f); } t.classList.remove('on'); }
+const drop = (t) => { t.f = null; t.run = (t.run || 0) + 1; t.classList.remove('set1', 'on'); for (const n of $$('iframe', t)) n.remove(); };
+const eye = new IntersectionObserver((l) => { for (const e of l) { const t = e.target; t.near = e.isIntersecting; if (t.near) ready(t); else drop(t); } }, { rootMargin: '120px 0px' }); $$('.t').forEach((t) => eye.observe(t));
+document.addEventListener('click', (e) => { const t = e.target.closest('.t'), b = e.target.closest('.bar button'); if (t && !t.classList.contains('on')) return play(t); if (!b) return; for (const n of $$(b.dataset.pace ? '[data-pace]' : '[data-size]')) n.setAttribute('aria-pressed', n === b); if (b.dataset.pace) { pace = +b.dataset.pace; for (const n of $$('.t')) if (n.near) { drop(n); ready(n); } } else { const near = $$('.t').find((n) => n.getBoundingClientRect().bottom > 80); $('main').classList.toggle('big', !!b.dataset.size); fit(); near?.scrollIntoView({ block: 'center' }); } });
+</script>
+</body>
+</html>

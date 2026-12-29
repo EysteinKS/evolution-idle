@@ -1,6 +1,6 @@
 // The body on the table: where the parts sit, what they sit in, and the vessels between them. The parts are buttons on top; this draws what is behind them.
 // Three layers, three kinds of plate. The cell is a black silhouette and you look into it. The creature stands on paper with a pointer from every part. The society is a map with roads.
-import { el, calm } from './util.js?v=f93af39';
+import { el, calm } from './util.js?v=db25b88';
 
 const FILL = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, INK = '#17161c', PAPER = '#fcfcfa';
 const TAU = Math.PI * 2, { sin, cos, abs, max, min, round } = Math, r1 = (x) => round(x * 10) / 10;
@@ -49,7 +49,7 @@ export function body(host) {
     show({ layer, stage, S, w, h, links, calls, wide }) {
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`); const c = [w / 2, h / 2], key = [layer, stage, w, h, S.t, S.at.length].join();
       if (key !== drawn) { drawn = key; $('.skin').innerHTML = !layer ? silhouette(w, h, S, stage) : !S.pic ? '' : layer === 1 ? `<path d="M${r1(S.pic[0] - 6)} ${r1(h * 0.93)}H${r1(S.pic[0] + S.pic[2] + 6)}" stroke="${INK}" stroke-width="2"/>` : ''; $('.top').innerHTML = layer ? '' : eyes(c[0], c[1] - 13 - (S.lift || 0), min(1.3, S.ry / 80)); }
-      $('.threads').innerHTML = links.map((x) => vessel(layer, S.at[x.i], S.at[x.j], c, x.s, x.ghost, w, wide[x.i] / 2, wide[x.j] / 2)).join('');
+      $('.threads').innerHTML = links.map((x) => `<g class="link" data-k="${x.i}-${x.j}" data-a="${S.at[x.i].map(r1).join('px ')}px" data-b="${S.at[x.j].map(r1).join('px ')}px">${vessel(layer, S.at[x.i], S.at[x.j], c, x.s, x.ghost, w, wide[x.i] / 2, wide[x.j] / 2)}</g>`).join('');
       this.calls(S, calls || []); },
     // the same body without its parts, to print somewhere else
     html: () => ($('.skin').innerHTML + $('.threads').innerHTML).replace(/<animate[^>]*\/>/g, ''),
