@@ -17,14 +17,20 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | A part pushed out does its deed on the way ([D12](../questions.md#d12)) | "Swap, and eat" |
 | Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
+| One world deck for all layers, where size decides who meets what ([D9](../questions.md#d9)) | The same row: numbers climb with your cards |
+| Bad cards have a use too ([D7](../questions.md#d7)) | Let oxygen loose on visitors, compost waste, mix a virus into a gene |
 | Holding a card back is unlocked later, with more room later still ([D16](../questions.md#d16)) | "Hold one back" in the cell tree, and three nodes after it |
 | You decide when a run ends. Challenges change a rule, one of them has a comet ([R10](../questions.md#r10)) | This run, and Challenge |
 | The cell decides the way of life, then you choose what the creature is born with ([C1](../questions.md#c1), [C3](../questions.md#c3)) | When a creature wakes |
 | The body decides which societies are possible ([S2](../questions.md#s2)) | When a society wakes |
+| All layers are alive at once. Cells help the creature adapt, society reaches back with actions of its own ([L1](../questions.md#l1), [L3](../questions.md#l3), [L4](../questions.md#l4)) | The tabs Cell, Creature and Society. Society cards such as gene editing work on the layers below |
+| The body is the engine, and you see it at work ([U3](../questions.md#u3), [V2](../questions.md#v2)) | In the middle: what you put in is what it looks like |
+| Each layer starts from low numbers again ([I4](../questions.md#i4)) | The cell earns energy, the creature multiplies from ×1, society from 0% |
 | Every creature leaves a fossil ([C4](../questions.md#c4)) | Shelf |
 | A reset pays into the tree of every layer you reached ([L2](../questions.md#l2), [L6](../questions.md#l6)) | This run |
-| About a hundred nodes a tree, a few either-or choices, a late node that opens both sides, and nodes that cost another layer's currency ([T2](../questions.md#t2), [T4](../questions.md#t4), [T5](../questions.md#t5)) | Trees: 117, 103 and 100 nodes |
-| Later upgrades play part of a layer by themselves ([I3](../questions.md#i3)) | Reflexes in the cell tree, Habits in the creature tree |
+| About a hundred nodes a tree, a few either-or choices, a late node that opens both sides, and nodes that cost another layer's currency ([T2](../questions.md#t2), [T4](../questions.md#t4), [T5](../questions.md#t5)) | Trees: 117, 103 and 101 nodes |
+| Later upgrades play part of a layer by themselves ([I3](../questions.md#i3)) | Reflexes in the cell tree, Habits in the creature tree, Civil service in the society tree |
+| A goal is a milestone with a condition, and none are secret or missable ([R9](../questions.md#r9), [K11](../questions.md#k11)) | Goals, and the flag above the decks |
 | The singularity ends this version ([S3](../questions.md#s3)) | The society's bar |
 
 **One thing is not as agreed: the pace.** The agreed pace is a week as a cell and a month to science ([M2](../questions.md#m2)). Here a creature comes in the first run and a society after about four runs, so that all of it can be tried in an evening or two.
