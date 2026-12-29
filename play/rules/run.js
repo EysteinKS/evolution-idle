@@ -83,7 +83,8 @@ export function worldDraw(G, choices = 1, only) {
 }
 function arrive(G, w) {
   const W = WORLD[w.k], z = w.z, best = Math.max(0, ...(W.type === 'Weather' ? G.lay : [G.lay[z]]).flatMap((L) => L.board.map((c) => c?.v || 0)));
-  let v = Math.max([4, 8, 13][z] + Math.floor(rnd(G) * 3) + harder(G, age(G)), Math.round(best * (PACE.keepUp[0] + PACE.keepUp[1] * rnd(G)))); v = Math.min(v, Math.max([6, 10, 16][z], Math.round(Math.max(best, ...G.lay[z].deck.map((c) => c.v), 1) * PACE.keepUp[2])));      // the world keeps up with you, and never runs away from you if (G.water === 'ice') v = Math.round(v * 1.5);
+  let v = Math.max([4, 8, 13][z] + Math.floor(rnd(G) * 3) + harder(G, age(G)), Math.round(best * (PACE.keepUp[0] + PACE.keepUp[1] * rnd(G)))); v = Math.min(v, Math.max([6, 10, 16][z], Math.round(Math.max(best, ...G.lay[z].deck.map((c) => c.v), 1) * PACE.keepUp[2])));      // the world keeps up with you, and never runs away from you
+  if (G.water === 'ice') v = Math.round(v * 1.5);
   if (W.type === 'Ground') v = 4 + Math.floor(rnd(G) * 3) + S(G, 'ground');
   if (W.kind) v = W.stays ? Math.round(v * 1.2) : v - 1; if (w.k === 'many') v = Math.max(2, v - 2); if (w.k === 'mimic') v = Math.max(3, best); if (w.k === 'old') v = Math.round(v * 1.2); if (w.k === 'giant') v = Math.round(v * 1.8);
   const c = { id: G.next++, k: w.k, z, v, fed: [], help: w.help || (W.kind && !W.stays ? pick(G, [...'FTCB']) : W.help) };

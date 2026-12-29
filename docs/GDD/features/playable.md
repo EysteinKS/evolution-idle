@@ -40,14 +40,17 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 **The run**
 
 - **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, later ones half. That asks for variety.
-- **One part a turn goes up for free from each layer. More cost energy:** two turns of income for the second, then four, then eight. Late nodes make the second one free. Without a limit, sending up was half of all plays; with a hard limit, energy had nothing to buy.
+- **One part a turn goes up for free from each layer. More cost energy,** and the price climbs steeply: about 150, 1,600 and 33,000 for the second, third and fourth part of the cell in a first age. Late nodes make more of them free. The first try priced them in turns of income, and then a better cell made them dearer, so energy hardly mattered. Now the nodes that only raise income are worth about what they cost.
+- **What goes up leaves a plain card behind,** with half its number. Without that a deck shrinks to tiny cards late in a run.
 - **Family helps.** A part going up counts 2 more for every other part in its suit on the body. That makes a deck in one suit worth building.
 - **A cell begins with two parts in place,** so that swapping and combining matter from the first turn.
 - **All decks share one price,** which climbs with every draw and is reset every turn. At most twelve draws a turn.
 - **An age is six turns.** Then everything out there grows, and draws cost 1.5 times as much.
 - **An age changes you.** When it ends you choose one of three cards, or none. They follow from what you did ("You ate a lot: gut") and from what is out there ("It got cold: fur"). It builds on the agreed idea that what you do fills the next deck. Before this, the creature deck held about five kinds of card for a whole run.
 - **Body and society multiply the cell.** The cell earns, the other two make it worth more.
-- **Winning by 0 to 2 makes the card stronger, winning by 5 or more makes it weaker.** Feeding three cards to an enemy makes the winner "great": it earns double.
+- **What turns up measures itself against you:** between 0.7 and 1.3 times your best part, or more when an age has made the world stronger, but never out of reach. Before this, nearly every encounter was easy after five runs.
+- **What you beat counts its number towards the next layer.** So a hunter can fight its way up. Moves became more varied at every stage.
+- **A narrow win makes the card stronger, an easy one makes it weaker.** Narrow is 0 to 2 while everything is small, and grows with what you meet. Feeding three cards to an enemy makes the winner "great": it earns double.
 - **Oxygen, virus, waste and the like** are burdens that join the deck when an age ends badly, and each has a use.
 
 **Waters.** From the third run on you choose where life begins, among three. There are eight, and you never get the one you just left. It is a first answer to the oldest complaint, that every run starts the same ([K1](../questions.md#k1), [R5](../questions.md#r5), [M5](../questions.md#m5)). You see the next three before you start over.
@@ -67,14 +70,25 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 
 **Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
 
+**Discoveries** ([S5](../questions.md#s5)). Both testers found that nothing new happens once a society has woken. So its road to the singularity now has five marks: the fields, the alphabet, the press, the engine and the grid. At each it chooses one of three discoveries, which last for the run. There are 17. Some examples:
+
+| Discovery | What it does |
+|---|---|
+| Fermentation | Eating and burning give three times as much |
+| Coins | Cards you don't choose are sold for energy |
+| Pottery | Every deck can hold back one more card |
+| Evolution | The second of a kind counts double too on its way up |
+| Germ theory | Burdens earn their number, like anybody else |
+| Concrete | The society gets two more places |
+
 **Around the run**
 
 - **All 321 nodes,** their prices and what they do, 85 cards and 142 special pairs.
-- **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and late on a button that plays the rest of a turn by habit (Civil service). Habit never tries an unknown pair and stops when there is something to choose.
+- **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and a button that plays the rest of a turn by habit (Civil service). Habit never tries an unknown pair and stops when there is something to choose.
 - **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
 - **36 goals.** They pay, and some open a node.
 - **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
-- **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest.
+- **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest. It also says how many turns the next layer is away, because the best moment often comes just after it.
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
 - **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
 
@@ -82,8 +96,16 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 
 ## Known weak spots
 
-@@WEAK@@
+Two independent testers played seven runs through the screens, and a simulated player played hundreds more. What they found first is fixed. These are left:
+
+- **Many taps.** Every card takes four: draw, card, place, confirm. After five runs that is 25 to 30 a turn. Dragging saves one, and the trees take over parts of it, but not before the fifth run or so.
+- **Sending up is still about half of all plays.** It is the right move more often than any other.
+- **The first layers become short.** After fifteen runs a creature wakes around turn 2 and a society around turn 4. That fits "later upgrades let you catch up", but the cell stage is then hardly a stage.
+- **Late runs are best kept short.** After fifteen runs a run gives most per turn around turn 10. The game says so, but nothing makes you stop.
+- **The first rank of a challenge is nearly free.** The second and third are not.
+- **Whether the choice between three cards is interesting** can only be felt by playing. It does matter: when every card of a hand was played out many times, the highest one was best in 39% of hands in a first run and 45% after five runs. Always taking the highest earned no more than taking any card.
+- **Nobody has played this but testers and a simulation.** Whether it is fun for a week is an open question.
 
 ## Changelog
 
-- 2026-12-29 — First version.
+- 2026-12-29 — First version, and a second one the same night after two testers had played it.

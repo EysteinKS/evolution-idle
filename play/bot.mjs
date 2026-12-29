@@ -20,7 +20,11 @@ export function answer(G, r = () => 0.5, want) { const { l, options: o } = G.ask
 const choose = (G) => { while (G.find) { const v = G.find.ids.map((id, i) => { const H = lite(G); R.takeFind(H, i); return worth(H) + (LIKES[id] || 0); }); const at = v.indexOf(Math.max(...v)); (G.st.finds ??= []).push(G.find.ids[at]); R.takeFind(G, FORCE.find ? Math.max(0, G.find.ids.indexOf(FORCE.find)) : at); } if (!G.loot) return; const c = G.loot.cards, v = c.map((x) => x.v + (KINDS[x.k].fx ? 1 : 0)); R.takeLoot(G, NOPICK.on ? -1 : v.indexOf(Math.max(...v))); };
 export const NOPICK = { on: false };                 // for comparing: never take what an age offers
 export function run(M, seed, { plan = PLAN, style = 'careful', track, last = 45, stop = true, way } = {}) {
-  const G = R.newRun(M, seed, FORCE.water); let x = seed; const r = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let plays = 0, draws = 0, best = 0, most = 0; const curve = [];
+  return playFrom(R.newRun(M, seed, FORCE.water), M, seed, { plan, style, track, last, stop, way });
+}
+export const onwards = (G, M, seed, last) => playFrom(G, M, seed, { last, stop: false }).G;       // the rest of a run, from any position
+function playFrom(G, M, seed, { plan = PLAN, style = 'careful', track, last, stop, way }) {
+  let x = seed; const r = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let plays = 0, draws = 0, best = 0, most = 0; const curve = [];
   while (G.turn <= last && !G.won && !G.over) {
     for (let g = 0; g < 16; g++) {
       if (G.ask) answer(G, r, way); const ls = [2, 1, 0].filter((l) => R.canDraw(G, l)); if (!ls.length) break;
