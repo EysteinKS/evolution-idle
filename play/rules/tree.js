@@ -415,7 +415,7 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 14 Common sense | herd | 5 | up2 3 | 11:3
 15 Rehearsal | computer | 5 | need3 3 | 12:3, 10
 16 Outside | star | | key outside | 15:3 | goal=end x2
-17 Civil service | laws | | key routine | 13, 14:2`]];
+17 Civil service | laws | | key routine | 2:3, 3:2 | at=6`]];
 
 // ── from lines to nodes ──
 const PRICE = { base: 2, deep: 1.5, level: { 2: 2.2, 3: 1.8, 4: 1.6, 5: 1.45, 10: 1.32 }, card: 2.2, key: 4 };

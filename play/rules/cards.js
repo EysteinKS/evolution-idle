@@ -194,15 +194,15 @@ export const RARE = [['mito', 'chloroplast', 'nucleus', 'cilia', 'skeleton'], ['
 // ── what kind of creature, and what kind of society ──
 export const WAYS = {
   hunter: { n: 'Hunter', s: 'F', plus: 'After every win of the body, the next creature draw is free. The body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
-  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half. Every card you place on the body leaves a smaller copy in the deck, and in encounters a card counts 2 more for each of its kind in place.', minus: 'A kind that isn’t there counts 3 less.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
+  swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half. Every card you place on the body leaves a smaller copy in the deck, and in encounters a card counts 3 more for each of its kind in place.', minus: 'A kind that isn’t there counts 2 less.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
   herd: { n: 'Herd', s: 'C', plus: 'Shared suits on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take 1.5 times as much.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
   rooted: { n: 'Rooted', s: 'B', plus: 'Body parts gather dots twice as fast, up to eight, and earn 1 more for each.', minus: 'A body part can’t be swapped out before it has three dots.', line: 'Not lazy. Committed.', genus: 'Sedens' } };
 export const WAY_OF = { F: 'hunter', T: 'swarm', C: 'herd', B: 'rooted' };
 export const PATHS = {
-  farmers: { n: 'Farmers', needs: ['gut', 'fat', 'stamina', 'eggs'], card: 'farming', plus: 'Food earns 1.5 times as much, in every layer.', line: 'Up early, and not quiet about it.' },
+  farmers: { n: 'Farmers', needs: ['gut', 'fat', 'stamina', 'eggs'], card: 'farming', plus: 'Food earns twice as much in every layer, and counts 6 more on its way up.', line: 'Up early, and not quiet about it.' },
   builders: { n: 'Builders', needs: ['fur', 'shell', 'burrow', 'claws'], card: 'walls', plus: 'The society has one more place.', line: 'It will be finished by autumn.' },
   travellers: { n: 'Travellers', needs: ['longlegs', 'fins', 'tail', 'wings', 'stamina'], card: 'sails', plus: 'Draws from the society deck cost half. When you make the world draw, the next one is free.', line: 'Home is wherever the soup is.' },
-  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card. Every special pair you make, anywhere, also counts half its number as ideas.', line: 'It was this big, and it had wings.' },
+  storytellers: { n: 'Storytellers', needs: ['memory', 'song', 'ears', 'brain', 'eyes', 'herd'], card: 'writing', plus: 'Draws from the society deck show one more card. Every special pair you make, anywhere, also counts a fifth of its number as ideas.', line: 'It was this big, and it had wings.' },
   warriors: { n: 'Warriors', needs: ['jaws', 'claws', 'venom', 'nightlife'], card: 'mine', plus: '+4 in every encounter, and every win feeds you one turn more.', line: 'Peaceful people. Ask anyone who is left.' },
   muddlers: { n: 'Muddlers', needs: [], card: 'superstition', plus: 'Every society card you place gets +1.', line: 'Nobody is sure how, but it works.' } };
 // The second half of a species’ name, from its most telling part.
@@ -210,13 +210,36 @@ export const EPITHETS = { teeth: 'dentatus', legs: 'ambulans', nerves: 'nervosus
 
 // ── where a life begins: one rule for the whole run, chosen among three ──
 export const WATERS = {
-  sea: { n: 'Open sea', icon: 'flood', line: 'Water, in every direction.', t: 'No rule of its own.' },
-  vents: { n: 'Vent field', icon: 'vent', line: 'Boiling, poisonous, and the best address in town.', t: 'One more cell draw is free every turn, but half the energy you don’t use is lost.' },
-  pond: { n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and everything you beat leaves one card more.' },
-  tide: { n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
-  salt: { n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
-  ice: { n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
-  mud: { n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back as a plain card, and special pairs arrive with +4 for every age. The cell has one place less.' },
-  deep: { n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
-  rain: { n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },
+  sea: { at: 'in the open sea', n: 'Open sea', icon: 'flood', line: 'Water, in every direction.', t: 'No rule of its own.' },
+  vents: { at: 'in a vent field', n: 'Vent field', icon: 'vent', line: 'Boiling, poisonous, and the best address in town.', t: 'One more cell draw is free every turn, but half the energy you don’t use is lost.' },
+  pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and everything you beat leaves one card more.' },
+  tide: { at: 'on a tidal flat', n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
+  salt: { at: 'in a salt lake', n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
+  ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
+  mud: { at: 'on a mudbank', n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back as a plain card, and special pairs arrive with +4 for every age. The cell has one place less.' },
+  deep: { at: 'in the dark deep', n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
+  rain: { at: 'in a rain pool', n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },
 };
+
+// Discoveries. On its way to the singularity a society passes five marks, and at each it chooses one of three. They last for the run.
+// gives: numbers and rules as in the trees. fx: the effect of a card. room: places more, layer by layer.
+export const ERAS = [{ at: 0.02, n: 'The fields' }, { at: 0.06, n: 'The alphabet' }, { at: 0.15, n: 'The press' }, { at: 0.35, n: 'The engine' }, { at: 0.65, n: 'The grid' }];
+const f = (tier, n, art, t, line, x) => ({ tier, n, art, t, line, ...x });
+export const FINDS = {
+  beer: f(0, 'Fermentation', 'cooking', 'Eating and burning give three times as much', 'Bread came second. Priorities.', { gives: { eat: 200 } }),
+  dogs: f(0, 'Dogs', 'stranger', 'Strangers stay until you win them over, and gifts arrive with +8', 'They applied for the job themselves.', { gives: { strangers: 1, gift: 8 } }),
+  calendar: f(0, 'The calendar', 'light', 'One more cell draw is free every turn', 'The moon, but with meetings.', { gives: { free: 1 } }),
+  canals: f(0, 'Canals', 'river', 'The cell gets one more place', 'Mostly ditches. Very good ditches.', { room: [1, 0, 0] }),
+  coins: f(0, 'Coins', 'market', 'Cards you don’t choose are sold for energy', 'Small, round and very persuasive.', { fx: 'sell' }),
+  alphabet: f(0, 'The alphabet', 'writing', 'Every draw shows one more card', 'Twenty-odd marks, and an argument about the order.', { gives: { show0: 1, show1: 1, show2: 1 } }),
+  pots: f(0, 'Pottery', 'clay', 'Every deck can hold back one more card', 'A bowl. Everything changed after the bowl.', { gives: { hold: 1 } }),
+  soap: f(0, 'Soap', 'bubble', 'Poison does nothing, and two burdens leave your decks every age', 'Strangely controversial at first.', { fx: 'clean', gives: { burden: 2 } }),
+  radio: f(1, 'Radio', 'song', 'Shared suits count 3 more in every layer', 'Is anybody there? Mostly adverts.', { gives: { kin0: 3, kin1: 3, kin2: 3 } }),
+  zero: f(1, 'Zero', 'computer', 'Code earns double, in every layer', 'Nothing, written down at last.', { fx: 'compute' }),
+  descent: f(1, 'Evolution', 'bones', 'The second of a kind counts double too on its way up', 'You will have questions about your grandparents.', { gives: { twice: 1 } }),
+  line: f(1, 'The assembly line', 'steam', 'One more part goes up for nothing from every layer', 'Any colour, as long as it’s black.', { gives: { ups0: 1, ups1: 1, ups2: 1 } }),
+  germs: f(1, 'Germ theory', 'antibiotics', 'Burdens earn their number, like anybody else', 'It was the hands, doctor.', { fx: 'tame' }),
+  concrete: f(1, 'Concrete', 'walls', 'The society gets two more places', 'Rock, but on time.', { room: [0, 0, 2] }),
+  peas: f(1, 'Genetics', 'geneedit', 'Cards you send up get +4', 'It was mostly peas.', { gives: { up0: 4, up1: 4, up2: 4 } }),
+  bread: f(1, 'Fertiliser', 'farming', 'Food in the cell earns double', 'Air, turned into bread.', { fx: 'farm' }),
+  umbrella: f(1, 'Insurance', 'vaccine', 'Weather can’t reach you, and hungry things take half as much', 'It covers everything except what happened.', { fx: 'warm', gives: { hungry: 50 } }) };

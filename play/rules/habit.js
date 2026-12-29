@@ -26,5 +26,5 @@ export function habit(G, M, l) {
 
 // The next draw of a turn played by habit: from the top down, as long as it is cheap for what there is. Nothing when there is something to choose.
 export function onward(G, M) {
-  if (G.ask || G.loot || G.over || G.hand) return null; const e = R.earn(G).total, l = [2, 1, 0].find((q) => R.canDraw(G, q) && R.price(G, q) <= Math.max(G.energy * 0.5, e * 0.45));
+  if (G.ask || G.loot || G.find || G.over || G.hand) return null; const e = R.earn(G).total, l = [2, 1, 0].find((q) => R.canDraw(G, q) && R.price(G, q) <= Math.max(G.energy * 0.5, e * 0.45));
   if (l === undefined) return null; const b = habit(G, M, l); return b ? { ...b, l } : { l }; }
