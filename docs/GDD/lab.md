@@ -87,3 +87,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-29 | E13, the field guide on every screen, at the owner's request |
 | 2026-12-29 | E14, three endings, after the owner liked the three in one for the cell and wanted the other stages to end in other ways |
 | 2026-12-29 | E15, the bodies, at the owner's request |
+| 2026-12-29 | E13 got its animations, at the owner's request, with a page that shows them one by one |

@@ -1,5 +1,6 @@
 // The unlock trees: where every node goes, how it is drawn, touch, and the panel at the bottom.
 // The rules come in through `api`. Nothing here knows what a node does.
+import * as Mo from './motion.js';
 import * as pics from './art.js';
 
 const P = 112, Q = 106;                       // room for one node with its name, in world units (1 unit = 1 px at zoom 1)
@@ -332,7 +333,7 @@ const GROUND = {
 
 /* ---------- The screen ---------- */
 const fmt = (n) => { n = Math.floor(n + 1e-9); if (n < 1e4) return n.toLocaleString('en-US'); const u = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'k']].find(([v]) => n >= v), v = n / u[0]; return (v < 100 ? floor(v * 10) / 10 : floor(v)) + u[1]; };
-const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), later = globalThis.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 5 }), 40));
+const out = (t) => 1 - (1 - t) ** 3.4, ease = (t) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), later = globalThis.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 5 }), 40));
 const I = {
   all: '<svg class="tv-i" viewBox="0 0 24 24"><path d="M5 13l5-5 5 5M5 19l5-5 5 5M19 5v14"/></svg>',
   ask: '<svg class="tv-i" viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 5.500 3.700c-1 .5-1.500 1.200-1.500 2.300M12 18.700v.1"/></svg>',
@@ -341,7 +342,10 @@ const I = {
 };
 
 const BUILT = new WeakMap(), PLACE = new Map();     // finished layouts and the last camera, kept when the screen is made again
+// Working out where every node goes takes a while. It is done in small pieces while nothing moves, so that the page opens at once later.
+export function warm(trees) { const jobs = trees.map((t) => [t, build(t)]), go = (d) => { const end = performance.now() + 8; while (jobs.length) { const [t, w] = jobs[0]; if (BUILT.has(t.nodes)) { jobs.shift(); continue; } const s = w.next(); if (s.done) { BUILT.set(t.nodes, s.value); jobs.shift(); } else if (d.timeRemaining() < 3 || performance.now() > end || Mo.busy()) { setTimeout(() => later(go), 30); return; } } }; setTimeout(() => later(go), 1500); }
 export function treeView(host, { trees, api, onBack }) {
+  const HIT = Mo.real(Mo.HIT), MOVE = Mo.real(Mo.MOVE), PAGE = Mo.real(Mo.PAGE), slow = Mo.real(1);      // the same three lengths as everywhere
   if (!document.querySelector('link[href*="tree.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('tree.css', import.meta.url).href; l.onload = () => { if (on) { size(); tab(T); } }; document.head.append(l); }
   const el = document.createElement('div'); el.className = 'tv'; el.hidden = true;
   el.innerHTML = `<div class="tv-map" tabindex="0" role="application" aria-label="The tree. Arrow keys move between nodes, plus and minus zoom."><canvas></canvas><div class="tv-glow"></div></div>
@@ -356,8 +360,8 @@ export function treeView(host, { trees, api, onBack }) {
 
   /* layouts are worked out while the player is elsewhere, or at once when a tree is opened */
   const ready = (i, until) => { while (!G[i]) { const s = jobs[i].next(); if (s.done) { G[i] = s.value; BUILT.set(trees[i].nodes, s.value); } else if (until && until()) return false; } return true; };
-  const ahead = (d) => { for (let i = 0; i < trees.length; i++) if (!ready(i, () => d.timeRemaining() < 3)) { later(ahead); return; } };
-  later(ahead);
+  const ahead = (d) => { const end = performance.now() + 8; for (let i = 0; i < trees.length; i++) if (!ready(i, () => d.timeRemaining() < 3 || performance.now() > end)) { later(ahead); return; } };
+  setTimeout(() => later(ahead), 500);      // not while the page is still opening
 
   /* what the rules say */
   const read = (i) => {
@@ -381,13 +385,14 @@ export function treeView(host, { trees, api, onBack }) {
     const reach = min(W, H * .7) * .4 / z; if (d > reach) { const f = 1 - reach / d; o.x += (n.x - x) * f; o.y += (n.y - cy) * f; } return o;
   };
   let trip = null, glide = null;
-  const fly = (to, ms = 420) => {
+  const fly = (to, ms = PAGE) => {      // the camera leaves fast and stops dead, like everything that is put down
+
     glide = null; const from = { ...cam }, far = hypot(to.x - from.x, to.y - from.y) * min(from.z, to.z) / max(W, H * .6);
     if (calm.matches || !on) { Object.assign(cam, to); trip = null; ask(); return; }
-    trip = { from, to, t0: performance.now(), ms: ms + min(far, 3) * 130, dip: far > 1 ? min(.55, (far - 1) * .22) : 0 }; ask();
+    trip = { from, to, t0: performance.now(), ms: ms + min(far, 3) * HIT, dip: far > 1 ? min(.55, (far - 1) * .22) : 0 }; ask();
   };
   const spotOf = (q, z = cam.z < NAMES ? home() : cam.z) => ({ x: q.x, y: q.y + (q.k.kind === 'small' ? 8 : 10) - (freeMid() - H / 2) / z, z });
-  const zoomAt = (px, py, z, soft) => { z = clamp(z, zmin(), zmax); const wx = cam.x + (px - W / 2) / cam.z, wy = cam.y + (py - H / 2) / cam.z, to = tame({ x: wx - (px - W / 2) / z, y: wy - (py - H / 2) / z, z }); if (soft) fly(to, 220); else { trip = glide = null; Object.assign(cam, to); last = performance.now(); ask(); } };
+  const zoomAt = (px, py, z, soft) => { z = clamp(z, zmin(), zmax); const wx = cam.x + (px - W / 2) / cam.z, wy = cam.y + (py - H / 2) / cam.z, to = tame({ x: wx - (px - W / 2) / z, y: wy - (py - H / 2) / z, z }); if (soft) fly(to); else { trip = glide = null; Object.assign(cam, to); last = performance.now(); ask(); } };
 
   /* drawing */
   const lines = (q) => {
@@ -428,23 +433,24 @@ export function treeView(host, { trees, api, onBack }) {
     }
     const vis = g.nodes.filter((q) => q.x > v.x0 - 60 && q.x < v.x1 + 60 && q.y > v.y0 - 90 && q.y < v.y1 + 60);
     if (sel >= 0 && view) { const q = g.nodes[sel], r = q.r * (tops[q.k.kind] || 1) + 13; c.beginPath(); c.arc(q.x, q.y, r + 6, 0, TAU); c.fillStyle = 'rgba(255,255,255,.16)'; c.fill(); c.beginPath(); for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + TAU / 8; c.moveTo(q.x + cos(a - .55) * r, q.y + sin(a - .55) * r); c.arc(q.x, q.y, r, a - .55, a + .55); } c.strokeStyle = '#ffffff'; c.lineWidth = max(4.5, 2.5 / z); c.stroke(); }
+    const dim = (q) => { const e = fx.pop.get(q.i); return S.s[q.i] === 'dark' || (e?.was === 'dark' && t < e.t0 + MOVE / 2); };      // its name comes when it has turned over
     // names go under the nodes, on small dark plates
     if (z >= NAMES && !ghost) {
       c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const fs = max(14, 13 / z), lh = fs + .5;
-      for (const q of vis) { if (S.s[q.i] === 'dark') continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7), w = l.w * fs / 15 + 10; c.fillStyle = 'rgba(23,22,28,.92)'; c.beginPath(); c.roundRect(q.x - w / 2, q.y + y0, w, lh * l.t.length + 3, 0); c.fill(); }
-      c.font = `500 ${fs}px ${text}`; for (const q of vis) { if (S.s[q.i] === 'dark') continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7); c.fillStyle = s === 'locked' || s === 'shut' ? '#d5d5da' : LIGHT; l.t.forEach((w, i) => c.fillText(w, q.x, q.y + y0 + lh * (i + .8) + 1)); }
+      for (const q of vis) { if (dim(q)) continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7), w = l.w * fs / 15 + 10; c.fillStyle = 'rgba(23,22,28,.92)'; c.beginPath(); c.roundRect(q.x - w / 2, q.y + y0, w, lh * l.t.length + 3, 0); c.fill(); }
+      c.font = `500 ${fs}px ${text}`; for (const q of vis) { if (dim(q)) continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7); c.fillStyle = s === 'locked' || s === 'shut' ? '#d5d5da' : LIGHT; l.t.forEach((w, i) => c.fillText(w, q.x, q.y + y0 + lh * (i + .8) + 1)); }
     }
     for (const q of vis) {
-      const e = fx.pop.get(q.i), f = fx.fill.get(q.i), s = e && t < e.t0 ? e.was : S.s[q.i], full = f ? f.from + (f.to - f.from) * ease(wave(t, f.t0, 420)) : S.lv[q.i] / q.k.max; let k = 1;
-      if (e && t >= e.t0) { const u = wave(t, e.t0, 460); k = e.kind === 'buy' ? 1 + .2 * sin(u * Math.PI) * (1 - u * .5) : .55 + .45 * (1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2); if (e.kind === 'buy' && !dots) rays(q, u, z); else ring(q, u, z); }
-      c.save(); c.translate(q.x, q.y); c.scale(k, k); if (ghost) c.globalAlpha = .7; node(c, q, s, full, z, dpr); c.restore(); c.globalAlpha = 1;
+      const e = fx.pop.get(q.i), f = fx.fill.get(q.i), s = e && t < e.t0 ? e.was : S.s[q.i], full = f ? f.from + (f.to - f.from) * out(wave(t, f.t0, PAGE)) : S.lv[q.i] / q.k.max; let k = 1, flip = 1;
+      if (e && t >= e.t0) { const u = wave(t, e.t0, MOVE); if (e.was === 'dark') flip = u; else k = e.kind === 'buy' ? (u < .55 ? 1 + .1 * (1 - u / .55) : 1 - .14 * (1 - (u - .55) / .45)) : u < .5 ? 1.5 - 1.1 * u : .9 + .2 * (u - .5); if (e.kind === 'buy') ring(q, u, z); }
+      c.save(); c.translate(q.x, q.y); c.scale(k * max(.04, abs(1 - 2 * flip)), k); if (ghost) c.globalAlpha = .7; node(c, q, flip < .5 ? e.was : s, full, z, dpr); c.restore(); c.globalAlpha = 1;
       if (z >= NAMES && q.k.max > 1 && s !== 'max' && s !== 'shut' && s !== 'dark' && !ghost) { const fs = max(13.5, 13 / z), y = q.y + q.r * (tops[q.k.kind] || 1) - 1, txt = `${S.lv[q.i]}/${q.k.max}`, w = txt.length * fs * .5 + 11; c.beginPath(); c.roundRect(q.x - w / 2, y - fs * .6, w, fs * 1.25, 7); c.fillStyle = s === 'locked' ? DARK : INK; c.fill(); if (s === 'locked') { c.strokeStyle = '#a3a3ab'; c.lineWidth = 1.3; c.stroke(); } c.fillStyle = s === 'locked' ? '#d5d5da' : PAPER; c.font = `600 ${fs}px ${name}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, q.x, y + fs * .04); }
     }
     if (!dots && !ghost) for (const [a, b] of g.ors) { const p = g.nodes[a], q = g.nodes[b], m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }; if (hypot(p.x - q.x, p.y - q.y) > 190 || m.x < v.x0 - 30 || m.x > v.x1 + 30 || m.y < v.y0 - 30 || m.y > v.y1 + 30) continue; c.beginPath(); c.roundRect(m.x - 14, m.y - 11, 28, 22, 11); c.fillStyle = LIGHT; c.fill(); if (z > .7) { c.fillStyle = INK; c.font = `700 ${max(14, 13 / z)}px ${text}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('or', m.x, m.y - .5); } }
     signs(g, S, z, v, ghost); c.restore();
   }
-  const ring = (q, u, z) => { if (u >= 1) return; c.beginPath(); c.arc(q.x, q.y, (q.r + 8 + 46 * u) , 0, TAU); c.strokeStyle = `rgba(255,240,205,${1 - u})`; c.lineWidth = max(7 * (1 - u), 1.5 / z); c.stroke(); };
-  const rays = (q, u, z) => { if (u >= 1) return; ring(q, u, z); c.fillStyle = `rgba(255,232,180,${1 - u * u})`; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + q.i, d = q.r + 10 + (34 + (i * 37 % 22)) * (1 - (1 - u) ** 3); c.beginPath(); c.arc(q.x + cos(a) * d, q.y + sin(a) * d + 26 * u * u, 5 * (1 - u) + 1, 0, TAU); c.fill(); } };
+  // the press comes down on a node: one flat ring that closes on it
+  const ring = (q, u, z) => { if (u >= .55) return; c.beginPath(); c.arc(q.x, q.y, q.r + 8 + 26 * (1 - u / .55), 0, TAU); c.strokeStyle = LIT; c.lineWidth = max(5, 2 / z); c.stroke(); };
   function signs(g, S, z, v, ghost) {
     if (ghost) return; const dots = z < NEAR, big = dots ? 17 : clamp(17 + (z - NEAR) * 14, 17, 25), small = dots ? 15 : clamp(15 + (z - NEAR) * 6, 15, 18), tree = trees[T];
     tree.branches.forEach((b, i) => {
@@ -466,9 +472,9 @@ export function treeView(host, { trees, api, onBack }) {
   const ask = () => { if (on && !frame) frame = requestAnimationFrame(tick); };
   function tick(t) {
     frame = 0; if (!on || !G[T]) return; let busy = false;
-    if (trip) { const u = wave(t, trip.t0, trip.ms), e = ease(u), { from: a, to: b } = trip, z = exp(Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * e - trip.dip * sin(e * Math.PI)); cam.x = a.x + (b.x - a.x) * e; cam.y = a.y + (b.y - a.y) * e; cam.z = u < 1 ? z : b.z; if (u >= 1) trip = null; busy = true; }
+    if (trip) { const u = wave(t, trip.t0, trip.ms), e = out(u), { from: a, to: b } = trip, z = exp(Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * e - trip.dip * sin(e * Math.PI)); cam.x = a.x + (b.x - a.x) * e; cam.y = a.y + (b.y - a.y) * e; cam.z = u < 1 ? z : b.z; if (u >= 1) trip = null; busy = true; }
     if (glide) { const u = 1 - exp(-(t - glide.t0) / 130); cam.x = glide.a.x + (glide.b.x - glide.a.x) * u; cam.y = glide.a.y + (glide.b.y - glide.a.y) * u; if (hypot(glide.b.x - cam.x, glide.b.y - cam.y) * cam.z < .4) glide = null; busy = true; }
-    for (const [m, ms] of [[fx.fill, 420], [fx.pop, 460], [fx.flow, 0]]) for (const [k, e] of m) if (t > e.t0 + (ms || e.ms)) m.delete(k); else busy = true;
+    for (const [m, ms] of [[fx.fill, PAGE], [fx.pop, MOVE], [fx.flow, 0]]) for (const [k, e] of m) if (t > e.t0 + (ms || e.ms)) m.delete(k); else busy = true;
     // most frames only move the sheet. It is drawn again when it no longer covers the screen, gets too coarse, or something changed
     const k = cam.z / shot.z, w = (W / 2 + M) * k, h = (H / 2 + M) * k, ox = (shot.x - cam.x) * cam.z, oy = (shot.y - cam.y) * cam.z, still = !trip && !glide && !fingers.size && t - last > 90;
     if (stale || ox - w > -W / 2 || ox + w < W / 2 || oy - h > -H / 2 || oy + h < H / 2 || k > 1.5 || k < .7 || (still && abs(k - 1) > .001)) {
@@ -535,7 +541,7 @@ export function treeView(host, { trees, api, onBack }) {
 
   /* doing things */
   function pick(i, go = true) { sel = i; view = 'node'; stale = true; show(); frameUi(); if (go) fly(spotOf(G[T].nodes[i])); live.textContent = ''; }
-  function unpick() { sel = -1; view = null; want = null; show(); frameUi(); const q = tame(cam); if (hypot(q.x - cam.x, q.y - cam.y) * cam.z > 1) fly(q, 240); redraw(); }
+  function unpick() { sel = -1; view = null; want = null; show(); frameUi(); const q = tame(cam); if (hypot(q.x - cam.x, q.y - cam.y) * cam.z > 1) fly(q, MOVE); redraw(); }
   function travel(id) { const q = byId(id); if (!q || trees[q.i].locked) return; if (q.i !== T) { want = null; tab(q.i, q.j); } else pick(q.j); }
   // what is ready, the best advice first. The host may say why: api.advice(node) gives { at, why }, and the lowest `at` wins
   function advised() { if (!G[T]) return []; const S = snap[T]; return G[T].nodes.filter((q) => S.s[q.i] === 'can').map((q) => ({ q, at: q.i, ...api.advice?.(q.k) })).sort((a, b) => a.at - b.at); }
@@ -550,23 +556,24 @@ export function treeView(host, { trees, api, onBack }) {
     if (g && old && !first && !calm.matches) {
       const t = performance.now(); let wait = 0;
       S.lv.forEach((l, i) => { if (l > old.lv[i]) { fx.fill.set(i, { t0: t, from: old.lv[i] / trees[T].nodes[i].max, to: l / trees[T].nodes[i].max }); fx.pop.set(i, { t0: t, kind: 'buy', was: old.s[i] }); } });
-      const lit = new Map(); for (const l of g.links) { const a = share(l, old), b = share(l, S); if (b > a) { const ms = 260 + l.len * 1.1; fx.flow.set(l, { t0: t + 140, ms, from: a, to: b }); wait = max(wait, ms); if (b >= 1) lit.set(l.b, t + 100 + ms); } }
-      S.s.forEach((s, i) => { if (old.s[i] === 'dark' && s !== 'dark') fx.pop.set(i, { t0: t + 260, kind: 'open', was: 'dark' }); else if (old.s[i] === 'locked' && s !== 'locked') fx.pop.set(i, { t0: lit.get(i) || t + 300, kind: 'open', was: 'locked' }); else if (s === 'shut' && old.s[i] !== 'shut') fx.pop.set(i, { t0: t + 200, kind: 'shut', was: old.s[i] }); });
+      const lit = new Map(); for (const l of g.links) { const a = share(l, old), b = share(l, S); if (b > a) { const ms = min(PAGE, MOVE + l.len * .3 * slow); fx.flow.set(l, { t0: t + HIT, ms, from: a, to: b }); wait = max(wait, ms); if (b >= 1) lit.set(l.b, t + HIT + ms - 20 * slow); } }
+      let turned = 0; S.s.forEach((s, i) => { if (old.s[i] === 'dark' && s !== 'dark') fx.pop.set(i, { t0: t + HIT + PAGE + 40 * slow * turned++, kind: 'open', was: 'dark' }); else if (old.s[i] === 'locked' && s !== 'locked') fx.pop.set(i, { t0: lit.get(i) || t + PAGE, kind: 'open', was: 'locked' }); else if (s === 'shut' && old.s[i] !== 'shut') fx.pop.set(i, { t0: t + 200, kind: 'shut', was: old.s[i] }); });
       const fresh = trees[T].nodes.filter((_, i) => old.s[i] === 'locked' && S.s[i] !== 'locked').map((k) => k.n); if (fresh.length) live.textContent = `Now open: ${fresh.join(', ')}`;
     }
     for (const [i, m] of [[0, fx.fill], [0, fx.pop], [1, fx.flow]]) for (const k of m.keys()) for (const q of i ? [k.pts[0], k.pts[k.pts.length - 1], k.pts[k.pts.length >> 1]] : [g.nodes[k]]) { const b = fx.box ||= { x0: q.x, x1: q.x, y0: q.y, y1: q.y }, r = i ? 24 : 96; b.x0 = min(b.x0, q.x - r); b.x1 = max(b.x1, q.x + r); b.y0 = min(b.y0, q.y - r); b.y1 = max(b.y1, q.y + r); }
     const same = old && !first && S.s.every((x, i) => x === old.s[i]) && S.lv.every((x, i) => x === old.lv[i]); frameUi(); if (view) show(); if (!same) redraw();
   }
   function purchase(times) { const k = trees[T].nodes[sel]; if (!k || snap[T].s[sel] !== 'can') return 0; const n = api.buy(k, times === 1 ? 1 : k.max - snap[T].lv[sel]); refresh(); return n; }
+  let shownTree = -1;
   function tab(i, at = -1) {
-    if (seenTree >= 0 && G[seenTree] && !trees[seenTree].locked) cams[seenTree] = { ...cam }; seenTree = -1; T = i; sel = -1; view = null; fx.fill.clear(); fx.pop.clear(); fx.flow.clear(); fx.box = null; stale = true; trip = glide = null; snap[i] = read(i); clearTimeout(growing);
+    if (seenTree >= 0 && G[seenTree] && !trees[seenTree].locked) cams[seenTree] = { ...cam }; seenTree = -1; const was = shownTree; shownTree = i; T = i; sel = -1; view = null; fx.fill.clear(); fx.pop.clear(); fx.flow.clear(); fx.box = null; stale = true; trip = glide = null; snap[i] = read(i); clearTimeout(growing);
     if (!G[i]) { const end = performance.now() + 24; if (!ready(i, () => performance.now() > end)) { frameUi(); show(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sheet.width, sheet.height); glow.textContent = ''; const w = $('.tv-veil'); w.hidden = false; w.innerHTML = '<p>The tree is still growing…</p>'; growing = setTimeout(() => { if (on && T === i) tab(i, at); }, 0); return; } }
     frameUi(); show();
     seenTree = i; el.dataset.shape = trees[i].shape; Object.assign(cam, whole()); if (trees[i].locked) { ask(); return; }
     if (at >= 0) { pick(at); return; }
     const S = snap[i], g = G[i], from = cams[i] || { ...(g.roots[0] ? g.nodes[g.roots[0].b] : g.nodes.find((q) => !q.k.from.length) || g.nodes[0]) }, can = g.nodes.filter((q) => S.s[q.i] === 'can'), soon = cheapest();
     const q = can.length ? can.reduce((a, b) => (hypot(b.x - from.x, b.y - from.y) < hypot(a.x - from.x, a.y - from.y) ? b : a)) : soon || g.nodes.find((n) => !n.k.from.length) || g.nodes[0], by = g.nodes.filter((n) => hypot(n.x - q.x, n.y - q.y) < 330), mid = { x: q.x * .35 + .65 * by.reduce((a, n) => a + n.x, 0) / by.length, y: q.y * .35 + .65 * by.reduce((a, n) => a + n.y, 0) / by.length, k: q.k }, bare = !cams[i] && g.roots.length > 2 && S.lv.every((x) => !x), to = tame(bare ? spotOf({ x: 0, y: 50, k: q.k }, NAMES + .02) : spotOf(mid, home()));   // the first time, you see the middle and the roads out of it
-    if (!calm.matches) Object.assign(cam, { x: to.x, y: to.y, z: to.z * .6 }); fly(to, 480);
+    Object.assign(cam, to); ask(); if (was >= 0 && was !== i) Mo.wipe(map, { side: i > was ? 'right' : 'left', s: 40, ms: Mo.PAGE });      // another tree is laid over the last one, from the side it is on
   }
 
   /* fingers, mouse, keys */
@@ -590,7 +597,7 @@ export function treeView(host, { trees, api, onBack }) {
   const hit = (p) => { const x = cam.x + (p.x - W / 2) / cam.z, y = cam.y + (p.y - H / 2) / cam.z; let b = null, low = 1e9; for (const q of G[T].nodes) { const d = hypot(q.x - x, (q.y + 6) - y), r = max(q.r + 16, 23 / cam.z); if (d < r && d < low) { low = d; b = q; } } return b; };
   function tap(p, t) {
     const x = cam.x + (p.x - W / 2) / cam.z, y = cam.y + (p.y - H / 2) / cam.z, twice = tapped && t - tapped.t < 320 && hypot(tapped.x - p.x, tapped.y - p.y) < 34; tapped = { ...p, t };
-    if (cam.z < NEAR) { const q = G[T].nodes.reduce((a, b) => (hypot(b.x - x, b.y - y) < hypot(a.x - x, a.y - y) ? b : a)); if (view) unpick(); tapped = null; fly(tame(spotOf({ x: (x + q.x) / 2, y: (y + q.y) / 2, k: q.k }, home())), 420); return; }
+    if (cam.z < NEAR) { const q = G[T].nodes.reduce((a, b) => (hypot(b.x - x, b.y - y) < hypot(a.x - x, a.y - y) ? b : a)); if (view) unpick(); tapped = null; fly(tame(spotOf({ x: (x + q.x) / 2, y: (y + q.y) / 2, k: q.k }, home()))); return; }
     const q = hit(p); if (q && !(twice && q.i === sel)) { if (q.i !== sel && want !== q.k.id) want = null; pick(q.i); return; }
     if (twice) { tapped = null; if (cam.z < 1.35) zoomAt(p.x, p.y, max(home(), cam.z * 1.5), true); else fly(whole()); return; }
     if (view && !q) unpick();
