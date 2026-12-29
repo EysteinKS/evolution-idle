@@ -202,3 +202,5 @@ p.soft{color:var(--soft)}
 .finds .rows>button b{display:block;font-size:18px;line-height:20px}.finds .rows>button{font-size:15.500px;line-height:18px}.finds .rows small{margin-top:3px}.finds .rows .card{display:grid;grid-template:1fr/1fr;place-items:center;padding:0}.finds .rows .card .art{width:66px;height:66px}
 
 .clock .soon{color:#ffd98a}.moment .big .gl{width:100%;height:100%;display:grid;place-items:center;color:#c43d25}.moment .big .gl svg{width:84px;height:84px}
+
+.pile.many{grid-template-columns:repeat(7,1fr);gap:4px}.pile.many button{height:46px}

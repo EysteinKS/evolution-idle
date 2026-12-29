@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 101 questions · 73 agreed · 15 to test · 4 deferred · 9 open
+**Updated:** 2026-12-29 · 102 questions · 73 agreed · 15 to test · 4 deferred · 10 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -15,6 +15,7 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 - [D17](#d17) How do you build a creature and command it with the same deck?
 - [R11](#r11) How long should a run be, now that it is turns?
 - [R12](#r12) Should you choose where a life begins?
+- [S5](#s5) What keeps the road to the singularity interesting?
 - [D19](#d19) Should copies drift?
 - [D20](#d20) Should giving something up come back later?
 - [D21](#d21) Should a beaten rival leave its cards?
@@ -557,6 +558,18 @@ From earlier answers: You said early players would be far away from unlocking sc
 - After three months or more: A late reveal.
 
 Status: Agreed 2026-12-28. After about a month.
+
+### S5
+
+**What keeps the road to the singularity interesting?** Testers found that nothing new happens once a society has woken. In the playable version the road now has five marks.
+
+Example: At the press you choose between the assembly line, which lets more cards go up at once, and germ theory, which makes burdens earn.
+
+- Discoveries **(pick)**: You choose one of three at each mark, and it lasts for the run.
+- Crises: Each mark is a plague, a famine or the like that you have to get through.
+- Great works: Each mark is a goal with a condition your build must meet.
+
+Status: Open (new 2026-12-29)
 
 ## Builds (R)
 
