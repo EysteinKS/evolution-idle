@@ -1,8 +1,8 @@
 // The table: one run being played. Everything here shows the rules or asks them what would happen; it decides nothing itself.
-import * as R from '../rules/run.js?v=bb41241'; import * as Me from '../rules/meta.js?v=bb41241'; import { habit, onward } from '../rules/habit.js?v=bb41241';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=bb41241';
-import { art, suit, glyph } from './art.js?v=bb41241'; import { living } from './living.js?v=bb41241'; import { body, seats } from './body.js?v=bb41241';
-import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=bb41241';
+import * as R from '../rules/run.js?v=f93af39'; import * as Me from '../rules/meta.js?v=f93af39'; import { habit, onward } from '../rules/habit.js?v=f93af39';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=f93af39';
+import { art, suit, glyph } from './art.js?v=f93af39'; import { living } from './living.js?v=f93af39'; import { body, seats } from './body.js?v=f93af39';
+import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=f93af39';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', bolt = () => `<i class="g">${glyph('energy')}</i>`;
 export const nameOf = (c) => (c.g ? 'Great ' + low(nm(c.k)) : nm(c.k));
@@ -242,7 +242,7 @@ export function table(app, S, on) {
   function after() {
     const g = G(); for (const q of Me.checkGoals(g, M())) on.toast({ icon: 'goal', h: q.n, t: `${coin(q.pay, Me.CURS[q.l])} for the ${q.l ? `${LAYERS[q.l].id}’s tree` : 'trees'}`, glow: 1 });
     if (g.grew) { on.grew(g.grew, g); delete g.grew; } if (g.loot) on.loot(g.loot); if (g.find) on.find(g.find); if (g.opened) { tab = g.opened; g.opened = 0; } if (g.ask) { on.keep(); on.wake(); render(); return; }
-    if (g.won && !g.told) { g.told = 1; on.moment({ art: 'geneedit', h: M().sing ? 'Again, and deeper' : 'The singularity', t: `Life understands itself, on turn ${g.turn}. It has notes.`, small: `From now on you keep ${Me.SING_PAY}% more of everything. The next one takes ${R.PACE.again} times as much. You can play on, or start over.` }); }
+    if (g.won && !g.sung) { g.sung = 1; on.moment({ art: 'geneedit', h: M().sing ? 'Again, and deeper' : 'The singularity', t: `Life understands itself, on turn ${g.turn}. It has notes.`, small: `From now on you keep ${Me.SING_PAY}% more of everything. The next one takes ${R.PACE.again} times as much. You can play on, or start over.` }); }
     if (g.over) on.moment({ icon: 'comet', h: 'The comet lands', t: 'It was on time. You keep everything this run has earned.', b: 'Start over', then: () => on.over() });
     on.keep(); render(); }
   // one card after another, so that you see what habit does

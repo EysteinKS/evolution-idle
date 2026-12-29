@@ -1,6 +1,6 @@
 // The body on the table: where the parts sit, what they sit in, and the threads between them.
 // The parts are buttons on top. This draws the cell itself and every link, in one picture behind them.
-import { suit } from './art.js?v=bb41241'; import { el, calm } from './util.js?v=bb41241';
+import { suit } from './art.js?v=f93af39'; import { el, calm } from './util.js?v=f93af39';
 
 const FILL = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, INK = '#17202e';
 const TAU = Math.PI * 2, { sin, cos, abs, max, min, round } = Math, r1 = (x) => round(x * 10) / 10;

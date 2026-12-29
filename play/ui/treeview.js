@@ -1,6 +1,6 @@
 // The unlock trees: where every node goes, how it is drawn, touch, and the panel at the bottom.
 // The rules come in through `api`. Nothing here knows what a node does.
-import * as pics from './art.js?v=bb41241';
+import * as pics from './art.js?v=f93af39';
 
 const P = 112, Q = 106;                       // room for one node with its name, in world units (1 unit = 1 px at zoom 1)
 const SIZE = { small: 26, card: 33, key: 39 };
@@ -248,20 +248,21 @@ function outline(c, kind, r) {
   else if (kind === 'key') { ROSE.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x * r, y * r)); c.closePath(); }
   else c.arc(0, 0, r, 0, TAU);
 }
+let FACE = 'serif';      // the lettering of the page around it
 const tops = { small: 1, card: 1.06, key: 1.04 };
 // One node around 0, 0. q: { k, r, tint }, s: state, f: how full (0 to 1), beat: 0 to 1 for the pulse.
 function node(c, q, s, f, z, dpr, beat = 0) {
   const { kind, icon } = q.k, r = q.r, tall = tops[kind] || 1;
   if (z < NEAR) {
     const R = max(r, (kind === 'key' ? 6.6 : kind === 'card' ? 5.4 : 4.2) / z), px = 1 / z;
-    if (s === 'locked') { outline(c, kind, R * .66); c.fillStyle = '#7fa9a5'; c.globalAlpha *= .8; c.fill(); c.globalAlpha = 1; return; }
+    if (s === 'locked' || s === 'dark') { outline(c, kind, R * .66); c.fillStyle = '#7fa9a5'; c.globalAlpha *= .8; c.fill(); c.globalAlpha = 1; return; }
     if (s === 'shut') { const a = R * .55; c.beginPath(); c.moveTo(-a, -a); c.lineTo(a, a); c.moveTo(a, -a); c.lineTo(-a, a); c.strokeStyle = '#8fb5b0'; c.lineWidth = 1.8 * px; c.stroke(); return; }
     outline(c, kind, s === 'can' ? R * 1.12 : R); c.fillStyle = s === 'max' ? LIT : s === 'can' ? ACT : '#123e4b'; c.fill();
     if (s === 'poor' && f > 0) { c.save(); c.clip(); c.fillStyle = LIT; c.fillRect(-R * 1.1, R * tall * (1 - 2 * f), R * 2.2, R * 2.2); c.restore(); outline(c, kind, R); }
     if (s !== 'max') { c.strokeStyle = s === 'can' ? INK : LIT; c.lineWidth = (s === 'can' ? 1.8 + beat * .8 : 1.5) * px; c.stroke(); }
     return;
   }
-  const off = s === 'locked' || s === 'shut';
+  const dark = s === 'dark', off = s === 'locked' || s === 'shut' || dark;      // dark: too far off to tell what it is, only how large
   if (s === 'can') { outline(c, kind, r + 7 + beat * 4); c.fillStyle = `rgba(255,224,190,${.3 - beat * .16})`; c.fill(); outline(c, kind, r + 5); c.fillStyle = ACT; c.fill(); }
   if (s === 'max') { outline(c, kind, r + 5); c.fillStyle = LIT; c.fill(); }
   outline(c, kind, r); c.fillStyle = off ? '#124352' : s === 'poor' ? '#cdd6d8' : PAPER; c.fill();
@@ -270,8 +271,9 @@ function node(c, q, s, f, z, dpr, beat = 0) {
     if (f < 1) c.bezierCurveTo(-r * .4, y - 5, r * .4, y + 5, r * 1.2, y); else c.lineTo(r * 1.2, y - 4);
     c.lineTo(r * 1.2, r * 1.3); c.lineTo(-r * 1.2, r * 1.3); c.closePath(); c.fill(); c.restore(); outline(c, kind, r);
   }
-  c.lineWidth = kind === 'key' ? 3 : 2.4; c.strokeStyle = off ? '#79a8a3' : INK; if (off) c.setLineDash(s === 'locked' ? [5, 5] : []); c.stroke(); c.setLineDash([]);
+  c.lineWidth = kind === 'key' ? 3 : 2.4; c.strokeStyle = off ? '#79a8a3' : INK; if (off) c.setLineDash(s === 'locked' ? [5, 5] : dark ? [2, 7] : []); c.stroke(); c.setLineDash([]);
   if (kind === 'key' && !off) { c.beginPath(); c.arc(0, 0, r * .84, 0, TAU); c.lineWidth = 1.3; c.strokeStyle = '#17202e88'; c.stroke(); }
+  if (dark) { c.globalAlpha *= .8; c.fillStyle = '#a9cbc6'; c.font = `800 ${kind === 'small' ? 24 : 34}px ${FACE}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 0, 2); c.globalAlpha = 1; return; }
   const size = kind === 'key' ? 48 : kind === 'card' ? 46 : 36, img = sprite(icon, kind, off ? '#a9cbc6' : INK, off ? '' : kind === 'card' ? q.wash : f > 0 && f < 1 ? '#ffffff' : q.wash, size * z * dpr);
   if (off) c.globalAlpha *= s === 'shut' ? .4 : .8; c.drawImage(img, -size / 2, -size / 2 - (kind === 'card' ? 1 : 0), size, size); c.globalAlpha = 1;
   if (s === 'shut') { const a = r * .74; c.beginPath(); c.moveTo(-a, -a); c.lineTo(a, a); c.moveTo(a, -a); c.lineTo(-a, a); c.strokeStyle = '#c2dcd5'; c.lineWidth = 4.5; c.stroke(); }
@@ -358,7 +360,7 @@ export function treeView(host, { trees, api, onBack }) {
 
   /* what the rules say */
   const read = (i) => {
-    const t = trees[i], s = t.nodes.map((k) => (t.locked ? 'locked' : api.state(k))), lv = t.nodes.map((k) => (t.locked ? 0 : api.level(k.id)));
+    const t = trees[i], s = t.nodes.map((k) => (t.locked ? 'locked' : api.hidden?.(k) ? 'dark' : api.state(k))), lv = t.nodes.map((k) => (t.locked ? 0 : api.level(k.id)));
     return { s, lv, can: s.reduce((a, x) => a + (x === 'can'), 0), got: s.reduce((a, x) => a + (x === 'max'), 0) };
   };
   const share = (l, S) => min(1, S.lv[l.a] / min(l.need, trees[T].nodes[l.a].max));
@@ -428,14 +430,14 @@ export function treeView(host, { trees, api, onBack }) {
     // names go under the nodes, on small dark plates
     if (z >= NAMES && !ghost) {
       c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const fs = max(14, 13 / z), lh = fs + .5;
-      for (const q of vis) { const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7), w = l.w * fs / 15 + 10; c.fillStyle = 'rgba(8,43,56,.8)'; c.beginPath(); c.roundRect(q.x - w / 2, q.y + y0, w, lh * l.t.length + 3, 6); c.fill(); }
-      c.font = `500 ${fs}px ${text}`; for (const q of vis) { const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7); c.fillStyle = s === 'locked' || s === 'shut' ? '#b5d2cc' : LIGHT; l.t.forEach((w, i) => c.fillText(w, q.x, q.y + y0 + lh * (i + .8) + 1)); }
+      for (const q of vis) { if (S.s[q.i] === 'dark') continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7), w = l.w * fs / 15 + 10; c.fillStyle = 'rgba(8,43,56,.8)'; c.beginPath(); c.roundRect(q.x - w / 2, q.y + y0, w, lh * l.t.length + 3, 6); c.fill(); }
+      c.font = `500 ${fs}px ${text}`; for (const q of vis) { if (S.s[q.i] === 'dark') continue; const l = lines(q), s = S.s[q.i], y0 = q.r * (tops[q.k.kind] || 1) + (q.k.max > 1 && s !== 'max' && s !== 'shut' ? 13 : 7); c.fillStyle = s === 'locked' || s === 'shut' ? '#b5d2cc' : LIGHT; l.t.forEach((w, i) => c.fillText(w, q.x, q.y + y0 + lh * (i + .8) + 1)); }
     }
     for (const q of vis) {
       const e = fx.pop.get(q.i), f = fx.fill.get(q.i), s = e && t < e.t0 ? e.was : S.s[q.i], full = f ? f.from + (f.to - f.from) * ease(wave(t, f.t0, 420)) : S.lv[q.i] / q.k.max; let k = 1;
       if (e && t >= e.t0) { const u = wave(t, e.t0, 460); k = e.kind === 'buy' ? 1 + .2 * sin(u * Math.PI) * (1 - u * .5) : .55 + .45 * (1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2); if (e.kind === 'buy' && !dots) rays(q, u, z); else ring(q, u, z); }
       c.save(); c.translate(q.x, q.y); c.scale(k, k); if (ghost) c.globalAlpha = .7; node(c, q, s, full, z, dpr); c.restore(); c.globalAlpha = 1;
-      if (z >= NAMES && q.k.max > 1 && s !== 'max' && s !== 'shut' && !ghost) { const fs = max(13.5, 13 / z), y = q.y + q.r * (tops[q.k.kind] || 1) - 1, txt = `${S.lv[q.i]}/${q.k.max}`, w = txt.length * fs * .5 + 11; c.beginPath(); c.roundRect(q.x - w / 2, y - fs * .6, w, fs * 1.25, 7); c.fillStyle = s === 'locked' ? DARK : INK; c.fill(); if (s === 'locked') { c.strokeStyle = '#79a8a3'; c.lineWidth = 1.3; c.stroke(); } c.fillStyle = s === 'locked' ? '#b5d2cc' : PAPER; c.font = `600 ${fs}px ${name}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, q.x, y + fs * .04); }
+      if (z >= NAMES && q.k.max > 1 && s !== 'max' && s !== 'shut' && s !== 'dark' && !ghost) { const fs = max(13.5, 13 / z), y = q.y + q.r * (tops[q.k.kind] || 1) - 1, txt = `${S.lv[q.i]}/${q.k.max}`, w = txt.length * fs * .5 + 11; c.beginPath(); c.roundRect(q.x - w / 2, y - fs * .6, w, fs * 1.25, 7); c.fillStyle = s === 'locked' ? DARK : INK; c.fill(); if (s === 'locked') { c.strokeStyle = '#79a8a3'; c.lineWidth = 1.3; c.stroke(); } c.fillStyle = s === 'locked' ? '#b5d2cc' : PAPER; c.font = `600 ${fs}px ${name}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, q.x, y + fs * .04); }
     }
     if (!dots && !ghost) for (const [a, b] of g.ors) { const p = g.nodes[a], q = g.nodes[b], m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }; if (hypot(p.x - q.x, p.y - q.y) > 190 || m.x < v.x0 - 30 || m.x > v.x1 + 30 || m.y < v.y0 - 30 || m.y > v.y1 + 30) continue; c.beginPath(); c.roundRect(m.x - 14, m.y - 11, 28, 22, 11); c.fillStyle = LIGHT; c.fill(); if (z > .7) { c.fillStyle = INK; c.font = `700 ${max(14, 13 / z)}px ${text}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('or', m.x, m.y - .5); } }
     signs(g, S, z, v, ghost); c.restore();
@@ -495,11 +497,12 @@ export function treeView(host, { trees, api, onBack }) {
     if (view === 'sum' || view === 'reset') { sumPanel(); return; }
     const s = snap[T].s[sel], l = snap[T].lv[sel], one = k.max === 1, b = trees[T].branches[k.b], now = api.now(k) || '', next = s === 'max' ? '' : api.next(k) || '', other = k.or && byId(k.or), said = { small: b.name, card: 'Unlocks a card', key: 'Changes a rule' }[k.kind];
     const what = s === 'max' ? (one ? 'Yours' : `Level ${l}, the last`) : one ? '' : `Level ${l} of ${k.max}`;
-    let body = one || s === 'max' ? `<p class="tv-does">${esc(s === 'max' ? now || api.next(k) : next)}</p>` : `<div class="tv-steps"><p><small>${l ? 'Now' : 'Now, level 0'}</small>${esc(now) || 'Nothing yet'}</p>${I.go}<p class="tv-new"><small>Level ${l + 1}</small>${esc(next)}</p></div>`;
-    if (other && s !== 'shut' && s !== 'max') body += `<p class="tv-or">Buying this shuts <button data-act="to" data-id="${esc(k.or)}">${esc(other.k.n)}</button></p>`;
-    if (s === 'locked' || s === 'shut') {
+    const dim = s === 'dark', nameOf = (id) => (snap[byId(id).i].s[byId(id).j] === 'dark' ? 'Something further off' : null);
+    let body = dim ? `<p class="tv-does">Too far off to tell. Buy something next to it, and you see what it does.</p>` : one || s === 'max' ? `<p class="tv-does">${esc(s === 'max' ? now || api.next(k) : next)}</p>` : `<div class="tv-steps"><p><small>${l ? 'Now' : 'Now, level 0'}</small>${esc(now) || 'Nothing yet'}</p>${I.go}<p class="tv-new"><small>Level ${l + 1}</small>${esc(next)}</p></div>`;
+    if (other && !dim && s !== 'shut' && s !== 'max') body += `<p class="tv-or">Buying this shuts <button data-act="to" data-id="${esc(k.or)}">${esc(other.k.n)}</button></p>`;
+    if (s === 'locked' || s === 'shut' || dim) {
       const needs = (api.needs(k) || []).filter(Boolean), goal = (x) => x.goal || !x.id, way = needs.filter((x) => !goal(x)), done = s === 'locked' && way.some((x) => x.ok), goals = needs.filter((x) => goal(x) && !x.ok);
-      const row = (x) => (x.id && byId(x.id) ? `<button data-act="to" data-id="${esc(x.id)}"><span>${esc(x.text)}</span>${I.go}</button>` : `<p>${I.lock}<span>${esc(x.text)}</span></p>`);
+      const row = (x) => (x.id && byId(x.id) ? `<button data-act="to" data-id="${esc(x.id)}"><span>${esc(nameOf(x.id) || x.text)}</span>${I.go}</button>` : `<p>${I.lock}<span>${esc(x.text)}</span></p>`);
       const open = s === 'shut' ? (way.some((x) => x.id === k.or) || !other ? way : [{ id: k.or, text: `You chose ${other.k.n}` }]) : done ? [] : way;
       body += `<div class="tv-needs"><h3>${s === 'shut' ? 'Shut by your choice' : open.length > 1 ? 'Opens with any one of these' : 'Opens with'}</h3>${open.map(row).join('')}${s === 'shut' ? (api.reset ? '<button data-act="ask"><span>Take the tree back, and choose again</span>' + I.go + '</button>' : '<p><span>Between runs you can take the tree back, and choose again.</span></p>') : (open.length > 1 && goals.length ? '<h3>And this</h3>' : '') + goals.map(row).join('')}</div>`;
     } else if (s !== 'max') {
@@ -507,8 +510,8 @@ export function treeView(host, { trees, api, onBack }) {
       body += can ? `<div class="tv-buy${many ? ' tv-two' : ''}"><button class="tv-act" data-act="buy"><b>Buy</b><span>${p.t}</span></button>${many ? `<button class="tv-act tv-soft" data-act="max"><b>Buy max</b><span>${bulk(k)}</span></button>` : ''}</div>` : `<div class="tv-buy"><button class="tv-act" disabled><b>${p.t}</b><span>${short}</span></button></div>`;
     }
     if (s === 'can' && k.kind === 'small') body += allSmall();
-    const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(w.k.n)}</b></span></button>`;
-    fill(`<header><span class="tv-pic tv-${k.kind} tv-is-${s}" style="--wash:${G[T].tint[k.b]}">${svgOf(k.icon, k.kind)}</span><div><h2>${esc(k.n)}</h2><p>${esc(said)}${what ? ` · <b>${what}</b>` : ''}</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header>${body}`);
+    const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(nameOf(w.k.id) || w.k.n)}</b></span></button>`;
+    fill(`<header><span class="tv-pic tv-${k.kind} tv-is-${s}" style="--wash:${G[T].tint[k.b]}">${dim ? '<b class="tv-q">?</b>' : svgOf(k.icon, k.kind)}</span><div><h2>${dim ? 'Not known yet' : esc(k.n)}</h2><p>${esc(dim ? b.name : said)}${what && !dim ? ` · <b>${what}</b>` : ''}</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header>${body}`);
     if (focus && !panel.contains(document.activeElement)) panel.querySelector(`[data-act="${focus}"]`)?.focus();
   }
   // many small steps are one tap, not forty
@@ -516,7 +519,7 @@ export function treeView(host, { trees, api, onBack }) {
   function sumPanel() {
     const t = trees[T], S = snap[T], spent = api.spent?.(t.id) || 0;
     if (view === 'reset') { fill(`<header><div><h2>Take everything back?</h2><p>You get ${coin(spent, t.cur)}${api.also?.(t.id) ? ` and ${api.also(t.id)}` : ''} back. Every node in this tree closes, and you choose again.</p></div></header><div class="tv-buy tv-two"><button class="tv-act tv-soft" data-act="sum"><b>Keep it</b></button><button class="tv-act" data-act="reset"><b>Take it back</b></button></div>`); return; }
-    fill(`<header><div><h2>${esc(t.name)}</h2><p>${S.got} of ${t.nodes.length} nodes full · ${coin(spent, t.cur)} spent</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header><ul class="tv-signs">${[['max', 'Full', 'small'], ['can', 'Buy now', 'small'], ['poor', 'Too dear', 'small'], ['locked', 'Not open yet', 'small'], ['shut', 'Shut by a choice', 'small'], ['poor', 'Unlocks a card', 'card'], ['poor', 'Changes a rule', 'key']].map(([s, n, k]) => `<li><canvas data-s="${s}" data-k="${k}"></canvas>${n}</li>`).join('')}</ul>${allSmall()}${api.reset && spent ? `<button class="tv-act tv-soft" data-act="ask"><b>Take it all back</b><span>${fmt(spent)} ${t.cur}</span></button>` : ''}`);
+    fill(`<header><div><h2>${esc(t.name)}</h2><p>${S.got} of ${t.nodes.length} nodes full · ${coin(spent, t.cur)} spent</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header><ul class="tv-signs">${[['max', 'Full', 'small'], ['can', 'Buy now', 'small'], ['poor', 'Too dear', 'small'], ['locked', 'Not open yet', 'small'], ['dark', 'Too far off', 'small'], ['shut', 'Shut by a choice', 'small'], ['poor', 'Unlocks a card', 'card'], ['poor', 'Changes a rule', 'key']].map(([s, n, k]) => `<li><canvas data-s="${s}" data-k="${k}"></canvas>${n}</li>`).join('')}</ul>${allSmall()}${api.reset && spent ? `<button class="tv-act tv-soft" data-act="ask"><b>Take it all back</b><span>${fmt(spent)} ${t.cur}</span></button>` : ''}`);
     for (const x of panel.querySelectorAll('canvas')) { const g = x.getContext('2d'), r = 1.5 * dpr / 2; x.width = x.height = 44 * dpr; g.scale(dpr * .5, dpr * .5); g.translate(44, 46); g.lineCap = g.lineJoin = 'round'; const k = x.dataset.k; node(g, { k: { kind: k, icon: k === 'card' ? 'mito' : k === 'key' ? 'nucleus' : 'enzyme' }, r: SIZE[k], tint: WASH.F, wash: WASH[k === 'small' ? 'F' : k === 'card' ? 'F' : 'C'] }, x.dataset.s, x.dataset.s === 'max' ? 1 : 0, r * 1.2, 1); }
   }
   function frameUi() {
@@ -547,7 +550,7 @@ export function treeView(host, { trees, api, onBack }) {
       const t = performance.now(); let wait = 0;
       S.lv.forEach((l, i) => { if (l > old.lv[i]) { fx.fill.set(i, { t0: t, from: old.lv[i] / trees[T].nodes[i].max, to: l / trees[T].nodes[i].max }); fx.pop.set(i, { t0: t, kind: 'buy', was: old.s[i] }); } });
       const lit = new Map(); for (const l of g.links) { const a = share(l, old), b = share(l, S); if (b > a) { const ms = 260 + l.len * 1.1; fx.flow.set(l, { t0: t + 140, ms, from: a, to: b }); wait = max(wait, ms); if (b >= 1) lit.set(l.b, t + 100 + ms); } }
-      S.s.forEach((s, i) => { if (old.s[i] === 'locked' && s !== 'locked') fx.pop.set(i, { t0: lit.get(i) || t + 300, kind: 'open', was: 'locked' }); else if (s === 'shut' && old.s[i] !== 'shut') fx.pop.set(i, { t0: t + 200, kind: 'shut', was: old.s[i] }); });
+      S.s.forEach((s, i) => { if (old.s[i] === 'dark' && s !== 'dark') fx.pop.set(i, { t0: t + 260, kind: 'open', was: 'dark' }); else if (old.s[i] === 'locked' && s !== 'locked') fx.pop.set(i, { t0: lit.get(i) || t + 300, kind: 'open', was: 'locked' }); else if (s === 'shut' && old.s[i] !== 'shut') fx.pop.set(i, { t0: t + 200, kind: 'shut', was: old.s[i] }); });
       const fresh = trees[T].nodes.filter((_, i) => old.s[i] === 'locked' && S.s[i] !== 'locked').map((k) => k.n); if (fresh.length) live.textContent = `Now open: ${fresh.join(', ')}`;
     }
     for (const [i, m] of [[0, fx.fill], [0, fx.pop], [1, fx.flow]]) for (const k of m.keys()) for (const q of i ? [k.pts[0], k.pts[k.pts.length - 1], k.pts[k.pts.length >> 1]] : [g.nodes[k]]) { const b = fx.box ||= { x0: q.x, x1: q.x, y0: q.y, y1: q.y }, r = i ? 24 : 96; b.x0 = min(b.x0, q.x - r); b.x1 = max(b.x1, q.x + r); b.y0 = min(b.y0, q.y - r); b.y1 = max(b.y1, q.y + r); }
@@ -606,7 +609,7 @@ export function treeView(host, { trees, api, onBack }) {
     else if (a === 'in' || a === 'out') zoomAt(W / 2, view === 'node' ? H / 2 + (G[T].nodes[sel].y - cam.y) * cam.z : freeMid(), a === 'in' ? (cam.z < .6 ? home() : cam.z * 1.45) : cam.z / 1.45, true);
     else if (a === 'next') next(); else if (a === 'close') unpick(); else if (a === 'sum') { sel = -1; view = view === 'sum' ? null : 'sum'; show(); redraw(); } else if (a === 'ask') { view = 'reset'; show(); }
     else if (a === 'reset') { api.reset(trees[T].id); view = null; refresh(true); show(); fly(whole()); } else if (a === 'buy') purchase(1); else if (a === 'max') purchase(Infinity); else if (a === 'small') { api.small(trees[T].id, true); refresh(); show(); }
-    else if (a === 'to') { const id = trees[T].nodes[sel]?.id; if (snap[T].s[sel] === 'locked') want ||= id; travel(b.dataset.id); } else if (a === 'want') { const w = want; want = null; travel(w); }
+    else if (a === 'to') { const id = trees[T].nodes[sel]?.id; if ('locked dark'.includes(snap[T].s[sel])) want ||= id; travel(b.dataset.id); } else if (a === 'want') { const w = want; want = null; travel(w); }
   }
   let held = 0, quiet = false; const drop = () => { clearInterval(held); clearTimeout(held); held = 0; };
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (quiet) { quiet = false; return; } act(b.dataset.act, b); });
@@ -621,7 +624,7 @@ export function treeView(host, { trees, api, onBack }) {
   new ResizeObserver(size).observe(el);
   return {
     open(id, nodeId) {
-      const was = on; on = true; el.hidden = false; const st = getComputedStyle(el); name = st.getPropertyValue('--name').trim() || "'Londrina Solid', Palatino, Georgia, serif"; text = st.getPropertyValue('--text').trim() || "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"; size();
+      const was = on; on = true; el.hidden = false; const st = getComputedStyle(el); FACE = name = st.getPropertyValue('--name').trim() || "'Londrina Solid', Palatino, Georgia, serif"; text = st.getPropertyValue('--text').trim() || "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"; size();
       const fonts = document.fonts; if (fonts?.load) Promise.all([fonts.load(`600 17px ${name}`), fonts.load(`500 15px ${text}`)]).then(() => { labels.clear(); redraw(); }, () => {});
       trees.forEach((_, i) => { snap[i] = read(i); }); const n = nodeId && byId(nodeId); let i = n ? n.i : id ? trees.findIndex((t) => t.id === id) : was || cams[T] ? T : max(0, trees.findIndex((t, j) => !t.locked && snap[j].can)); if (i < 0) i = 0; want = null; tab(i, n ? n.j : -1);
     },

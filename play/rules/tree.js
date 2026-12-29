@@ -7,7 +7,7 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=bb41241';
+import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=f93af39';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, more = (n, t) => `${n} more ${t}${n === 1 ? '' : 's'}`;
 export const STATS = {
@@ -444,6 +444,9 @@ export const open = (M, n) => (!n.from.length || n.from.some(([p, l]) => levelOf
 export const shut = (M, n) => !!n.or && levelOf(M, n.or) > 0 && !levelOf(M, n.id) && !hasKey(M, 'both');
 export const hasKey = (M, key) => Object.keys(M.lv).some((id) => M.lv[id] && NODE[id]?.key === key);
 export function stateOf(M, n) { const l = levelOf(M, n.id); if (l >= n.max) return 'max'; if (shut(M, n)) return 'shut'; if (!open(M, n)) return 'locked'; return M.cur[n.cur] >= priceOf(n, l) ? 'can' : 'poor'; }
+// what lies beside a node, in either direction, and whether it is too far off to say what it does: nothing next to it has been bought
+export const BESIDE = Object.fromEntries(Object.keys(NODE).map((id) => [id, []])); for (const n of Object.values(NODE)) for (const [p] of n.from) { BESIDE[n.id].push(p); BESIDE[p].push(n.id); }
+export const hidden = (M, n) => n.from.length > 0 && stateOf(M, n) === 'locked' && !BESIDE[n.id].some((id) => levelOf(M, id) > 0);
 // Forks can be switched: a whole tree can be taken back between runs, for everything it cost.
 export const spent = (M, tree) => { const out = {}; for (const n of tree.nodes) for (let i = 0; i < levelOf(M, n.id); i++) out[n.cur] = (out[n.cur] || 0) + priceOf(n, i); return out; };
 export function takeBack(M, tree) { for (const [c, n] of Object.entries(spent(M, tree))) M.cur[c] += n; for (const n of tree.nodes) { delete M.lv[n.id]; if (n.world) delete M.world[n.world]; } }

@@ -1,7 +1,7 @@
 // One run, from a single cell to the moment you start over. No screen, no clock, no Math.random.
-import { KINDS, LAYERS, DEED_OF, WORLD, PLAIN, GIFTS, RARE, CHANGES, WAYS, WAY_OF, PATHS, TROUBLES, combo, pair, isPlain, WATERS, FINDS, ERAS } from './cards.js?v=bb41241';
-import { sumUp } from './tree.js?v=bb41241';
-import { extras, waterOf } from './meta.js?v=bb41241';
+import { KINDS, LAYERS, DEED_OF, WORLD, PLAIN, GIFTS, RARE, CHANGES, WAYS, WAY_OF, PATHS, TROUBLES, combo, pair, isPlain, WATERS, FINDS, ERAS } from './cards.js?v=f93af39';
+import { sumUp } from './tree.js?v=f93af39';
+import { extras, waterOf } from './meta.js?v=f93af39';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 99;      // you draw as often as you can pay for; 99 only keeps a simulated player from going on forever
 // The numbers that set the pace. The simulated player can try others.
