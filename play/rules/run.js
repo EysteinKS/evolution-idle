@@ -5,7 +5,7 @@ import { extras, waterOf } from './meta.js';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
-export const PACE = { need: [150, 900, 2000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2 };
+export const PACE = { need: [150, 900, 3000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2 };
 const S = (G, k) => G.S[k] || 0, pct = (G, k) => 1 + S(G, k) / 100;
 
 // ── chance ──
