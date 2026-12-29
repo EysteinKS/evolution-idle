@@ -1248,6 +1248,7 @@ From earlier answers: You want to stay away from the petri dish, so I swapped ou
 - Old natural history plate **(pick)**: Fine ink drawings with labels, like the cards in a good board game.
 - Deep sea: Glowing life in the dark.
 - Pixel art: Like your space game.
+- The printed box: Flat inks and thick lines, like a printed card game. Added later; the [playable version](features/playable.md) uses it. A proposal, not a choice.
 
 Status: To test in [E1](lab.md#experiments). Needs to be seen.
 

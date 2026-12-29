@@ -4,8 +4,8 @@
 // a wink of light e after a pulse, and an offset in time d. The scene of the layer draws them, spot() remembers where.
 
 const TAU = Math.PI * 2, W = 124;
-const INK = '#2a1a10', SOFT = '#59442f', PAPER = '#f4e9d2', LAMP = '#ffd982', BONE = '#fff8e4', LEAF = '#a9cb7e', DEEPLEAF = '#5f8a4a';
-const WASH = { F: '#eab27c', T: '#e2a3bd', C: '#b9b1e6', B: '#a2cdbd' }, DEEP = { F: '#a9480c', T: '#a01c5c', C: '#4338a8', B: '#0d6656' };
+const INK = '#17202e', SOFT = '#3d4a63', PAPER = '#fcfdf9', LAMP = '#ffd84a', BONE = '#ffffff', LEAF = '#9bd15c', DEEPLEAF = '#3f7d34';
+const WASH = { F: '#fbad66', T: '#f893ae', C: '#b0a6f8', B: '#6fcfab' }, DEEP = { F: '#c25a0c', T: '#c22a62', C: '#5546c4', B: '#0e7a5c' };
 const GLOW = { F: '#ffcf8f', T: '#ffc3dc', C: '#d3ccff', B: '#c4f5e2' };
 const { sin, cos, abs, max, min, floor, hypot, atan2, PI, exp } = Math;
 const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -16,7 +16,7 @@ const suitOf = (s) => (typeof s === 'string' && WASH[s[0]] ? s[0] : 'B');
 
 // ---------- pen and paper ----------
 let g, DARK = false, RIM = 0;                                   // the canvas in use · above 0: only the pale edge around everything is drawn
-const EDGE = '#f6eed8';
+const EDGE = '#ffffff';
 const store = new Map(), P = (d) => { let p = store.get(d); if (!p) store.set(d, p = new Path2D(d)); return p; };
 const mixes = new Map();
 const mix = (a, b, t) => { t = Math.round(t * 20) / 20; const k = a + b + t; let r = mixes.get(k); if (!r) { const n = (h, i) => parseInt(h.slice(i, i + 2), 16); r = '#' + [1, 3, 5].map((i) => Math.round(lerp(n(a, i), n(b, i), t)).toString(16).padStart(2, '0')).join(''); mixes.set(k, r); } return r; };
@@ -46,14 +46,9 @@ const round = (x, y, rx, ry, a = 0) => { const c = cos(a) * rx, s = sin(a) * rx;
 // paints everything on the current path as one shape, with the ink on the outside only
 const skin = (fill, w = 1.5) => { if (RIM) { g.lineWidth = w * 2 + RIM; g.strokeStyle = EDGE; g.stroke(); return; } g.lineWidth = w * 2; g.strokeStyle = INK; g.stroke(); g.fillStyle = fill; g.fill(); };
 const worm = (pts, rad, fill, w = 1.4) => { g.beginPath(); tube(pts, rad); skin(fill, w); };
-// light: one soft round stamp per colour
-const lamps = new Map();
-const glow = (x, y, r, c, a = 1) => { if (RIM || DARK || a <= 0.01) return; let s = lamps.get(c);
-  if (!s) { s = document.createElement('canvas'); s.width = s.height = 64; const q = s.getContext('2d'), f = q.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, c + 'ff'); f.addColorStop(0.35, c + '99'); f.addColorStop(0.7, c + '2b'); f.addColorStop(1, c + '00'); q.fillStyle = f; q.fillRect(0, 0, 64, 64); lamps.set(c, s); }
-  const k = g.globalAlpha; g.globalAlpha = k * min(1, a); g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = k; };
+// light: two flat discs per colour, as if printed
+const glow = (x, y, r, c, a = 1) => { if (RIM || DARK || a <= 0.01) return; const k = g.globalAlpha; for (const [q, w] of [[0.78, 0.3], [0.46, 0.42]]) { g.globalAlpha = k * min(1, a) * w; g.fillStyle = c; g.beginPath(); g.arc(x, y, r * q, 0, TAU); g.fill(); } g.globalAlpha = k; };
 const flash = (y, ry, c, a) => at(62, y, 0, 1, ry / 61, () => glow(0, 0, 61, c, a));
-let LIGHT = [];                                   // the soft light behind the subject. It stands still, so it becomes the CSS background of the canvas and costs nothing per frame
-const back = (S, y, ry, c, a) => { if (S.sky.dark) a *= 0.35; if (S.sky.storm) a *= 0.7; const [u, x, o] = S.base, k = u * S.css, hex = (q) => c + Math.round(clamp(a * q) * 255).toString(16).padStart(2, '0'); LIGHT.push(`radial-gradient(${Math.round(61 * u * S.css)}px ${Math.round(ry * k)}px at ${Math.round((x + 62 * u) * S.css)}px ${Math.round((o + y * u) * S.css)}px,${hex(1)},${hex(0.6)} 35%,${hex(0.17)} 70%,${hex(0)})`); };
 // Things that never move are drawn once on a sheet, between the heights y0 and y1, and copied after that until id changes.
 const sheet = (S, name, id, y0, y1, f, lean = 0) => { if (DARK) return f(); const [u, x, o] = S.base, w = g.canvas.width, top = Math.round(o + y0 * u); id = [id, u, x, o, w, y0, y1].join(); S.sheets ||= {}; let k = S.sheets[name];
   if (!k || k.id !== id) { k ||= S.sheets[name] = { c: document.createElement('canvas') }; k.id = id; k.c.width = w; k.c.height = Math.ceil((y1 - y0) * u); const keep = g; g = k.c.getContext('2d'); g.lineCap = g.lineJoin = 'round'; g.setTransform(u, 0, 0, u, x, o - top); f(); g = keep; }
@@ -112,7 +107,7 @@ function cellScene(S, t, dt) {
     for (const [b, e] of bumps) { const d = atan2(sin(a - b), cos(a - b)); f += e * exp(-d * d * 17); }
     return [cos(a) * rx * f * k * sq, sin(a) * ry * f * k / sq]; };
   const shape = (k = 1) => { const n = 30; g.beginPath(); let p = R(0, k), q; const p0 = [(R(-TAU / n, k)[0] + p[0]) / 2, (R(-TAU / n, k)[1] + p[1]) / 2]; g.moveTo(p0[0], p0[1]); for (let i = 1; i <= n; i++) { q = R(i * TAU / n, k); g.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); p = q; } g.closePath(); };
-  back(S, H * 0.45, 100, '#c9f3e4', 0.8);
+ 
   g.save(); g.translate(cx, cy); g.rotate(S.calm ? 0 : sin(t * 0.27) * 0.06 + stroke * 0.015);
   // what trails and beats outside
   for (const o of by('slime')) { shape(1.09 + 0.05 * o.m + 0.012 * sin(t * 1.3)); g.fillStyle = '#9fe0c455'; g.fill(); g.lineWidth = 1.3; g.strokeStyle = '#d5f7e6aa'; g.stroke(); for (let j = 0; j < 4; j++) { const a = 0.5 + j * 0.75, k = 1.1 + 0.05 * o.m, [x, y] = R(a, k), l = 4 + 5 * max(0, sin(t * 0.8 + j * 2)); oval(x, y + l * 0.5, 2.6, 3 + l * 0.6, 0, '#9fe0c477', 0); } { const [x, y] = R(1.05, 1.03 + 0.03 * o.m); at(x, y, -0.55, 1, 1, () => { line([[-4, -1.4], [-1, -1.4]], 1.6, '#e9fbf0'); line([[2, -1.4], [5, -1.4]], 1.6, '#e9fbf0'); line([[-1.6, 1.6], [0.6, 2.7], [3, 1.4]], 1.3, '#e9fbf0'); }); } spot(S, o, -rx * 0.8, ry * 0.8); }
@@ -200,7 +195,7 @@ const WING = 'M0 0C2-10 1-20-3-27C-13-35-26-37-39-33C-34-29-32-25-33-18C-28-19-2
 const EAR = 'M-4 2C-9-6-6-17 0-20C6-16 7-6 4 2z', BRAIN = 'M-10 3C-15-1-13-8-8-8C-7-14 0-15 3-11C8-14 14-9 11-4C14 0 11 4 8 3z';
 const leg = (l, w, bend) => { const [x, y, fx, fy] = l, k = [lerp(x, fx, 0.5) + bend, lerp(y, fy, 0.52)]; tube([[x, y], k, [fx, fy - w * 0.8]], [w * 1.35, w * 0.9, w * 0.78]); round(fx + w * 0.5, fy - w * 0.62, w * 1.45, w * 0.72); };
 
-const buzz = (A, w, wig, a) => at(A.wing[0] - 2, A.wing[1] - 3, a - 0.35 + sin(w) * 0.32 * wig, 1, 1, () => { oval(-5, -9, 4.6, 10, -0.5, '#f3faf3e6', 1.2); line([[-1, -2], [-8, -14]], 0.8, '#59442f88'); }); // what a swarm flies with before it has wings
+const buzz = (A, w, wig, a) => at(A.wing[0] - 2, A.wing[1] - 3, a - 0.35 + sin(w) * 0.32 * wig, 1, 1, () => { oval(-5, -9, 4.6, 10, -0.5, '#f3faf3e6', 1.2); line([[-1, -2], [-8, -14]], 0.8, '#17202e88'); }); // what a swarm flies with before it has wings
 function beast(way, q, T, S, mini) {
   const A = frame(way, q, T, S, mini), { m, n, br } = A, has = (k) => m(k) > 0.05, wig = S.calm ? 0 : 1, H = HEAD[way], root = way === 'rooted';
   let col = A.col; if (has('venom')) col = mix(col, '#d5dd52', 0.5); if (has('fur')) col = mix(col, '#c99668', 0.25); if (has('skin')) col = mix(col, '#f2c9b5', 0.35);
@@ -295,7 +290,7 @@ function relative(S, few, i) { const u = S.base[0] * 0.5, id = u + S.way + Objec
 function creatureScene(S, t, dt) {
   const { H, things, way } = S, q = gather(S); const T = S.calm ? 1.9 : t;
   const gy = H * { hunter: 0.68, herd: 0.76, swarm: 0.84, rooted: 0.78 }[way];
-  back(S, H * 0.42, H * 0.42, '#c4ecdc', 0.6); back(S, gy - 22, 66, '#fff0c4', 0.55);
+ 
   const wx = [S.sky.cold ? 'cold' : '', S.sky.dry ? 'dry' : ''].join('/'); sheet(S, 'air', way + wx, 0, gy + 8, () => scenery(S, way, gy), S.calm ? 0 : sin(T * 0.55) * 0.02 + (S.sky.storm ? 0.1 + 0.02 * sin(T * 3) : 0));
   if (q.nightlife) { const m = q.nightlife.m; glow(92, H * 0.13, 32, '#fff3c4', 0.6); at(92, H * 0.13, -0.3, m, m, () => { draw('M4-11A11.500 11.500 0 1 0 4 11A9 9 0 1 1 4-11z', '#fdf0c4', 1.4); dot(-6, 2, 1.3, '#e3d19a', 0); }); for (let i = 0; i < 5; i++) dot(14 + rnd(i) * 70, 8 + rnd(i + 20) * H * 0.2, 0.7 + 0.5 * abs(sin(t * 0.8 + i)), '#fff6d8', 0); }
   sheet(S, 'ground', way + wx, gy - 3, H, () => mound(S, way, gy)); moundLife(S, way, gy, q, T);
@@ -322,7 +317,7 @@ function thought(S, a, x, y, hx, hy, t) { const k = 0.85 * a.m, w = S.calm ? 0 :
 function nest(S, a, x, y, T) { const k = 0.9 * a.m, c = min(5, 2 + a.n + (a.v > 10 ? 1 : 0)); at(x, y, 0, k, k, () => { for (let i = 0; i < c; i++) { const e = [[-5, -6], [5, -6], [0, -8.500], [-9, -4], [9, -4]][i], r = i === 0 && !S.calm ? sin(T * 22) * 0.16 * now(T, 3.8, 0.8) : (i - 1) * 0.08; at(e[0], e[1] + 5, r, 1, 1, () => { oval(0, -5, 4.600, 6, 0, i % 2 ? mix(WASH.B, PAPER, 0.4) : '#fbf3df', 1.3); if (i === c - 1) { const z = S.calm ? 1 : ease(now(T, 6, 3.6) * 3); if (z > 0.05) { draw('M-4.200-6.500L-2.500-5-1-7 1-5 2.600-7 4.200-6.500C4-3.500 2-2.500 0-2.500S-4-3.500-4.200-6.500z', '#3a2618', 1); g.save(); g.globalAlpha *= z; dot(-1.500, -4.600, 0.900, LAMP, 0); dot(1.500, -4.600, 0.900, LAMP, 0); g.restore(); return; } } dot(-1.500, -6, 0.800, SOFT, 0); dot(1.600, -3.500, 0.700, SOFT, 0); }); } draw('M-14-3C-13 5 13 5 14-3C8 0-8 0-14-3z', '#cba673', 1.4); line([[-15, -4], [-6, 1], [3, -1]], 1.1); line([[15, -5], [6, 1], [-4, 1.500]], 1.1); }); spot(S, a, x, y - 6); }
 
 // far away and out of focus: whatever grows there, so that the air above the creature is not empty
-function scenery(S, way, gy) { const { H } = S, w = (i) => sin(i * 1.3) * 0.03, top = gy - H * 0.06, c = S.sky.dry ? '#e6cf9a' : S.sky.cold ? '#e4f3f4' : '#c3ead2'; g.save(); g.globalAlpha = 0.34;
+function scenery(S, way, gy) { const { H } = S, w = (i) => sin(i * 1.3) * 0.03, top = gy - H * 0.06, c = INK; g.save(); g.globalAlpha = 0.13;
   const n = way === 'swarm' ? 5 : 4; for (let i = 0; i < n; i++) { const x = [24, 101, 40, 86, 62][i], h = top * [0.8, 0.66, 0.5, 0.44, 0.7][i]; at(x, gy + 6, w(i), 1, 1, () => { const p = [[0, 0], [2, -h * 0.5], [i % 2 ? -4 : 4, -h]]; line(p, 3, c); const e = p[2];
     if (way === 'hunter') for (let j = 1; j < 9; j++) { const u = j / 9, l = 15 * (1 - u * 0.75); for (const d of [-1, 1]) line([[e[0] * u + 1, -h * u], [e[0] * u + d * l * 0.6, -h * u - 5], [e[0] * u + d * l, -h * u + 2]], 2.6, c); }
     else if (way === 'herd') { oval(e[0], e[1], 19, 7, 0, c, 0); oval(e[0] - 6, e[1] - 6, 12, 5, 0, c, 0); oval(e[0] + 9, e[1] + 9, 10, 4, 0, c, 0); }
@@ -334,11 +329,9 @@ function scenery(S, way, gy) { const { H } = S, w = (i) => sin(i * 1.3) * 0.03, 
 const slope = (way, gy) => (x) => gy + (way === 'swarm' ? 5 : 0) + 10 * abs((x - 62) / 54) ** 2.4 + sin(x * 0.12) * 0.8;
 function mound(S, way, gy) {
   const { H } = S, d = min(H - 4 - gy, 58), top = { hunter: '#d9c884', herd: '#b9cf8a', swarm: '#d6d28c', rooted: '#a9cd86' }[way], y = slope(way, gy);
-  const f = g.createLinearGradient(0, gy, 0, gy + d); f.addColorStop(0, '#dcb98a'); f.addColorStop(0.5, '#b98c62ee'); f.addColorStop(1, '#6d6a5800');
-  g.beginPath(); g.moveTo(5, y(5)); for (let x = 5; x <= 119; x += 6) g.lineTo(x, y(x)); g.bezierCurveTo(112, gy + d * 0.7, 88, gy + d, 62, gy + d); g.bezierCurveTo(34, gy + d, 12, gy + d * 0.7, 5, y(5)); g.fillStyle = f; g.fill();
-  const e = g.createLinearGradient(0, gy, 0, gy + d * 0.8); e.addColorStop(0, '#2a1a10'); e.addColorStop(1, '#2a1a1000'); g.lineWidth = 1.5; g.strokeStyle = e; g.stroke();
-  for (let i = 1; i < 3; i++) line([[12 + i * 6, gy + 6 + i * d * 0.23], [44, gy + 5 + i * d * 0.25], [78, gy + 9 + i * d * 0.21], [112 - i * 7, gy + 7 + i * d * 0.22]], 1, '#59442f77');
-  at(87, gy + d * 0.44, 0.3, 0.8, 0.8, () => { const p = []; for (let i = 0; i < 16; i++) { const a = i * 0.62, z = 6.500 * (1 - i / 18); p.push([cos(a) * z, sin(a) * z]); } line(p, 1.4, '#59442f99'); }); oval(38, gy + d * 0.52, 5, 3.6, 0.3, null, 1.3, '#59442f88'); dot(39, gy + d * 0.52, 1.2, '#59442f88', 0); // two ancestors
+  g.beginPath(); g.moveTo(5, y(5)); for (let x = 5; x <= 119; x += 6) g.lineTo(x, y(x)); g.bezierCurveTo(112, gy + d * 0.7, 88, gy + d, 62, gy + d); g.bezierCurveTo(34, gy + d, 12, gy + d * 0.7, 5, y(5)); g.closePath(); ink('#c98b52', 1.8);
+  for (let i = 1; i < 3; i++) line([[12 + i * 6, gy + 6 + i * d * 0.23], [44, gy + 5 + i * d * 0.25], [78, gy + 9 + i * d * 0.21], [112 - i * 7, gy + 7 + i * d * 0.22]], 1, '#17202e77');
+  at(87, gy + d * 0.44, 0.3, 0.8, 0.8, () => { const p = []; for (let i = 0; i < 16; i++) { const a = i * 0.62, z = 6.500 * (1 - i / 18); p.push([cos(a) * z, sin(a) * z]); } line(p, 1.4, '#17202e99'); }); oval(38, gy + d * 0.52, 5, 3.6, 0.3, null, 1.3, '#17202e88'); dot(39, gy + d * 0.52, 1.2, '#17202e88', 0); // two ancestors
   g.beginPath(); g.moveTo(3, y(5) + 3); for (let x = 5; x <= 119; x += 6) g.lineTo(x, y(x)); g.lineTo(121, y(119) + 3); for (let i = 0; i < 12; i++) { const x = 116 - i * 9.6; g.quadraticCurveTo(x, y(x) + 7 + (i % 3) * 2, x - 5, y(x - 5) + 3.5); } g.closePath(); ink(S.sky.cold ? '#eef6f2' : S.sky.dry ? '#e6cf8c' : top, 1.5);
 }
 function moundLife(S, way, gy, q, T) { const y = slope(way, gy);
@@ -417,13 +410,13 @@ function townScene(S, t, dt) {
   const R = [H * 0.4, H * 0.565, H * 0.735], sea = H * 0.835, jit = form === 'muddlers' ? 0.12 : 0;
   const ridge = [(x) => R[0] + (R[1] - R[0]) * 1.12 * abs((x - 65) / 36) ** 2.6, (x) => R[1] + 5 * sin(x * 0.05 + 0.6) + (R[2] - R[1]) * abs((x - 61) / 52) ** 5, (x) => R[2] + 2.5 * sin(x * 0.07) + 26 * abs((x - 62) / 59) ** 7];
   const seat = [[62, 2], [35, 1], [89, 1], [65, 0], [26, 2], [99, 2], [61, 1], [85, 0]], total = things.reduce((a, o) => a + o.v, 0), roads = things.filter((o) => o.k === 'roads'), walls = things.filter((o) => o.k === 'walls'), sails = things.filter((o) => o.k === 'sails'), road = roads.reduce((a, o) => a + o.m, 0);
-  back(S, H * 0.42, H * 0.42, '#ffe9bd', 0.62); back(S, H * 0.34, 70, '#ffdca4', 0.5);
+ 
   // clouds of the evening, far away
   for (let i = 0; i < 2; i++) { const x = 28 + i * 66 + sin(T * 0.07 + i) * 9, y = H * (0.13 + i * 0.07); g.globalAlpha = 0.5; oval(x, y, 15, 3.4, 0, '#fff4da', 0); oval(x + 6, y - 2.500, 8, 3.200, 0, '#fff4da', 0); g.globalAlpha = 1; }
-  const land = (j) => { const x0 = [25, 6, 4][j], x1 = [105, 116, 120][j], f = ridge[j], d = sea - f(62); const G = g.createLinearGradient(0, R[j], 0, min(H - 2, R[j] + (j === 2 ? H * 0.23 : H * 0.2))); G.addColorStop(0, S.sky.cold ? '#f1f7f3' : S.sky.dry ? mix(C[j], '#e8b765', 0.5) : C[j]); G.addColorStop(j === 2 ? 0.42 : 0.8, mix(C[j], '#a3865c', 0.55)); G.addColorStop(1, j === 2 ? '#3f6d6800' : mix(C[j], '#8d7350', 0.6));
-    g.beginPath(); g.moveTo(x0, f(x0)); for (let x = x0 + 4; x < x1; x += 4) g.lineTo(x, f(x)); g.lineTo(x1, f(x1)); if (j === 2) { g.bezierCurveTo(112, sea + 14, 92, H - 5, 62, H - 5); g.bezierCurveTo(32, H - 5, 12, sea + 14, x0, f(x0)); } else { g.lineTo(x1, sea); g.lineTo(x0, sea); } g.closePath(); g.fillStyle = G; g.fill();
+  const land = (j) => { const x0 = [25, 6, 4][j], x1 = [105, 116, 120][j], f = ridge[j], d = sea - f(62); const G = S.sky.cold ? '#f1f7f7' : S.sky.dry ? mix(C[j], '#f0b04a', 0.5) : C[j];
+    g.beginPath(); g.moveTo(x0, f(x0)); for (let x = x0 + 4; x < x1; x += 4) g.lineTo(x, f(x)); g.lineTo(x1, f(x1)); if (j === 2) { g.bezierCurveTo(112, sea + 14, 92, H - 5, 62, H - 5); g.bezierCurveTo(32, H - 5, 12, sea + 14, x0, f(x0)); } else { g.lineTo(x1, sea); g.lineTo(x0, sea); } g.closePath(); g.fillStyle = G; g.fill(); if (j === 2) { g.lineWidth = 1.8; g.strokeStyle = INK; g.stroke(); }
     g.beginPath(); for (let x = x0; x <= x1; x += 4) x === x0 ? g.moveTo(x, f(x)) : g.lineTo(x, f(x)); g.lineWidth = 1.5; g.strokeStyle = INK; g.stroke(); };
-  const path = (p) => { if (road > 0.05) { const w = 3 + 1.6 * min(2.4, road); line(p, w + 2.4, '#59442fcc'); line(p, w, '#f3e3bf'); if (!RIM) { g.setLineDash([1.5, 3.2]); line(p, 1, '#a98d63'); g.setLineDash([]); } } else { line(p, 2, '#f3e3bf77'); } };
+  const path = (p) => { if (road > 0.05) { const w = 3 + 1.6 * min(2.4, road); line(p, w + 2.4, '#17202ecc'); line(p, w, '#f3e3bf'); if (!RIM) { g.setLineDash([1.5, 3.2]); line(p, 1, '#a98d63'); g.setLineDash([]); } } else { line(p, 2, '#f3e3bf77'); } };
   const seats = [[], [], []];
   things.forEach((o) => { if (!SPREAD.has(o.k)) { const [x, j] = seat[o.seat % 8]; seats[j].push([x + ({ irontools: -5, vaccine: -4, stories: 2, school: -4 }[o.k] || 0), o]); } });
   // small extras that come with size: huts and trees on the terraces nobody has claimed
@@ -449,7 +442,7 @@ function townScene(S, t, dt) {
 }
 
 // ---------- weather: laid over the finished picture, so it never shows the edge of the canvas ----------
-const TINT = { cold: ['#bfe0f4', 0.2], dry: ['#eda94a', 0.2], storm: ['#1d3a5c', 0.26], dark: ['#081540', 0.46], flood: ['#1d7f8d', 0.14] };
+const TINT = { cold: ['#bfe0f4', 0.22], dry: ['#ffb02e', 0.2], storm: ['#1d3a5c', 0.2], dark: ['#1a2a6b', 0.4], flood: ['#1d7f8d', 0.14] };
 function weather(S, t) {
   const { H, sky, layer } = S; if (S.calm) t = 3; g.globalCompositeOperation = 'source-atop';
   for (const k in sky) if (TINT[k]) { g.globalAlpha = TINT[k][1]; g.fillStyle = TINT[k][0]; g.fillRect(-40, -40, 220, H + 80); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -459,7 +452,7 @@ function weather(S, t) {
   if (sky.dry) { if (layer) { const y = max(33, H * 0.12); glow(33, y, 32, '#ffd27a', 0.8); dot(33, y, 9, '#ffe3a0', 1.4, '#c98a3d'); } for (let i = 0; i < 4; i++) { const z = (t * 0.16 + i / 4) % 1, y = H * (0.8 - z * 0.45), p = []; for (let k = 0; k <= 6; k++) p.push([26 + k * 12 + sin(i * 9) * 8, y + sin(k * 1.6 + t * 2.4 + i) * 1.8]); g.globalAlpha = 0.5 * sin(z * PI); line(p, 1.3, '#ffe6b0'); g.globalAlpha = 1; } }
   if (sky.storm) { const f = now(t, 9, 0.35); if (f) flash(H * 0.3, H * 0.3, '#f3f0ff', f * 0.6); if (layer) for (const [x, y, c, k] of [[80, max(27, H * 0.1), '#54707d', 1], [44, max(22, H * 0.07), '#6d8b96', 1.15]]) { const u = x + sin(t * 0.25 + x) * 5; g.beginPath(); round(u, y, 24 * k, 6 * k); round(u - 9 * k, y - 5 * k, 10 * k, 8 * k); round(u + 6 * k, y - 7 * k, 11 * k, 9 * k); round(u + 16 * k, y - 2 * k, 8 * k, 6 * k); skin(c, 1.3); }
     for (let i = 0; i < 16; i++) { const z = (t * (1.1 + rnd(i) * 0.4) + rnd(i + 5)) % 1, x = 8 + rnd(i + 12) * 122 - z * 26, y = H * (0.08 + z * 0.84); g.globalAlpha = 0.65 * edge(x) * sin(z * PI); line(layer ? [[x, y], [x - 3, y + 10]] : [[x, y], [x - 9, y + 4], [x - 16, y + 2]], 1.1, '#d9f0f4'); g.globalAlpha = 1; } }
-  if (sky.flood) { const y0 = H * (layer ? 0.7 : 0.1), f = g.createLinearGradient(0, y0, 0, H); f.addColorStop(0, layer ? '#4fb3b8aa' : '#4fb3b800'); f.addColorStop(0.75, '#1d6f7c88'); f.addColorStop(1, '#1d6f7c00'); if (layer) { g.beginPath(); g.moveTo(2, y0 + 8); for (let x = 2; x <= 122; x += 6) g.lineTo(x, y0 + sin(x * 0.14 + t * 1.5) * 2.2 + 10 * abs((x - 62) / 60) ** 6); g.quadraticCurveTo(116, H, 62, H); g.quadraticCurveTo(8, H, 2, y0 + 8); g.fillStyle = f; g.fill(); for (let j = 0; j < 3; j++) { const p = []; for (let x = 6 + j * 9; x <= 118 - j * 9; x += 7) p.push([x, y0 + j * 11 + sin(x * 0.14 + t * 1.5 + j) * 2.2 + 10 * abs((x - 62) / 60) ** 6]); line(p, 1.5, ['#eef7ecdd', '#eef7ec77', '#eef7ec44'][j]); } }
+  if (sky.flood) { const y0 = H * (layer ? 0.7 : 0.1), f = '#2f9fb099'; if (layer) { g.beginPath(); g.moveTo(2, y0 + 8); for (let x = 2; x <= 122; x += 6) g.lineTo(x, y0 + sin(x * 0.14 + t * 1.5) * 2.2 + 10 * abs((x - 62) / 60) ** 6); g.quadraticCurveTo(116, H, 62, H); g.quadraticCurveTo(8, H, 2, y0 + 8); g.fillStyle = f; g.fill(); for (let j = 0; j < 3; j++) { const p = []; for (let x = 6 + j * 9; x <= 118 - j * 9; x += 7) p.push([x, y0 + j * 11 + sin(x * 0.14 + t * 1.5 + j) * 2.2 + 10 * abs((x - 62) / 60) ** 6]); line(p, 1.5, ['#eef7ecdd', '#eef7ec77', '#eef7ec44'][j]); } }
     for (let i = 0; i < 8; i++) { const z = (t * 0.22 + rnd(i)) % 1; g.globalAlpha = sin(z * PI) * 0.8; dot(12 + rnd(i + 3) * 100 + sin(t + i) * 3, H - z * (H - y0), 1.2 + rnd(i) * 1.8, null, 1.1, '#e2fbf4'); g.globalAlpha = 1; } }
 }
 
@@ -507,9 +500,8 @@ export function living(host) {
     if (t > gazeAt) { gazeAt = t + 1.4 + Math.random() * 3; gaze = Math.random() < 0.3 ? [0.2, 0] : [Math.random() * 2 - 0.9, Math.random() * 1.7 - 1]; } if (t > blinkAt + 0.14) blinkAt = t + (Math.random() < 0.2 ? 0.12 : 1.8 + Math.random() * 3.4); S.shut = t > blinkAt ? 1 : 0;
     if (t > leanAt) { leanAt = t + 2.6 + Math.random() * 3.5; leanTo = Math.random() * 2 - 1; } const a = 1 - exp(-dt * 13), b = 1 - exp(-dt * 2.2); S.look[0] += (gaze[0] - S.look[0]) * a; S.look[1] += (gaze[1] - S.look[1]) * a; S.nod += (gaze[1] * 0.13 - S.nod) * (1 - exp(-dt * 4)); S.lean += (leanTo - S.lean) * b;
     jv += (-S.jig * 190 - jv * 7) * dt; S.jig = clamp(S.jig + jv * dt, -1.5, 1.5); };
-  let light = '';
-  const render = (dt) => { g = ctx; RIM = 0; LIGHT = []; const [u, x, y] = S.base; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(u, 0, 0, u, x, y); g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    fade = min(1, fade + dt * 4); if (S.calm) fade = 1; canvas.style.opacity = fade < 1 ? ease(fade) : ''; paint(S, S.calm ? 21.5 : t, dt); { const l = LIGHT.join(); if (l !== light) canvas.style.background = light = l; }
+  const render = (dt) => { g = ctx; RIM = 0; const [u, x, y] = S.base; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(u, 0, 0, u, x, y); g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    fade = min(1, fade + dt * 4); if (S.calm) fade = 1; canvas.style.opacity = fade < 1 ? ease(fade) : ''; paint(S, S.calm ? 21.5 : t, dt);
     for (const f of fx) { f.t += dt; if (f.k !== 'win' && f.k !== 'up') { const p = S.spots[f.i], o = S.things.find((u) => u.i === f.i && !u.gone); if (p && o) { [f.x, f.y] = p; f.s = o.s; } } if (f.t > 0 && f.t < f.l) FX[f.k](f, f.t / f.l); } fx = fx.filter((f) => f.t < f.l); };
   function tick(at) { raf = 0; if (!on || document.hidden || !canvas.isConnected || !w || !h) return; const busy = fx.length || act || fade < 1 || S.things.some((o) => o.e || o.gone || abs(o.mv) > 0.05), gap = busy ? 14 : cost > 9 ? 48 : 30;
     if (seen && at - seen < 400) { pace += (at - seen - pace) * 0.06; late = pace > 42 ? late + 1 : 0; if (late > 30 && sharp > 1.1) { sharp = sharp > 1.5 ? 1.5 : 1.1; late = 0; pace = 16; size(); } } seen = at;

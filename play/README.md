@@ -18,14 +18,19 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 
 ## House style
 
-**Water and paper.** The world is wet: deep green-blue water, soft light from above. Cards, knowledge and controls are paper and ink. Red always means "you can do this", and nothing else is red.
+**The printed box.** Made to look like a well printed card game, not like an app: flat inks, cut card, thick ink lines. No glow, no gradients, no thin outlines, no box around a box. This is a proposal ([U4](../docs/GDD/questions.md#u4)), not an agreed look.
 
-- Colours: ink `#2a1a10`, soft ink `#59442f`, paper `#f4e9d2`, paper edge `#b79f78`, action red `#c43d25`, light text on water `#eef7ec`, softer text on water `#c2dcd5`. Water from `#1f6f74` at the top to `#082a3b` at the bottom.
-- Suits: Food `#a9480c` with wash `#eab27c`, Thread `#a01c5c` / `#e2a3bd`, Code `#4338a8` / `#b9b1e6`, Bag `#0d6656` / `#a2cdbd`. Their marks: triangle, wave, diamond, ring. Colour never stands alone.
-- Lettering: names and numbers in Grenze 600, text in Alegreya Sans 500. Never below 13 px.
-- Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, one flat wash behind, slightly funny. Real biology, dry humour.
-- On the table, a card is paper only while it is a card: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number, its dots on the left and what it earns below.
-- Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
+- **Three depths, from light to dark.** The surface at the top (`--sky`) is out there: energy and encounters. The water in the middle (`--sea`) is what you are. The bed at the bottom (`--bed`) is yours: actions, decks, hand. Every water has its own three colours.
+- **A colour means one thing.** Yellow `#ffd02b`: you can do this now. Green `#8fdc6a`, or `#1c7038` on light: it grows. Red `#c4281c`: it costs you. Blue `#2467b8`: out there. If something is yellow and does nothing when tapped, that is a bug.
+- **White border: your card. Black border: a card of the world.**
+- Ink `#17202e`, softer ink `#475467`, card `#fcfdf9`, pale `#e6ecec`.
+- Suits: Food `#f98f36`, Thread `#f4799b`, Code `#9b90f4`, Bag `#4cbf97`. Their marks: triangle, wave, diamond, ring. Colour never stands alone. A card with two signs is split on the diagonal.
+- Lettering: names and numbers in Londrina Solid, text in Alegreya Sans. Never below 13 px. Londrina has no multiplication sign, so write `x`.
+- Numbers on top of a picture are white with an ink edge. They get no pill behind them.
+- Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, flat fills, slightly funny. Real biology, dry humour.
+- A deck looks like a stack of cards and has its price printed on it. The hand is a fan. An action is a slot shaped like the card it wants.
+- On the table, a card looks like a card only while it is one: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number above, its dots on the left and what it earns below.
+- Text contrast at least 4.5:1, in all nine waters. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
 
 ## Contracts between the parts
 

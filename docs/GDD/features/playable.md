@@ -113,7 +113,7 @@ Over ten runs each, after 12 and after 24 lives, the simulated player gets betwe
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
 - **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
 
-**The look,** "water and paper", is still the proposal from [the lab](../lab.md). The world is wet, everything you know is paper and ink, and red means you can do something.
+**The look,** "the printed box", is a new proposal and replaces "water and paper" here. It borrows from printed card games and idle games: flat inks, thick lines, decks that look like decks, a hand held as a fan, and one large energy number. Yellow means you can do something, green grows, red costs you. Your cards have a white border and the cards of the world a black one. Which look the game gets is still open ([U4](../questions.md#u4)).
 
 ## Not there yet
 
@@ -146,6 +146,7 @@ Seven independent testers have played it through the screens, three of them as f
 
 ## Changelog
 
+- 2026-12-29 — Fifth version, after the owner asked for a more refined look: a new look for every screen, from the table to the trees. No rules changed.
 - 2026-12-29 — Fourth version, after the owner had looked for what got lost: playing a card gives one back, actions and encounters are divided in place, colour, shape and wording, mixing shows what you have and haven't tried, trees can be taken back, draws have no limit, and layers send each other more cards.
 - 2026-12-29 — After two more testers: the coming creature shows in the growth bar, encounters pay by how well a card fits, a turn pays exactly what its button says, challenges begin with waking a creature, and the first creature and society say what they are for.
 - 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided. Two first-time players tried it, and most of what confused them is gone.
