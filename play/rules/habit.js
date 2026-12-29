@@ -1,0 +1,25 @@
+// How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
+import * as R from './run.js?v=e35528d'; import { KINDS, WORLD, pair } from './cards.js?v=e35528d';
+const clone = (o) => JSON.parse(JSON.stringify(o));
+export const PLAN = { inc: 3.75, en: 5.4, val: 239, next: 16, card: 1.29, fx: 0.6, thin: 0.008, pips: 0.05, ground: 0.013, bur: 0.68, fed: 0.6, foe: 0.8, open: 4 };
+export const lite = (G) => { const H = clone(G); H.still = true; return H; };
+// How good a position is. Logarithms, so that it judges a first run and a fiftieth by the same measure.
+export function worth(G, p = PLAN) {
+  const e = R.earn(G); let s = p.inc * Math.log(6 + e.total) + p.en * Math.log(12 + G.energy + e.total), got = 0;
+  for (let l = 0; l < 3; l++) { const L = G.lay[l]; got += L.got * [0.17, 0.12, 0.08][l]; let n = 0, v = 0, extra = 0;
+    for (const pile of [L.deck, L.disc, L.held, L.board]) for (const c of pile) if (c) { const K = KINDS[c.k]; n++; if (K.type === 'Burden') extra -= p.bur; else { v += c.v; extra += (K.fx ? p.fx : 0) + (c.x ? p.fx : 0) + (c.g ? 2 * p.fx : 0); } }
+    const open = L.open ? 1 : 0.4; if (n) s += open * (p.card * Math.log(1 + v / n) + (extra * 8) / Math.max(8, n) - p.thin * n);
+    if (L.open) for (const c of L.board) if (c) s += c.p * p.pips; if (L.open && (l === 2 || !G.lay[l + 1].open)) s += p.next * Math.min(1, L.sent / R.need(G, l)); if (L.open && l) s += p.open + (l < 2 && G.lay[l + 1].open ? p.next : 0); }
+  s += p.val * Math.log(8 + got);
+  for (const w of G.row) { const K = WORLD[w.k]; if (K.type === 'Ground') { s += w.v * p.ground; continue; } s += w.fed.length * p.fed; if (K.kind || w.stuck) continue; const top = Math.max(4, ...G.lay[w.z].board.map((c) => c?.v || 0)); s -= p.foe * (0.4 + 0.3 * Math.min(4, w.v / top) + ({ stubborn: 1, toxic: 0.5, quick: 1, cold: 0.6, bill: 1, plague: 1 }[w.k] || 0)); }
+  return G.won ? s + 1e9 : s;
+}
+
+// One draw played by habit: nothing untried, nothing given away.
+const SAFE = ['slot', 'push', 'rise', 'merge', 'act', 'meet'];
+export function habit(G, M, l) {
+  if (!R.draw(G, l)) return null; const { cards } = G.hand; let top = -Infinity, best = null;
+  cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
+    if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
+    const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k }; } } });
+  if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }

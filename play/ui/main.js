@@ -1,0 +1,37 @@
+// Starts the game, keeps the save, and decides which screen is up.
+import * as R from '../rules/run.js?v=e35528d'; import * as Me from '../rules/meta.js?v=e35528d'; import { KINDS } from '../rules/cards.js?v=e35528d';
+import { art, suit, glyph } from './art.js?v=e35528d'; import { table } from './table.js?v=e35528d'; import { pages, wakePage } from './pages.js?v=e35528d'; import { $, el, load, save } from './util.js?v=e35528d';
+
+const app = $('#app'), S = load() || { v: 1, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
+const keep = () => save({ v: 1, M: S.M, G: S.G });
+
+// ── moments: one at a time, in the middle ──
+const queue = [];
+function moment(m) { queue.push(m); next(); }
+function next() {
+  if (document.querySelector('dialog[open]') || !queue.length) return; const m = queue.shift();
+  const d = el(m.cards ? `<dialog class="moment" aria-label="${m.h}"><h1>${m.h}</h1><p>${m.t}</p><div class="three">${m.cards.map((c, i) => `<button class="card k${KINDS[c.k].s[0]}" data-i="${i}"><span class="v">${c.v}${suit(KINDS[c.k].s)}</span>${art(c.k)}<span class="nm">${KINDS[c.k].n}</span></button>`).join('')}</div></dialog>`
+    : `<dialog class="moment" aria-label="${m.h}"><div class="big k${KINDS[m.art]?.s[0] || 'B'}">${art(m.art)}</div><h1>${m.h}</h1><p>${m.t}</p>${m.small ? `<p class="soft">${m.small}</p>` : ''}<button class="act">${m.b || 'Good'}</button></dialog>`);
+  const born = performance.now(); d.addEventListener('cancel', (e) => m.cards && e.preventDefault()); d.onclose = () => { d.remove(); m.then?.(d.returnValue); next(); };
+  d.onclick = (e) => { const b = e.target.closest('button'); if (b && performance.now() - born > 300) d.close(b.dataset.i || ''); }; document.body.append(d); d.showModal(); }
+// ── toasts: at the top, gone by themselves ──
+const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.body.append(toasts);
+function toast(t) { const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`); n.onclick = () => n.remove(); toasts.append(n); while (toasts.children.length > 3) toasts.firstChild.remove(); setTimeout(() => n.remove(), 3600); }
+
+const over = () => { S.end = Me.finish(S.G, S.M); S.G = null; board.hide(); keep(); view.open('end'); };
+function begin() { const M = S.M, seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); }
+const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); }); };
+function age(a, news) {
+  const M = S.M; M.tips ??= {}; if (a === 2 && !M.tips.age) { M.tips.age = 1; return moment({ art: 'oxygen', h: 'A new age', t: 'Everything out there grows, and draws cost half as much again. The air is changing too: <b>oxygen</b> has joined your cell deck. It is poison, until you find its use.', b: 'Lovely' }); }
+  toast({ icon: 'age', h: `Age ${a}`, t: news[0] || 'Everything out there grows.' }); }
+
+const board = table(app, S, { keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot: (l) => moment({ cards: l.cards, h: 'It leaves something behind', t: 'Choose one. It joins your deck.', then: (i) => { R.takeLoot(S.G, +i || 0); keep(); board.render(); } }) });
+const view = pages(app, S, { keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
+  const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.G; }
+  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=e35528d')).LATER[k](); }
+  keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
+addEventListener('visibilitychange', () => document.hidden && keep());
+
+if (S.G) { board.show(); if (S.G.ask) wake(); if (S.G.loot) moment({ cards: S.G.loot.cards, h: 'It leaves something behind', t: 'Choose one. It joins your deck.', then: (i) => { R.takeLoot(S.G, +i || 0); keep(); board.render(); } }); }
+else if (!S.M.runs) { begin(); moment({ art: 'bubble', h: 'You are life', t: 'At the moment that means one cell, some warm water, and four kinds of card. It will get out of hand.', b: 'Begin' }); }
+else view.open('life');
