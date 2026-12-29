@@ -1,8 +1,8 @@
 // Everything that isn't the table: life between runs, goals, the shelf, decks, the world, challenges, and what happens at the end.
-import * as R from '../rules/run.js?v=dac3d43'; import * as Me from '../rules/meta.js?v=dac3d43'; import * as T from '../rules/tree.js?v=dac3d43';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, COMBOS, TROUBLES, FINDS } from '../rules/cards.js?v=dac3d43';
-import { art, suit, glyph } from './art.js?v=dac3d43'; import { living, portrait } from './living.js?v=dac3d43'; import { treeView } from './treeview.js?v=dac3d43';
-import { $, el, fmt, low, cap, many, calm, coin, flood } from './util.js?v=dac3d43';
+import * as R from '../rules/run.js?v=2ffcc06'; import * as Me from '../rules/meta.js?v=2ffcc06'; import * as T from '../rules/tree.js?v=2ffcc06';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, COMBOS, TROUBLES, FINDS } from '../rules/cards.js?v=2ffcc06';
+import { art, suit, glyph } from './art.js?v=2ffcc06'; import { living, portrait } from './living.js?v=2ffcc06'; import { treeView } from './treeview.js?v=2ffcc06';
+import { $, el, fmt, low, cap, many, calm, coin, flood } from './util.js?v=2ffcc06';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', G3 = ['gene', 'instinct', 'idea'], g = (k) => `<i class="g">${glyph(k)}</i>`;
 const GOALART = { first: 'enzyme', chain: 'fibre', busy: 'plasmid', colony: 'bubble', seven: 'gene', munch: 'hungry', mito: 'mito', creature: 'eyes', green: 'chloroplast', breath: 'breather', quiet: 'quiet', nofood: 'bubble', munch3: 'giant', early: 'light', mono: 'many', hunter: 'jaws', swarm: 'longlegs', herd: 'herd', rooted: 'reef', wings: 'wings', brain: 'brain', placenta: 'placenta', society: 'fire', calm: 'stranger', ways: 'tail', shelf: 'bones', big: 'fat', irontools: 'irontools', sails: 'sails', printing: 'printing', steam: 'steam', bank: 'bank', computer: 'computer', edit: 'geneedit', towns: 'houses', all: 'school', pairs: 'writing', end: 'telescope', end2: 'quick' };
