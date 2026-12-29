@@ -79,7 +79,7 @@ button.card:active{transform:scale(.97)}
 .slot.card .chip{position:absolute;right:6px;top:4px;font:700 14px/18px var(--text);color:var(--soft)}
 .slot.card>.art,.slot.card>.duo{position:absolute;left:50%;top:15px;height:calc(100% - 40px);width:56px;transform:translateX(-50%)}
 .rows4 .slot.card>.art,.rows4 .slot.card>.duo{top:15px;height:calc(100% - 38px)}
-.rows5 .slot.card>.art,.rows5 .slot.card>.duo{left:4px;top:20px;height:22px;width:22px;transform:none}.rows5 .slot.card .nm{left:28px;bottom:9px;text-align:left}.rows5 .slot .pips{bottom:2px}.rows5 .slot .ready{left:auto;right:5px;bottom:8px}
+.rows5 .slot.card>.art,.rows5 .slot.card>.duo{left:3px;top:20px;height:20px;width:20px;transform:none}.rows5 .slot.card .nm{left:24px;right:0;bottom:9px;text-align:left;font-size:13.500px;letter-spacing:-.25px}.rows5 .slot .pips{bottom:2px}.rows5 .slot .ready{left:auto;right:5px;bottom:0;width:12px;height:12px}.rows5 .slot .ready svg{width:12px;height:12px}
 .slot.card .nm{position:absolute;left:4px;right:4px;bottom:11px;padding-bottom:3px;margin-bottom:-3px;text-align:center;font-size:14.500px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .pips{position:absolute;left:0;right:0;bottom:4px;display:flex;gap:2.500px;justify-content:center}.pips i{width:5.500px;height:5.500px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--soft)}.pips i.on{background:var(--soft)}
 .slot .ready{position:absolute;left:7px;bottom:28px;width:15px;height:15px;color:#1f6b45}.slot .ready.paid{color:#b07a10}
@@ -209,3 +209,4 @@ p.soft{color:var(--soft)}
 
 .marks:empty{display:none}.places button[aria-pressed=true] .marks{color:#fff}
 .places button[aria-pressed=false] i{--ink:var(--wet)}
+@media (min-height:780px){.rows5 .slot.card>.art,.rows5 .slot.card>.duo{left:50%;top:18px;width:36px;height:calc(100% - 43px);transform:translateX(-50%)}.rows5 .slot.card .nm{left:0;text-align:center}}

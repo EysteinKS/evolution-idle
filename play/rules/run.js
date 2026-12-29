@@ -23,7 +23,7 @@ export const maxDots = (G, l) => (l === 1 && isWay(G, 'rooted') ? 8 : 5);
 export const isWay = (G, w) => G.way === w || G.way2 === w;
 
 export const has = (G, l, fx) => G.lay[l].board.some((c) => c && fxs(c).includes(fx));
-const count = (G, fx) => (G.fx?.includes(fx) ? 1 : 0) + G.lay.reduce((a, L) => a + L.board.filter((c) => c && fxs(c).includes(fx)).length, 0);      // two of them do twice as much
+export const count = (G, fx) => (G.fx?.includes(fx) ? 1 : 0) + G.lay.reduce((a, L) => a + L.board.filter((c) => c && fxs(c).includes(fx)).length, 0);      // two of them do twice as much
 export const any = (G, fx) => !!G.fx?.includes(fx) || has(G, 0, fx) || has(G, 1, fx) || has(G, 2, fx);
 export const age = (G) => Math.floor((G.turn - 1) / G.len) + 1;
 export const ageLeft = (G) => G.len - ((G.turn - 1) % G.len);
@@ -46,12 +46,11 @@ export function newRun(M, seed, water = waterOf(M)) {
   if (chal === 'mono') { const n = { F: 0, T: 0, C: 0, B: 0 }; for (const [k, c] of first) n[KINDS[k].s[0]] += c; const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; first = [[PLAIN[0][top], 12]]; }
   for (const [k, n] of first) for (let i = 0; i < n; i++) G.lay[0].deck.push(mk(G, k, KINDS[k].v + S(G, 'start' + KINDS[k].s[0])));
   shuffle(G, G.lay[0].deck);
-  for (let i = 0; i < Math.min(BORN + S(G, 'grown'), G.lay[0].board.length - 1); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = 1 + S(G, 'dots0'); c.now = 1; G.lay[0].board[i] = c; } }
+  for (let i = 0; i < Math.min(BORN + S(G, 'grown'), G.lay[0].board.length); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = 1 + S(G, 'dots0'); c.now = 1; G.lay[0].board[i] = c; } }
   [[1, M.deck1, 'new', 'wake'], [2, M.deck2, 'late', 'wake2']].forEach(([l, d, a, b]) => { let room = S(G, 'seed' + l); for (const [k, n] of Object.entries(d || {})) for (let i = 0; i < n && room > 0; i++, room--) G.lay[l].disc.push(mk(G, k, KINDS[k].v + S(G, a + KINDS[k].s[0]) + S(G, b))); });
   G.lay[0].sent = Math.round(need(G, 0) * Math.min(65, S(G, 'ahead')) / 100);
   const w = ['hungry', ...(s.calm ? [] : ['hungry']), 'quick', 'toxic', 'stubborn', 'cold', 'dry', 'vent'];
   if (chal !== 'alone') w.push('stranger', 'stranger', 'stranger', ...(s.open ? ['stranger', 'stranger', 'stranger'] : []));
-  if (s.bones && G.bones.length) w.push('bones');
   G.wdeck = w.map((k) => ({ k, z: 0 }));
   for (const [t, trouble] of Object.entries(M.world)) if (trouble) { G.wdeck.push({ k: t, z: 0 }); if (WORLD[t].type === 'Ground') G.wdeck.push({ k: trouble, z: 0 }); }
   shuffle(G, G.wdeck);
@@ -69,15 +68,17 @@ const calmWeather = (G) => any(G, 'warm') || G.S.closed;
 export const weather = (G, k) => G.row.some((w) => w.k === k && (w.stuck || !calmWeather(G)));
 const ground = (G, k) => G.row.filter((w) => w.k === k).reduce((a, w) => a + w.v, 0) * (any(G, 'dig') ? 2 : 1);
 const takes = (w) => w.k === 'hungry' || w.k === 'giant' || (w.k === 'old' && w.woke);
-export const nextWorld = (G) => (any(G, 'hear') && !G.still ? G.wdeck.at(-1) || null : null);
+export const nextWorld = (G) => { if (!any(G, 'hear') || G.still) return null; const top = G.wdeck.slice(-looks(G)).reverse().sort((a, b) => rank(G, b) - rank(G, a))[0]; return top || null; };
 
 const canCome = (G, w) => (isVisitor(w) ? G.lay[w.z].open && visitors(G, w.z).length < 2 : G.row.filter((x) => !isVisitor(x)).length < 3 && !G.row.some((x) => x.k === w.k));
-export function worldDraw(G, choices = 1, only) {
+// The world looks at this many cards and draws the best of them.
+const looks = (G) => 1 + S(G, 'drift') + (any(G, 'look') ? 2 : 0), rank = (G, w) => (!canCome(G, w) ? -1 : WORLD[w.k].kind ? 4 : WORLD[w.k].type === 'Ground' ? 3 : isVisitor(w) ? 2 : 1);
+const worldTurn = (G) => { worldDraw(G); if (G.water === 'pond') worldDraw(G); };
+export function worldDraw(G, choices = 1) {
   if (G.still) return null;                    // a preview never gives away what the world is about to draw
-  const seen = [], n = choices + S(G, 'drift') + (any(G, 'look') ? 2 : 0);
+  const seen = [], n = choices - 1 + looks(G);
   for (let i = 0; i < n; i++) { if (!G.wdeck.length) G.wdeck = shuffle(G, G.wdisc.splice(0)); if (G.wdeck.length) seen.push(G.wdeck.pop()); }
-  const rank = (w) => (!canCome(G, w) ? -1 : WORLD[w.k].kind ? 4 : WORLD[w.k].type === 'Ground' ? 3 : isVisitor(w) ? 2 : 1);
-  if (n > 1) seen.sort((a, b) => rank(b) - rank(a)); const w = seen.shift(); G.wdisc.push(...seen); if (!w) return null;
+  if (n > 1) seen.sort((a, b) => rank(G, b) - rank(G, a)); const w = seen.shift(); G.wdisc.push(...seen); if (!w) return null;
   if (!canCome(G, w)) { G.wdisc.push(w); return null; }
   return arrive(G, w);
 }
@@ -134,12 +135,15 @@ export function earn(G) {
   return { slots, cell, body, soc, other, mult, total, lost: Math.floor(gross) - total, bite };
 }
 
+// What one part of the body or the society adds to everything the cell earns: 0.5 is half as much again.
+export const adds = (E, l, i) => { const all = E.slots[l].reduce((x, y) => x + y, 0); return all ? ((l === 1 ? E.body : E.soc) - 1) * E.slots[l][i] / all : 0; };
+
 // ── drawing ──
-const dearer = (G) => (1 + (PACE.dear - 1) * (1 - Math.min(60, S(G, 'dear')) / 100)) ** (age(G) - 1);      // every age makes everything cost more
+export const dearerEach = (G) => 1 + (PACE.dear - 1) * (1 - Math.min(60, S(G, 'dear')) / 100), dearer = (G) => dearerEach(G) ** (age(G) - 1);      // every age makes everything cost more
 export const price = (G, l) => {
   if ((l === 0 && G.free > 0) || G.lay[l].gift) return 0;
   const step = 1 + (PACE.step - 1 - (has(G, 1, 'slow') ? 0.4 : 0)) * (1 - Math.min(60, S(G, 'step')) / 100);
-  let p = PACE.base[l] * dearer(G) * step ** (G.paid + G.paid ** 2 * PACE.climb) * (1 - Math.min(80, S(G, 'cheap' + l)) / 100);
+  let p = PACE.base[l] * dearer(G) * step ** (G.paid + Math.max(0, G.paid) ** 2 * PACE.climb) * (1 - Math.min(80, S(G, 'cheap' + l)) / 100);
   if (weather(G, 'cold')) p *= 1.5; p *= 1 - Math.min(50, ground(G, 'river')) / 100; if (G.S.warm) p *= 1.25; if (G.S.coldblood) p *= 0.7;
   if (l === 1 && isWay(G, 'swarm')) p /= 2; if (l === 2 && G.path === 'travellers') p /= 2; if (l === 2 && G.S.commons) p *= 0.5;
   if (l && has(G, l, 'cheap') && !G.lay[l].drawn) p /= 2; p *= 1 - 0.2 * Math.min(3, count(G, 'back'));
@@ -152,7 +156,7 @@ export const canDraw = (G, l) => !G.hand && !G.ask && !G.find && !G.over && G.la
 function reshuffle(G, l) {
   const L = G.lay[l]; L.deck = shuffle(G, L.disc); L.disc = [];
   if (G.S.mutate) for (const c of [...L.deck]) if (c.copy) { c.v = Math.max(1, c.v + pick(G, [-1, 1, 1, 2, 3])); const up = KINDS[c.k].up; if (l < 2 && up && L.deck.length > 1 && G.lay[l + 1].open && rnd(G) < 0.08) { L.deck.splice(L.deck.indexOf(c), 1); isNew(G, l + 1, mk(G, up, Math.max(KINDS[up].v, c.v))); say(G, `A copy wakes up as ${KINDS[up].n.toLowerCase()}.`); } }
-  if (l === 0 && G.shuffled !== G.turn) { G.shuffled = G.turn; say(G, `A generation passes. The cell deck starts over, and the world draws ${{ pond: 'two cards', ice: 'nothing' }[G.water] || 'a card'}.`); if (G.water !== 'ice') worldDraw(G); if (G.water === 'pond') worldDraw(G); if (G.path === 'travellers') G.lay[2].gift = 1; }
+  if (l === 0 && G.shuffled !== G.turn) { G.shuffled = G.turn; say(G, `A generation passes. The cell deck starts over, and the world draws ${{ pond: 'two cards', ice: 'nothing' }[G.water] || 'a card'}.`); if (G.water !== 'ice') worldTurn(G); if (G.path === 'travellers') G.lay[2].gift = 1; }
 }
 function take(G, l, n) { const L = G.lay[l], out = []; while (out.length < n) { if (!L.deck.length) { if (!L.disc.length) break; reshuffle(G, l); if (!L.deck.length) break; } out.push(L.deck.pop()); } return out; }
 export function draw(G, l) {
@@ -160,7 +164,8 @@ export function draw(G, l) {
   G.hand = { l, cards: [...take(G, l, n), ...L.held.splice(0)] }; if (G.hand.cards.length) return true; G.hand = null; G.energy += p; return false; }
 export const canAgain = (G) => !!G.hand && G.again > 0 && !G.hand.kept;
 export function again(G) { if (!canAgain(G)) return false; const { l, cards } = G.hand; G.again--; const n = cards.length, L = G.lay[l], fresh = take(G, l, n); L.disc.push(...cards); G.hand = { l, cards: fresh.length ? fresh : take(G, l, n) }; if (!G.hand.cards.length) G.hand = null; return true; }
-const isNew = (G, l, c, top) => { c.v += Math.min(8, Math.floor(ground(G, 'pool') / 3)) + (any(G, 'teach') ? 3 : 0); if (top) G.lay[l].deck.push(c); else G.lay[l].disc.push(c); return c; };
+export const welcome = (G) => Math.min(8, Math.floor(ground(G, 'pool') / 3)) + (any(G, 'teach') ? 3 : 0);      // what every new card gets on its way in
+const isNew = (G, l, c, top) => { c.v += welcome(G); if (top) G.lay[l].deck.push(c); else G.lay[l].disc.push(c); return c; };
 
 // ── where a card can go ──
 export const bonus = (G, l) => S(G, 'force' + l) + (any(G, 'tools') ? 4 : 0) + Math.floor(ground(G, 'salt') / 5) + (G.path === 'warriors' ? 4 : 0) + (l === 0 && has(G, 0, 'grab') ? 3 : 0)
@@ -213,7 +218,7 @@ export const upValue = (G, l, c) => { const u = KINDS[c.k].up; return l === 2 ? 
 // ── deeds ──
 export const deedDots = (G, l, p) => p + S(G, 'deed') + (l === 0 && has(G, 0, 'deedplus') ? 2 : 0);
 export const strongest = (G, l, but) => G.lay[l].board.filter((b) => b && b !== but && !isBurden(b)).sort((a, b) => b.v - a.v)[0];
-const appetite = (G) => pct(G, 'eat') * (G.S.eater ? 3 : 1);
+const appetite = (G) => pct(G, 'eat') * (G.S.eater ? 3 : 1) * (any(G, 'ferment') ? 3 : 1);
 const did = (G, k) => { G.did ??= {}; G.did[k] = (G.did[k] || 0) + 1; };
 export function deed(G, l, c, pips, but) {
   const L = G.lay[l], kind = deedOf(c), p = deedDots(G, l, pips), E = earn(G), half = Math.floor(p / 2); did(G, { burn: 'eat', engulf: 'eat', compost: 'eat', release: 'win' }[kind] || kind); const get = (e, t) => { e = Math.round(e); G.energy += e; say(G, t(e)); };
@@ -222,12 +227,12 @@ export function deed(G, l, c, pips, but) {
   if (kind === 'drift' && G.path === 'travellers') G.lay[2].gift = 1;
   if (kind === 'drift') worldDraw(G, 1 + half + (['flagellum', 'cilia'].includes(c.k) ? 1 : 0));
   if (kind === 'copy') { const s = strongest(G, l, but) || c; for (let i = 0; i < 1 + count(G, 'copy2'); i++) { const n = isNew(G, l, mk(G, s.k, KINDS[s.k].v + half + S(G, 'copy'))); n.copy = 1; if (s.x) n.x = s.x; } say(G, `A copy of ${KINDS[s.k].n.toLowerCase()} joins the deck.`); }
-  if (kind === 'store') { G.paid = Math.max(0, G.paid - 1 - half); G.more = 1; say(G, 'The next draw is cheaper, and shows one more card.'); }
+  if (kind === 'store') { G.paid = Math.max(-2, G.paid - 1 - half); G.more = 1; say(G, 'The next draw is cheaper, and shows one more card.'); }
   if (kind === 'engulf') { const w = visitors(G, l).filter((x) => x.v <= c.v + 2 + p && canMeet(G, l, c, x)).sort((a, b) => b.v - a.v)[0]; if (w) beat(G, l, w, null, 9); else get(c.v * 2 * E.mult * appetite(G), (e) => `Nobody small enough. ${e} energy.`); }
   if (kind === 'release') for (const w of visitors(G, l)) w.v = Math.max(1, w.v - c.v - p);
   if (kind === 'spread') L.disc.push(mk(G, c.k));
   if (kind === 'compost') { const b = L.board.filter((x) => x && x !== c && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) { b.v += 3 + p; say(G, `${KINDS[b.k].n} grows to ${b.v}.`); } }
-  if (kind === 'heal') lose(G, 1 + half); if (kind === 'cleanse') { lose(G, 99); for (const M of G.lay) for (const f of ['deck', 'disc']) M[f] = M[f].filter((x) => x.k !== 'stray'); }
+  if (kind === 'heal') lose(G, 1 + half); if (kind === 'cleanse') { lose(G, 99); for (const M of G.lay) M.board = M.board.map((x) => (x && isBurden(x) ? null : x)); if (G.hand) { const h = G.hand.cards; for (let i = h.length - 1; i >= 0; i--) if (isBurden(h[i])) h.splice(i, 1); } for (const M of G.lay) for (const f of ['deck', 'disc']) M[f] = M[f].filter((x) => x.k !== 'stray'); }
   if (kind === 'edit') { const b = strongest(G, 1); if (b) { b.v += Math.floor(c.v / 4) + p; say(G, `${KINDS[b.k].n} grows to ${b.v}.`); } }
 }
 function lose(G, n) { for (const M of [...G.lay].reverse()) for (const f of ['disc', 'deck']) for (let i = M[f].length - 1; i >= 0 && n > 0; i--) if (isBurden(M[f][i])) { M[f].splice(i, 1); n--; } }
@@ -243,7 +248,7 @@ export const wearing = (G, c) => c.v + S(G, 'wear');
 export const winWorth = (G, w) => Math.round(w.v * PACE.winUp);
 function beat(G, l, w, c, m) {
   const W = WORLD[w.k], stars = w.fed.length, z = w.z, e = Math.round(spoils(G, w)); if (c) { c.v = after(G, c, w, m); if (stars >= 3 && !c.g) { c.g = 1; say(G, `${KINDS[c.k].n} is great now.`); } }
-  if (c) climb(G, KINDS[c.k].l, winWorth(G, w)); leave(G, w); G.st.wins++; if (c) { const t = isClose(G, m, w) ? 'close' : isEasy(m, w) ? 'easyWins' : 'clear'; G.st[t] = (G.st[t] || 0) + 1; } did(G, 'win'); if (z === 1 || l === 1) { G.st.bodyWins++; if (isWay(G, 'hunter')) G.lay[1].gift = 1; } G.st.fedWin = Math.max(G.st.fedWin, w.k === 'thief' ? stars - 1 : stars);
+  climb(G, c ? KINDS[c.k].l : l, winWorth(G, w)); leave(G, w); G.st.wins++; if (c) { const t = isClose(G, m, w) ? 'close' : isEasy(m, w) ? 'easyWins' : 'clear'; G.st[t] = (G.st[t] || 0) + 1; } did(G, 'win'); if (z === 1 || l === 1) { G.st.bodyWins++; if (isWay(G, 'hunter')) G.lay[1].gift = 1; } G.st.fedWin = Math.max(G.st.fedWin, w.k === 'thief' ? stars - 1 : stars);
   for (const f of w.fed) { f.v += PACE.back; G.lay[KINDS[f.k].l].disc.push(f); }
   if (w.gift) { const n = W.kind && (any(G, 'song') || isWay(G, 'herd')) ? 2 : 1, more = G.water === 'pond' ? 1 : 0; for (let i = 0; i < n + more; i++) isNew(G, z, mk(G, i && (w.k === 'stranger' || i >= n) ? pick(G, GIFTS[z]) : w.gift, Math.max(KINDS[w.gift].v, Math.floor(w.v / 3)) + S(G, 'gift') + (W.kind && G.S.open ? 6 : 0)));
     if (W.kind) { G.st.friends++; if (l === 2 && G.S.domestic) isNew(G, 1, mk(G, PLAIN[1][w.help], Math.max(4, Math.floor(w.v / 3)))); } }
@@ -277,17 +282,17 @@ export function play(G, M, idx, o) {
   if (o.to === 'meet') { const f = force(G, l, c, w); if (f >= w.v) beat(G, l, w, c, f - w.v); else { w.v = Math.max(1, w.v - wearing(G, c)); c.v = after(G, c, w, -1); say(G, `${WORLD[w.k].n} shrinks to ${w.v}.`); } L.disc.push(c); }
   if (o.to === 'feed') { if (c.k === 'parasite') { w.v = Math.max(1, Math.floor(w.v / 2)); say(G, `${WORLD[w.k].n} does not feel well.`); } else { w.v += c.v; w.fed.push(c); say(G, `${WORLD[w.k].n} grows to ${w.v}.`); } }
   if (o.to === 'lay') { if (melts(c, w)) { isNew(G, 2, mk(G, 'irontools', Math.max(11, c.v + 4))); G.st.made.irontools = 1; M.met.irontools = 1; say(G, 'Iron tools!'); } else w.v += c.v + S(G, 'lay'); }
-  if (any(G, 'sell') || S(G, 'sell')) G.energy += Math.round(cards.reduce((a, x) => a + x.v, 0) * earn(G).mult * ((any(G, 'sell') ? 0.6 : 0) + S(G, 'sell') / 100));
-  L.disc.push(...cards); G.hand = null; return true;
+  sold(G, cards); L.disc.push(...cards); G.hand = null; return true;
 }
-export function skip(G) { const L = G.lay[G.hand.l]; L.disc.push(...G.hand.cards); G.hand = null; }
+function sold(G, cards) { if (any(G, 'sell') || S(G, 'sell')) G.energy += Math.round(cards.reduce((a, x) => a + x.v, 0) * earn(G).mult * ((any(G, 'sell') ? 0.6 : 0) + S(G, 'sell') / 100)); }
+export function skip(G) { const { l, cards } = G.hand; sold(G, cards); G.lay[l].disc.push(...cards); G.hand = null; }
 
 // Progress towards the next layer. Enough of it in the society is the singularity.
 function climb(G, l, n) { const L = G.lay[l]; L.sent += n; L.got += n; if (l === 2) finished(G); else if (!G.lay[l + 1].open && L.sent >= need(G, l)) { const N = G.lay[l + 1]; while (N.deck.length + N.disc.length < 4) N.disc.push(mk(G, PLAIN[l + 1][pick(G, [...'FTCB'])])); wake(G, l + 1); } }
 function finished(G) { if (G.lay[2].sent >= need(G, 2) && !G.won) { G.won = true; G.wonAt = G.turn; } discover(G); }
 // ── discoveries: a society that has come far enough chooses one of three, for the rest of the run ──
 export const era = (G) => G.eras || 0, nextEra = (G) => ERAS[era(G)] && { ...ERAS[era(G)], sent: Math.ceil(need(G, 2) * ERAS[era(G)].at) };
-const news = (G, id) => { const F = FINDS[id]; return !G.finds?.includes(id) && !(F.fx && any(G, F.fx)) && !(F.gives && Object.keys(F.gives).every((k) => ['strangers', 'twice'].includes(k) && G.S[k])); };
+const news = (G, id) => { const F = FINDS[id]; return !(id === 'alphabet' && [0, 1, 2].every((l) => shows(G, l) > 5)) && !G.finds?.includes(id) && !(F.fx && any(G, F.fx)) && !(F.gives && Object.keys(F.gives).every((k) => ['strangers', 'twice'].includes(k) && G.S[k])); };
 function discover(G) { const e = nextEra(G); if (G.still || G.find || !e || G.lay[2].sent < e.sent) return;
   const tier = era(G) < 2 ? 0 : 1, ids = shuffle(G, Object.keys(FINDS).filter((id) => news(G, id))).sort((a, b) => (FINDS[b].tier === tier) - (FINDS[a].tier === tier)).slice(0, 3); G.eras = era(G) + 1; if (ids.length) G.find = { n: e.n, ids }; }
 export function takeFind(G, i) { const id = G.find?.ids[i]; if (!id) return; const F = FINDS[id]; G.find = null; (G.finds ??= []).push(id); if (F.fx) (G.fx ??= []).push(F.fx); for (const [k, n] of Object.entries(F.gives || {})) G.S[k] = (G.S[k] || 0) + n; F.room?.forEach((n, l) => { for (let j = 0; j < n; j++) G.lay[l].board.push(null); }); discover(G); }
@@ -315,7 +320,7 @@ export function settle(G, choice, start = [], second = null) {
   else { G.path = choice; if (choice === 'builders') L.board.push(null); L.deck.push(mk(G, PATHS[choice].card)); shuffle(G, L.deck); }
   start.slice(0, STARTERS).forEach((id) => { const i = L.deck.findIndex((c) => c.id === id), j = L.board.indexOf(null); if (i < 0 || j < 0) return; const c = L.deck.splice(i, 1)[0]; c.p = S(G, 'dots' + l); L.board[j] = c; });
   const w = ['hungry', 'quick', 'toxic', 'stubborn', ...(G.chal === 'alone' ? [] : ['stranger', 'stranger', ...(G.S.open ? ['stranger', 'stranger'] : [])]), ...(l === 1 ? ['many'] : ['old', 'plague', 'thief'])].map((k) => ({ k, z: l })); if (G.S.bones && G.bones.length && l === 1) w.push({ k: 'bones', z: 1 });
-  G.wdeck.push(...w); shuffle(G, G.wdeck); worldDraw(G); say(G, l === 1 ? 'A creature wakes up.' : 'A society wakes up.');
+  G.wdeck.push(...w); shuffle(G, G.wdeck); worldTurn(G); say(G, l === 1 ? 'A creature wakes up.' : 'A society wakes up.');
 }
 
 // How many turns the next layer is away, at the pace of the last few turns. Nothing until there is a pace to speak of.
@@ -331,7 +336,7 @@ export function endTurn(G) {
   const up = G.lay[2].open ? 2 : G.lay[1].open ? 1 : 0; G.trail = [...(G.trail?.[0]?.l === up ? G.trail : []), { l: up, n: G.lay[up].sent }].slice(-6);
   const old = age(G); G.turn++; G.paid = G.drawn = G.placed = 0; G.free = 1 + S(G, 'free') + (G.water === 'vents' ? 1 : 0); G.again = S(G, 'again');
   G.lay.forEach((L, l) => { L.drawn = false; L.rose = 0; const most = maxDots(G, l), third = G.turn % 3 === 0;
-    for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1) + (G.water === 'salt' ? 1 : 0)); if (third && fxs(c).includes('fills')) c.v++; }
+    for (const c of L.board) if (c) { delete c.now; if (third && c.p >= most && G.S.mature) c.v++; c.p = Math.min(most, c.p + (l === 1 && isWay(G, 'rooted') ? 2 : 1) * (G.water === 'salt' ? 2 : 1)); if (third && fxs(c).includes('fills')) c.v++; }
     if (has(G, l, 'raise')) { const b = L.board.filter((x) => x && !isBurden(x)).sort((a, b) => a.v - b.v)[0]; if (b) b.v++; } });
   G.energy += earn(G).total; if (age(G) > old) newAge(G);
   if (G.chal === 'comet' && G.turn > 20) { G.over = true; say(G, 'The comet lands.'); }
@@ -344,11 +349,12 @@ function newAge(G) {
     if (W.kind && !W.stays && !G.S.strangers) { for (const f of w.fed) G.lay[KINDS[f.k].l].disc.push(f); leave(G, w); continue; }
     w.v += grew; if (w.k === 'old' && !w.woke) { w.woke = 1; w.v = Math.round(w.v * 1.6); say(G, 'Something old wakes up.'); }
     if (BRINGS[w.k]) { const n = BRINGS[w.k][w.z]; G.lay[w.z].disc.push(mk(G, n)); say(G, `${W.n} leaves you ${{ virus: 'an old virus', parasite: 'a parasite', wound: 'an old wound' }[n] || KINDS[n].n.toLowerCase()}.`); } }
-  G.lay.forEach((L, l) => { if (has(G, l, 'ageCopy')) { const s = strongest(G, l), n = isNew(G, l, mk(G, s.k, KINDS[s.k].v + S(G, 'copy'))); n.copy = 1; if (s.x) n.x = s.x; }
+  G.lay.forEach((L, l) => { if (has(G, l, 'ageCopy')) for (let i = 0; i < 1 + count(G, 'copy2'); i++) { const s = strongest(G, l), n = isNew(G, l, mk(G, s.k, KINDS[s.k].v + S(G, 'copy'))); n.copy = 1; if (s.x) n.x = s.x; }
     if (l === 2 && has(G, 2, 'steam')) L.disc.push(mk(G, 'smoke'));
     if (G.chal === 'dying' && L.open) { const b = strongest(G, l); if (b && L.board.filter(Boolean).length > 1) { L.board[L.board.indexOf(b)] = null; L.disc.push(mk(G, PLAIN[l][suits(b)[0]])); say(G, `${KINDS[b.k].n} dies out.`); } } });
+  worldTurn(G);
   const top = G.lay[2].open ? 2 : G.lay[1].open ? 1 : 0, add = (k, z = top) => G.wdeck.splice(Math.floor(rnd(G) * (G.wdeck.length + 1)), 0, { k, z });
   if (a === 2) { G.lay[0].disc.push(mk(G, 'oxygen')); add(pick(G, ['storm', 'dark', 'flood'])); } if (a === 3) { G.lay[0].disc.push(mk(G, 'waste')); add('many'); add(pick(G, ['storm', 'dark', 'flood'])); } if (a === 4) { add('mimic'); add('old'); } if (a === 5) add('thief'); if (a >= 6) add('giant');
-  worldDraw(G); if (isWay(G, 'hunter') && G.lay[1].open && visitors(G, 1).length < 2) arrive(G, { k: pick(G, ['hungry', 'quick', 'toxic', 'many']), z: 1, once: true });
+  if (isWay(G, 'hunter') && G.lay[1].open && visitors(G, 1).length < 2) arrive(G, { k: pick(G, ['hungry', 'quick', 'toxic', 'many']), z: 1, once: true });
   adapt(G);
 }

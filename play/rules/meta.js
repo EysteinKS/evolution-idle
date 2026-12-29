@@ -19,7 +19,7 @@ export const treasures = (M) => TREES.flatMap((t) => t.nodes).filter((n) => n.wo
 const made = (k) => (G) => !!G.st.made[k], full = (G, l) => G.lay[l].board.every(Boolean);
 const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
-  g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => G.lay[0].got > 0),
+  g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
   g('seven', 0, 'Seven beginnings', 'Find seven special pairs.', 5, (G, M) => foundPairs(M) >= 7),
   g('munch', 0, 'Worthy opponent', 'Beat something you have fed.', 5, (G) => G.st.fedWin > 0),
   g('mito', 0, 'The lodger', 'Make a mitochondrion. Somebody has to move in.', 6, made('mito')),
@@ -99,8 +99,11 @@ export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.
 export const pace = (G, M) => CURS.reduce((a, c) => a + payout(G, M)[c], 0) / G.turn;
-export function clock(G, M) { const r = pace(G, M); if (r >= (G.peak?.r || 0)) G.peak = { r, t: G.turn }; }
+// Every kind you have had in a deck gets its picture on the shelf.
+export const meet = (G, M) => { for (const L of G.lay) for (const pile of [L.board, L.deck, L.disc, L.held]) for (const c of pile) if (c) M.met[c.k] = 1; };
+export function clock(G, M) { meet(G, M); const r = pace(G, M); if (r >= (G.peak?.r || 0)) G.peak = { r, t: G.turn }; }
 export function finish(G, M) {
+  meet(G, M);
   const pay = payout(G, M); for (const cur of CURS) { M.cur[cur] += pay[cur]; M.earned[cur] += pay[cur]; } M.runs++; M.best = Math.max(M.best, pay.genes); M.reached = Math.max(M.reached, reachedRank(G));
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }

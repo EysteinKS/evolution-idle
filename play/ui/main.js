@@ -41,7 +41,7 @@ function age(a, news) {
   if (!S.G.loot) toast({ icon: 'age', h: `Age ${a}`, t: news[0] || 'Everything out there grows.' }); }
 function find(f) { moment({ finds: f.ids, h: 'A discovery', t: `Society has come as far as ${low(f.n)}, and somebody has an idea. It lasts for the rest of the run.`, then: (i) => { const id = f.ids[+i || 0]; R.takeFind(S.G, +i || 0); board.say(`${FINDS[id].n}. ${FINDS[id].t}.`); keep(); board.render(); if (S.G.find) find(S.G.find); } }); }
 function loot(l) {
-  const then = (i) => { const c = l.cards[i === '' ? 0 : +i]; R.takeLoot(S.G, i === '' ? 0 : +i); if (l.age) board.say(c ? `${KINDS[c.k].n} lies on top of the ${LAYERS[l.l].id} deck.` : 'Everything stays as it was. Except everything out there.', l.l); keep(); board.render(); if (S.G.loot) loot(S.G.loot); };
+  const then = (i) => { const c = l.cards[i === '' ? 0 : +i]; R.takeLoot(S.G, i === '' ? 0 : +i); if (l.age) board.say(c ? `${KINDS[c.k].n} lies on top of the ${LAYERS[l.l].id} deck.` : 'Everything stays as it was. Except everything out there.', l.l); keep(); if (S.G.loot) { board.render(); loot(S.G.loot); } else board.chosen(!!l.age); };
   moment(l.age ? { rows: l.cards, why: l.why, h: `Age ${l.age}`, t: l.two ? 'Short ages leave room for one more. Which one?' : `It gets harder out there, and the ${LAYERS[l.l].id} has changed. Which change stays?`, then } : { cards: l.cards, h: 'It leaves something behind', t: 'Choose one. It joins your deck.', then }); }
 
 const board = table(app, S, { depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
