@@ -60,6 +60,7 @@ button.card:active{transform:scale(.97)}
 .world .what{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,100px);gap:5px}.world .what.n1{grid-template-rows:minmax(0,46px);align-content:center}
 .world .chip{position:relative;display:grid;grid-template:1fr 1fr/28px minmax(0,1fr);column-gap:5px;align-items:center;text-align:left;padding:2px 7px 2px 5px;border-radius:18px;background:#0a2f3b99;box-shadow:inset 0 0 0 1.500px #ffffff40;color:var(--wet)}
 .world .chip .art{grid-row:1/3;width:28px;height:28px;--ink:#fff3d8;--wash:#ffffff2e}.world .chip b{font-size:16px;line-height:15px;align-self:end}.world .chip small{font-size:13px;line-height:13px;align-self:start;white-space:nowrap}.world .chip.Weather{background:#5b2f3a99}
+/* what a card would do here takes the place of what the thing does, and leaves the number free */.world .chip .tag{position:static;transform:none;grid-area:2/2;justify-self:start;align-self:start;font-size:14px;line-height:15px;padding:0 6px 1px;box-shadow:none}.world .chip.lit:has(.tag) small{display:none}
 .world .card{background:#dcebe2;--wash:#a9c9bf;box-shadow:inset 0 0 0 1.500px #6d9a90,0 2px 5px #04181d66;border-radius:16px 14px 17px 13px;grid-template-rows:17px minmax(0,1fr) auto}
 .world .card.good{background:#f8edc8;--wash:#e6c987}
 .world .card .nm{font-size:14px;line-height:14px}
@@ -267,8 +268,9 @@ p.soft{color:var(--soft)}
 .sums{display:grid;gap:3px}.sums li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 10px;border-radius:9px;background:#00000009;font-size:16px;line-height:19px}.sums b{font:600 18px/20px var(--name);white-space:nowrap}.sums .bad{color:#8f2a17}.sums .all{background:#ffe9b0}
 .strip p .goalnow{display:inline;padding:0;min-height:0;height:auto;border-radius:0;box-shadow:none;background:none;color:inherit;font:inherit;text-align:left;white-space:normal;position:relative}.strip .goalnow:before{content:'';position:absolute;inset:-14px -6px}
 .coach u{position:absolute;bottom:100%;width:3px;margin-left:-1px;background:repeating-linear-gradient(#e0a83c 0 6px,transparent 6px 10px)}.coach:not(.below) u{bottom:auto;top:100%}
-.world .chip .tag{left:auto;right:-5px;top:-1px;transform:translateY(-35%);font-size:13.500px}
+
 .short .chainnote b{display:inline;margin-left:5px}.short .chainnote{top:calc(var(--note,50%) - 4px)}
 .newness{padding:0;font:inherit;text-align:left;color:inherit;position:relative;text-decoration:underline;text-decoration-color:#ffd76a;text-underline-offset:3px}.newness:before{content:'';position:absolute;inset:-14px -8px}.newness b{font:600 16px/17px var(--name);color:#ffe9b0}
 .p-news{align-content:start}.news{display:grid;gap:7px}.news li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;background:var(--paper);color:var(--ink);border-radius:14px;padding:7px 11px;font-size:15px;line-height:18px}.news i{width:36px;height:36px;color:var(--soft)}.news i>*{width:100%;height:100%}.news b{display:block;font:600 18px/20px var(--name)}
 .rest{font-size:15px;color:var(--wetsoft);padding:2px 4px}
+@media (max-height:680px){.facts.roomy{gap:9px}.page .facts:not(.roomy){gap:5px}}

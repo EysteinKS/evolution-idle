@@ -126,6 +126,9 @@ export function table(app, S, on) {
     ['slow', (g) => !g.hand && g.turn > 9 && g.peak && Me.pace(g, M()) < g.peak.r * 0.9, '.purse', 'This life has slowed down. Tap here to see what you keep when you start over.', 1],
     ['mix', (g) => g.hand && sel !== null && g.lay[0].board.every(Boolean), '.seat.lit .tag.q', 'A question mark is a pair you have never tried. Some of them make something new.', 1],
     ['come', (g) => !g.hand && g.lay[0].sent > 0 && !!root.querySelector('.egg'), '.egg', 'Who comes next takes shape here. What you send up decides what it can be. Tap it to look.', 1, 1],
+    ['body', (g) => tab === 1 && !g.hand, '.seat:not(.empty)', 'A part of the creature earns nothing by itself. It makes everything the cell earns worth more.', 1, 1],
+    ['both', (g) => tab === 1 && !g.hand, '[data-tab="0"]', 'The cell lives on in there, with all its parts. Tap here to go back and forth.', 1, 1],
+    ['town', (g) => tab === 2 && !g.hand, '.seat:not(.empty)', 'What a society does adds to everything below it. Send its parts up to get to the next discovery.', 1, 1],
     ['purse', (g) => !g.hand && g.turn > 3 && Me.payout(g, M()).genes + (g.prize?.genes || 0) > 0, '.purse', 'Genes are what you keep when you start over. Tap here when a life gets slow: they buy a better start.', 1]];
   let lesson = null;
   function teach(g) {

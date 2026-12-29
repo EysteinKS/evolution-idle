@@ -44,15 +44,16 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **Four actions for each layer:** Eat takes Food and gives energy, Store takes Bag and gives a free draw, Drift takes Thread, leaves the oldest trouble behind and lets the world draw, and Copy takes Code and copies your strongest part. A card works at once and at the end of every turn.
 - **A card at work loses a third of its number each turn.** What is left is a plain card: food leaves an empty bag, a bag leaves string, thread leaves code, and a copied gene feeds something. Burdens are gone for good ([D26](../questions.md#d26)).
 - **The cell grows up in stages** at 15, 60, 180, 500 and 1,200 growth, and becomes a creature at 3,000 ([M9](../questions.md#m9)). A stage gives a place, a gift or +3 for everything in it. The first four also open an action, for good.
+- **The creature takes shape long before it wakes.** A ring at the end of the growth bar shows how near it is and which way of life it leans towards. Its sheet compares the four, and shows the cards that wait for it. Before this, a tester who played for seven turns never felt it coming.
 - **The first run is a guided one.** It begins with one part, no actions and nobody else around. New things are pointed out where they are, once.
-- **A part is not a card.** A card in the hand has a frame, a name and its family. In the body only the thing itself is left, in a bubble with its number, what it earns and how settled it is. Threads show who counts whom, and a dashed one shows what a card would join.
+- **A part is not a card.** A card in the hand has a frame, a name and its family. In the body only the thing itself is left, in a bubble with its number, what it earns and how settled it is. Threads show who counts whom, and a dashed one shows what a card would join. A pair you know shows its result on the part, and an untried one a question mark.
 - **Everything out there says what it does right now** ("Eats 20%", "Food ½", "Has a gift"). Its name is on its sheet.
 - **Every choice says what it costs too.** Sending a part up shows the growth and the income you lose. A slot shows all it would bring before the card is used up. Tapping the energy shows where it comes from and what takes it, and a turn pays exactly what "End turn" says.
 - **What a run pays is a plain share of its growth:** one gene for every 18, plus what goals pay. The game says when a life has slowed down.
 
 **The run**
 
-- **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, later ones half. That asks for variety.
+- **A part needs two dots, so two turns, before it can go up.** The first of its kind counts double, the second in full, later ones half, and the number says so. That asks for variety, while chains and copies ask for more of the same.
 - **One part a turn goes up for free from each layer. More cost energy,** and the price climbs steeply: about 150, 1,600 and 33,000 for the second, third and fourth part of the cell in a first age. Late nodes make more of them free. The first try priced them in turns of income, and then a better cell made them dearer, so energy hardly mattered. Now the nodes that only raise income are worth about what they cost.
 - **What goes up leaves a plain card behind,** with half its number. Without that a deck shrinks to tiny cards late in a run.
 - **Family helps.** A part going up counts 2 more for every other part in its chain.
@@ -110,12 +111,13 @@ Over runs of the same length, the simulated player gets within about 12% of the 
 
 ## Known weak spots
 
-Five independent testers have played it through the screens, the last two as first-time players. A reader compared every text with its rule, and a simulated player played hundreds of runs. Most of what they found is fixed. These are left:
+Seven independent testers have played it through the screens, three of them as first-time players. A reader compared every text with its rule, and a simulated player played hundreds of runs. Most of what they found is fixed. These are left:
 
-- **The middle of a run can feel routine.** Both first-time players said so. Their best moments were choosing between earning and growing, combining into something new, and choosing how an age changes them.
+- **A cell gets solved.** Once every part is in one chain, a tester only avoided breaking it. Ages should perhaps disturb it, or parts with two suits cost something ([D27](../questions.md#d27)).
+- **The middle of a run can feel routine.** Several testers said so. Their best moments were choosing between earning and growing, combining into something new, and choosing how an age changes them.
 - **Nothing presses you.** One of them ended two turns without drawing and lost little.
 - **Energy piles up.** Early on it only pays for draws, so there is often plenty. Late in a run you can always pay for the twelve draws a turn that are allowed ([I7](../questions.md#i7)).
-- **Actions are a side dish.** About one play in ten puts a card to work. Eating pays early and when no place would get better. Whether that is enough depends on how much you want actions to matter ([D26](../questions.md#d26)).
+- **Actions are a side dish.** About one play in ten puts a card to work, and filling an empty slot is never wrong, so it is hardly a choice. The best find was a pair: Drift brings visitors and Engulf in the Eat slot swallows them. Eating pays early and when no place would get better. Whether that is enough depends on how much you want actions to matter ([D26](../questions.md#d26)).
 - **Between the first creature and the first society there are about thirty runs.** New waters, challenges, fossils and two trees fill them. One tester has played a single run of that stretch by hand.
 - **Many taps.** Every card takes four: draw, card, place, confirm. Dragging saves one, and habits do nearly as well as careful play with about four a turn.
 - **Sending up is the most common play.** It is the right move more often than any other.
