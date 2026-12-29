@@ -1,8 +1,8 @@
 // The table: one run being played. Everything here shows the rules or asks them what would happen; it decides nothing itself.
-import * as R from '../rules/run.js?v=2ffcc06'; import * as Me from '../rules/meta.js?v=2ffcc06'; import { habit, onward } from '../rules/habit.js?v=2ffcc06';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=2ffcc06';
-import { art, suit, glyph } from './art.js?v=2ffcc06'; import { living } from './living.js?v=2ffcc06'; import { body, seats } from './body.js?v=2ffcc06';
-import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=2ffcc06';
+import * as R from '../rules/run.js?v=bb41241'; import * as Me from '../rules/meta.js?v=bb41241'; import { habit, onward } from '../rules/habit.js?v=bb41241';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=bb41241';
+import { art, suit, glyph } from './art.js?v=bb41241'; import { living } from './living.js?v=bb41241'; import { body, seats } from './body.js?v=bb41241';
+import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=bb41241';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', bolt = () => `<i class="g">${glyph('energy')}</i>`;
 export const nameOf = (c) => (c.g ? 'Great ' + low(nm(c.k)) : nm(c.k));
