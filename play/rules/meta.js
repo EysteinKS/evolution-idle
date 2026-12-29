@@ -1,6 +1,6 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
-import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=c9b43e1';
-import { NODE, TREES, levelOf, sumUp } from './tree.js?v=c9b43e1';
+import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=ed7d845';
+import { NODE, TREES, levelOf, sumUp } from './tree.js?v=ed7d845';
 
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 1, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
@@ -24,7 +24,7 @@ export const GOALS = [
   g('munch', 0, 'Worthy opponent', 'Beat something you have fed.', 5, (G) => G.st.fedWin > 0),
   g('mito', 0, 'The lodger', 'Make a mitochondrion. Somebody has to move in.', 6, made('mito')),
   g('creature', 0, 'First creature', 'Send enough up from the cell.', 8, (G) => G.lay[1].open),
-  g('green', 0, 'Lunch from above', 'Make a chloroplast.', 10, made('chloroplast')),
+  g('green', 0, 'Lunch from above', 'Make a chloroplast. It moved in the same way.', 10, made('chloroplast')),
   g('breath', 0, 'Deep breath', 'Turn oxygen into breathing.', 12, made('breather')),
   g('quiet', 0, 'Peace talks', 'Make a quiet virus.', 12, made('quiet')),
   g('nofood', 0, 'Living on air', 'Wake a creature with no Food in the cell.', 20, (G) => G.lay[1].open && G.st.nofood),
@@ -58,7 +58,9 @@ export const GOALS = [
 const is = (G, w) => G.way === w || G.way2 === w, deckSize = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length; };
 export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
 // The goal to aim for: the one you chose, or else the first you haven't reached in a layer you have seen.
-export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
+// A goal this run can no longer reach is not worth pointing at.
+const gone = (q, G) => !!G && ((G.way && WAYS[q.id] && !is(G, q.id)) || (G.lay[1].open && ['nofood', 'early'].includes(q.id)) || (q.id === 'early' && G.turn > 8) || (q.id === 'end2' && G.turn > 29) || (G.chal === 'pure' && /^Make /.test(q.t)));
+export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && !gone(q, G) && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
 export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
@@ -92,7 +94,7 @@ export const waterBonus = (M) => WATER_PAY * Object.values(M.waters || {}).reduc
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.045, 0.027, 0.017], pow: [1.25, 1.25, 1.25] };
+export const PAY = { k: [0.038, 0.024, 0.015], pow: [1.25, 1.25, 1.25] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.
@@ -103,5 +105,5 @@ export function finish(G, M) {
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
-  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, water: first ? G.water : null, first };
+  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }

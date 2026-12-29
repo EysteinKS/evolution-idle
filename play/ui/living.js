@@ -289,8 +289,8 @@ function gather(S) { const q = { size: 0 }; for (const o of S.things) { q.size +
 // Relatives are painted once on small sheets and used again, until the parts change. A swarm has six sheets with
 // the wings in six positions; elsewhere there are three: standing, blinking, looking for something in the grass.
 function relative(S, few, i) { const u = S.base[0] * 0.5, id = u + S.way + Object.keys(few).map((k) => (few[k] ? k + Math.round(few[k].m * 25) : '')).join(); S.kin ||= []; let k = S.kin[i]; if (k && k.id === id) return k.c;
-  if (!k || k.u !== u) { const c = document.createElement('canvas'); c.width = Math.ceil(130 * u); c.height = Math.ceil(126 * u); k = S.kin[i] = { c, u }; } k.id = id; const keep = g, swarm = S.way === 'swarm';
-  g = k.c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, k.c.width, k.c.height); g.setTransform(u, 0, 0, u, 62 * u, 104 * u); g.lineCap = g.lineJoin = 'round';
+  if (!k || k.u !== u) { const c = document.createElement('canvas'); c.width = Math.ceil(130 * u); c.height = Math.ceil(166 * u); k = S.kin[i] = { c, u }; } k.id = id; const keep = g, swarm = S.way === 'swarm';
+  g = k.c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, k.c.width, k.c.height); g.setTransform(u, 0, 0, u, 62 * u, 144 * u); g.lineCap = g.lineJoin = 'round';
   const z = { ...S, look: [0.6, 0.2], shut: !swarm && i === 1 ? 1 : 0, nod: !swarm && i === 2 ? 0.3 : 0, squash: 0, jig: 0, lean: 0, mood: '', things: [], calm: false, sky: {}, phase: swarm ? i * TAU / 6 : 0 }; both(() => beast(S.way, few, 1.3, z, true)); g = keep; return k.c; }
 function creatureScene(S, t, dt) {
   const { H, things, way } = S, q = gather(S); const T = S.calm ? 1.9 : t;
@@ -300,7 +300,7 @@ function creatureScene(S, t, dt) {
   if (q.nightlife) { const m = q.nightlife.m; glow(92, H * 0.13, 32, '#fff3c4', 0.6); at(92, H * 0.13, -0.3, m, m, () => { draw('M4-11A11.500 11.500 0 1 0 4 11A9 9 0 1 1 4-11z', '#fdf0c4', 1.4); dot(-6, 2, 1.3, '#e3d19a', 0); }); for (let i = 0; i < 5; i++) dot(14 + rnd(i) * 70, 8 + rnd(i + 20) * H * 0.2, 0.7 + 0.5 * abs(sin(t * 0.8 + i)), '#fff6d8', 0); }
   sheet(S, 'ground', way + wx, gy - 3, H, () => mound(S, way, gy)); moundLife(S, way, gy, q, T);
   const tiny = (k) => (q[k] ? { ...q[k], list: null, m: q[k].to, e: 0 } : undefined), few = { size: 1, legs: tiny('legs'), longlegs: tiny('longlegs'), ears: tiny('ears'), tail: tiny('tail'), shell: tiny('shell'), wings: tiny('wings'), fins: tiny('fins'), eyes: tiny('eyes'), fur: tiny('fur') };
-  const kin = (x, y, k, i, dir = 1) => { const wild = way === 'swarm', n = wild ? (S.calm ? i : floor(t * 16) + i) % 6 : now(T, 3.4, 0.14, i * 0.31) ? 1 : now(T, 7.5, 2.4, i * 0.37) ? 2 : 0, b = S.calm || wild ? 0 : sin(T * 1.9 + i * 2) * 0.016, c = relative(S, few, n); at(x, y, 0, dir * k * (1 - b), k * (1 + b), () => g.drawImage(c, -62, -104, 130, 126)); };
+  const kin = (x, y, k, i, dir = 1) => { const wild = way === 'swarm', n = wild ? (S.calm ? i : floor(t * 16) + i) % 6 : now(T, 3.4, 0.14, i * 0.31) ? 1 : now(T, 7.5, 2.4, i * 0.37) ? 2 : 0, b = S.calm || wild ? 0 : sin(T * 1.9 + i * 2) * 0.016, c = relative(S, few, n); at(x, y, 0, dir * k * (1 - b), k * (1 + b), () => g.drawImage(c, -62, -144, 130, 166)); };
   if (way === 'swarm') { swarm(S, q, T, t, gy, kin); return; }
   // relatives stand behind, smaller and paler
   const cousins = (way === 'herd' ? 1 : 0) + (q.herd ? 1 + min(2, Math.round(q.herd.m)) : 0), A0 = frame(way, q, 1.9, { ...S, dip: 0, squash: 0, nod: 0, lean: 0, wag: 0, jig: 0, air: 0, calm: true }), wide = A0.box[1] - A0.box[0], s = min(way === 'rooted' ? 1.12 : 1.24, 111 / wide, (gy - H * 0.05 - (q.memory ? 20 : 0)) / A0.box[2]);
