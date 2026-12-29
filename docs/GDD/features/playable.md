@@ -18,7 +18,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed, and actions |
 | An action is a slot that takes a card and works until the card is used up. Encounters are kept apart from it ([D25](../questions.md#d25)) | The dark slots below the body. What turns up is at the top |
 | Parts that count each other are the best engine so far ([R6](../questions.md#r6)) | Chains: threads between neighbours |
-| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 12 to 14 and its first society in run 45 to 59. At two resets a day that is about a week, and a little under a month. "Jump ahead" in the settings shows later stages |
+| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 11 or 12 and its first society in run 43 or 44. At two resets a day that is a little under a week, and about three weeks. "Jump ahead" in the settings shows later stages |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
 | One world deck for all layers, where size decides who meets what ([D9](../questions.md#d9)) | The same row: numbers climb with your cards |
 | Bad cards have a use too ([D7](../questions.md#d7)) | Let oxygen loose on visitors, compost waste, mix a virus into a gene |
@@ -126,5 +126,6 @@ Seven independent testers have played it through the screens, three of them as f
 
 ## Changelog
 
+- 2026-12-29 — After two more testers: the coming creature shows in the growth bar, encounters pay by how well a card fits, a turn pays exactly what its button says, challenges begin with waking a creature, and the first creature and society say what they are for.
 - 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided. Two first-time players tried it, and most of what confused them is gone.
 - 2026-12-29 — First version, and a second one the same night, after testers had played it.
