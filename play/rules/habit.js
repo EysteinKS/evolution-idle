@@ -1,5 +1,5 @@
 // How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
-import * as R from './run.js?v=ed7d845'; import { KINDS, WORLD, pair } from './cards.js?v=ed7d845';
+import * as R from './run.js?v=b610a81'; import { KINDS, WORLD, pair } from './cards.js?v=b610a81';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 export const PLAN = { inc: 5.7, en: 0.879, val: 2073, next: 11, card: 0.336, fx: 0.222, thin: 0.018, pips: 0.118, ground: 0.021, bur: 1.36, fed: 0.372, foe: 2.19, open: 1.63 };
 export const lite = (G) => { const H = clone(G); H.still = true; return H; };

@@ -14,12 +14,12 @@ export const DEEDS = {
   copy: { n: 'Copy', t: 'your strongest part here gets a copy in the deck' },
   store: { n: 'Store', t: 'your next draw is cheaper and shows one more card' },
   engulf: { n: 'Engulf', t: 'swallows the biggest visitor here it can manage' },
-  burn: { n: 'Burn', t: 'two turns of energy now' },
+  burn: { n: 'Burn', t: 'one to three turns of energy now' },
   release: { n: 'Let loose', t: 'every visitor here shrinks' },
   spread: { n: 'Spread', t: 'one more of it joins the deck' },
   compost: { n: 'Compost', t: 'your weakest part here grows' },
   heal: { n: 'Heal', t: 'one burden leaves the game' },
-  cleanse: { n: 'Cleanse', t: 'every burden leaves the game, and so do the strays' },
+  cleanse: { n: 'Cleanse', t: 'every burden leaves the game, and strays leave your decks' },
   edit: { n: 'Edit', t: 'the strongest part on the body grows by a quarter of its number' } };
 export const DEED_OF = { F: 'eat', T: 'drift', C: 'copy', B: 'store' };
 
@@ -52,7 +52,7 @@ export const KINDS = {
   breather: k(0, 'Breathing', P, 'F', 7, 'stamina', 'The parts beside it earn triple', 'beside3', 'The poison became fuel.', { deed: 'burn' }),
   nucleus: k(0, 'Nucleus', P, 'C', 5, 'brain', 'Code here earns 1.5 times as much', 'code2', 'The library. No food or drinks.'),
   cilia: k(0, 'Cilia', P, 'T', 6, 'fins', '2 more for every other part here', 'perPart', 'Rowing, but as a team.'),
-  quiet: k(0, 'Quiet virus', P, 'C', 5, 'placenta', 'Copies are made twice', 'copy2', 'It settled down and learned the language.'),
+  quiet: k(0, 'Quiet virus', P, 'C', 5, 'placenta', 'Copying makes one copy more', 'copy2', 'It settled down and learned the language.'),
   oxygen: k(0, 'Oxygen', X, 'C', 5, null, 'The parts beside it earn half', 'beside05', 'Somebody’s waste. Poison, for now.', { deed: 'release' }),
   virus: k(0, 'Old virus', X, 'C', 3, null, 'Earns nothing', 'none', 'It came for a visit millions of years ago.', { deed: 'spread' }),
   waste: k(0, 'Waste', X, 'F', 2, null, 'Earns nothing', 'none', 'Everybody’s, and therefore nobody’s.', { deed: 'compost' }),
@@ -102,7 +102,7 @@ export const KINDS = {
   writing: k(2, 'Writing', P, 'C', 8, 'idea', 'Every draw shows one more card', 'four', 'Invented for receipts. Poetry came later.'),
   medicine: k(2, 'Medicine', P, 'C', 8, 'idea', 'Poison does nothing to you', 'clean', 'First, do no harm. Second, try the leeches.', { deed: 'heal' }),
   school: k(2, 'School', P, 'CB', 10, 'idea', 'New cards arrive with +3', 'teach', 'Sit still and learn about running.'),
-  printing: k(2, 'Printing press', P, 'C', 11, 'idea', 'Copies are made twice', 'copy2', 'Made mistakes affordable.'),
+  printing: k(2, 'Printing press', P, 'C', 11, 'idea', 'Copying makes one copy more', 'copy2', 'Made mistakes affordable.'),
   telescope: k(2, 'Telescope', P, 'CT', 10, 'idea', 'The world draws from two more cards, and takes the best', 'look', 'Bad news for the centre of the universe.'),
   antibiotics: k(2, 'Antibiotics', P, 'C', 10, 'idea', 'Things out there grow more slowly', 'mild', 'Found by not doing the dishes.', { deed: 'cleanse' }),
   vaccine: k(2, 'Vaccine', P, 'CB', 11, 'idea', 'Burdens earn their number, like anybody else', 'tame', 'A wanted poster for your blood.', { deed: 'heal' }),
@@ -153,7 +153,7 @@ export const WORLD = {
   many: { n: 'Something small, and a lot of it', short: 'So many', type: 'Visitor', s: 'F', help: 'F', t: 'Grows by 1 every turn', as: ['Two of them. No, four.', 'Ants. It is always ants.', 'Cousins, arriving with luggage.'] },
   mimic: { n: 'Something that looks like you', short: 'Lookalike', type: 'Visitor', s: 'C', help: 'T', t: 'As strong as your best part here. Beat it for a copy of that part', as: ['Same shape. Worse manners.', 'It has your walk.', 'They have started a rival newspaper.'] },
   thief: { n: 'Something with your card', short: 'A thief', type: 'Visitor', s: 'T', help: 'C', t: 'It took your best card. Beat it, and the card comes back 5 stronger', as: ['It says it found it.', 'Magpie, probably.', 'Taxes.'] },
-  old: { n: 'Something old and asleep', short: 'Asleep', type: 'Visitor', s: 'B', help: 'B', t: 'Harmless until the age ends. Then it wakes, twice as large', as: ['It was sleeping before there was a night.', 'You took it for a hill.', 'An old grudge between two villages.'] },
+  old: { n: 'Something old and asleep', short: 'Asleep', type: 'Visitor', s: 'B', help: 'B', t: 'Harmless until the age ends. Then it wakes, much larger', as: ['It was sleeping before there was a night.', 'You took it for a hill.', 'An old grudge between two villages.'] },
   giant: { n: 'Something enormous', short: 'Enormous', type: 'Visitor', s: 'B', help: 'F', t: 'Wear it down. It takes a fifth of what you earn', as: ['You can see one side of it.', 'That was only the foot.', 'An empire. It has opinions about you.'] },
   plague: { n: 'A plague', short: 'Plague', type: 'Visitor', s: 'C', help: 'B', t: 'The society adds only half. Only cell cards can fight it', as: ['', '', 'It doesn’t care about your walls.'] },
   bill: { n: 'Something you gave up', short: 'The bill', type: 'Visitor', s: 'C', help: 'C', t: 'Your draws show one card fewer. Only one suit can hurt it', as: ['You didn’t need it. Until now.', 'Like vitamin C. You used to make your own.', 'It was in the old books. You sold the books.'] },
@@ -167,7 +167,7 @@ export const WORLD = {
   flood: { n: 'Flood', short: 'Flood', type: 'Weather', s: 'B', help: 'T', hits: 'B', t: 'Bag earns half', as: ['The sea has come to see how you are doing.'] },
   light: { n: 'Good light', short: 'Good light', type: 'Ground', s: 'F', brief: true, t: 'Everything earns 3% more for each number. Gone when the age ends', as: ['Somebody left the sun on.'] },
   vent: { n: 'Hot vent', short: 'Hot vent', type: 'Ground', s: 'F', t: 'Earns its number for the cell', as: ['Possibly where all this started.'] },
-  clay: { n: 'Clay', short: 'Clay', type: 'Ground', s: 'F', t: 'Combining gives 1 more for every 5, up to 8', as: ['Sticky, patient, and good at holding hands.'] },
+  clay: { n: 'Clay', short: 'Clay', type: 'Ground', s: 'F', t: 'Ordinary combining gives 1 more for every 5, up to 8', as: ['Sticky, patient, and good at holding hands.'] },
   river: { n: 'River', short: 'River', type: 'Ground', s: 'T', t: 'Draws cost 1% less for each number, down to half', as: ['It knows the way.'] },
   pool: { n: 'Tide pool', short: 'Tide pool', type: 'Ground', s: 'C', t: 'New cards arrive with a third of its number on top, up to 8', as: ['Twice a day, everything starts again.'] },
   salt: { n: 'Salt', short: 'Salt', type: 'Ground', s: 'C', t: '+1 in every encounter for every 5', as: ['Every nerve you have runs on it.'] },
@@ -212,7 +212,7 @@ export const EPITHETS = { teeth: 'dentatus', legs: 'ambulans', nerves: 'nervosus
 export const WATERS = {
   sea: { at: 'in the open sea', n: 'Open sea', icon: 'flood', line: 'Water, in every direction.', t: 'No rule of its own.' },
   vents: { at: 'in a vent field', n: 'Vent field', icon: 'vent', line: 'Boiling, poisonous, and the best address in town.', t: 'One more cell draw is free every turn, but half the energy you don’t use is lost.' },
-  pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and everything you beat leaves one card more.' },
+  pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and whoever you beat leaves one card more.' },
   tide: { at: 'on a tidal flat', n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
   salt: { at: 'in a salt lake', n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
   ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
@@ -226,7 +226,7 @@ export const WATERS = {
 export const ERAS = [{ at: 0.02, n: 'The fields' }, { at: 0.06, n: 'The alphabet' }, { at: 0.15, n: 'The press' }, { at: 0.35, n: 'The engine' }, { at: 0.65, n: 'The grid' }];
 const f = (tier, n, art, t, line, x) => ({ tier, n, art, t, line, ...x });
 export const FINDS = {
-  beer: f(0, 'Fermentation', 'cooking', 'Eating and burning give three times as much', 'Bread came second. Priorities.', { gives: { eat: 200 } }),
+  beer: f(0, 'Fermentation', 'cooking', 'Eating and burning give three times as much', 'Bread came second. Priorities.', { fx: 'ferment' }),
   dogs: f(0, 'Dogs', 'stranger', 'Strangers stay until you win them over, and gifts arrive with +8', 'They applied for the job themselves.', { gives: { strangers: 1, gift: 8 } }),
   calendar: f(0, 'The calendar', 'light', 'One more cell draw is free every turn', 'The moon, but with meetings.', { gives: { free: 1 } }),
   canals: f(0, 'Canals', 'river', 'The cell gets one more place', 'Mostly ditches. Very good ditches.', { room: [1, 0, 0] }),
