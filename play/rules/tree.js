@@ -65,6 +65,7 @@ export const KEYS = {
   warm: 'The body adds twice as much, and draws cost a quarter more.', coldblood: 'All draws cost 30% less.',
   big: 'The body has one place less, and its parts earn twice as much.', small: 'The body has two more places, and its cards count 2 less in encounters.',
   reflex: 'The cell can play its free draws by itself. You can switch it off.', habit: 'The creature can play its first draw by itself. You can switch it off.',
+  routine: 'Habit can play the rest of a turn for you. It never tries anything new, and stops when there is something to choose.',
   bones: 'Your last species can turn up as old bones, with a card of its own.', museum: 'Fossils count double.',
   down: 'A society card can be sent down, and is used up. The strongest part on the body, or in the cell, grows by half its number.', domestic: 'A visitor you win over with a society card joins the body’s deck as well.',
   open: 'Strangers turn up twice as often, and bring cards with +6.', closed: 'Weather can no longer reach you, and what society has in place earns 30% more.',
@@ -413,7 +414,8 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 13 Another hour | light | | key age | 11:2
 14 Common sense | herd | 5 | up2 3 | 11:3
 15 Rehearsal | computer | 5 | need3 3 | 12:3, 10
-16 Outside | star | | key outside | 15:3 | goal=end x2`]];
+16 Outside | star | | key outside | 15:3 | goal=end x2
+17 Civil service | laws | | key routine | 13, 14:2`]];
 
 // ── from lines to nodes ──
 const PRICE = { base: 2, deep: 1.5, level: { 2: 2.2, 3: 1.8, 4: 1.6, 5: 1.45, 10: 1.32 }, card: 2.2, key: 4 };
@@ -443,6 +445,10 @@ export const shut = (M, n) => !!n.or && levelOf(M, n.or) > 0 && !levelOf(M, n.id
 export const hasKey = (M, key) => Object.keys(M.lv).some((id) => M.lv[id] && NODE[id]?.key === key);
 export function stateOf(M, n) { const l = levelOf(M, n.id); if (l >= n.max) return 'max'; if (shut(M, n)) return 'shut'; if (!open(M, n)) return 'locked'; return M.cur[n.cur] >= priceOf(n, l) ? 'can' : 'poor'; }
 export function buy(M, n, times = 1) { let k = 0; while (k < times && stateOf(M, n) === 'can') { M.cur[n.cur] -= priceOf(n, levelOf(M, n.id)); M.lv[n.id] = levelOf(M, n.id) + 1; k++; } if (k && n.world && M.world[n.world] === undefined) M.world[n.world] = n.world === 'light' ? 'dark' : 'hungry'; return k; }
+// All the small steps in one tree that you can pay for, cheapest first. Cards, rules and either-ors are yours to choose. Without `real` it only counts.
+export function buySmall(M, tree, real) {
+  const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur); let times = 0;
+  for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, n: had - N.cur[tree.cur] }; times++; } }
 export function textOf(n, level) {
   if (n.card) return `${title(n.card)} can go in ${KINDS[n.card].l ? `what waits for ${KINDS[n.card].l === 1 ? 'a creature' : 'a society'}` : 'your first deck'}. ${KINDS[n.card].here ? KINDS[n.card].here + '.' : 'A deed: it swallows the biggest visitor it can manage.'}`;
   if (n.world) return `It can turn up in your world. ${WORLD[n.world].t}. ${WORLD[n.world].type === 'Ground' ? 'Treasure brings trouble, and you choose which.' : ''}`.trim();

@@ -63,7 +63,9 @@ The simulated player gets within about 20% of the open sea in all of them, so no
 
 **Around the run**
 
-- **All 320 nodes,** their prices and what they do, 85 cards and 142 special pairs.
+- **All 321 nodes,** their prices and what they do, 85 cards and 142 special pairs.
+- **Automation comes from the trees:** free draws that play themselves (Reflexes, Habits), and late on a button that plays the rest of a turn by habit (Civil service). Habit never tries an unknown pair and stops when there is something to choose.
+- **The trees give advice.** The button shows the best next node and why, and one tap buys every small step you can pay for.
 - **36 goals.** They pay, and some open a node.
 - **Eight challenges** with three ranks each. The comet was the owner's example, the rest are new: snowball Earth, monoculture, the Red Queen, nobody else, no mixing, hand to mouth, the Great Dying. The goal is always a society. In the second rank, waking anything takes twice as much, and in the third four times.
 - **"This run" says when a run is past its best:** what it gives per turn now, and when that was highest.

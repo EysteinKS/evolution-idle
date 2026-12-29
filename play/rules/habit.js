@@ -23,3 +23,8 @@ export function habit(G, M, l) {
     if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
     const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
   if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }
+
+// The rest of a turn by habit: from the top down, as long as a draw is cheap for what there is. It stops when there is something to choose.
+export function routine(G, M) {
+  const did = []; for (let i = 0; i < R.MOST; i++) { if (G.ask || G.loot || G.over || G.hand) break; const ls = [2, 1, 0].filter((l) => R.canDraw(G, l)), e = R.earn(G).total; const l = ls.find((q) => R.price(G, q) <= Math.max(G.energy * 0.5, e * 0.45)); if (l === undefined) break; const b = habit(G, M, l); if (b) did.push(b); }
+  return did; }
