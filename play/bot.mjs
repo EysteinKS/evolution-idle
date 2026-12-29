@@ -21,7 +21,7 @@ export function run(M, seed, { plan = PLAN, style = 'careful', track, last = 45,
     for (let g = 0; g < 16; g++) {
       if (G.ask) answer(G, r, way); const ls = [2, 1, 0].filter((l) => R.canDraw(G, l)); if (!ls.length) break;
       const e = R.earn(G).total, l = ls.find((q) => R.price(G, q) <= Math.max(G.energy * 0.6, e * 0.45)) ?? (R.price(G, ls.at(-1)) <= G.energy * 0.6 ? ls.at(-1) : -1); if (l < 0) break;
-      R.draw(G, l); draws++; const opts = options(G); if (!opts.length) { R.skip(G); continue; }
+      if (!R.draw(G, l)) break; draws++; const opts = options(G); if (!opts.length) { R.skip(G); continue; }
       const o = STYLES[style](G, M, plan, opts, r); track?.(G, opts, o); R.play(G, M, o.i, o.o); plays++; if (G.loot) R.takeLoot(G, 0); Me.checkGoals(G, M); if (G.won) break;
     }
     if (G.ask) answer(G, r, way); most = Math.max(most, R.earn(G).total);

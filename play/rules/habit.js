@@ -1,7 +1,7 @@
 // How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
 import * as R from './run.js'; import { KINDS, WORLD, pair } from './cards.js';
 const clone = (o) => JSON.parse(JSON.stringify(o));
-export const PLAN = { inc: 5.4, en: 5.4, val: 130, next: 16, card: 0.77, fx: 0.6, thin: 0.016, pips: 0.05, ground: 0.013, bur: 0.68, fed: 0.6, foe: 0.8, open: 4 };
+export const PLAN = { inc: 3.75, en: 5.4, val: 239, next: 16, card: 1.29, fx: 0.6, thin: 0.008, pips: 0.05, ground: 0.013, bur: 0.68, fed: 0.6, foe: 0.8, open: 4 };
 export const lite = (G) => { const H = clone(G); H.still = true; return H; };
 // How good a position is. Logarithms, so that it judges a first run and a fiftieth by the same measure.
 export function worth(G, p = PLAN) {

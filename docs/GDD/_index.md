@@ -7,6 +7,7 @@
 | [lab.md](lab.md) | — | How undecided rules and looks are tested as small prototypes, and the list of experiments |
 | [features/cell.md](features/cell.md) | Idea | The cell stage: a proposal for more to do as a cell, built on traits, actions, identity and surroundings, and for keeping it alive inside a creature |
 | [features/cards.md](features/cards.md) | Idea | How the layers are played: four decks, where a card can go, turns, encounters and the world. Partly agreed |
+| [features/playable.md](features/playable.md) | Idea | The playable version: which agreed rules it shows, and everything it had to fill in that is not agreed |
 | [features/card-examples.md](features/card-examples.md) | Idea | 33 example cards for the four decks |
 | [features/](features/) | — | One page per system, from [the template](features/_template.md) |
 

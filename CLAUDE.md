@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**Evolution Idle** (working title): an incremental idle game about growing life from cells to creatures to science. The phase is **design**: there is no game code yet.
+**Evolution Idle** (working title): an incremental idle game about growing life from cells to creatures to science. The phase is **design**. `play/` holds a playable version for trying the design out. Much of it is not agreed, see [the playable version](docs/GDD/features/playable.md), and it is not the final game's code.
 
 ## How we work
 

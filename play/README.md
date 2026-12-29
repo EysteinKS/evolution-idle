@@ -4,14 +4,17 @@ The first version of Evolution Idle meant to be played for more than an evening.
 
 Plain web pages with ES modules. No framework, no build step, no libraries. The technical setup of the real game is undecided (K12).
 
-| Folder | Holds |
+| Path | Holds |
 |---|---|
-| `rules/` | The game without any screen: cards, world, runs, trees, goals. No DOM, no `Math.random`, no clock |
-| `ui/` | The screens |
-| `bot.mjs` | The simulated player |
-| `test.mjs` | Checks of the rules |
+| `rules/` | The game without any screen. `cards.js` the cards and the world, `run.js` one run, `tree.js` the three trees, `meta.js` what survives a run, `habit.js` how good a position is. No DOM, no `Math.random`, no clock |
+| `ui/` | The screens. `table.js` a run being played, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `main.js` start and save |
+| `bot.mjs` | The simulated player: whole careers, ways of playing, tuning. Its first lines list what it can do |
+| `test.mjs` | Checks of the data and the rules, with thousands of random moves |
 
-Look at it: `python3 -m http.server 5200 --directory play`.
+- **Look at it:** `python3 -m http.server 5200 --directory play`. `?seed=3` makes chance repeatable.
+- **After changing rules or trees:** `node test.mjs`, then `node bot.mjs career 4 30`, then `node bot.mjs later`, which rewrites `ui/later.js`, the states behind "Jump ahead" in the settings.
+- **Previews never guess.** The table plays the move on a copy of the run and shows the difference.
+- **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 
 ## House style
 

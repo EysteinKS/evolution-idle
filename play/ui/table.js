@@ -15,6 +15,8 @@ export function table(app, S, on) {
   let tab = 0, sel = null, sheet = null, said = '', quietUntil = 0, seen = new Set(), shown = '', saidTips = 0;
   const G = () => S.G, M = () => S.M, options = () => R.places(G(), sel), hasOpt = (to, x) => options().find((o) => o.to === to && (o.i ?? o.id) === x);
 
+  let counted = null, counting = 0;                         // the energy number rolls to its new value
+  function roll(to) { const n = $('.energy b span', root), from = counted ?? to; counted = to; cancelAnimationFrame(counting); if (!n || from === to || calm()) return; const t0 = performance.now(), step = (t) => { const q = Math.min(1, (t - t0) / 420), e = 1 - (1 - q) ** 3; n.textContent = fmt(from + (to - from) * e); if (q < 1 && n.isConnected) counting = requestAnimationFrame(step); }; n.textContent = fmt(from); counting = requestAnimationFrame(step); }
   const l0 = (g) => `Earns its number, and ${g.hand?.l ? 'more' : R.PACE.kin} for every other part in its suit.`;
 
   // ── what would happen ──
@@ -57,6 +59,7 @@ export function table(app, S, on) {
     $('header', root).innerHTML = `<button class="clock" data-do="age" aria-label="Turn ${g.turn}, age ${R.age(g)}, ${many(left, 'turn')} left"><svg viewBox="0 0 40 40">${Array.from({ length: g.len }, (_, i) => { const a = (i / g.len) * 360, on = i >= left; return `<path class="${on ? 'gone' : ''}" pathLength="360" d="M20 3a17 17 0 1 1-.01 0" stroke-dasharray="${360 / g.len - 9} 360" stroke-dashoffset="${-a - 4}"/>`; }).join('')}<text x="20" y="26">${R.age(g)}</text></svg><span><b>Turn ${g.turn}</b><small>age ${R.age(g)}</small></span></button>
       <div class="energy"><b>${bolt()}<span>${fmt(g.energy)}</span></b><small>+${fmt(e.total)} a turn${e.lost ? `, <em>${fmt(e.lost)} lost</em>` : ''}</small></div>
       <button class="purse" data-do="run" aria-label="This run"><b class="n${open.length}">${CUR.map((k, l) => (l === 0 || g.lay[l].open ? `<span><i class="g">${glyph(k)}</i>${fmt(pay[Me.CURS[l]])}</span>` : '')).join('')}</b></button>`;
+    roll(g.energy);
     at('world').innerHTML = row.map((w) => worldCard(w, tab)).join('') || '<p class="none">Nothing out there. For now.</p>'; at('world').dataset.n = row.length;
     const next = R.nextWorld(g);
     at('layers').innerHTML = open.map((l) => { const D = g.lay[l], n = R.need(g, l), done = l < 2 && g.lay[l + 1].open, f = done ? 100 : Math.min(100, (100 * D.sent) / n), foe = l !== tab && g.row.some((w) => WORLD[w.k].type === 'Visitor' && w.z === l && !WORLD[w.k].kind);
@@ -154,7 +157,7 @@ export function table(app, S, on) {
   function tap(b) {
     const d = b.dataset, g = G(); if (!g || performance.now() < quietUntil) return;          // a double tap must never hit what appears underneath
     if (d.go) return commit(JSON.parse(d.go));
-    if (d.draw) { g.log = []; const t = b.getBoundingClientRect(); if (!R.draw(g, +d.draw)) return; said = g.log.join(' '); sel = sheet = null; busy(180); on.keep(); render(); deal(t); return; }
+    if (d.draw) { g.log = []; const t = b.getBoundingClientRect(); if (!R.draw(g, +d.draw)) return render(); said = g.log.join(' '); sel = sheet = null; busy(180); on.keep(); render(); deal(t); return; }
     if (d.tab) { tab = +d.tab; sheet = null; said = ''; return render(); }
     if (d.hand) { sheet = null; sel = sel === +d.hand ? null : +d.hand; return render(); }
     if (d.slot !== undefined) { const i = +d.slot, c = g.lay[tab].board[i]; if (sel !== null && options().some((o) => o.i === i)) sheet = () => slotSheet(i); else if (c) sheet = () => cardSheet(tab, i); else return; busy(120); return render(); }
@@ -166,5 +169,5 @@ export function table(app, S, on) {
   function deal(t) { if (calm()) return; at('bottom').querySelectorAll('.card').forEach((n, i) => { const r = n.getBoundingClientRect(); n.classList.remove('pop'); n.animate([{ transform: `translate(${t.left + t.width / 2 - r.left - r.width / 2}px,20px) rotate(-8deg) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, delay: i * 55, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); }); }
   function ageSheet() { const g = G(), left = R.ageLeft(g); return frame(`Age ${R.age(g)}`, `${many(left, 'turn')} left, then it gets harder.`, `<div class="facts"><p>When an age ends, everything out there grows, and every draw costs ${R.weather(g, 'cold') ? 'more' : 'half as much again'}.</p><p>Strangers leave. Hungry and poisonous things leave you a burden.</p><p>Nothing can kill you. Start over when going on isn’t worth it.</p></div>`); }
 
-  return { render, show() { root.hidden = false; render(); }, hide() { root.hidden = true; life.still(); }, reset() { tab = 0; sel = sheet = null; said = ''; seen = new Set(); }, say(t, l) { said = t; if (l !== undefined) tab = l; }, tab: () => tab };
+  return { render, show() { root.hidden = false; render(); }, hide() { root.hidden = true; life.still(); }, reset() { counted = null; tab = 0; sel = sheet = null; said = ''; seen = new Set(); }, say(t, l) { said = t; if (l !== undefined) tab = l; }, tab: () => tab };
 }

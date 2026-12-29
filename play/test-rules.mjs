@@ -23,7 +23,7 @@ export function rules() {
     const G = R.newRun(M, q * 31 + 1), chal = M.chal, name = `meta ${q % metas.length}${chal ? ' ' + chal : ''}`; is(G.lay[0].board.filter(Boolean).length >= 1, 'a cell begins with something in it', name);
     for (let turn = 0; turn < 26 && !G.over; turn++) {
       for (let d = 0; d < 14; d++) {
-        const l = any([0, 1, 2]); if (!R.canDraw(G, l)) continue; const p = R.price(G, l), en = G.energy, wait = R.waiting(G, l); R.draw(G, l); is(G.energy === en - p, 'a draw costs what it says', name); if (!G.hand) { no('a draw gives a hand', name); continue; }
+        const l = any([0, 1, 2]); if (!R.canDraw(G, l)) continue; const p = R.price(G, l), en = G.energy, wait = R.waiting(G, l); if (!R.draw(G, l)) { is(G.energy === en, 'an empty deck costs nothing', name); continue; } is(G.energy === en - p, 'a draw costs what it says', name);
         is(G.hand.cards.length <= wait, 'a hand comes from the deck', name); if (R.canAgain(G) && rnd() < 0.3) { const n = G.hand.cards.length; R.again(G); is(G.hand?.cards.length, 'another hand is a hand', `${name} ${n}`); if (!G.hand) continue; }
         const i = Math.floor(rnd() * G.hand.cards.length), opts = R.places(G, i); is(opts.length > 0, 'every card has something to do', `${name} ${G.hand.cards[i].k}`);
         for (const o of opts) { const H = clone(G); H.still = true; H.log = []; R.play(H, clone(M), i, o); sound(H, `${name} preview ${o.to}`); previews++; }

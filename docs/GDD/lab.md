@@ -37,6 +37,8 @@ If no version is worth another run, the question goes back to the drawing board.
 | E10 | **Three decks:** the card game, thin | One | D5, D17, D24, R11 | — |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
+**E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
+
 **E10, three decks (2026-12-28).** The cards as agreed, with all three layers, thin: turns, one world deck, encounters, and a first deck and world built between runs. One version, not three, because the answers left few forks. It settles D5, D17, D24 and R11, and gives E4 and E5 something to build on. What it fills in and what the simulated player found is in [cards](features/cards.md#what-the-prototype-fills-in-not-agreed).
 
 **E9 is finished but overtaken.** All three versions work and are kept in `lab/e9-actions/`, unpublished. The cards replaced the steering they compare.
@@ -73,4 +75,5 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-28 | Agreed. Round one started: E1 and E2 |
 | 2026-12-28 | First verdict on E2; E9 proposed, then rebuilt around actions |
 | 2026-12-28 | E9 approved and started |
+| 2026-12-29 | E10 grew into the playable version |
 | 2026-12-28 | E9 finished and set aside. E10, three decks, built after the owner's second round of answers on cards |

@@ -150,10 +150,10 @@ function reshuffle(G, l) {
 function take(G, l, n) { const L = G.lay[l], out = []; while (out.length < n) { if (!L.deck.length) { if (!L.disc.length) break; reshuffle(G, l); if (!L.deck.length) break; } out.push(L.deck.pop()); } return out; }
 export function draw(G, l) {
   if (!canDraw(G, l)) return false; const L = G.lay[l], n = shows(G, l), p = price(G, l); G.energy -= p; if (p === 0) G.free--; else G.paid++; G.drawn++; L.drawn = true; if (G.more > 0) G.more--;
-  G.hand = { l, cards: [...take(G, l, n), ...L.held.splice(0)] }; if (!G.hand.cards.length) G.hand = null; return true; }
+  G.hand = { l, cards: [...take(G, l, n), ...L.held.splice(0)] }; if (G.hand.cards.length) return true; G.hand = null; G.energy += p; return false; }
 export const canAgain = (G) => !!G.hand && G.again > 0 && !G.hand.kept;
 export function again(G) { if (!canAgain(G)) return false; const { l, cards } = G.hand; G.again--; const n = cards.length, L = G.lay[l], fresh = take(G, l, n); L.disc.push(...cards); G.hand = { l, cards: fresh.length ? fresh : take(G, l, n) }; if (!G.hand.cards.length) G.hand = null; return true; }
-const isNew = (G, l, c, top) => { c.v += Math.floor(ground(G, 'pool') / 3) + (any(G, 'teach') ? 3 : 0); if (top) G.lay[l].deck.push(c); else G.lay[l].disc.push(c); return c; };
+const isNew = (G, l, c, top) => { c.v += Math.min(8, Math.floor(ground(G, 'pool') / 3)) + (any(G, 'teach') ? 3 : 0); if (top) G.lay[l].deck.push(c); else G.lay[l].disc.push(c); return c; };
 
 // ── where a card can go ──
 export const bonus = (G, l) => S(G, 'force' + l) + (any(G, 'tools') ? 4 : 0) + Math.floor(ground(G, 'salt') / 5) + (G.path === 'warriors' ? 4 : 0) + (l === 0 && has(G, 0, 'grab') ? 3 : 0)
@@ -186,7 +186,7 @@ export function places(G, idx) {
 const fuses = (G, b, c) => !!G.S.fuse && !b.x && !c.x && b.k !== c.k && !isPlain(b.k) && !isPlain(c.k) && !isBurden(b) && !isBurden(c) && KINDS[c.k].fx && KINDS[b.k].fx;
 // What combining two cards would do: a new kind, a joined card, or only growth.
 export function mix(G, b, c) {
-  const r = !b.x && !c.x && combo(b.k, c.k), top = Math.max(b.v, c.v), more = S(G, 'merge') + Math.floor(ground(G, 'clay') / 5);
+  const r = !b.x && !c.x && combo(b.k, c.k), top = Math.max(b.v, c.v), more = S(G, 'merge') + Math.min(8, Math.floor(ground(G, 'clay') / 5));
   if (r) return { r, v: Math.max(KINDS[r].v, top + 1) + S(G, 'combo') }; if (fuses(G, b, c)) return { x: c.k, v: top + 1 + more };
   return { v: top + (share(b, c) ? 2 : 1) + more }; }
 const lift = (G, l) => S(G, 'up' + l) + (has(G, 1, 'birth') ? 2 : 0) + (has(G, 2, 'edit') ? 4 : 0);

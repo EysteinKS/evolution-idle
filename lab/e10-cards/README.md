@@ -2,6 +2,8 @@
 
 The card game, thin: a cell, a creature and a society, each with its own deck, and one world deck for them all. Rules agreed by the owner are in [cards and decks](../../docs/GDD/features/cards.md). What the prototype fills in is listed there too, and is not agreed.
 
+**It has grown into [the playable version](../../play/README.md).** Play that one. This one stays as it was tested.
+
 **Question:** would you start one more run?
 
 | File | What it holds |
