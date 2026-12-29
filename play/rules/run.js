@@ -23,8 +23,8 @@ export const maxDots = (G, l) => (l === 1 && isWay(G, 'rooted') ? 8 : 5);
 export const isWay = (G, w) => G.way === w || G.way2 === w;
 
 export const has = (G, l, fx) => G.lay[l].board.some((c) => c && fxs(c).includes(fx));
-const count = (G, fx) => has(G, 0, fx) + has(G, 1, fx) + has(G, 2, fx);
-export const any = (G, fx) => count(G, fx) > 0;
+const count = (G, fx) => G.lay.reduce((a, L) => a + L.board.filter((c) => c && fxs(c).includes(fx)).length, 0);      // two of them do twice as much
+export const any = (G, fx) => has(G, 0, fx) || has(G, 1, fx) || has(G, 2, fx);
 export const age = (G) => Math.floor((G.turn - 1) / G.len) + 1;
 export const ageLeft = (G) => G.len - ((G.turn - 1) % G.len);
 const slower = (G) => (1 - Math.min(80, S(G, 'mild')) / 100) * (any(G, 'mild') ? 0.75 : 1) * (G.chal === 'queen' ? 1.8 : 1);
@@ -140,7 +140,7 @@ export const price = (G, l) => {
   if (l && has(G, l, 'cheap') && !G.lay[l].drawn) p /= 2;
   return Math.max(1, Math.round(p)); };
 export const tide = (G) => (G.water !== 'tide' ? 0 : G.turn % 2 ? 2 : -1);
-export const shows = (G, l) => Math.min(6, Math.max(2, 3 + tide(G) + count(G, 'four') + S(G, 'show' + l) + (l === 2 && G.path === 'storytellers' ? 1 : 0) + (l === 2 && G.S.commons ? 1 : 0) + (G.more > 0 ? 1 : 0) - (G.row.some((w) => w.k === 'quick') && !any(G, 'night') ? 1 : 0) - (G.row.some((w) => w.k === 'bill') ? 1 : 0)));
+export const shows = (G, l) => Math.min(6, Math.max(2, 3 + tide(G) + has(G, 0, 'four') + has(G, 1, 'four') + has(G, 2, 'four') + S(G, 'show' + l) + (l === 2 && G.path === 'storytellers' ? 1 : 0) + (l === 2 && G.S.commons ? 1 : 0) + (G.more > 0 ? 1 : 0) - (G.row.some((w) => w.k === 'quick') && !any(G, 'night') ? 1 : 0) - (G.row.some((w) => w.k === 'bill') ? 1 : 0)));
 export const size = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length + (G.hand?.l === l ? G.hand.cards.length : 0); };
 export const waiting = (G, l) => G.lay[l].deck.length + G.lay[l].disc.length + G.lay[l].held.length;
 export const canDraw = (G, l) => !G.hand && !G.ask && !G.over && G.lay[l].open && G.drawn < MOST && waiting(G, l) > 0 && G.energy >= price(G, l);

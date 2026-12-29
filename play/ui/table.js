@@ -37,6 +37,7 @@ export function table(app, S, on) {
 
   // ── pieces ──
   const cls = (c) => `card k${R.suits(c)[0]}${R.isBurden(c) ? ' burden' : ''}${c.g ? ' great' : ''}${seen.has(c.id + c.k) ? '' : ' pop'}`;
+  const soft = (n) => n.replace(/(mito|chloro|super)(?=chondrion|plast|stition)/i, '$1\u00ad');      // long names may break here in a narrow hand
   const pics = (c) => (c.x ? `<span class="duo">${art(c.k)}${art(c.x)}</span>` : art(c.k));
   const dots = (c, l) => `<span class="pips" aria-label="${many(c.p, 'dot')}">${Array.from({ length: R.maxDots(G(), l) }, (_, i) => `<i class="${i < c.p ? 'on' : ''}"></i>`).join('')}</span>`;
   function slot(l, c, i, e) {
@@ -74,7 +75,7 @@ export function table(app, S, on) {
     else strip = `<p aria-live="polite">${[said, first].filter(Boolean).join(' ') || idle(g, next)}</p>${g.S.reflex || g.S.habit ? `<button data-do="auto" aria-pressed="${byItself()}" aria-label="${byItself() ? 'By itself' : 'By hand'}"><i class="g">${glyph('auto')}</i>${g.S.routine ? '' : byItself() ? 'By itself' : 'By hand'}</button>` : ''}${g.S.routine && open.some((l) => R.canDraw(g, l)) ? '<button data-do="routine" class="alt">Play on<small>by habit</small></button>' : ''}`;
     at('strip').innerHTML = strip;
     const cards = g.hand?.cards; at('bottom').className = `bottom ${g.hand ? 'hand' : 'decks'}${cards?.length > 6 ? ' rows2 low' : cards?.length > 5 ? ' rows2' : cards?.length === 5 ? ' n5' : ''}`; at('bottom').style.setProperty('--n', Math.max(3, Math.ceil((cards?.length || 1) / 2)));
-    at('bottom').innerHTML = g.hand ? cards.map((x, i) => `<button class="${cls(x)}" data-hand="${i}" aria-pressed="${sel === i}" aria-label="${nameOf(x)} ${x.v}"><span class="v">${x.v}${suit(R.suits(x))}</span>${pics(x)}<span class="nm">${nameOf(x)}</span></button>`).join('')
+    at('bottom').innerHTML = g.hand ? cards.map((x, i) => `<button class="${cls(x)}" data-hand="${i}" aria-pressed="${sel === i}" aria-label="${nameOf(x)} ${x.v}"><span class="v">${x.v}${suit(R.suits(x))}</span>${pics(x)}<span class="nm">${soft(nameOf(x))}</span></button>`).join('')
       : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = p === 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${n ? (free ? (l === 0 && g.free > 1 ? `${g.free} free` : 'Free') : g.drawn >= R.MOST ? 'Enough' : `${fmt(p)}${bolt()}`) : 'Empty'}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>${((n) => `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`)(e.total - (g.water === 'vents' ? Math.floor(g.energy / 2) : 0))}${bolt()}</small></button>`;
     for (const D of g.lay) for (const x of [...D.board, ...(cards || [])]) if (x) seen.add(x.id + x.k); for (const w of g.row) seen.add('w' + w.id);
     $('.sheet', root)?.remove(); $('.shade', root)?.remove(); if (sheet) { const h = sheet(); if (h) root.append(el('<div class="shade" data-do="close"></div>'), el(h)); else sheet = null; }
