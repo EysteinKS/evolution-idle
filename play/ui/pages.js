@@ -1,8 +1,8 @@
 // Everything that isn't the table: life between runs, goals, the shelf, decks, the world, challenges, and what happens at the end.
-import * as R from '../rules/run.js?v=9a21794'; import * as Me from '../rules/meta.js?v=9a21794'; import * as T from '../rules/tree.js?v=9a21794';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, PLAIN, WAYS, PATHS, COMBOS, TROUBLES } from '../rules/cards.js?v=9a21794';
-import { art, suit, glyph } from './art.js?v=9a21794'; import { living, portrait } from './living.js?v=9a21794'; import { treeView } from './treeview.js?v=9a21794';
-import { $, el, fmt, low, cap, many, calm } from './util.js?v=9a21794';
+import * as R from '../rules/run.js?v=c9b43e1'; import * as Me from '../rules/meta.js?v=c9b43e1'; import * as T from '../rules/tree.js?v=c9b43e1';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, PLAIN, WAYS, PATHS, COMBOS, TROUBLES } from '../rules/cards.js?v=c9b43e1';
+import { art, suit, glyph } from './art.js?v=c9b43e1'; import { living, portrait } from './living.js?v=c9b43e1'; import { treeView } from './treeview.js?v=c9b43e1';
+import { $, el, fmt, low, cap, many, calm } from './util.js?v=c9b43e1';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', G3 = ['gene', 'instinct', 'idea'], g = (k) => `<i class="g">${glyph(k)}</i>`;
 const GOALART = { first: 'enzyme', seven: 'gene', munch: 'hungry', mito: 'mito', creature: 'eyes', green: 'chloroplast', breath: 'breather', quiet: 'quiet', nofood: 'bubble', munch3: 'giant', early: 'light', mono: 'many', hunter: 'jaws', swarm: 'longlegs', herd: 'herd', rooted: 'reef', wings: 'wings', brain: 'brain', placenta: 'placenta', society: 'fire', calm: 'stranger', ways: 'tail', shelf: 'bones', big: 'fat', irontools: 'irontools', sails: 'sails', printing: 'printing', steam: 'steam', bank: 'bank', computer: 'computer', edit: 'geneedit', towns: 'houses', all: 'school', pairs: 'writing', end: 'telescope', end2: 'quick' };
@@ -24,7 +24,7 @@ export function pages(app, S, on) {
   const views = {
     // ── between runs ──
     life() { const m = M(), last = m.fossils.at(-1), room = Me.seedRoom(m, 1) + Me.seedRoom(m, 2), tr = Me.treasures(m), ch = m.chal && Me.CHALLENGES.find((c) => c.id === m.chal), deck = Object.entries(m.deck).flatMap(([k, n]) => Array(n).fill(k)), full = deck.length === Me.DECK;
-      const waters = Me.offer(m), wk = Me.waterOf(m), W = WATERS[wk], choose = waters.length > 1; app.dataset.water = wk;
+      const waters = Me.offer(m), wk = Me.waterOf(m), W = WATERS[wk], choose = waters.length > 1; document.documentElement.dataset.water = wk;
       const line = m.runs === Me.FIRST_WATER ? 'From now on, you choose where life begins.' : !m.runs ? 'A single cell, with everything ahead of it.' : m.sing ? 'You have been the singularity. It was fine.' : last ? `Last time you were ${last.name}.` : 'Last time you were a cell. A promising one.';
       return `${top(m.runs ? `Life, attempt ${m.runs + 1}` : 'Life', line)}<div class="stage"><div class="being"></div><button class="corner" data-to="help" aria-label="How it works and settings">${g('help')}</button></div>
       ${choose ? `<div class="waters"><div class="places" role="group" aria-label="Where life begins">${waters.map((k) => `<button data-water="${k}" aria-pressed="${k === wk}"><i>${art(WATERS[k].icon)}</i><b>${WATERS[k].n}</b>${marks(m, k)}</button>`).join('')}</div><p><i>${W.line}</i> ${W.t} <span>${(m.waters?.[wk] || 0) >= 2 ? '' : `The first ${m.waters?.[wk] ? 'society' : 'creature'} here gives ${Me.WATER_PAY}% more of all you keep, for good.`}</span></p></div>` : ''}<div class="menu"><button class="row wide" data-to="deck"><span><b>First deck</b><small>${full ? '12 cards' : `<em>${deck.length} of 12 cards</em>`}</small></span><span class="minis">${deck.slice(0, 12).map((k) => `<i class="k${KINDS[k].s[0]}">${art(k)}</i>`).join('')}</span></button>
@@ -74,6 +74,7 @@ export function pages(app, S, on) {
 
   function openTree() { treeHost = $('.treehost', page); const view = !!S.G, m = M(), api = { level: (id) => T.levelOf(m, id), state: (n) => { const s = T.stateOf(m, n); return view && s === 'can' ? 'poor' : s; }, price: (n) => ({ n: T.priceOf(n, Math.min(T.levelOf(m, n.id), n.max - 1)), cur: n.cur }), needs: (n) => [...n.from.map(([p, l]) => ({ text: `${T.NODE[p].n}${T.NODE[p].max > 1 ? `, level ${l}` : ''}`, id: p, ok: T.levelOf(m, p) >= l })), ...(n.goal ? [{ text: `Goal: ${Me.GOALS.find((q) => q.id === n.goal)?.n}. ${Me.GOALS.find((q) => q.id === n.goal)?.t}`, ok: !!m.goals[n.goal], goal: true }] : [])],
       now: (n) => T.textOf(n, T.levelOf(m, n.id)), next: (n) => T.textOf(n, T.levelOf(m, n.id) + 1), money: (c) => m.cur[c], spent: (id) => T.TREES.find((t) => t.id === id).nodes.reduce((a, n) => { for (let i = 0; i < T.levelOf(m, n.id); i++) a += T.priceOf(n, i); return a; }, 0), many: (n) => { let c = m.cur[n.cur], k = 0, sum = 0; for (let lv = T.levelOf(m, n.id); lv < n.max; lv++) { const q = T.priceOf(n, lv); if (sum + q > c) break; sum += q; k++; } return { times: k, n: sum }; }, buy: (n, times) => { const k = view ? 0 : T.buy(m, n, times); if (k) { on.keep(); badge(); } return k; }, note: view ? 'You can buy between runs.' : '',
+      small: (id, real) => { if (view) return { times: 0, n: 0 }; const r = T.buySmall(m, T.TREES.find((t) => t.id === id), real); if (real && r.times) { on.keep(); badge(); } return r; },
       // rules and cards first, then the small ones that lead to them, then whatever is cheap
       advice: (n) => { const p = T.priceOf(n, T.levelOf(m, n.id)); if (n.kind !== 'small') return { at: p, why: n.kind === 'card' ? 'A new card' : 'Changes a rule' };
         const to = T.TREES.flatMap((t) => t.nodes).map((c) => ({ c, f: c.from.find(([q]) => q === n.id) })).filter(({ c, f }) => f && c.kind !== 'small' && !T.open(m, c) && T.levelOf(m, n.id) < f[1] && (!c.goal || m.goals[c.goal])).sort((a, b) => a.f[1] - b.f[1])[0];

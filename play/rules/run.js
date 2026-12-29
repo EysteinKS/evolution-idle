@@ -1,7 +1,7 @@
 // One run, from a single cell to the moment you start over. No screen, no clock, no Math.random.
-import { KINDS, DEED_OF, WORLD, PLAIN, GIFTS, RARE, CHANGES, WAYS, WAY_OF, PATHS, TROUBLES, combo, pair, isPlain, WATERS } from './cards.js?v=9a21794';
-import { sumUp } from './tree.js?v=9a21794';
-import { extras, waterOf } from './meta.js?v=9a21794';
+import { KINDS, DEED_OF, WORLD, PLAIN, GIFTS, RARE, CHANGES, WAYS, WAY_OF, PATHS, TROUBLES, combo, pair, isPlain, WATERS } from './cards.js?v=c9b43e1';
+import { sumUp } from './tree.js?v=c9b43e1';
+import { extras, waterOf } from './meta.js?v=c9b43e1';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
@@ -23,8 +23,8 @@ export const maxDots = (G, l) => (l === 1 && isWay(G, 'rooted') ? 8 : 5);
 export const isWay = (G, w) => G.way === w || G.way2 === w;
 
 export const has = (G, l, fx) => G.lay[l].board.some((c) => c && fxs(c).includes(fx));
-const count = (G, fx) => has(G, 0, fx) + has(G, 1, fx) + has(G, 2, fx);
-export const any = (G, fx) => count(G, fx) > 0;
+const count = (G, fx) => G.lay.reduce((a, L) => a + L.board.filter((c) => c && fxs(c).includes(fx)).length, 0);      // two of them do twice as much
+export const any = (G, fx) => has(G, 0, fx) || has(G, 1, fx) || has(G, 2, fx);
 export const age = (G) => Math.floor((G.turn - 1) / G.len) + 1;
 export const ageLeft = (G) => G.len - ((G.turn - 1) % G.len);
 const slower = (G) => (1 - Math.min(80, S(G, 'mild')) / 100) * (any(G, 'mild') ? 0.75 : 1) * (G.chal === 'queen' ? 1.8 : 1);
@@ -140,14 +140,14 @@ export const price = (G, l) => {
   if (l && has(G, l, 'cheap') && !G.lay[l].drawn) p /= 2;
   return Math.max(1, Math.round(p)); };
 export const tide = (G) => (G.water !== 'tide' ? 0 : G.turn % 2 ? 2 : -1);
-export const shows = (G, l) => Math.min(6, Math.max(2, 3 + tide(G) + count(G, 'four') + S(G, 'show' + l) + (l === 2 && G.path === 'storytellers' ? 1 : 0) + (l === 2 && G.S.commons ? 1 : 0) + (G.more > 0 ? 1 : 0) - (G.row.some((w) => w.k === 'quick') && !any(G, 'night') ? 1 : 0) - (G.row.some((w) => w.k === 'bill') ? 1 : 0)));
+export const shows = (G, l) => Math.min(6, Math.max(2, 3 + tide(G) + has(G, 0, 'four') + has(G, 1, 'four') + has(G, 2, 'four') + S(G, 'show' + l) + (l === 2 && G.path === 'storytellers' ? 1 : 0) + (l === 2 && G.S.commons ? 1 : 0) + (G.more > 0 ? 1 : 0) - (G.row.some((w) => w.k === 'quick') && !any(G, 'night') ? 1 : 0) - (G.row.some((w) => w.k === 'bill') ? 1 : 0)));
 export const size = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length + (G.hand?.l === l ? G.hand.cards.length : 0); };
 export const waiting = (G, l) => G.lay[l].deck.length + G.lay[l].disc.length + G.lay[l].held.length;
 export const canDraw = (G, l) => !G.hand && !G.ask && !G.over && G.lay[l].open && G.drawn < MOST && waiting(G, l) > 0 && G.energy >= price(G, l);
 function reshuffle(G, l) {
   const L = G.lay[l]; L.deck = shuffle(G, L.disc); L.disc = [];
   if (G.S.mutate) for (const c of [...L.deck]) if (c.copy) { c.v = Math.max(1, c.v + pick(G, [-1, 1, 1, 2, 3])); const up = KINDS[c.k].up; if (l < 2 && up && G.lay[l + 1].open && rnd(G) < 0.08) { L.deck.splice(L.deck.indexOf(c), 1); isNew(G, l + 1, mk(G, up, Math.max(KINDS[up].v, c.v))); say(G, `A copy wakes up as ${KINDS[up].n.toLowerCase()}.`); } }
-  if (l === 0 && G.shuffled !== G.turn) { G.shuffled = G.turn; say(G, `The cell deck is used up. A generation passes, and the world draws ${{ pond: 'two cards', ice: 'nothing' }[G.water] || 'a card'}.`); if (G.water !== 'ice') worldDraw(G); if (G.water === 'pond') worldDraw(G); }
+  if (l === 0 && G.shuffled !== G.turn) { G.shuffled = G.turn; say(G, `A generation passes. The cell deck starts over, and the world draws ${{ pond: 'two cards', ice: 'nothing' }[G.water] || 'a card'}.`); if (G.water !== 'ice') worldDraw(G); if (G.water === 'pond') worldDraw(G); }
 }
 function take(G, l, n) { const L = G.lay[l], out = []; while (out.length < n) { if (!L.deck.length) { if (!L.disc.length) break; reshuffle(G, l); if (!L.deck.length) break; } out.push(L.deck.pop()); } return out; }
 export function draw(G, l) {

@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which screen is up.
-import * as R from '../rules/run.js?v=9a21794'; import * as Me from '../rules/meta.js?v=9a21794'; import { KINDS, DEEDS, LAYERS } from '../rules/cards.js?v=9a21794';
-import { art, suit, glyph } from './art.js?v=9a21794'; import { table } from './table.js?v=9a21794'; import { pages, wakePage } from './pages.js?v=9a21794'; import { $, el, load, save, many, low } from './util.js?v=9a21794';
+import * as R from '../rules/run.js?v=c9b43e1'; import * as Me from '../rules/meta.js?v=c9b43e1'; import { KINDS, DEEDS, LAYERS } from '../rules/cards.js?v=c9b43e1';
+import { art, suit, glyph } from './art.js?v=c9b43e1'; import { table } from './table.js?v=c9b43e1'; import { pages, wakePage } from './pages.js?v=c9b43e1'; import { $, el, load, save, many, low } from './util.js?v=c9b43e1';
 
 const app = $('#app'), S = load() || { v: 1, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
 const keep = () => save({ v: 1, M: S.M, G: S.G });
@@ -45,7 +45,7 @@ function loot(l) {
 const board = table(app, S, { depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
   const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.G; }
-  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=9a21794')).LATER[k](); }
+  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=c9b43e1')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
 addEventListener('visibilitychange', () => document.hidden && keep());
 

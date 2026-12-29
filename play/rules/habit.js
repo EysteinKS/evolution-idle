@@ -1,5 +1,5 @@
 // How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
-import * as R from './run.js?v=9a21794'; import { KINDS, WORLD, pair } from './cards.js?v=9a21794';
+import * as R from './run.js?v=c9b43e1'; import { KINDS, WORLD, pair } from './cards.js?v=c9b43e1';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 export const PLAN = { inc: 3.53, en: 0.897, val: 1298, next: 11, card: 0.494, fx: 0.35, thin: 0.022, pips: 0.119, ground: 0.021, bur: 2.28, fed: 0.205, foe: 0.924, open: 4 };
 export const lite = (G) => { const H = clone(G); H.still = true; return H; };
@@ -23,3 +23,8 @@ export function habit(G, M, l) {
     if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
     const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
   if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }
+
+// The next draw of a turn played by habit: from the top down, as long as it is cheap for what there is. Nothing when there is something to choose.
+export function onward(G, M) {
+  if (G.ask || G.loot || G.over || G.hand) return null; const e = R.earn(G).total, l = [2, 1, 0].find((q) => R.canDraw(G, q) && R.price(G, q) <= Math.max(G.energy * 0.5, e * 0.45));
+  if (l === undefined) return null; const b = habit(G, M, l); return b ? { ...b, l } : { l }; }
