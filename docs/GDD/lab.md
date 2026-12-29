@@ -75,5 +75,5 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-28 | Agreed. Round one started: E1 and E2 |
 | 2026-12-28 | First verdict on E2; E9 proposed, then rebuilt around actions |
 | 2026-12-28 | E9 approved and started |
-| 2026-12-29 | E10 grew into the playable version |
 | 2026-12-28 | E9 finished and set aside. E10, three decks, built after the owner's second round of answers on cards |
+| 2026-12-29 | E10 grew into the playable version |
