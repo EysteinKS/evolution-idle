@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 100 questions · 73 agreed · 15 to test · 4 deferred · 8 open
+**Updated:** 2026-12-29 · 101 questions · 73 agreed · 15 to test · 4 deferred · 9 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -14,6 +14,7 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 - [D24](#d24) What does it take to send a card up?
 - [D17](#d17) How do you build a creature and command it with the same deck?
 - [R11](#r11) How long should a run be, now that it is turns?
+- [R12](#r12) Should you choose where a life begins?
 - [D19](#d19) Should copies drift?
 - [D20](#d20) Should giving something up come back later?
 - [D21](#d21) Should a beaten rival leave its cards?
@@ -682,6 +683,18 @@ Example: Six short visits a day with five turns each is 30 turns. That is one ru
 
 Status: Open, reworded 2026-12-29. Ready now that there is something to play.
 
+### R12
+
+**Should you choose where a life begins?** Resets felt like the same game over again ([K1](#k1)). In the playable version you choose one of three waters from the third run on, each with one rule.
+
+Example: Under the ice little turns up, but it is stronger. In the crowded pond the world draws two cards at a time.
+
+- One of three, each with its own rule **(pick)**: Every run starts with a choice you can build for.
+- The world decides: You see the next water before you start over, and build for it.
+- Always the same sea: The variation comes from your way of life, your decks and your world.
+
+Status: Open (new 2026-12-29)
+
 ## Decks (D)
 
 New 2026-12-28, after the owner’s outline in [cards and decks](features/cards.md).
@@ -947,11 +960,11 @@ Status: Open
 
 ### D24
 
-**What does it take to send a card up?** When cards could go up straight from the hand, the highest one was right 96% of the time in simulation. In the playable version a part must have lived in place for two turns. One goes up from each layer each turn for free, and more cost energy. The first of its kind counts double.
+**What does it take to send a card up?** When cards went up straight from the hand, the highest was right 96% of the time in simulation. Now a part must have lived here for two turns.
 
 Example: Your best earner has sat there for five turns. Send it up now and earn less, or let it work and send something new instead?
 
-- It has to live here first, one a turn is free and more cost energy **(pick)**: You give up a part of your engine to grow. Without a limit, half of all plays were sending things up. With a hard limit, energy had nothing to buy late in a run.
+- It has to live here first, one a turn is free and more cost energy **(pick)**: You give up a part of your engine to grow, and energy always has something to buy.
 - It has to live here first, without a limit: Faster, but it crowds out everything else.
 - Only at a turning point: When a creature wakes, the whole cell goes up as it stands.
 
