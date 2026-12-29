@@ -44,7 +44,7 @@ export function table(app, S, on) {
     const g = G(), mine = g.hand?.l === l && sel !== null, here = mine ? options().filter((o) => o.i === i && 'slot push merge rise'.includes(o.to)) : [], where = `style="grid-column:${i % 2 ? 3 : 1};grid-row:${(i >> 1) + 1}"`; let tag = '';
     if (here.length) { const h = g.hand.cards[sel], mix = c && here.some((o) => o.to === 'merge'), k = mix && known(c, h), o = here.find((x) => x.to === 'push') || here.find((x) => x.to === 'slot') || here[0], d = look(sel, o).inc, dark = o.to === 'merge' && k === undefined && !c.x && !h.x; const up = here.some((x) => x.to === 'rise'); tag = `<span class="tags">${k ? `<span class="tag star">${nm(k)}</span>` : dark ? '<span class="tag soft">?</span>' : `<span class="tag${d > 0 ? '' : ' soft'}">${sign(d)}</span>`}${up ? `<span class="tag up${R.ups(g, l) ? '' : ' paid'}"><i class="g">${glyph('up')}</i>${R.weight(g, l, c)}</span>` : ''}</span>`; }
     if (!c) return `<button class="slot empty${here.length ? ' lit' : ''}" ${where} data-slot="${i}" aria-label="Empty place">${tag || '<span></span>'}</button>`;
-    const none = !e && R.fxs(c).includes('none'), chip = none ? '' : l === 0 ? `+${fmt(e)}` : `+${Math.round((e / R.PACE.share) * 100)}%`;
+    const none = !e && R.fxs(c).includes('none'), chip = none ? '' : l === 0 ? `+${fmt(e)}` : e >= 10 * R.PACE.share ? `+${fmt(e / R.PACE.share)}×` : `+${Math.round((e / R.PACE.share) * 100)}%`;
     return `<button class="slot ${cls(c)}${mine ? (here.length ? ' lit' : ' dim') : ''}" ${where} data-slot="${i}" aria-label="${nameOf(c)} ${c.v}"><span class="v">${c.v}${suit(R.suits(c))}</span><span class="chip">${chip}</span>${pics(c)}<span class="nm">${nameOf(c)}</span>${dots(c, l)}${R.canRise(g, l, c) ? `<i class="ready${R.ups(g, l) ? '' : ' paid'}">${glyph('up')}</i>` : ''}${tag}</button>`; }
   const suitsOf = (w) => (WORLD[w.k].type === 'Ground' ? '' : suit(w.help));
   function worldCard(w, l) {
@@ -147,7 +147,7 @@ export function table(app, S, on) {
       busy(600); render(); if (b.o?.i !== undefined) life.pulse(b.o.i, 'earn'); await new Promise((ok) => setTimeout(ok, calm() ? 30 : 170)); if (G() !== g) return; }
     busy(120); after(); }
   // the latest news first in line, and only as much as there is room for
-  const brief = (list) => { const S = G().S, room = S.reflex || S.habit ? 100 : 140, out = []; for (const t of list.slice().reverse()) { if (out.length && out.join(' ').length + t.length > room) break; out.unshift(t); } return out.join(' '); };
+  const brief = (list) => { const S = G().S, room = S.reflex || S.habit ? 100 : 140, out = []; for (let t of list.slice().reverse()) { while (t.length > room && /[.!?] .*[.!?]$/.test(t)) t = t.replace(/(.*[.!?]) .*$/, '$1'); if (out.length && out.join(' ').length + t.length > room) break; out.unshift(t); } return out.join(' '); };
   const WENT = { rise: 'sent up', merge: 'mixed in', act: 'put to use', meet: 'won', slot: 'moved in', push: 'swapped' };
   const acted = (b) => ({ rise: `${low(nm(b.b))} went up`, merge: `${low(nm(b.k))} was mixed in`, act: `${low(nm(b.k))} was put to use`, meet: `${low(nm(b.k))} won` })[b.o.to] || `${low(nm(b.k))} moved in`;
   function endTurn() {
