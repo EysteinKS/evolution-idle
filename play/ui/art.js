@@ -1,7 +1,7 @@
 // Small ink drawings in a 48 x 48 box: [washed shapes, ink lines, solid ink, wash alone]. Washed shapes also get an
 // outline, and all wash sits a little to the side, as if the printer had been in a hurry.
 // Holes in solid ink run the other way round than the shape they are cut from (no even-odd rule: the tree screen fills plainly).
-import { WORLD } from '../rules/cards.js?v=19c9372';
+import { WORLD } from '../rules/cards.js?v=0963581';
 const o = (x, y, r, s = r) => `M${x - r} ${y}a${r} ${s} 0 1 0 ${2 * r} 0a${r} ${s} 0 1 0 ${-2 * r} 0z`;   // a circle or an oval
 const h = (x, y, r, s = r) => `M${x - r} ${y}a${r} ${s} 0 1 1 ${2 * r} 0a${r} ${s} 0 1 1 ${-2 * r} 0z`;   // the same, the other way round
 const A = {

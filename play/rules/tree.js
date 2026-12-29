@@ -7,7 +7,7 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=19c9372';
+import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=0963581';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, more = (n, t) => `${n} more ${t}${n === 1 ? '' : 's'}`;
 export const STATS = {
@@ -58,7 +58,7 @@ export const KEYS = {
   eater: 'Eating and burning give three times as much.', sunny: 'Food in the cell earns double.',
   quicklife: 'Ages are two turns shorter, and you keep 15% more genes.', slowlife: 'Ages last two turns longer, and when one ends, everything in place grows by 1.',
   fresh: 'Oxygen no longer harms the parts beside it.', calm: 'One of the two hungry things leaves the world deck.',
-  strangers: 'Strangers stay until you win them over.', edge: 'An easy win no longer makes a card lazy.',
+  strangers: 'Strangers stay until you win them over.', edge: 'An easy win no longer makes a card weaker.',
   chooseway: 'You choose your creature’s way of life freely.', choosepath: 'You choose your society’s path freely.', twoways: 'A creature lives by two ways of life at once.',
   immune: 'Cell cards can take part in encounters of the body.', infect: 'Every win of the body brings a stray bacterium to the cell deck.',
   loot: 'Something you have fed leaves three of its cards. You choose one.',

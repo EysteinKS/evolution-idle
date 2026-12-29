@@ -29,7 +29,7 @@ export const KINDS = {
   // ── cell ──
   enzyme: k(0, 'Enzyme', P, 'F', 3, 'teeth', '', '', 'Cuts food into smaller food.'),
   fibre: k(0, 'Fibre', P, 'T', 2, 'legs', '', '', 'A thread with ambitions.'),
-  gene: k(0, 'Loose gene', P, 'C', 2, 'nerves', '', '', 'Knows one thing, and says it often.'),
+  gene: k(0, 'Snippet', P, 'C', 2, 'nerves', '', '', 'Knows one thing, and says it often.'),
   bubble: k(0, 'Bubble', P, 'B', 2, 'skin', '', '', 'An inside and an outside. A good start.'),
   flagellum: k(0, 'Flagellum', P, 'T', 3, 'longlegs', '2 more for every Food here', 'perFood', 'A bundle of threads that rows towards lunch.'),
   vacuole: k(0, 'Vacuole', P, 'B', 3, 'fat', 'Grows by 1 every third turn', 'fills', 'A bag. That is the whole idea.'),
@@ -37,7 +37,7 @@ export const KINDS = {
   lysosome: k(0, 'Lysosome', P, 'FB', 4, 'gut', '3 more for every visitor here', 'perVisitor', 'A stomach the size of nothing.'),
   plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Cards at work in the cell are used up half as fast', 'deedplus', 'A spare gene, passed around like gossip.'),
   starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth, by a turn’s income at most', 'interest10', 'Sunshine, for later.'),
-  foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell', 'grab', 'It is not a foot. It is just going that way.'),
+  foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell, however many there are', 'grab', 'It is not a foot. It is just going that way.'),
   spindle: k(0, 'Spindle', P, 'CT', 3, 'eggs', 'Your strongest part here gets a copy every age', 'ageCopy', 'Pulls until there are two of you.'),
   skeleton: k(0, 'Skeleton', P, 'T', 4, 'tail', 'The weakest part here grows by 1 every turn', 'raise', 'Bones, for somebody who hasn’t any.'),
   membrane: k(0, 'Thick membrane', P, 'B', 4, 'fur', 'Hungry things take half as much', 'half', 'Skin, before there was anybody to wear it.'),

@@ -1,7 +1,7 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
-import { chain } from './run.js?v=19c9372';
-import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=19c9372';
-import { NODE, TREES, levelOf, sumUp } from './tree.js?v=19c9372';
+import { chain } from './run.js?v=0963581';
+import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=0963581';
+import { NODE, TREES, levelOf, sumUp } from './tree.js?v=0963581';
 
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 1, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
@@ -20,7 +20,7 @@ export const treasures = (M) => TREES.flatMap((t) => t.nodes).filter((n) => n.wo
 const made = (k) => (G) => !!G.st.made[k], full = (G, l) => G.lay[l].board.every(Boolean);
 const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
-  g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
+  g('first', 0, 'Somewhere to start', 'Send a part up, so that the cell grows.', 3, (G) => Object.keys(G.sent[0]).length > 0),
   g('chain', 0, 'Holding hands', 'Have a chain of five in the cell.', 5, (G) => Math.max(...chain(G, 0)) >= 5),
   g('seven', 0, 'Seven beginnings', 'Combine cards into something new, seven times.', 5, (G, M) => foundPairs(M) >= 7),
   g('busy', 0, 'All hands', 'Have four actions busy at once.', 6, (G) => G.lay.some((L) => Object.values(L.act).filter(Boolean).length > 3)),
@@ -68,7 +68,8 @@ export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id])
 export function checkGoals(G, M) { const got = []; M.acts = [...new Set([...(M.acts || []), ...G.acts])]; M.stage = Math.max(M.stage || 0, G.stage); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; (G.prize ??= {})[c] = (G.prize[c] || 0) + q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
-export const TARGETS = ['Wake a society', 'Again, when waking anything takes twice as much', 'And again, when it takes four times as much'];
+export const TARGETS = ['Wake a creature', 'Wake a society', 'Wake a society when waking anything takes twice as much'];
+export const passed = (G) => !!G.chal && G.lay[G.rank === 1 ? 1 : 2].open;
 const c = (id, icon, n, t, line, gives, text) => ({ id, icon, n, t, line, gives, text });
 export const CHALLENGES = [
   c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of the way to a creature'),
@@ -112,7 +113,7 @@ export function finish(G, M) {
   meet(G, M);
   const pay = payout(G, M); for (const cur of CURS) { M.cur[cur] += pay[cur]; M.earned[cur] += pay[cur]; } M.runs++; M.best = Math.max(M.best, pay.genes); M.reached = Math.max(M.reached, reachedRank(G));
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
-  let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
+  let rank = 0; if (G.chal) { if (passed(G) && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
   if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, prize: G.prize || {}, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }
