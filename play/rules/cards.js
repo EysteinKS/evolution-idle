@@ -223,7 +223,7 @@ export const WATERS = {
 
 // Discoveries. On its way to the singularity a society passes five marks, and at each it chooses one of three. They last for the run.
 // gives: numbers and rules as in the trees. fx: the effect of a card. room: places more, layer by layer.
-export const ERAS = [{ at: 0.02, n: 'The fields' }, { at: 0.06, n: 'The alphabet' }, { at: 0.15, n: 'The press' }, { at: 0.35, n: 'The engine' }, { at: 0.65, n: 'The grid' }];
+export const ERAS = [{ at: 0.02, n: 'The fields' }, { at: 0.05, n: 'The alphabet' }, { at: 0.1, n: 'The press' }, { at: 0.25, n: 'The engine' }, { at: 0.5, n: 'The grid' }];
 const f = (tier, n, art, t, line, x) => ({ tier, n, art, t, line, ...x });
 export const FINDS = {
   beer: f(0, 'Fermentation', 'cooking', 'Eating and burning give three times as much', 'Bread came second. Priorities.', { fx: 'ferment' }),
@@ -231,8 +231,8 @@ export const FINDS = {
   calendar: f(0, 'The calendar', 'light', 'One more cell draw is free every turn', 'The moon, but with meetings.', { gives: { free: 1 } }),
   canals: f(0, 'Canals', 'river', 'The cell gets one more place', 'Mostly ditches. Very good ditches.', { room: [1, 0, 0] }),
   coins: f(0, 'Coins', 'market', 'Cards you don’t choose are sold for energy', 'Small, round and very persuasive.', { fx: 'sell' }),
-  alphabet: f(0, 'The alphabet', 'writing', 'Every draw shows one more card', 'Twenty-odd marks, and an argument about the order.', { gives: { show0: 1, show1: 1, show2: 1 } }),
-  pots: f(0, 'Pottery', 'clay', 'Every deck can hold back one more card', 'A bowl. Everything changed after the bowl.', { gives: { hold: 1 } }),
+  alphabet: f(0, 'Paper', 'writing', 'Every draw shows one more card', 'Now nothing can be forgotten. Pity.', { gives: { show0: 1, show1: 1, show2: 1 } }),
+  pots: f(0, 'Pottery', 'clay', 'Every deck can hold back one more card, and what you hold back grows by 3 a turn', 'A bowl. Everything changed after the bowl.', { fx: 'cellar', gives: { hold: 1 } }),
   soap: f(0, 'Soap', 'bubble', 'Poison does nothing, and two burdens leave your decks every age', 'Strangely controversial at first.', { fx: 'clean', gives: { burden: 2 } }),
   radio: f(1, 'Radio', 'song', 'Shared suits count 3 more in every layer', 'Is anybody there? Mostly adverts.', { gives: { kin0: 3, kin1: 3, kin2: 3 } }),
   zero: f(1, 'Zero', 'computer', 'Code earns double, in every layer', 'Nothing, written down at last.', { fx: 'compute' }),
@@ -240,6 +240,6 @@ export const FINDS = {
   line: f(1, 'The assembly line', 'steam', 'One more part goes up for nothing from every layer', 'Any colour, as long as it’s black.', { gives: { ups0: 1, ups1: 1, ups2: 1 } }),
   germs: f(1, 'Germ theory', 'antibiotics', 'Burdens earn their number, like anybody else', 'It was the hands, doctor.', { fx: 'tame' }),
   concrete: f(1, 'Concrete', 'walls', 'The society gets two more places', 'Rock, but on time.', { room: [0, 0, 2] }),
-  peas: f(1, 'Genetics', 'geneedit', 'Cards you send up get +4', 'It was mostly peas.', { gives: { up0: 4, up1: 4, up2: 4 } }),
+  peas: f(1, 'Genetics', 'geneedit', 'Everything you send up counts 4 more, and arrives 4 stronger', 'It was mostly peas.', { gives: { up0: 4, up1: 4, up2: 4 } }),
   bread: f(1, 'Fertiliser', 'farming', 'Food in the cell earns double', 'Air, turned into bread.', { fx: 'farm' }),
   umbrella: f(1, 'Insurance', 'vaccine', 'Weather can’t reach you, and hungry things take half as much', 'It covers everything except what happened.', { fx: 'warm', gives: { hungry: 50 } }) };

@@ -1,5 +1,5 @@
 // How good a position is. The simulated player uses it, and so does a cell that plays its free draws by itself.
-import * as R from './run.js?v=b610a81'; import { KINDS, WORLD, pair } from './cards.js?v=b610a81';
+import * as R from './run.js?v=1b0761d'; import { KINDS, WORLD, pair } from './cards.js?v=1b0761d';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 export const PLAN = { inc: 5.7, en: 0.879, val: 2073, next: 11, card: 0.336, fx: 0.222, thin: 0.018, pips: 0.118, ground: 0.021, bur: 1.36, fed: 0.372, foe: 2.19, open: 1.63 };
 export const lite = (G) => { const H = clone(G); H.still = true; return H; };
@@ -18,10 +18,10 @@ export function worth(G, p = PLAN) {
 // One draw played by habit: nothing untried, nothing given away.
 const SAFE = ['slot', 'push', 'rise', 'merge', 'act', 'meet'];
 export function habit(G, M, l) {
-  if (!R.draw(G, l)) return null; const { cards } = G.hand; let top = -Infinity, best = null;
-  cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to) || (o.to === 'rise' && R.ups(G, l) < 1)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
+  if (!R.draw(G, l)) return null; const { cards } = G.hand, before = R.earn(G).total; let top = -Infinity, best = null;
+  cards.forEach((c, i) => { for (const o of R.places(G, i)) { if (!SAFE.includes(o.to) || (o.to === 'rise' && R.riseCost(G, l) > G.energy * 0.2)) continue; if (o.to === 'merge') { const b = G.lay[l].board[o.i]; if (R.mix(G, b, c).x || (!b.x && !c.x && M.known[pair(b.k, c.k)] === undefined)) continue; }
     if (o.to === 'meet') { const w = G.row.find((x) => x.id === o.id); if (R.force(G, l, c, w) < w.v) continue; }
-    const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const v = worth(H); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
+    const H = lite(G); R.play(H, { known: { ...M.known }, met: {} }, i, o); const wakes = H.ask && !G.ask; if (o.i !== undefined && !wakes && R.earn(H).total < before * 0.85) continue; const v = worth(H) + (o.to === 'slot' ? 25 : 0) + (wakes ? 1e6 : 0); if (v > top) { top = v; best = { i, o, k: c.k, b: o.i !== undefined ? G.lay[l].board[o.i]?.k : null }; } } });
   if (!best) { R.skip(G); return null; } R.play(G, M, best.i, best.o); return best; }
 
 // The next draw of a turn played by habit: from the top down, as long as it is cheap for what there is. Nothing when there is something to choose.

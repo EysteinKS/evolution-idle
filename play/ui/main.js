@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which screen is up.
-import * as R from '../rules/run.js?v=b610a81'; import * as Me from '../rules/meta.js?v=b610a81'; import { KINDS, DEEDS, LAYERS, FINDS } from '../rules/cards.js?v=b610a81';
-import { art, suit, glyph } from './art.js?v=b610a81'; import { table } from './table.js?v=b610a81'; import { pages, wakePage } from './pages.js?v=b610a81'; import { $, el, load, save, many, low } from './util.js?v=b610a81';
+import * as R from '../rules/run.js?v=1b0761d'; import * as Me from '../rules/meta.js?v=1b0761d'; import { KINDS, DEEDS, LAYERS, FINDS } from '../rules/cards.js?v=1b0761d';
+import { art, suit, glyph } from './art.js?v=1b0761d'; import { table } from './table.js?v=1b0761d'; import { pages, wakePage } from './pages.js?v=1b0761d'; import { $, el, load, save, many, low } from './util.js?v=1b0761d';
 
 const app = $('#app'), S = load() || { v: 1, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
 const keep = () => save({ v: 1, M: S.M, G: S.G });
@@ -35,7 +35,7 @@ function step() { if (busy) return; while (have < want) history.pushState({ d: +
 function arrived() { clearTimeout(busy); busy = 0; have = history.state?.d || 0; step(); }
 addEventListener('popstate', (e) => { if (busy) return arrived(); const d = e.state?.d || 0, back = d < have; have = want = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
 function begin() { const M = S.M, seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); }
-const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); }); };
+const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); const c = l === 2 && S.G.chal && Me.CHALLENGES.find((x) => x.id === S.G.chal); if (c && S.G.rank > (S.M.ranks[c.id] || 0)) toast({ icon: 'goal', h: `${c.n}: done`, t: `Rank ${S.G.rank}. ${c.text}, for good, once you start over.` }); }); };
 function age(a, news) {
   const M = S.M; M.tips ??= {}; if (a === 2 && !M.tips.age) { M.tips.age = 1; return moment({ art: 'oxygen', h: 'A new age', t: 'Everything out there grows, and draws cost 1.5 times as much. The air is changing too: <b>oxygen</b> has joined your cell deck. It is poison, until you find its use.', b: 'Lovely' }); }
   if (!S.G.loot) toast({ icon: 'age', h: `Age ${a}`, t: news[0] || 'Everything out there grows.' }); }
@@ -47,7 +47,7 @@ function loot(l) {
 const board = table(app, S, { depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
   const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.G; }
-  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=b610a81')).LATER[k](); }
+  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=1b0761d')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
 addEventListener('visibilitychange', () => document.hidden && keep());
 

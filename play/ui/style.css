@@ -210,3 +210,7 @@ p.soft{color:var(--soft)}
 .marks:empty{display:none}.places button[aria-pressed=true] .marks{color:#fff}
 .places button[aria-pressed=false] i{--ink:var(--wet)}
 @media (min-height:780px){.rows5 .slot.card>.art,.rows5 .slot.card>.duo{left:50%;top:18px;width:36px;height:calc(100% - 43px);transform:translateX(-50%)}.rows5 .slot.card .nm{left:0;text-align:center}}
+
+.wake .what{min-height:36px;display:grid;align-content:center}.end .gone{color:#ffd98a}
+
+[data-do=auto]{display:flex!important;align-items:center;gap:7px}[data-do=auto] span{text-align:left}[data-do=auto] small{display:block}

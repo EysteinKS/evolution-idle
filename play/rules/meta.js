@@ -1,6 +1,6 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
-import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=b610a81';
-import { NODE, TREES, levelOf, sumUp } from './tree.js?v=b610a81';
+import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=1b0761d';
+import { NODE, TREES, levelOf, sumUp } from './tree.js?v=1b0761d';
 
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 1, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
@@ -80,7 +80,8 @@ const reachedRank = (G) => (G.won ? 3 : G.lay[2].open ? 2 : G.lay[1].open ? 1 : 
 // ── fossils ──
 export const speciesName = (way, parts) => { const p = [...parts].filter((k) => EPITHETS[k] && KINDS[k].type !== 'Burden').sort((a, b) => KINDS[b].v - KINDS[a].v)[0]; return `${WAYS[way].genus} ${EPITHETS[p] || 'simplex'}`; };
 export const nameOf = (G) => speciesName(G.way, G.lay[1].board.filter(Boolean).sort((a, b) => b.v - a.v).slice(0, 1).map((x) => x.k));
-export const shelfBonus = (M, s = sumUp(M)) => Object.keys(M.shelf).length * (3 + (s.fossil || 0)) * (s.museum ? 2 : 1) + waterBonus(M);
+export const SING_PAY = 10;                      // every singularity adds this many per cent to all you keep
+export const shelfBonus = (M, s = sumUp(M)) => Object.keys(M.shelf).length * (3 + (s.fossil || 0)) * (s.museum ? 2 : 1) + waterBonus(M) + SING_PAY * (M.sing || 0);
 
 // What challenges and other lasting things add to the numbers a run starts from.
 export const FIRST_WATER = 2;                       // the first runs begin in the open sea; after that you choose
@@ -108,5 +109,5 @@ export function finish(G, M) {
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
-  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
+  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }
