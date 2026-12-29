@@ -28,7 +28,7 @@ background:radial-gradient(120% 46% at 50% -6%,#5fae9f 0,#2b7c7c 36%,transparent
 .tv-tools{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(4,46px) minmax(0,1fr);gap:7px;padding:6px 8px max(10px,env(safe-area-inset-bottom))}
 .tv-tools button{height:48px;border-radius:14px;background:#0d4350;box-shadow:inset 0 0 0 1.500px #7fb3ab,0 3px 9px #04181d66;display:grid;place-items:center}
 .tv-tools button:active,.tv-act:active:not(:disabled),.tv-needs button:active{transform:scale(.97)}
-.tv .tv-next{display:grid;align-content:center;justify-items:center;padding:0 6px;white-space:nowrap}.tv-next b{font-size:18px;line-height:18px}.tv-next small{font-size:14.500px;line-height:16px;color:#c2dcd5}
+.tv .tv-next{display:grid;align-content:center;justify-items:center;padding:0 6px;white-space:nowrap}.tv-next b{font-size:18px;line-height:18px}.tv-next small{font-size:14.500px;line-height:16px;color:#c2dcd5;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tv .tv-go{background:#c43d25;box-shadow:none;color:#fff4e2}.tv-go small{color:#ffe3cf}
 .tv-open .tv-tools{padding-bottom:8px}
 

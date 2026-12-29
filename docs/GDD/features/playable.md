@@ -18,7 +18,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Some moves use a card up, down to a smallest deck ([D14](../questions.md#d14)) | Combine, lay, feed, and actions |
 | An action is a slot that takes a card and works until the card is used up. Encounters are kept apart from it ([D25](../questions.md#d25)) | The dark slots below the body. What turns up is at the top |
 | Parts that count each other are the best engine so far ([R6](../questions.md#r6)) | Chains: threads between neighbours |
-| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 9 to 14, and its first society around run 30. "Jump ahead" in the settings shows later stages |
+| The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 12 to 14 and its first society in run 45 to 59. At two resets a day that is about a week, and a little under a month. "Jump ahead" in the settings shows later stages |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
 | One world deck for all layers, where size decides who meets what ([D9](../questions.md#d9)) | The same row: numbers climb with your cards |
 | Bad cards have a use too ([D7](../questions.md#d7)) | Let oxygen loose on visitors, compost waste, mix a virus into a gene |
@@ -43,8 +43,12 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **Parts lie in a ring,** four places to begin with. Neighbours that share a suit are linked, and linked parts form a chain. A part earns its number, and 2 more for every other part in its chain ([D27](../questions.md#d27)). A part with two suits can hold two chains together, and a burden breaks one.
 - **Four actions for each layer:** Eat takes Food and gives energy, Store takes Bag and gives a free draw, Drift takes Thread, leaves the oldest trouble behind and lets the world draw, and Copy takes Code and copies your strongest part. A card works at once and at the end of every turn.
 - **A card at work loses a third of its number each turn.** What is left is a plain card: food leaves an empty bag, a bag leaves string, thread leaves code, and a copied gene feeds something. Burdens are gone for good ([D26](../questions.md#d26)).
-- **The cell grows up in stages** at 15, 60, 180, 500 and 1,200 growth, and becomes a creature at 2,500 ([M9](../questions.md#m9)). A stage gives a place, a gift or +3 for everything in it. The first four also open an action, for good.
+- **The cell grows up in stages** at 15, 60, 180, 500 and 1,200 growth, and becomes a creature at 3,000 ([M9](../questions.md#m9)). A stage gives a place, a gift or +3 for everything in it. The first four also open an action, for good.
 - **The first run is a guided one.** It begins with one part, no actions and nobody else around. New things are pointed out where they are, once.
+- **A part is not a card.** A card in the hand has a frame, a name and its family. In the body only the thing itself is left, in a bubble with its number, what it earns and how settled it is. Threads show who counts whom, and a dashed one shows what a card would join.
+- **Everything out there says what it does right now** ("Eats 20%", "Food ½", "Has a gift"). Its name is on its sheet.
+- **Every choice says what it costs too.** Sending a part up shows the growth and the income you lose. Tapping the energy shows where it comes from and what takes it.
+- **What a run pays is a plain share of its growth:** one gene for every 18, plus what goals pay. The game says when a life has slowed down.
 
 **The run**
 
@@ -52,7 +56,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 - **One part a turn goes up for free from each layer. More cost energy,** and the price climbs steeply: about 150, 1,600 and 33,000 for the second, third and fourth part of the cell in a first age. Late nodes make more of them free. The first try priced them in turns of income, and then a better cell made them dearer, so energy hardly mattered. Now the nodes that only raise income are worth about what they cost.
 - **What goes up leaves a plain card behind,** with half its number. Without that a deck shrinks to tiny cards late in a run.
 - **Family helps.** A part going up counts 2 more for every other part in its chain.
-- **A cell begins with two parts in place,** so that swapping and combining matter from the first turn.
+- **A cell begins with two parts in place,** so that swapping and combining matter from the first turn. They lie next to their own kind when they can.
 - **All decks share one price,** which climbs with every draw and is reset every turn. At most twelve draws a turn.
 - **An age is six turns.** Then everything out there grows, and draws cost 1.5 times as much.
 - **An age changes you.** When it ends you choose one of three cards, or none. They follow from what you did ("You ate a lot: gut") and from what is out there ("It got cold: fur"). It builds on the agreed idea that what you do fills the next deck. Before this, the creature deck held about five kinds of card for a whole run.
@@ -70,12 +74,12 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | Crowded pond | The world draws two cards at a time, and whoever you beat leaves one card more |
 | Tidal flat | Every other turn hands show 2 cards more, and in between 1 less |
 | Salt lake | Parts settle twice as fast, but every layer has one place less |
-| Under the ice | The world only draws when an age begins, but what comes is 1.5 times as strong |
+| Under the ice | The world only draws when an age begins, but what comes is 1.25 times as strong. What goes up counts 1.5 times |
 | Mudbank | What you mix in comes back as a plain card, and special pairs arrive with +4 for every age. The cell has one place less |
 | Dark deep | Every different kind in place adds 5% to everything. Two of a kind in one layer earn half |
 | Rain pool | Ages are two turns shorter, and you may take two of the changes they bring |
 
-The simulated player gets within about 15% of the open sea in all of them, so none is simply the best. The first creature and the first society in each water give 4% more of everything you keep.
+Over runs of the same length, the simulated player gets within about 12% of the open sea in all of them, so none is simply the best. The first creature and the first society in each water give 4% more of everything you keep.
 
 **Ways of life and societies.** Hunter, swarm, herd and rooted each have one gain and one cost. Six societies: farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
 
@@ -106,19 +110,20 @@ The simulated player gets within about 15% of the open sea in all of them, so no
 
 ## Known weak spots
 
-Three independent testers played eleven runs through the screens, a reader compared every text with its rule, and a simulated player played hundreds of runs. Most of what they found is fixed. These are left:
+Five independent testers have played it through the screens, the last two as first-time players. A reader compared every text with its rule, and a simulated player played hundreds of runs. Most of what they found is fixed. These are left:
 
-- **Energy stops mattering.** Late in a run you can always pay for the twelve draws a turn that are allowed. After fifteen runs, twice the income makes no difference ([I7](../questions.md#i7)).
-- **Many taps.** Every card takes four: draw, card, place, confirm. After five runs that is 25 to 30 a turn, and late in a long run up to 50. Dragging saves one, and habits do nearly as well as careful play with about four.
-- **Sending up is more than half of all plays.** It is the right move more often than any other.
-- **Discoveries change a run less than hoped.** The last tester called one of three a real choice. They come earlier since then, and the empty one has been rewritten.
-- **The first layers become short.** After fifteen runs a creature wakes around turn 2 and a society around turn 4. That fits "later upgrades let you catch up", but the cell stage is then hardly a stage.
-- **Late runs are best kept short.** After fifteen runs a run gives most per turn around turn 10. The game says so, but nothing makes you stop.
+- **The middle of a run can feel routine.** Both first-time players said so. Their best moments were choosing between earning and growing, combining into something new, and choosing how an age changes them.
+- **Nothing presses you.** One of them ended two turns without drawing and lost little.
+- **Energy piles up.** Early on it only pays for draws, so there is often plenty. Late in a run you can always pay for the twelve draws a turn that are allowed ([I7](../questions.md#i7)).
+- **Actions are a side dish.** About one play in ten puts a card to work. Eating pays early and when no place would get better. Whether that is enough depends on how much you want actions to matter ([D26](../questions.md#d26)).
+- **Between the first creature and the first society there are about thirty runs.** New waters, challenges, fossils and three trees fill them, but nobody has played that stretch by hand.
+- **Many taps.** Every card takes four: draw, card, place, confirm. Dragging saves one, and habits do nearly as well as careful play with about four a turn.
+- **Sending up is the most common play.** It is the right move more often than any other.
+- **Discoveries change a run less than hoped.** A tester called one of three a real choice.
 - **The first rank of a challenge is nearly free.** The second and third are not.
-- **Whether the choice between three cards is interesting** can only be felt by playing. It does matter: when every card of a hand was played out many times, the highest one was best in 39% of hands in a first run and 45% after five runs. Always taking the highest earned no more than taking any card.
-- **Nobody has played this but testers and a simulation.** Whether it is fun for a week is an open question.
+- **Nobody has played this for a week.** Whether it is fun for that long is an open question.
 
 ## Changelog
 
-- 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided.
+- 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided. Two first-time players tried it, and most of what confused them is gone.
 - 2026-12-29 — First version, and a second one the same night, after testers had played it.

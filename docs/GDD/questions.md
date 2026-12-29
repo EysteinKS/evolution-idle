@@ -21,12 +21,12 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 - [S5](#s5) What keeps the road to the singularity interesting?
 - [D19](#d19) Should copies drift?
 - [D20](#d20) Should giving something up come back later?
-- [D21](#d21) Should a beaten rival leave its cards?
-- [D22](#d22) Should you be able to fuse any two cards?
-- [D23](#d23) Should some threats only be beaten by your smallest layer?
 
 ## Open, can wait
 
+- [D21](#d21) Should a beaten rival leave its cards?
+- [D22](#d22) Should you be able to fuse any two cards?
+- [D23](#d23) Should some threats only be beaten by your smallest layer?
 - [I7](#i7) What is energy for, late in a run?
 
 ## To test
@@ -986,11 +986,11 @@ Status: Open
 
 ### D24
 
-**What does it take to send a card up?** When cards went up straight from the hand, the highest was right 96% of the time in simulation. Now a part must have lived here for two turns.
+**What does it take to send a card up?** When cards went up straight from the hand, the highest was right 96% of the time. Now a part has to live here for two turns.
 
-Example: Your best earner has sat there for five turns. Send it up now and earn less, or let it work and send something new instead?
+Example: Your best earner has sat there for five turns. Send it up and earn less, or let it work?
 
-- It has to live here first, one a turn is free and more cost energy **(pick)**: You give up a part of your engine to grow, and energy always has something to buy.
+- It has to live here first. One a turn is free, more cost energy **(pick)**: You give up a part of your engine to grow, and energy has something to buy.
 - It has to live here first, without a limit: Faster, but it crowds out everything else.
 - Only at a turning point: When a creature wakes, the whole cell goes up as it stands.
 
@@ -1011,8 +1011,8 @@ Status: Agreed 2026-12-29. "Actions should take a card into it (clearly slotted)
 
 Example: An enzyme of 8 in Eat gives energy for 8, then 5, 3, 2 and 1, and leaves an empty bag in the deck.
 
-- It loses a third of its number every turn, and what is left becomes a plain card of another suit **(pick)**: High cards last longer and give more. The remains keep the deck turning over ([D14](#d14)).
-- It works for a fixed number of turns, whatever its number: Simple, but then only the worst card is ever sent to work.
+- It loses a third of its number every turn, and leaves a plain card of another suit **(pick)**: High cards last longer and give more, and the deck keeps turning over ([D14](#d14)).
+- It works for a fixed number of turns: Simple, but then only the worst card is ever sent to work.
 - It works for as long as you leave it there, and takes up a place: An action becomes one more part.
 
 Status: Open

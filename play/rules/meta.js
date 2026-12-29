@@ -99,7 +99,8 @@ export const waterBonus = (M) => WATER_PAY * Object.values(M.waters || {}).reduc
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.008, 0.016, 0.015], pow: [1.25, 1.25, 1.25] };
+// A plain share of the growth, so that you can see what a run is worth, and the first one is worth something.
+export const PAY = { k: [1 / 18, 1 / 8, 1 / 9], pow: [1, 1, 1] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.

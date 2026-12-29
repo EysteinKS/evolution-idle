@@ -523,7 +523,7 @@ export function treeView(host, { trees, api, onBack }) {
     if (tabs.was !== html) { const f = document.activeElement?.closest?.('.tv-tabs [data-i]')?.dataset.i; tabs.was = tabs.innerHTML = html; if (f) tabs.querySelector(`[data-i="${f}"]`)?.focus(); }
     const t = trees[T], list = S.can ? advised() : [], best = list[(list.findIndex((x) => x.q.i === sel) + 1) % (list.length || 1)] || null, lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
     $('.tv-tools').hidden = !!t.locked; const c = t.locked ? null : cheapest(), reach = t.locked || S.can ? 0 : t.nodes.filter((k, i) => S.s[i] === 'poor' && within(k)).length; nx.classList.toggle('tv-go', S.can > 0); nx.disabled = !S.can && !c;
-    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc(best.why || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
+    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc((W < 380 ? best.why?.replace('Leads to ', '→ ') : best.why) || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
   }
   const within = (k) => { const p = api.price(k); return p.n <= api.money(p.cur); };      // paid for, but not now: the host says so in `note`
   const cheapest = () => { if (!G[T]) return null; let b = null, low = Infinity; snap[T].s.forEach((s, i) => { if (s === 'poor') { const p = api.price(trees[T].nodes[i]), d = p.n - api.money(p.cur); if (d < low) { low = d; b = G[T].nodes[i]; } } }); return b; };
@@ -560,7 +560,7 @@ export function treeView(host, { trees, api, onBack }) {
     seenTree = i; el.dataset.shape = trees[i].shape; Object.assign(cam, whole()); if (trees[i].locked) { ask(); return; }
     if (at >= 0) { pick(at); return; }
     const S = snap[i], g = G[i], from = cams[i] || { ...(g.roots[0] ? g.nodes[g.roots[0].b] : g.nodes.find((q) => !q.k.from.length) || g.nodes[0]) }, can = g.nodes.filter((q) => S.s[q.i] === 'can'), soon = cheapest();
-    const q = can.length ? can.reduce((a, b) => (hypot(b.x - from.x, b.y - from.y) < hypot(a.x - from.x, a.y - from.y) ? b : a)) : soon || g.nodes.find((n) => !n.k.from.length) || g.nodes[0], by = g.nodes.filter((n) => hypot(n.x - q.x, n.y - q.y) < 330), mid = { x: q.x * .35 + .65 * by.reduce((a, n) => a + n.x, 0) / by.length, y: q.y * .35 + .65 * by.reduce((a, n) => a + n.y, 0) / by.length, k: q.k }, to = tame(spotOf(mid, home()));
+    const q = can.length ? can.reduce((a, b) => (hypot(b.x - from.x, b.y - from.y) < hypot(a.x - from.x, a.y - from.y) ? b : a)) : soon || g.nodes.find((n) => !n.k.from.length) || g.nodes[0], by = g.nodes.filter((n) => hypot(n.x - q.x, n.y - q.y) < 330), mid = { x: q.x * .35 + .65 * by.reduce((a, n) => a + n.x, 0) / by.length, y: q.y * .35 + .65 * by.reduce((a, n) => a + n.y, 0) / by.length, k: q.k }, bare = !cams[i] && g.roots.length > 2 && S.lv.every((x) => !x), to = tame(bare ? spotOf({ x: 0, y: 50, k: q.k }, NAMES + .02) : spotOf(mid, home()));   // the first time, you see the middle and the roads out of it
     if (!calm.matches) Object.assign(cam, { x: to.x, y: to.y, z: to.z * .6 }); fly(to, 480);
   }
 

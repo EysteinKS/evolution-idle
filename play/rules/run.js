@@ -5,7 +5,7 @@ import { extras, waterOf } from './meta.js';
 
 export const FLOOR = [8, 4, 4], HELP = 4, MOST = 12;
 // The numbers that set the pace. The simulated player can try others.
-export const PACE = { need: [2500, 6000, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, young: 0.5, eat: 5, stage: [0, 15, 60, 180, 500, 1200] };
+export const PACE = { need: [3000, 8000, 5000], base: [5, 16, 80], step: 2.6, dear: 1.5, share: 32, grow: 1.4, kin: 2, easy: 5, age: 6, climb: 0.15, fed: 4, back: 5, again: 2.5, rank: 2, adapt: 1, family: 2, rise: [150, 900, 5000], riseStep: 8, riseClimb: 0.15, keepUp: [0.7, 0.6, 1.7], winUp: 1, young: 0.5, eat: 5, stage: [0, 15, 60, 180, 500, 1200] };
 const S = (G, k) => G.S[k] || 0, pct = (G, k) => 1 + S(G, k) / 100;
 
 // ── chance ──
@@ -48,7 +48,10 @@ export function newRun(M, seed, water = waterOf(M)) {
   if (chal === 'mono') { const n = { F: 0, T: 0, C: 0, B: 0 }; for (const [k, c] of first) n[KINDS[k].s[0]] += c; const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; first = [[PLAIN[0][top], 12]]; }
   for (const [k, n] of first) for (let i = 0; i < n; i++) G.lay[0].deck.push(mk(G, k, KINDS[k].v + S(G, 'start' + KINDS[k].s[0])));
   shuffle(G, G.lay[0].deck);
-  for (let i = 0; i < Math.min((G.first ? 1 : BORN) + S(G, 'grown'), G.lay[0].board.length); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = 1 + S(G, 'dots0'); c.now = 1; G.lay[0].board[i] = c; } }
+  const born = [];
+  for (let i = 0; i < Math.min((G.first ? 1 : BORN) + S(G, 'grown'), G.lay[0].board.length); i++) { const j = G.lay[0].deck.findIndex((c) => !isBurden(c)), c = G.lay[0].deck.splice(j, 1)[0]; if (c) { c.p = 1 + S(G, 'dots0'); c.now = 1; born.push(c); } }
+  // they lie next to their own kind, so that a better start is a chain you can see
+  for (let i = 0; born.length; i++) { const last = G.lay[0].board[i - 1], j = last ? born.findIndex((c) => share(c, last)) : 0; G.lay[0].board[i] = born.splice(Math.max(0, j), 1)[0]; }
   [[1, M.deck1, 'new', 'wake'], [2, M.deck2, 'late', 'wake2']].forEach(([l, d, a, b]) => { let room = S(G, 'seed' + l); for (const [k, n] of Object.entries(d || {})) for (let i = 0; i < n && room > 0; i++, room--) G.lay[l].disc.push(mk(G, k, KINDS[k].v + S(G, a + KINDS[k].s[0]) + S(G, b))); });
   G.lay[0].sent = Math.round(need(G, 0) * Math.min(65, S(G, 'ahead')) / 100);
   const w = ['hungry', ...(s.calm ? [] : ['hungry']), 'quick', 'toxic', 'stubborn', 'cold', 'dry', 'vent'];
@@ -87,7 +90,7 @@ export function worldDraw(G, choices = 1) {
 function arrive(G, w) {
   const W = WORLD[w.k], z = w.z, best = Math.max(0, ...(W.type === 'Weather' ? G.lay : [G.lay[z]]).flatMap((L) => L.board.map((c) => c?.v || 0)));
   let v = Math.max([4, 8, 13][z] + Math.floor(rnd(G) * 3) + harder(G, age(G)), Math.round(best * (PACE.keepUp[0] + PACE.keepUp[1] * rnd(G)))); v = Math.min(v, Math.max([6, 10, 16][z], Math.round(Math.max(best, ...G.lay[z].deck.map((c) => c.v), 1) * PACE.keepUp[2])));      // the world keeps up with you, and never runs away from you
-  if (G.water === 'ice') v = Math.round(v * 1.5);
+  if (G.water === 'ice') v = Math.round(v * QUIET.v);
   if (W.type === 'Ground') v = 4 + Math.floor(rnd(G) * 3) + S(G, 'ground');
   if (W.kind) v = W.stays ? Math.round(v * 1.2) : v - 1; if (w.k === 'many') v = Math.max(2, v - 2); if (w.k === 'mimic') v = Math.max(3, best); if (w.k === 'old') v = Math.round(v * 1.2); if (w.k === 'giant') v = Math.round(v * 1.8);
   const c = { id: G.next++, k: w.k, z, v, fed: [], help: w.help || (W.kind && !W.stays ? pick(G, [...'FTCB']) : W.help) };
@@ -219,7 +222,8 @@ export const kindOf = (c) => (c.x ? pair(c.k, c.x) : c.k);
 export const novelty = (G, l, c) => [2, G.S.twice ? 2 : 1][G.sent[l][kindOf(c)] || 0] ?? 0.5;
 // Family helps: every other part in its chain adds to what a part is worth on its way up.
 export const family = (G, l, c) => PACE.family * Math.max(0, (chain(G, l)[G.lay[l].board.indexOf(c)] || 1) - 1);
-export const weight = (G, l, c) => Math.max(1, Math.round((c.v + c.p + family(G, l, c) + lift(G, l) + (G.path === 'farmers' && suits(c).includes('F') ? 6 : 0)) * novelty(G, l, c)));
+export const weight = (G, l, c) => Math.max(1, Math.round((c.v + c.p + family(G, l, c) + lift(G, l) + (G.path === 'farmers' && suits(c).includes('F') ? 6 : 0)) * novelty(G, l, c) * (G.water === 'ice' ? QUIET.up : 1)));
+export const QUIET = { up: 1.5, v: 1.25 };              // under the ice nobody comes by, and there is time to grow
 export const upValue = (G, l, c) => { const u = KINDS[c.k].up; return l === 2 ? 0 : Math.max(KINDS[u].v, c.v + 1) + lift(G, l) + S(G, (l ? 'late' : 'new') + KINDS[u].s[0]); };
 
 // ── deeds ──
