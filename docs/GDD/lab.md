@@ -35,6 +35,8 @@ If no version is worth another run, the question goes back to the drawing board.
 | E7 | **The unlock tree:** pan, zoom and buy on a phone | One tree per layer, several small trees; levels, unlocks or a mix | T1, T3 | — |
 | E8 | **A society's ideas** | Ideas in few slots, a small civilisation, a timeline | S1 | E6 |
 | E10 | **Three decks:** the card game, thin | One | D5, D17, D24, R11 | — |
+| E11 | **A direction:** the same five moments drawn three ways, around the card pictures, suits and trees we keep | Black plates, field guide, in plain sight | U4 | — |
+| E12 | **How a life ends:** ten ways to lose, each a small game of about ten turns with the same cell and visitors | Timers, cards, body, ice, hunger, waste, sick, crowd, age, a mix | R13, D30 | — |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
@@ -77,3 +79,5 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-28 | E9 approved and started |
 | 2026-12-28 | E9 finished and set aside. E10, three decks, built after the owner's second round of answers on cards |
 | 2026-12-29 | E10 grew into the playable version |
+| 2026-12-29 | E11, a direction, after the owner found the printed box too generic, and its panels short on personality and slow to read |
+| 2026-12-29 | E12, ten ways to lose, after the owner proposed timers, health and running out of cards |

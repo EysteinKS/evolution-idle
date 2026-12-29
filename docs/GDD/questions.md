@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 109 questions · 74 agreed · 13 to test · 3 deferred · 19 open
+**Updated:** 2026-12-29 · 111 questions · 74 agreed · 14 to test · 3 deferred · 20 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,6 +11,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows later stages.
 
+- [D30](#d30) Can a card be lost for good against an encounter?
 - [D28](#d28) Which card comes back to your hand?
 - [D29](#d29) What keeps a growing deck from becoming a heap?
 - [D26](#d26) How is a card in an action used up?
@@ -38,6 +39,7 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 
 E3 to E6, E8 and E9 were planned for a game without cards. These are now tried in the [playable version](features/playable.md), and a verdict on it answers them.
 
+- [R13](#r13) What ends a run? (E12)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
@@ -50,7 +52,7 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 - [T1](#t1) One unlock tree or several? (E7)
 - [T3](#t3) What do nodes give you? (E7)
 - [I3](#i3) How do you get back to where you were? (E4)
-- [U4](#u4) What should it look like? (E1)
+- [U4](#u4) What should it look like? (E11)
 
 ## Deferred
 
@@ -708,6 +710,8 @@ Example: It is turn 40, the ice is coming, and your egg has room for one more ca
 
 Status: Agreed 2026-12-28. You decide. Nothing can kill you, and the world gets harder until going on isn’t worth it. What you unlock between runs makes you stronger and opens new ways to play. A comet and the like fit as challenges that unlock something.
 
+**The owner, 2026-12-29: "We need some logical ways for a run to end."** This asks for more than was agreed here, and would change "nothing can kill you". The options are in [R13](#r13). Until that is answered, this stands.
+
 ### R11
 
 **How long should a run be, now that it is turns?** It was one to two hours for the first reset, and longer the further you go ([K4](#k4), [R4](#r4)). In the playable version a first run gives most per turn somewhere between turn 20 and 40, and "This run" shows when it is past its best.
@@ -732,6 +736,29 @@ Example: The globe shows a frozen sea with iron under it. You want iron, so you 
 - Always the same sea: Your builds bring the variation.
 
 Status: Open, reworded 2026-12-29
+
+### R13
+
+**What ends a run?** Today a run only ends when you grow tired of it, or at the singularity. You asked for logical endings. Several of these can be true at once. This changes [R10](#r10) and [C6](#c6), where nothing could kill you.
+
+Example: It is turn 12. The ice comes at the end of turn 18 and asks for 30. Your cell answers with 24. You have six turns.
+
+- Mass extinctions you can see coming, and running out of cards **(pick)**: At the end of age 3, and every third age after, comes one of the real ones: ice, bad air, a comet. You know which and how large from the first turn. It asks one number of your whole body at once, and one sign counts double. Enough, and you live on with a reward. Too little, and this life ends there. And if your encounters eat you down to fewer than three living cards, it ends too ([D30](#d30)).
+- Overrun: When five things are out there at the end of an age, it is over. Encounters matter every turn, but it is a chore more than a moment.
+- Old age: Every life has a set number of turns, and the trees give you more. Clear and fair, with little drama.
+- As now: Only you decide.
+
+In all of them you may start over whenever you like, you always keep what you have earned, and the singularity is the way to win.
+
+Found with the simulated player: in a first run all parts together come to 20 to 44 at the end of age 3, about 26 in the middle, and hardly grow after that. After eight runs they come to 45 to 59. So a first extinction that asks for about 27 would be close to a coin toss in a first life, and a second one that asks for about 60 would be what the next ten lives are for.
+
+**The owner, 2026-12-29:** "I am also imagining that each encounter has a timer on it. Negative ones will attack you after N turns, which does HP damage." And: "Running out of cards should be a possible loss condition." Other suggestions were asked for. Ten ways can be played in E12: timers with health, out of cards, damage to the parts, an extinction, hunger, your own waste, illness in the deck, overrun, old age, and a mix.
+
+The pick is now the mix: every encounter has a number and a timer. At zero it hits for what is left of its number. An extinction is the same thing with a very large number and a very long timer. A card at 1 that loses is eaten, and fewer than three cards is the end. Hunger, waste and illness could be the special rule of single worlds.
+
+Not solved: cell decks hold about 25 cards in a first life and about 90 after eight, so running out would almost never happen unless attacks also eat cards, or decks get smaller.
+
+Status: To test in [E12](lab.md#experiments). The owner wants running out of cards to be possible, and is imagining timers and health. The rest is open.
 
 ## Decks (D)
 
@@ -1073,6 +1100,23 @@ Example: The wonderful tail you made in turn 4 is one of 140 cards in turn 30.
 
 Status: Open (new 2026-12-29)
 
+### D30
+
+**Can a card be lost for good against an encounter?** The owner's idea, 2026-12-29: a card at 1 that is sent to an encounter and doesn't beat it leaves the deck, "so that we can't just spam down an encounter".
+
+Example: Your Bubble is worn down to 1. You throw it at something hungry with 12.
+
+- It is eaten, and the encounter grows by 2 **(pick)**: You lose the card, and it was a bad idea.
+- It is gone, and the encounter still shrinks: The idea as it was put.
+- One card a turn on each encounter: No card is lost. It is simply busy with the last one.
+- As now: The card stays at 1 and can be thrown again.
+
+Found with the simulated player, who plays carefully or throws the weakest card at everything it can't beat. The idea points at a real hole: in a first run, throwing earns 20 to 23 genes against 23 to 29 for careful play, and two thirds of the cards that lose were at 1 already. But "gone" alone made throwing slightly *better* in three of four comparisons, because a deck is better off without its weakest cards. When the encounter grows from it, throwing falls to 16 to 18. Careful play is the same in every version. Late in a career it matters little, because the decks are too large to miss a card ([D29](#d29)).
+
+It would be a third exception to "a deck rarely shrinks" ([D14](#d14)).
+
+Status: Open (new 2026-12-29)
+
 ## Trees (T)
 
 ### T1
@@ -1250,7 +1294,9 @@ From earlier answers: You want to stay away from the petri dish, so I swapped ou
 - Pixel art: Like your space game.
 - The printed box: Flat inks and thick lines, like a printed card game. Added later; the [playable version](features/playable.md) uses it. A proposal, not a choice.
 
-Status: To test in [E1](lab.md#experiments). Needs to be seen.
+The owner about the printed box, 2026-12-29: "the game starts to look too much like a generic mobile game", and "I do like the appearance of the trees and the card icons and how the suits look. But otherwise the different modals and menus might lack a bit of personality and UX refinement for efficient information delivery." So the card pictures, the suits and the trees stay, and what is around them is being tried in E11.
+
+Status: To test in [E11](lab.md#experiments), after [E1](lab.md#experiments). Needs to be seen.
 
 ### U5
 
