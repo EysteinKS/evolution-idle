@@ -236,7 +236,7 @@ export function takeLoot(G, i) { const c = G.loot?.cards[i]; if (c) isNew(G, G.l
 // ── playing a card ──
 export function play(G, M, idx, o) {
   const { l, cards } = G.hand, L = G.lay[l], c = cards.splice(idx, 1)[0], K = KINDS[c.k], w = o.id && G.row.find((x) => x.id === o.id); G.st.plays[o.to] = (G.st.plays[o.to] || 0) + 1;
-  const place = (i) => { if (!G.placed) c.v += S(G, 'first') + count(G, 'first'); G.placed++; if (l === 2 && G.path === 'muddlers') c.v++; c.p = Math.min(maxDots(G, l), S(G, 'dots' + l)); c.now = 1; L.board[i] = c; if (l === 1 && isWay(G, 'swarm')) { const n = mk(G, c.k, Math.max(1, c.v - 3 + S(G, 'swarm'))); n.copy = 1; if (c.x) n.x = c.x; L.disc.push(n); } };
+  const place = (i) => { if (!G.placed) c.v += S(G, 'first') + count(G, 'first'); G.placed++; if (l === 2 && G.path === 'muddlers') c.v++; c.p = Math.min(maxDots(G, l), S(G, 'dots' + l)); c.now = 1; L.board[i] = c; if (l === 1 && isWay(G, 'swarm')) { const n = mk(G, c.k, Math.max(1, c.v - 2 + S(G, 'swarm'))); n.copy = 1; if (c.x) n.x = c.x; L.disc.push(n); } };
   const out = (b) => { b.p = 0; if (G.S.recall) L.deck.push(b); else L.disc.push(b); };
   if (o.to === 'hold') { L.held.push(c); G.hand.kept = 1; if (!cards.length) G.hand = null; return true; }   // holding one back does not use up the play
   if (o.to === 'slot') place(o.i);

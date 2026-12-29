@@ -70,7 +70,7 @@ export function table(app, S, on) {
     const K = c && KINDS[c.k]; let strip;
     if (c) { const hold = options().some((o) => o.to === 'hold'), extra = options().some((o) => ['quit', 'down'].includes(o.to)); strip = `<p><b>${nameOf(c)}.</b> ${first || [K.here, c.x && KINDS[c.x].here].filter(Boolean).map((x, i) => (i ? low(x) : x)).join(', and ').replace(/$/, '.').replace(/^\.$/, l0(g))}</p>${hold ? `<button data-do="hold"><i class="g">${glyph('hold')}</i>Hold</button>` : ''}<button data-do="act">${DEEDS[R.deedOf(c)].n}${extra ? ' …' : ''}</button>`; }
     else if (g.hand) strip = `<p aria-live="polite">${[...new Set([said, first || `Choose one of ${g.hand.cards.length}.`])].filter(Boolean).join(' ')}</p>${R.canAgain(g) ? '<button data-do="again">Again</button>' : ''}<button data-do="skip">None</button>`;
-    else strip = `<p aria-live="polite">${[said, first].filter(Boolean).join(' ') || (next ? `Next out there: ${low(WORLD[next.k].n)}.` : low2(g, tab))}</p>${M().auto.on !== undefined && (g.S.reflex || g.S.habit) ? `<button data-do="auto" aria-pressed="${!!M().auto.on}"><i class="g">${glyph('auto')}</i>${M().auto.on ? 'By itself' : 'By hand'}</button>` : ''}`;
+    else strip = `<p aria-live="polite">${[said, first].filter(Boolean).join(' ') || idle(g, next)}</p>${M().auto.on !== undefined && (g.S.reflex || g.S.habit) ? `<button data-do="auto" aria-pressed="${!!M().auto.on}"><i class="g">${glyph('auto')}</i>${M().auto.on ? 'By itself' : 'By hand'}</button>` : ''}`;
     at('strip').innerHTML = strip;
     const cards = g.hand?.cards; at('bottom').className = `bottom ${g.hand ? 'hand' : 'decks'}`; at('bottom').style.setProperty('--n', cards?.length || 1);
     at('bottom').innerHTML = g.hand ? cards.map((x, i) => `<button class="${cls(x)}" data-hand="${i}" aria-pressed="${sel === i}" aria-label="${nameOf(x)} ${x.v}"><span class="v">${x.v}${suit(R.suits(x))}</span>${pics(x)}<span class="nm">${nameOf(x)}</span></button>`).join('')
@@ -78,7 +78,7 @@ export function table(app, S, on) {
     for (const D of g.lay) for (const x of [...D.board, ...(cards || [])]) if (x) seen.add(x.id + x.k); for (const w of g.row) seen.add('w' + w.id);
     $('.sheet', root)?.remove(); $('.shade', root)?.remove(); if (sheet) { const h = sheet(); if (h) root.append(el('<div class="shade" data-do="close"></div>'), el(h)); else sheet = null; }
   }
-  const low2 = (g, l) => (l === 0 && g.lay[1].open ? 'Every deck shares one price. Each draw makes the next one dearer.' : R.blocked(g, l) ? 'Something is in the way. Nothing can go up.' : '');
+  function idle(g, next) { const q = Me.aim(M(), g), t = []; if (next) t.push(`Next out there: ${low(WORLD[next.k].n)}.`); if (R.blocked(g, tab)) t.push('Something is in the way. Nothing here can go up.'); if (q && t.length < 2) t.push(`<i class="g">${glyph('goal')}</i> ${q.t}`); return t.join(' '); }
 
   // ── one confirmation, always the same shape ──
   const out = (d, x) => x || [d?.inc ? `${sign(d.inc)}<small>a turn</small>` : '', d?.energy ? `${sign(d.energy)}${bolt()}` : ''].filter(Boolean).join(' ') || '';

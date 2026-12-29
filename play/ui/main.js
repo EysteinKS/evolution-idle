@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which screen is up.
 import * as R from '../rules/run.js'; import * as Me from '../rules/meta.js'; import { KINDS } from '../rules/cards.js';
-import { art, suit, glyph } from './art.js'; import { table } from './table.js'; import { pages, wakePage } from './pages.js'; import { $, el, load, save } from './util.js';
+import { art, suit, glyph } from './art.js'; import { table } from './table.js'; import { pages, wakePage } from './pages.js'; import { $, el, load, save, many, low } from './util.js';
 
 const app = $('#app'), S = load() || { v: 1, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
 const keep = () => save({ v: 1, M: S.M, G: S.G });
@@ -18,7 +18,10 @@ function next() {
 const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.body.append(toasts);
 function toast(t) { const n = el(`<button class="toast ${t.glow ? 'glow' : ''}"><i class="g">${glyph(t.icon)}</i><span><b>${t.h}</b><small>${t.t}</small></span></button>`); n.onclick = () => n.remove(); toasts.append(n); while (toasts.children.length > 3) toasts.firstChild.remove(); setTimeout(() => n.remove(), 3600); }
 
-const over = () => { S.end = Me.finish(S.G, S.M); S.G = null; board.hide(); keep(); view.open('end'); };
+function tale(G) {                                          // what is worth telling about a run
+  const all = G.lay.flatMap((L) => [...L.board.filter(Boolean), ...L.deck, ...L.disc]).filter((c) => !R.isBurden(c)).sort((a, b) => b.v - a.v)[0], made = Object.keys(G.st.made).length, went = G.sent.reduce((a, x) => a + Object.values(x).reduce((p, q) => p + q, 0), 0);
+  return [`${G.turn} turns`, went && `${many(went, 'part')} sent up`, G.st.wins && `${many(G.st.wins, 'win')} out there`, made && `${many(made, 'special pair')}`, all && `strongest: ${low(KINDS[all.k].n)} ${all.v}`].filter(Boolean); }
+const over = () => { const t = tale(S.G); S.end = { ...Me.finish(S.G, S.M), tale: t }; S.G = null; board.hide(); keep(); view.open('end'); };
 function begin() { const M = S.M, seed = query.get('seed'); S.G = R.newRun(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); view.hide(); board.reset(); board.show(); }
 const wake = () => { const { l } = S.G.ask; wakePage(S, () => { keep(); board.say(l === 1 ? 'It opens its eyes. All of them.' : 'Somebody puts up a fence. Somebody else has opinions about it.', l); board.render(); }); };
 function age(a, news) {

@@ -57,6 +57,8 @@ export const GOALS = [
   g('end2', 2, 'It was in a hurry', 'Reach the singularity before turn 30.', 300, (G) => G.won && G.wonAt < 30)];
 const is = (G, w) => G.way === w || G.way2 === w, deckSize = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length; };
 export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
+// The goal to aim for: the one you chose, or else the first you haven't reached in a layer you have seen.
+export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
 export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
