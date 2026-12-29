@@ -12,7 +12,7 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | `test.mjs` | Checks of the data and the rules, with thousands of random moves |
 
 - **Look at it:** `python3 -m http.server 5200 --directory play`. `?seed=3` makes chance repeatable.
-- **After changing rules or trees:** `node test.mjs`, then `node bot.mjs career 4 30`, then `node bot.mjs later`, which rewrites `ui/later.js`, the states behind "Jump ahead" in the settings.
+- **After changing rules or trees:** `node test.mjs`, then `node bot.mjs career 4 30`, then `node bot.mjs later` (about ten minutes), which rewrites `ui/later.js`, the states behind "Jump ahead" in the settings.
 - **Previews never guess.** The table plays the move on a copy of the run and shows the difference.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 

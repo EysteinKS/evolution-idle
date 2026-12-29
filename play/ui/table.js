@@ -109,7 +109,7 @@ export function table(app, S, on) {
   const LESSONS = [
     ...R.SLOTS.map((a) => ['act-' + a, (g) => g.acts.includes(a) && !g.hand, `[data-act="${a}"]`, ACT[a], 1, 1]),
     ['draw', (g) => !g.hand && !g.drawn, '[data-draw="0"]', 'Draw three cards. One draw is free every turn.'],
-    ['pick', (g) => g.hand && sel === null, '.hand', 'Pick one of the three. The others go back to the deck.'],
+    ['pick', (g) => g.hand && sel === null, '.hand', 'Pick one of the three. The others come back when the deck has run out.'],
     ['put', (g) => g.hand && sel !== null, '.seat.empty.lit', 'Places it can go light up. Put it in your cell.'],
     ['end', (g) => !g.hand && g.drawn, '[data-do="end"]', 'Every part earns energy when the turn ends.'],
     ['link', (g) => !g.hand && R.links(g, 0).length, '.chainnote', 'Neighbours with the same sign link up. The longer the chain, the more each part earns.', 1],
