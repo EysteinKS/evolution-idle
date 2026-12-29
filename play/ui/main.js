@@ -3,7 +3,7 @@ import * as R from '../rules/run.js'; import * as Me from '../rules/meta.js'; im
 import { art, suit, glyph } from './art.js'; import { table } from './table.js'; import { pages, wakePage } from './pages.js'; import { $, el, load, save, many, low } from './util.js';
 
 const app = $('#app'), V = 2, S = load() || { v: V, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
-const keep = () => save({ v: V, M: S.M, G: S.G }), old = S.v !== V && S.M.runs + (S.G?.turn || 0) > 0; if (S.v !== V) { S.G = null; S.v = V; }
+const keep = () => save({ v: V, M: S.M, G: S.G }), old = S.v !== V && S.M.runs + (S.G?.turn || 0) > 0; if (S.v !== V) { S.G = null; S.v = V; } R.mend(S.G);
 
 // ── moments: one at a time, in the middle ──
 const queue = [];
@@ -46,10 +46,12 @@ function loot(l) {
   moment(l.age ? { rows: l.cards, why: l.why, h: `Age ${l.age}`, t: l.two ? 'Short ages leave room for one more. Which one?' : `It gets harder out there, and the ${LAYERS[l.l].id} has changed. Which change stays? Its card lies on top of the deck.`, then } : { cards: l.cards, h: l.stage ? `${R.STAGES[S.G.stage].n}: a gift` : 'It leaves something behind', t: l.stage ? 'The cell has grown up a little. Choose a card. It lies on top of the deck.' : 'Choose one. It joins your deck.', then }); }
 
 // The cell has grown up a stage: a line at the top. What is new on the table is pointed out where it is.
-function grew(list) { const n = (k) => list.filter((i) => R.STAGES[i].gives === k).length, p = n('place'), f = n('gift'); toast({ icon: 'cell', h: R.STAGES[list.at(-1)].n, t: [p && `It has ${p > 1 ? `${p} more places` : 'one more place'}${f ? `, and gets ${f > 1 ? `${f} gifts` : 'a gift'}` : ''}.`, !p && f && 'It gets a gift.', n('grow') && 'Everything in it grows by 3.'].filter(Boolean).join(' ') }); }
+function grew(list) { const n = (k) => list.filter((i) => R.STAGES[i].gives === k).length, p = n('place'), f = n('gift'); toast({ icon: 'cell', h: R.STAGES[list.at(-1)].n, t: [p && `It has ${p > 1 ? `${p} more places` : 'one more place'}${f ? `, and gets ${f > 1 ? `${f} gifts` : 'a gift'}` : ''}.`, !p && f && 'It gets a gift.', n('grow') && 'Everything in it grows by 3.', ...waits()].filter(Boolean).join(' ') }); }
+// what you did left a card for the layer that comes next
+const waits = () => (S.G?.left || []).splice(0).filter(() => S.M.runs || S.G.stage > 1).filter((x) => x.why !== 'It stood in place').slice(0, 1).map((x) => `${x.why}: ${low(KINDS[x.k].n)} ${S.G.lay[x.l + 1].open ? 'joins the deck of' : 'waits for'} the ${LAYERS[x.l + 1].id}.`);
 const board = table(app, S, { grew, depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
-  const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.v === V ? t.G : null; }
+  const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.v === V ? R.mend(t.G) : null; }
   else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
 addEventListener('visibilitychange', () => document.hidden && keep());

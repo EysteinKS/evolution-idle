@@ -59,7 +59,7 @@ If no version is worth another run, the question goes back to the drawing board.
 4. **Fix and publish.** The versions go into one page in the lab.
 5. **Verdict.** The owner plays and decides. The answer goes into [questions.md](questions.md), and the next round starts from it.
 
-**Rounds:** E1 and E2 first, then E9, then E10. What comes next depends on the verdict on E10. E3 to E6 and E8 were planned for a game without cards and must be thought through again.
+**Rounds:** E1 and E2 first, then E9, then E10. What comes next depends on the verdict on E10. E3 to E6 and E8 were planned for a game without cards. Their questions are now tried in [the playable version](features/playable.md), except how a creature lives, which needs a prototype of its own ([C8](questions.md#c8)).
 
 ## Technique
 

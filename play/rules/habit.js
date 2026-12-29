@@ -9,11 +9,11 @@ const saved = (G, E) => { let n = 0; for (let l = 0; l < 3; l++) for (const a in
 export function worth(G, p = PLAN) {
   const e = R.earn(G); let s = p.inc * Math.log(6 + e.total) + p.en * Math.log(12 + G.energy + e.total + saved(G, e)), got = 0;
   for (let l = 0; l < 3; l++) { const L = G.lay[l]; got += L.got * [0.17, 0.12, 0.08][l]; let n = 0, v = 0, extra = 0;
-    for (const pile of [L.deck, L.disc, L.held, L.board, Object.values(L.act)]) for (const c of pile) if (c) { const K = KINDS[c.k]; n++; if (K.type === 'Burden') extra -= p.bur; else { v += c.v; extra += (K.fx ? p.fx : 0) + (c.x ? p.fx : 0) + (c.g ? 2 * p.fx : 0); } }
+    for (const pile of [L.deck, L.disc, L.held, L.back, L.board, Object.values(L.act)]) for (const c of pile) if (c) { const K = KINDS[c.k]; n++; if (K.type === 'Burden') extra -= p.bur; else { v += c.v; extra += (K.fx ? p.fx : 0) + (c.x ? p.fx : 0) + (c.g ? 2 * p.fx : 0); } }
     const open = L.open ? 1 : 0.4; if (n) s += open * (p.card * Math.log(1 + v / n) + (extra * 8) / Math.max(8, n) - p.thin * n);
     if (L.open) { for (const c of L.board) if (c) s += c.p * p.pips; for (const a in L.act) if (L.act[a]) s += p.work * R.lasts(G, l, L.act[a].v); } if (L.open && (l === 2 || !G.lay[l + 1].open)) s += p.next * Math.min(1, L.sent / R.need(G, l)); if (L.open && l) s += p.open + (l < 2 && G.lay[l + 1].open ? p.next : 0); }
   s += p.val * Math.log(8 + got);
-  for (const w of G.row) { const K = WORLD[w.k]; if (K.type === 'Ground') { s += w.v * p.ground; continue; } s += w.fed.length * p.fed; if (K.kind || w.stuck) continue; const top = Math.max(4, ...G.lay[w.z].board.map((c) => c?.v || 0)); s -= p.foe * (0.4 + 0.3 * Math.min(4, w.v / top) + ({ stubborn: 1, toxic: 0.5, quick: 1, cold: 0.6, bill: 1, plague: 1 }[w.k] || 0)); }
+  for (const w of G.row) { const K = WORLD[w.k]; if (K.type === 'Ground') { s += w.v * p.ground; continue; } s += R.stars(w) * p.fed; if (K.kind || w.stuck) continue; const top = Math.max(4, ...G.lay[w.z].board.map((c) => c?.v || 0)); s -= p.foe * (0.4 + 0.3 * Math.min(4, w.v / top) + ({ stubborn: 1, toxic: 0.5, quick: 1, cold: 0.6, bill: 1, plague: 1 }[w.k] || 0)); }
   return G.won ? s + 1e9 : s;
 }
 

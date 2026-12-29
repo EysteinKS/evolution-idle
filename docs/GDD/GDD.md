@@ -29,6 +29,8 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - The layers are played with cards, in at least four decks: cell, creature, science and world. What is agreed about them is in [cards and decks](features/cards.md#agreed-2026-12-28).
 - It is played in turns, and nothing happens while it is closed. You decide when a run ends, and nothing can kill you. (I5, I6, R10)
 - An action is a slot that takes a card and keeps working until the card can give no more. Actions and encounters are kept clearly apart. (D25, agreed 2026-12-29)
+- A deck rarely shrinks during a run. Playing a card gives one back to your hand, except on an empty place and in an action. (D14, made clearer 2026-12-29)
+- A pair you never tried shows a question mark, one that made nothing new a cross, and a known one its result. (D4, extended 2026-12-29)
 - It can be tried in [the playable version](https://eysteinks.github.io/evolution-idle/play/). [Its page](features/playable.md) says what in it is agreed and what isn't.
 
 **The player**
@@ -69,7 +71,7 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - The body opens and closes paths for the society. (S2)
 - Science reaches back into the living creature mainly through new actions. (L4)
 - There is room for a metaphysical layer, but no design yet. (L7)
-- A species settles habitats, faces rivals and runs a food web. (C2)
+- A species settles habitats, faces rivals and runs a food web. (C2) How is open, and only rivals can be tried so far. (C8)
 
 **Screens**
 
@@ -167,3 +169,4 @@ Working names.
 | 2026-12-28 | Remaining answers recorded; the lab proposed for what needs testing |
 | 2026-12-28 | Cards agreed as the way to play the layers |
 | 2026-12-28 | Turns agreed instead of time, with nothing happening while away. First card prototype |
+| 2026-12-29 | Decks that don't shrink, and marks for pairs that are tried and untried. Records checked against everything the owner has written |

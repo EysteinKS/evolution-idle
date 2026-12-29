@@ -17,19 +17,19 @@ The heart of the game, since 2026-12-28. The first section is agreed. After it c
 - Energy pays to draw three cards and play one. The rest are discarded, and an empty deck is shuffled from its discards ([D2](../questions.md#d2)). The deck never plays itself.
 - Parts, actions and what the gene shop sold are all cards. The unlock trees stay ([D1](../questions.md#d1)).
 - The first deck is built between runs from the kinds of card you have unlocked. Nothing else is carried over: no egg, no pressed run ([D6](../questions.md#d6), [D13](../questions.md#d13)).
-- The creature deck builds the creature first, and then helps and commands it. What you built and did in one layer fills the next layer's deck, also during play.
+- The creature deck builds the creature first, and then helps and commands it. What you built, what you did and the milestones you reached in one layer fill the next layer's deck, also during play.
 
 **A card**
 
 - Has a type, a number, suits, and effects that depend on where it is used.
 - Can go on the cell, onto a part to combine, into an action, into an encounter, up to the next deck, or into the world. It can also be given to a rival or held back ([D16](../questions.md#d16)). Places to hold cards are unlocked between runs.
 - **Pushes out a part when the cell is full.** You choose which, and it does its deed on the way out ([D12](../questions.md#d12)).
-- **Is changed rather than lost.** What it becomes depends on how it was used. Some actions eat cards, down to a smallest deck ([D14](../questions.md#d14)).
+- **Is changed rather than lost, so a deck rarely shrinks.** Playing a card gives one back to your hand, except when it is laid on an empty place or is at work in an action. What a card becomes depends on how it was used ([D14](../questions.md#d14)). Which one comes back is open ([D28](../questions.md#d28)).
 - May be bad, but then it has a use ([D7](../questions.md#d7)).
 
 **Combinations**
 
-- Unknown ones are not shown. Known ones are: picking up a card shows where it can be used, and placing it previews the effect. Every placement is confirmed ([D4](../questions.md#d4)).
+- What a combination makes is not shown until you have found it. When you pick up a card, every part it can go onto shows a question mark if you never tried that pair, a cross if it made nothing new, and the result if it did. Placing a card previews the effect, and every placement is confirmed ([D4](../questions.md#d4)).
 
 **The world**
 
@@ -156,3 +156,4 @@ The owner's outline, a first proposal, and [five theorycrafters](../../research/
 | 2026-12-29 | An action is a slot that uses its card up ([D25](../questions.md#d25)) |
 | 2026-12-28 | Second round of answers: turns, encounters by number and suit, nothing carried over but what is unlocked. First prototype |
 | 2026-12-29 | An independent test of E10, and the playable version that grew out of it |
+| 2026-12-29 | Playing a card gives one back, and pairs show whether they are tried |

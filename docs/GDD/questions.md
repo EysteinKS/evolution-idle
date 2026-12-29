@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 107 questions · 74 agreed · 15 to test · 4 deferred · 14 open
+**Updated:** 2026-12-29 · 109 questions · 74 agreed · 13 to test · 3 deferred · 19 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,19 +11,24 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows later stages.
 
+- [D28](#d28) Which card comes back to your hand?
+- [D29](#d29) What keeps a growing deck from becoming a heap?
 - [D26](#d26) How is a card in an action used up?
+- [C8](#c8) What does a creature do, besides growing?
+- [M4](#m4) What does your cell's identity do?
+- [R12](#r12) How do you learn which world comes next, and can you build for it?
+- [D17](#d17) How do you build a creature and command it with the same deck?
 - [D27](#d27) Which parts count each other?
 - [M9](#m9) What happens in the week before the first creature?
 - [D24](#d24) What does it take to send a card up?
-- [D17](#d17) How do you build a creature and command it with the same deck?
-- [R11](#r11) How long should a run be, now that it is turns?
-- [R12](#r12) Should you choose where a life begins?
-- [S5](#s5) What keeps the road to the singularity interesting?
-- [D19](#d19) Should copies drift?
-- [D20](#d20) Should giving something up come back later?
 
 ## Open, can wait
 
+- [M6](#m6) What does the cell's shape do?
+- [R11](#r11) How long should a run be, now that it is turns?
+- [S5](#s5) What keeps the road to the singularity interesting?
+- [D19](#d19) Should copies drift?
+- [D20](#d20) Should giving something up come back later?
 - [D21](#d21) Should a beaten rival leave its cards?
 - [D22](#d22) Should you be able to fuse any two cards?
 - [D23](#d23) Should some threats only be beaten by your smallest layer?
@@ -31,11 +36,11 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 
 ## To test
 
-- [M4](#m4) What does your cell's identity do? (E9)
+E3 to E6, E8 and E9 were planned for a game without cards. These are now tried in the [playable version](features/playable.md), and a verdict on it answers them.
+
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
-- [C8](#c8) How do habitats, rivals and food fit together? (E6)
 - [S1](#s1) How does the science layer play? (E8)
 - [R3](#r3) When do you put a build together? (E3)
 - [R5](#r5) What makes the next run different? (E4)
@@ -51,7 +56,6 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 
 - [K12](#k12) Same technical setup?
 - [L5](#l5) Where does the science layer begin?
-- [M6](#m6) What does the cell's shape do?
 - [D8](#d8) What keeps a long absence from giving a hundred draws?
 
 ## Old habits (K)
@@ -93,7 +97,7 @@ Status: Agreed 2026-12-28. Nothing worth copying as it was. The ideas may still 
 - One small board: A few fixed spaces, always in full view.
 - A free map: As before, with a better layout.
 
-Status: Agreed 2026-12-28. Nothing is placed. A world shown between runs, which you could build for, is a loose idea and not decided. It continues in [R5](#r5).
+Status: Agreed 2026-12-28. Nothing is placed. The owner also floated a globe shown between runs: "Maybe I change my build to benefit the world I spawn into to target certain unlocks? Not sure if this would be fun or just complicate things again." It is now an option in [R12](#r12).
 
 ### K4
 
@@ -378,13 +382,16 @@ Status: Agreed 2026-12-28. None. Nothing an autoclicker could solve.
 
 ### M4
 
-**What does your cell's identity do?** In Kin, "Hunter" or "Mail room" is only a name.
+**What does your cell's identity do?** The owner asked: "What does it entail that I am 'hunter' or 'mail room' or whatever?" In the playable version a cell only leans towards one of four ways of life, and that matters when a creature wakes. Before that, it means nothing.
 
-- It bends one action, at a cost **(pick)**: A hunter eats prey bigger than itself, a mail room trades. As factions in Realm Grinder.
+Example: Three Food parts and one Thread make you a hunter. Easy wins no longer make your cards weaker, but you earn a fifth less.
+
+- It bends one rule, at a cost **(pick)**: You see it coming, and can build towards it or away from it. As factions in Realm Grinder.
 - A bonus: Hunters earn more from Food. Easy to read, little to do.
-- A key: It changes nothing by itself, but goals and creatures ask for it.
+- A key: It changes nothing by itself, but goals, pairs and creatures ask for it.
+- Nothing until the creature: The lean is enough.
 
-Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+Status: Open, reworded for cards 2026-12-29
 
 ### M5
 
@@ -394,17 +401,20 @@ Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
 - Conditions only: Light and food change over the day, and some builds suit them better.
 - A gate only: One large obstacle at a time, worn down over many visits.
 
-Status: To test in [E9](lab.md#experiments) (new 2026-12-28) The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
+Status: To test in the [playable version](features/playable.md) (planned as E9) (new 2026-12-28) The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
 
 ### M6
 
-**What does the cell's shape do?** Real cells are flat, long or folded because they feed through their surface.
+**What does the cell's shape do?** The owner asked "What about cell shapes?" when they wanted more depth in the cell. Real cells are flat, long or folded because they feed through their surface. Since then, parts lie in a ring and neighbours form chains ([D27](#d27)), so a shape can now decide who is next to whom.
 
-- Edge and inside **(pick)**: The shape decides how many places touch the outside and how many sit among relatives.
-- Neighbours: The shape decides which parts touch each other, and only neighbours count.
+Example: A long cell has two rows, so a part has three neighbours. A star has short arms, so chains are short but there are many.
+
+- It decides who is next to whom **(pick)**: The same parts make other chains in another shape.
+- Edge and inside: The shape decides how many places touch the outside and can meet what is out there.
 - A bonus: Each shape is good at one thing.
+- Leave it out: The ring is enough.
 
-Status: Deferred (new 2026-12-28). Shape is more placing, and the owner wants more to do. Ready when E9 has shown which actions are worth keeping.
+Status: Open, reworded for cards 2026-12-29. It was set aside earlier for a reason the owner never gave.
 
 ### M7
 
@@ -414,7 +424,7 @@ Status: Deferred (new 2026-12-28). Shape is more placing, and the owner wants mo
 - Only currency: As agreed today. The identity affects how much, and for which tree.
 - A record: The collection remembers it, and goals ask for certain identities.
 
-Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agreed in L2.
+Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agreed in L2. This rests on one line from the owner, "Drop the CIFI borrow".
 
 ### M8
 
@@ -425,7 +435,7 @@ Status: Agreed 2026-12-28. No colony. A reset keeps only what you bought, as agr
 - Answer what turns up: Visitors and events come to you, and your cell decides which answers you have.
 - Cards: You draw three and play one, and the place decides what it does. Suggested by the owner 2026-12-28, see [cards and decks](features/cards.md).
 
-Status: To test in [E9](lab.md#experiments) (new 2026-12-28)
+Status: To test in the [playable version](features/playable.md) (planned as E9) (new 2026-12-28) Actions are slots for cards since [D25](#d25).
 
 ### M9
 
@@ -513,19 +523,20 @@ From earlier answers: You said that what you accomplish as cells decides what cr
 - It becomes the creature: No choice at the end. The cell you built is the body you get.
 - Goals open plans: Reach a goal as a cell, and that plan is yours in every later run.
 
-Status: To test in [E5](lab.md#experiments). Leaning towards opening body plans, perhaps together with goals that open plans.
+Status: To test in the [playable version](features/playable.md) (planned as E5). Leaning towards opening body plans, perhaps together with goals that open plans.
 
 ### C8
 
-**How do habitats, rivals and food fit together?** As three separate systems they would need three screens and split your attention.
+**What does a creature do, besides growing?** You wanted all of it for a whole species: habitats, rivals and a food web ([C2](#c2)). The playable version has only rivals. Its creature is played like the cell, with other cards.
 
-From earlier answers: You wanted all of them, for a whole species.
+Example: Your herd moves to the ice. Fur counts double there, legs count half, and something large eats what you need.
 
-- As one system **(pick)**: Each habitat has its own climate, food and rivals. Your species has to answer all three.
+- As one system **(pick)**: You choose a habitat, and it brings a climate, food and rivals, as cards from the world deck. Your body has to answer all three. The owner leaned this way.
+- Your way of life decides: Hunters mostly face rivals, herds mostly settle habitats. The owner found this relevant too, perhaps together with the first.
 - One after another: Find a home, then secure food, then face rivals.
-- Your way of life decides: Hunters mostly face rivals, herds mostly settle habitats.
+- Keep it as it is: Same rules as the cell, other cards.
 
-Status: To test in [E6](lab.md#experiments). Leaning towards one system. Way of life deciding the emphasis may also matter.
+Status: Open, reworded for cards 2026-12-29. The owner said it needs a prototype.
 
 ## Science (S)
 
@@ -537,7 +548,7 @@ Status: To test in [E6](lab.md#experiments). Leaning towards one system. Way of 
 - A small civilisation: Jobs, buildings and food.
 - A timeline: Ages come in order, each with one big choice.
 
-Status: To test in [E8](lab.md#experiments). No leaning yet.
+Status: To test in the [playable version](features/playable.md) (planned as E8). No leaning yet.
 
 ### S2
 
@@ -614,7 +625,7 @@ Status: Agreed 2026-12-28. Named goals, but rewards and speed also count.
 - All of it during the run: Every run starts empty, and the order you build in is the strategy.
 - All of it before the run: Set it up, then see how it does.
 
-Status: To test in [E3](lab.md#experiments). Between choosing a start and growing it, and building everything during the run.
+Status: To test in the [playable version](features/playable.md) (planned as E3). Between choosing a start and growing it, and building everything during the run.
 
 ### R4
 
@@ -637,7 +648,7 @@ From earlier answers: You said runs felt like the same game from the start, and 
 - The parts on offer: Each run offers a random few, and you build with those.
 - Only your upgrades: The same start, but faster and further.
 
-Status: To test in [E4](lab.md#experiments). All four stay possible until tried. The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
+Status: To test in the [playable version](features/playable.md) (planned as E4). All four stay possible until tried. The [playable version](features/playable.md) has a first try: eight waters to choose from, each with one rule.
 
 ### R6
 
@@ -647,7 +658,7 @@ Status: To test in [E4](lab.md#experiments). All four stay possible until tried.
 - Growing uncovers more: Each part you put into play uncovers income beneath it. As in Terra Mystica.
 - Parts count each other: A part gets stronger with others of its kind. As in Terraforming Mars.
 
-Status: To test in [E2](lab.md#experiments). Leaning towards parts that count each other (Kin): the best so far, 2026-12-28. It could inherit things from the other two, and the cell stage needs more depth than this one system.
+Status: To test in the [playable version](features/playable.md) (planned as E2). Leaning towards parts that count each other (Kin): the best so far, 2026-12-28. It could inherit things from the other two, and the cell stage needs more depth than this one system. Chains between neighbours are the first try at that, see [D27](#d27).
 
 ### R7
 
@@ -659,7 +670,7 @@ From earlier answers: You found an energy budget, slots and points all workable.
 - One at a time: Slots for cells, energy for bodies, points for late upgrades.
 - Energy all the way: One limit in every layer. The other two go.
 
-Status: To test in [E3](lab.md#experiments). All three limits are tried in the first example.
+Status: To test in the [playable version](features/playable.md) (planned as E3). All three limits are tried in the first example.
 
 ### R8
 
@@ -711,15 +722,16 @@ Status: Open, reworded 2026-12-29. Ready now that there is something to play.
 
 ### R12
 
-**Should you choose where a life begins?** Resets felt like the same game over again ([K1](#k1)). In the playable version you choose one of three waters from the third run on, each with one rule.
+**How do you learn which world comes next, and can you build for it?** Resets felt like the same game over again ([K1](#k1)), and you had an idea about a globe shown between runs ([K3](#k3)). In the playable version you choose one of three waters from the third run on, each with one rule.
 
-Example: Under the ice little turns up, but it is stronger. In the crowded pond the world draws two cards at a time.
+Example: The globe shows a frozen sea with iron under it. You put fire and fur in your first deck, because iron is what you are after this time.
 
-- One of three, each with its own rule **(pick)**: Every run starts with a choice you can build for.
-- The world decides: You see the next water before you start over, and build for it.
+- One of three, each with its own rule **(pick)**: Every run starts with a choice you can build for. It is there to try.
+- The world decides: You see a globe with the next world before you start over, what is rare there and what is plentiful, and build for it.
+- Both: Three globes, and you choose one. More to read before each run.
 - Always the same sea: The variation comes from your way of life, your decks and your world.
 
-Status: Open (new 2026-12-29)
+Status: Open, reworded 2026-12-29
 
 ## Decks (D)
 
@@ -766,7 +778,7 @@ Status: Agreed 2026-12-28. You choose which deck to draw from.
 - Everything is shown: The encyclopedia fills in as you do it, but holds no surprises.
 - Nothing is shown: Finding combinations is a game of its own, with hints in the encyclopedia.
 
-Status: Agreed 2026-12-28. Nothing is shown until you have found it. Once a combination is known, picking up the card shows where it can be used, and placing it previews the effect. Every placement is confirmed before anything happens.
+Status: Agreed 2026-12-28, extended 2026-12-29. Nothing is shown until you have found it. Once a combination is known, picking up the card shows where it can be used, and placing it previews the effect. Every placement is confirmed before anything happens. "Combinations not done before should show a questionmark and those that are proven to do nothing shows an X."
 
 ### D5
 
@@ -850,7 +862,7 @@ Example: A lysosome has earned quietly for six turns. You push it out with a fla
 - The oldest falls out by itself: A belt of six places. The same deed, but the timing is the puzzle.
 - It is simply replaced: Parts stay until you change them, and deeds are cards of their own.
 
-Status: Agreed 2026-12-28. It does its deed on the way out, and you choose which one.
+Status: Agreed 2026-12-28. It does its deed on the way out, and you choose which one. The part itself then comes back to your hand, as follows from [D14](#d14).
 
 ### D13
 
@@ -860,7 +872,7 @@ Status: Agreed 2026-12-28. It does its deed on the way out, and you choose which
 - A pressed run: The whole cell becomes one card that does a small version of it.
 - Only the collection: You choose freely from every kind you have found.
 
-Status: Agreed 2026-12-28. Neither the egg nor the pressed run. The starting deck is built from the kinds you have unlocked, as in [D6](#d6).
+Status: Agreed 2026-12-28. Neither the egg nor the pressed run. The starting deck is built from the kinds you have unlocked, as in [D6](#d6). The owner wasn't sure what "only the collection" meant, only that the other two were out.
 
 ### D14
 
@@ -872,7 +884,13 @@ Example: Engulf and a stray bacterium become a mitochondrion. The bacterium’s 
 - There is a smallest size: The deck may shrink to twelve. Making it lean is then a strategy, as in most deckbuilders.
 - Nothing is used up: Combining adds a card and keeps both. Kind, but the deck clogs up.
 
-Status: Agreed 2026-12-28. Cards are changed rather than lost: what a card becomes depends on how it was used up. Some actions may eat cards, down to a smallest size. Cards sent to an encounter come back, perhaps stronger, perhaps weaker.
+Status: Agreed 2026-12-28, made clearer 2026-12-29. **A deck rarely shrinks during a run, because playing a card gives one back to your hand.** There are two exceptions: a card laid on an empty place, and a card at work in an action.
+
+- The owner, 2026-12-28: "Your deck should never shrink in size during play (?), but cards can be consumed to create new ones, both for your current layer and for the one above it."
+- The owner, 2026-12-29: "What happened to 'most actions that place a card return one to your hand'? Exceptions should be cards placed into empty places, and cards currently working on an action."
+- What a card becomes depends on how it was used up. Cards sent to an encounter come back, perhaps stronger, perhaps weaker.
+- Actions that really eat cards, down to a smallest size, are something the owner would *consider*. An earlier record made it sound like a rule, and the game let decks run dry.
+- Which card comes back is [D28](#d28). What a deck that only grows does to the game is [D29](#d29).
 
 ### D15
 
@@ -1003,7 +1021,7 @@ Status: Open, reworded 2026-12-29
 - A slot that takes a card: the card keeps working there until it can give no more **(pick)**: You see what is working, and for how long.
 - A button that uses a card up at once: Quick, but it looks like every other move.
 
-Status: Agreed 2026-12-29. "Actions should take a card into it (clearly slotted), which keeps on working until the card cannot provide more." Encounters stay apart from them, as cards that turn up at the top.
+Status: Agreed 2026-12-29. "Actions should take a card into it (clearly slotted), which keeps on working until the card cannot provide more." Encounters stay apart from them, as cards that turn up at the top. Later the same day: "I still want a clearer divide between actions and encounters." The playable version now separates them in place, colour, shape and wording, and no action touches an encounter any more. Whether that is clear enough is for the owner to say.
 
 ### D26
 
@@ -1026,6 +1044,34 @@ Status: Open
 - Chosen threads: you draw a few links yourself, and they can cross the cell: The most freedom, and the most to handle on a phone.
 
 Status: Open
+
+### D28
+
+**Which card comes back to your hand?** That one comes back is agreed ([D14](#d14)). Which one, and when, is filled in.
+
+Example: You mix a fibre of 6 into a bubble. Do you get a plain fibre of 3, the fibre as it was, or whatever is on top of the deck?
+
+- What is left of the one you played **(pick)**: A plain card with half its number when it became part of something. The card itself, a little changed, after an encounter. The old part when you swapped.
+- The card itself: Nothing is ever used up, so growing a part costs only the turn.
+- The top card of the deck: Always a surprise, and you can keep going.
+- One you choose from the discards: The strongest, and the most to think about every time.
+
+When: in the playable version it waits in your hand for the next draw from that deck, at most three of them. It could also be playable at once, so one good move leads to another.
+
+Status: Open (new 2026-12-29)
+
+### D29
+
+**What keeps a growing deck from becoming a heap?** Decks no longer shrink. The simulated player starts with 12 cell cards, ends its first run with 19 to 29 and later ones with 60 to 160. After fifty runs a creature deck can hold 150 to 300, and then you never see most of it twice.
+
+Example: You combined your way to a wonderful tail in turn 4. In turn 30 it is one of 140 cards.
+
+- Two of a kind, then they merge **(pick)**: A third one makes the weakest stronger instead of joining. The playable version does this for cards sent up, but not for others.
+- You send cards away: Up to the next layer, into the world, to a rival. Every way out gives something.
+- Bigger hands: The larger the deck, the more cards you draw at a time.
+- It is fine: A large deck is a sign of a rich life, and what you want most stays in play anyway.
+
+Status: Open (new 2026-12-29)
 
 ## Trees (T)
 
@@ -1067,7 +1113,7 @@ Status: To test in [E7](lab.md#experiments). All three may have a place.
 - Buy everything: Order is the only choice.
 - Choices everywhere: With a respec.
 
-Status: Agreed 2026-12-28. A few either-or forks. Late upgrades might open both sides.
+Status: Agreed 2026-12-28. A few either-or forks, and a fork can be switched. Late upgrades might open both sides.
 
 ### T5
 
@@ -1111,7 +1157,7 @@ From earlier answers: You suggested that upgrades bring automation and catch-up 
 - Catch-up speed: Everything you have passed before runs many times faster.
 - A later start: Upgrades let you begin with a grown cell, or even a creature.
 
-Status: To test in [E4](lab.md#experiments). All three seem good, perhaps combined.
+Status: To test in the [playable version](features/playable.md) (planned as E4). All three seem good, perhaps combined.
 
 ### I4
 
