@@ -54,7 +54,7 @@ export function table(app, S, on) {
   // ── the screen ──
   const TIPS = ['Draw from the cell deck. The first draw of every turn is free.', 'Choose a card. Every place it can go lights up.', 'Tap a lit place to see what would happen there.', 'Draw as long as you can pay. Then end the turn.'];
   function render() {
-    const g = G(); if (!g) return; root.parentElement.dataset.water = g.water || 'sea'; if (g.hand) tab = g.hand.l; if (!g.lay[tab].open) tab = 0;
+    const g = G(); if (!g) return; document.documentElement.dataset.water = g.water || 'sea'; if (g.hand) tab = g.hand.l; if (!g.lay[tab].open) tab = 0;
     const e = R.earn(g), L = g.lay[tab], row = R.here(g, tab), open = [0, 1, 2].filter((l) => g.lay[l].open), c = g.hand && sel !== null ? g.hand.cards[sel] : null, pay = Me.payout(g, M()), left = R.ageLeft(g);
     root.className = `play l${tab} rows${Math.ceil(L.board.length / 2)}`; root.style.setProperty('--rows', Math.ceil(L.board.length / 2));
     $('header', root).innerHTML = `<button class="clock" data-do="age" aria-label="Turn ${g.turn}, age ${R.age(g)}, ${many(left, 'turn')} left"><svg viewBox="0 0 40 40">${Array.from({ length: g.len }, (_, i) => { const a = (i / g.len) * 360, on = i >= left; return `<path class="${on ? 'gone' : ''}" pathLength="360" d="M20 3a17 17 0 1 1-.01 0" stroke-dasharray="${360 / g.len - 9} 360" stroke-dashoffset="${-a - 4}"/>`; }).join('')}<text x="20" y="26">${R.age(g)}</text></svg><span><b>Turn ${g.turn}</b><small>age ${R.age(g)}</small></span></button>
