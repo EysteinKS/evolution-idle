@@ -1,7 +1,7 @@
 // Small ink drawings in a 48 x 48 box: [washed shapes, ink lines, solid ink, wash alone]. Washed shapes also get an
 // outline, and all wash sits a little to the side, as if the printer had been in a hurry.
 // Holes in solid ink run the other way round than the shape they are cut from (no even-odd rule: the tree screen fills plainly).
-import { WORLD } from '../rules/cards.js?v=0963581';
+import { WORLD } from '../rules/cards.js?v=e6b8d85';
 const o = (x, y, r, s = r) => `M${x - r} ${y}a${r} ${s} 0 1 0 ${2 * r} 0a${r} ${s} 0 1 0 ${-2 * r} 0z`;   // a circle or an oval
 const h = (x, y, r, s = r) => `M${x - r} ${y}a${r} ${s} 0 1 1 ${2 * r} 0a${r} ${s} 0 1 1 ${-2 * r} 0z`;   // the same, the other way round
 const A = {
@@ -152,6 +152,7 @@ const G = {
   drift: ['M2 8c3-4 5-4 8 0s5 4 8 0l2.5-3M16 4.5h5V10M2 17c3-4 5-4 8 0s5 4 8 0 3-2.5 4-2.5'],
   eat: ['', 'M20 5.5A10.5 10.5 0 1 0 20 18.5L11.5 12z' + h(11, 6.5, 1.5) + o(20.5, 12, 2)],
   up: ['M12 21.5V4M4.5 11L12 3l7.5 8'],
+  comes: ['M8.5 3.5L3.5 8.5l5 5M4 8.5h10.5a5.75 5.75 0 0 1 0 11.5H7'],
   world: [o(12, 12, 9.5) + 'M2.5 12h19M12 2.5c-6 5.5-6 13.5 0 19M12 2.5c6 5.5 6 13.5 0 19'],
   age: ['M5 2.5h14M5 21.5h14M7 2.5c0 5 5 6 5 9.5s-5 4.5-5 9.5M17 2.5c0 5-5 6-5 9.5s5 4.5 5 9.5', 'M7 21.5c0-5 5-6 5-9.5 0 3.5 5 4.5 5 9.5zM8.5 6.5h7L12 11z'],
   deck: ['M4 18.5h16M6.5 22.2h11', 'M6 1.5h12A1.5 1.5 0 0 1 19.5 3v11a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 14V3A1.5 1.5 0 0 1 6 1.5z'],

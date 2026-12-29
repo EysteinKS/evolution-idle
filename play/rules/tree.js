@@ -7,7 +7,7 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=0963581';
+import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=e6b8d85';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, more = (n, t) => `${n} more ${t}${n === 1 ? '' : 's'}`;
 export const STATS = {
@@ -67,11 +67,11 @@ export const KEYS = {
   reflex: 'The cell can play its free draws by itself. You can switch it off.', habit: 'The creature can play its first draw by itself. You can switch it off.',
   routine: 'Habit can play the rest of a turn for you. It never tries anything new, and stops when there is something to choose.',
   bones: 'Your last species can turn up as old bones, with a card of its own.', museum: 'Fossils count double.',
-  down: 'A society card can be sent down, and is used up. The strongest part on the body, or in the cell, grows by half its number.', domestic: 'A visitor you win over with a society card joins the body’s deck as well.',
+  down: 'A society card can be sent down. The strongest part on the body, or in the cell, grows by half its number.', domestic: 'A visitor you win over with a society card joins the body’s deck as well.',
   open: 'Strangers turn up twice as often, and bring cards with +6.', closed: 'Weather can no longer reach you, and what society has in place earns 30% more.',
   patent: 'You keep 30% more ideas.', commons: 'Society draws cost half, and show one more card.',
   both: 'Both sides of every either-or can be yours.', outside: 'Something outside looks back. This is as far as the game goes, for now.',
-  recall: 'Parts that are swapped out go on top of the deck.',
+  recall: 'Parts that are swapped out come back 2 stronger.',
 };
 
 const CELL = [['F', 'Appetite', 'F', `
@@ -444,13 +444,16 @@ export const open = (M, n) => (!n.from.length || n.from.some(([p, l]) => levelOf
 export const shut = (M, n) => !!n.or && levelOf(M, n.or) > 0 && !levelOf(M, n.id) && !hasKey(M, 'both');
 export const hasKey = (M, key) => Object.keys(M.lv).some((id) => M.lv[id] && NODE[id]?.key === key);
 export function stateOf(M, n) { const l = levelOf(M, n.id); if (l >= n.max) return 'max'; if (shut(M, n)) return 'shut'; if (!open(M, n)) return 'locked'; return M.cur[n.cur] >= priceOf(n, l) ? 'can' : 'poor'; }
+// Forks can be switched: a whole tree can be taken back between runs, for everything it cost.
+export const spent = (M, tree) => { const out = {}; for (const n of tree.nodes) for (let i = 0; i < levelOf(M, n.id); i++) out[n.cur] = (out[n.cur] || 0) + priceOf(n, i); return out; };
+export function takeBack(M, tree) { for (const [c, n] of Object.entries(spent(M, tree))) M.cur[c] += n; for (const n of tree.nodes) { delete M.lv[n.id]; if (n.world) delete M.world[n.world]; } }
 export function buy(M, n, times = 1) { let k = 0; while (k < times && stateOf(M, n) === 'can') { M.cur[n.cur] -= priceOf(n, levelOf(M, n.id)); M.lv[n.id] = levelOf(M, n.id) + 1; k++; } if (k && n.world && M.world[n.world] === undefined) M.world[n.world] = n.world === 'light' ? 'dark' : 'hungry'; return k; }
 // All the small steps in one tree that you can pay for, cheapest first. Cards, rules and either-ors are yours to choose. Without `real` it only counts.
 export function buySmall(M, tree, real) {
   const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur), what = {}; let times = 0;
   for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, what, n: had - N.cur[tree.cur] }; times++; what[best.n] = (what[best.n] || 0) + 1; } }
 export function textOf(n, level) {
-  if (n.card) return `${title(n.card)} can go in ${KINDS[n.card].l ? `what waits for ${KINDS[n.card].l === 1 ? 'a creature' : 'a society'}` : 'your first deck'}. ${KINDS[n.card].here ? KINDS[n.card].here + '.' : 'A deed: it swallows the biggest visitor it can manage.'}`;
+  if (n.card) return `${title(n.card)} can go in ${KINDS[n.card].l ? `what waits for ${KINDS[n.card].l === 1 ? 'a creature' : 'a society'}` : 'your first deck'}. ${KINDS[n.card].here ? KINDS[n.card].here + '.' : ''}`;
   if (n.world) return `It can turn up in your world. ${WORLD[n.world].t}. ${WORLD[n.world].type === 'Ground' ? 'Treasure brings trouble, and you choose which.' : ''}`.trim();
   if (n.key) return KEYS[n.key]; return level ? STATS[n.stat](+(n.amount * level).toFixed(1)) + '.' : ''; }
 // Everything you own, added up: S.stat for numbers, S.key for rules. A rule bought twice counts twice.
