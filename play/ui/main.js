@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which screen is up.
-import * as R from '../rules/run.js?v=e6b8d85'; import * as Me from '../rules/meta.js?v=e6b8d85'; import { KINDS, DEEDS, SUITS, LAYERS, FINDS } from '../rules/cards.js?v=e6b8d85';
-import { art, suit, glyph } from './art.js?v=e6b8d85'; import { table } from './table.js?v=e6b8d85'; import { pages, wakePage } from './pages.js?v=e6b8d85'; import { $, el, load, save, many, low } from './util.js?v=e6b8d85';
+import * as R from '../rules/run.js?v=dac3d43'; import * as Me from '../rules/meta.js?v=dac3d43'; import { KINDS, DEEDS, SUITS, LAYERS, FINDS } from '../rules/cards.js?v=dac3d43';
+import { art, suit, glyph } from './art.js?v=dac3d43'; import { table } from './table.js?v=dac3d43'; import { pages, wakePage } from './pages.js?v=dac3d43'; import { $, el, load, save, many, low } from './util.js?v=dac3d43';
 
 const app = $('#app'), V = 2, S = load() || { v: V, M: Me.newMeta(), G: null }, query = new URLSearchParams(location.search);
 const keep = () => save({ v: V, M: S.M, G: S.G }), old = S.v !== V && S.M.runs + (S.G?.turn || 0) > 0; if (S.v !== V) { S.G = null; S.v = V; } R.mend(S.G);
@@ -52,7 +52,7 @@ const waits = () => (S.G?.left || []).splice(0).filter(() => S.M.runs || S.G.sta
 const board = table(app, S, { grew, depth, keep, moment, toast, wake, over, age, page: (p) => { board.hide(); view.open(p); }, loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { view.hide(); board.show(); }, async jump(k) {
   const mine = 'evolution-idle:mine'; if (k === 'back') { const t = JSON.parse(localStorage.getItem(mine)); localStorage.removeItem(mine); S.M = t.M; S.G = t.v === V ? R.mend(t.G) : null; }
-  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=e6b8d85')).LATER[k](); }
+  else { if (!localStorage.getItem(mine)) localStorage.setItem(mine, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=dac3d43')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
 addEventListener('visibilitychange', () => document.hidden && keep());
 

@@ -1,8 +1,8 @@
 // The body on the table: where the parts sit, what they sit in, and the threads between them.
 // The parts are buttons on top. This draws the cell itself and every link, in one picture behind them.
-import { suit } from './art.js?v=e6b8d85'; import { el, calm } from './util.js?v=e6b8d85';
+import { suit } from './art.js?v=dac3d43'; import { el, calm } from './util.js?v=dac3d43';
 
-const DEEP = { F: '#a9480c', T: '#a01c5c', C: '#4338a8', B: '#0d6656' }, WASH = { F: '#f0b981', T: '#ecaccb', C: '#c1b9f0', B: '#a6d8c6' }, INK = '#2a1a10';
+const FILL = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, INK = '#17202e';
 const TAU = Math.PI * 2, { sin, cos, abs, max, min, round } = Math, r1 = (x) => round(x * 10) / 10;
 
 // A soft rectangle: the ring the parts lie on. Points are spread evenly along it.
@@ -25,22 +25,21 @@ const blob = (cx, cy, rx, ry, ph, amp) => { const n = 14, P = Array.from({ lengt
   const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let d = `M${m(P[n - 1], P[0]).map(r1)}`; for (let i = 0; i < n; i++) d += `Q${P[i].map(r1)} ${m(P[i], P[(i + 1) % n]).map(r1)}`; return d + 'Z'; };
 function skin(w, h, S, stage) {
   const cx = w / 2, cy = h / 2, move = (q, dur, f) => (calm() ? '' : `<animate attributeName="d" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="${[0, 2.1, 4.2, 0].map((p) => f(p + q)).join(';')}"/>`);
-  const body = (p) => blob(cx, cy, S.rx, S.ry, p, 0.02), inner = (p) => blob(cx, cy, S.rx - 5, S.ry - 5, p, 0.02);
+  const body = (p) => blob(cx, cy, S.rx, S.ry, p, 0.02), inner = (p) => blob(cx - 4, cy - 5, S.rx - 8, S.ry - 9, p, 0.02);
   let hair = ''; if (stage > 2) { const n = stage > 3 ? 44 : 26; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, [x, y] = soft(a, S.rx, S.ry, 2.7), l = Math.hypot(x, y), u = x / l, v = y / l, b = sin(i * 1.7) * 2.5; hair += `M${r1(cx + x)} ${r1(cy + y)}q${r1(u * 4 - v * b)} ${r1(v * 4 + u * b)} ${r1(u * 7 - v * b * 0.4)} ${r1(v * 7 + u * b * 0.4)}`; } }
-  return `<defs><radialGradient id="cy" cx="42%" cy="34%" r="75%"><stop offset="0" stop-color="#fbfff2"/><stop offset=".55" stop-color="#d9f2e2"/><stop offset="1" stop-color="#9fd3c3"/></radialGradient><radialGradient id="halo"><stop offset=".6" stop-color="#eafff0" stop-opacity=".34"/><stop offset="1" stop-color="#eafff0" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="${cx}" cy="${cy}" rx="${S.rx * 1.17}" ry="${S.ry * 1.24}" fill="url(#halo)"/>${hair ? `<path d="${hair}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` : ''}
-    <path class="mem" d="${body(0)}" fill="url(#cy)" stroke="${INK}" stroke-width="3.2">${move(0, 9, body)}</path><path d="${inner(0)}" fill="none" stroke="#5f9c8c" stroke-width="1.3" opacity=".75">${move(0, 9, inner)}</path>
-    ${[[-0.5, -0.2, 3], [0.36, -0.42, 2.2], [0.2, 0.52, 3.4], [-0.28, 0.46, 2]].map(([x, y, r]) => `<circle cx="${r1(cx + x * S.rx)}" cy="${r1(cy + y * S.ry)}" r="${r}" fill="none" stroke="#5f9c8c" stroke-width="1.1" opacity=".7"/>`).join('')}`; }
-const face = (cx, cy, k) => `<g class="face" transform="translate(${r1(cx)} ${r1(cy)}) scale(${k})"><g class="eyes"><ellipse cx="-13" cy="0" rx="4.6" ry="5.6" fill="${INK}"/><ellipse cx="13" cy="0" rx="4.6" ry="5.6" fill="${INK}"/><circle cx="-11.500" cy="-2" r="1.700" fill="#fff"/><circle cx="14.500" cy="-2" r="1.700" fill="#fff"/></g><path d="M-6 9.500q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="-21" cy="8" rx="4.500" ry="2.600" fill="#eda5a0" opacity=".7"/><ellipse cx="21" cy="8" rx="4.500" ry="2.600" fill="#eda5a0" opacity=".7"/></g>`;
+  return `<path d="${blob(cx + 2, cy + 7, S.rx, S.ry, 0, 0.02)}" fill="#0a142038"/>${hair ? `<path d="${hair}" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/>` : ''}
+    <path class="mem" d="${body(0)}" fill="#9fd9bd" stroke="${INK}" stroke-width="4">${move(0, 9, body)}</path><path d="${inner(0)}" fill="#e2f6e4">${move(0, 9, inner)}</path>
+    <path d="${[[-0.52, -0.3], [0.34, -0.5], [0.24, 0.5], [-0.34, 0.42], [0.6, 0.08]].map(([x, y]) => `M${r1(cx + x * S.rx)} ${r1(cy + y * S.ry)}q4-5 8 0t8 0`).join('')}" fill="none" stroke="#9fd9bd" stroke-width="3" stroke-linecap="round"/>`; }
+const face = (cx, cy, k) => `<g class="face" transform="translate(${r1(cx)} ${r1(cy)}) scale(${k})"><g class="eyes"><ellipse cx="-13" cy="0" rx="4.6" ry="5.6" fill="${INK}"/><ellipse cx="13" cy="0" rx="4.6" ry="5.6" fill="${INK}"/><circle cx="-11.500" cy="-2" r="1.700" fill="#fff"/><circle cx="14.500" cy="-2" r="1.700" fill="#fff"/></g><path d="M-6 9.500q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="-21" cy="8" rx="4.500" ry="2.600" fill="#f7a3a3"/><ellipse cx="21" cy="8" rx="4.500" ry="2.600" fill="#f7a3a3"/></g>`;
 
 // ── links ──
 const bend = (a, b, c, k) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [c[0] - m[0], c[1] - m[1]], l = Math.hypot(...d) || 1; return [m[0] + (d[0] / l) * k, m[1] + (d[1] / l) * k]; };
 const mid = (a, q, b) => [(a[0] + 2 * q[0] + b[0]) / 4, (a[1] + 2 * q[1] + b[1]) / 4];
 function thread(layer, a, b, c, s, ghost, w) {
   const far = layer && abs(a[0] - b[0]) > w * 0.45, stack = layer && abs(a[0] - b[0]) < 30, q = bend(a, b, c, far ? -26 : stack ? 74 : 9), d = `M${a.map(r1)}Q${q.map(r1)} ${b.map(r1)}`, m = mid(a, q, b);
-  if (ghost) return `<path d="${d}" fill="none" stroke="#fffbe8" stroke-width="8" stroke-linecap="round" opacity=".55"/><path class="maybe" d="${d}" fill="none" stroke="${DEEP[s]}" stroke-width="4.500" stroke-dasharray="7 6"/>`;
-  const line = layer === 2 ? `<path d="${d}" fill="none" stroke="#e9d3a2" stroke-width="8.500"/><path d="${d}" fill="none" stroke="${DEEP[s]}" stroke-width="2" stroke-dasharray="6 5"/>` : `<path d="${d}" fill="none" stroke="${WASH[s]}" stroke-width="7"/><path class="flow" d="${d}" fill="none" stroke="${DEEP[s]}" stroke-width="2.400" stroke-dasharray="3 7" stroke-linecap="round"/>`;
-  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${layer === 2 ? 12 : 10.5}" stroke-linecap="round"/>${line}<circle cx="${r1(m[0])}" cy="${r1(m[1])}" r="9.500" fill="#fff8e4" stroke="${INK}" stroke-width="1.800"/><g transform="translate(${r1(m[0] - 6.5)} ${r1(m[1] - 6.5)})" style="color:${DEEP[s]}">${suit(s).replace('<svg class="suit s' + s + '"', `<svg class="suit s${s}" x="0" y="0" width="13" height="13" style="width:13px;height:13px"`)}</g>`; }
+  if (ghost) return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="8"/><path class="maybe" d="${d}" fill="none" stroke="#ffd02b" stroke-width="4.500" stroke-dasharray="7 6"/>`;
+  const line = layer === 2 ? `<path d="${d}" fill="none" stroke="#fff" stroke-width="7"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="2.400" stroke-dasharray="7 6"/>` : `<path d="${d}" fill="none" stroke="${FILL[s]}" stroke-width="7"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="12.500"/>${line}<circle cx="${r1(m[0])}" cy="${r1(m[1])}" r="10" fill="${FILL[s]}" stroke="${INK}" stroke-width="2.600"/><g transform="translate(${r1(m[0] - 6.5)} ${r1(m[1] - 6.5)})">${suit(s).replace('<svg class="suit s' + s + '"', `<svg class="suit" x="0" y="0" width="13" height="13" style="width:13px;height:13px;color:${INK}${'TB'.includes(s) ? `;fill:none;stroke:${INK};stroke-width:3.4;stroke-linecap:round` : ''}"`)}</g>`; }
 
 // Draws everything behind the parts. links: [{ i, j, s, ghost }], calls: where on the picture each part is.
 export function body(host) {
@@ -48,11 +47,11 @@ export function body(host) {
   return {
     show({ layer, stage, S, w, h, links, calls }) {
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`); const c = [w / 2, h / 2], key = [layer, stage, w, h, S.t, S.at.length].join();
-      if (key !== drawn) { drawn = key; $('.skin').innerHTML = layer ? '' : skin(w, h, S, stage); $('.top').innerHTML = layer ? '' : face(c[0], c[1] - 9 - (S.lift || 0), min(1.35, S.ry / 74)); }
+      if (key !== drawn) { drawn = key; $('.skin').innerHTML = !layer ? skin(w, h, S, stage) : S.pic ? `<ellipse class="disc" cx="${r1(S.pic[0] + S.pic[2] / 2)}" cy="${r1(h * 0.48)}" rx="${r1(min(S.pic[2] / 2 + 6, h * 0.52))}" ry="${r1(min(S.pic[3] / 2 - 4, h * 0.47))}"/>` : ''; $('.top').innerHTML = layer ? '' : face(c[0], c[1] - 9 - (S.lift || 0), min(1.35, S.ry / 74)); }
       $('.threads').innerHTML = links.map((x) => thread(layer, S.at[x.i], S.at[x.j], c, x.s, x.ghost, w)).join('');
       this.calls(S, calls || []); },
     // somebody touched it
     poke() { if (calm()) return; for (const q of ['.skin', '.top']) $(q).animate([{ transform: 'none' }, { transform: 'scale(1.04,.95)' }, { transform: 'scale(.975,1.035)' }, { transform: 'scale(1.01,.99)' }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); },
     // thin lines from a part to where it sits on the creature, as in an old plate
-    calls(S, calls) { $('.call').innerHTML = calls.map((p, i) => { const a = S.at[i]; if (!p || !a) return ''; const d = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, u = (p[0] - a[0]) / d, v = (p[1] - a[1]) / d, k = S.t / 2 + 2; return d < k + 8 ? '' : `<path d="M${r1(a[0] + u * k)} ${r1(a[1] + v * k)}L${r1(p[0])} ${r1(p[1])}" stroke="#f6eed8" stroke-width="1.300" opacity=".75"/><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="2.400" fill="#f6eed8" stroke="${INK}" stroke-width="1"/>`; }).join(''); } };
+    calls(S, calls) { $('.call').innerHTML = calls.map((p, i) => { const a = S.at[i]; if (!p || !a) return ''; const d = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, u = (p[0] - a[0]) / d, v = (p[1] - a[1]) / d, k = S.t / 2 + 2; return d < k + 8 ? '' : `<path d="M${r1(a[0] + u * k)} ${r1(a[1] + v * k)}L${r1(p[0])} ${r1(p[1])}" stroke="#fff" stroke-width="1.800"/><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="3.200" fill="#fff" stroke="${INK}" stroke-width="1.800"/>`; }).join(''); } };
 }

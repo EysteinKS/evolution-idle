@@ -10,6 +10,8 @@ export const low = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s), cap = (s) =
 export const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 export const coin = (n, cur) => `${fmt(n)} ${n === 1 ? cur.replace(/s$/, '') : cur}`;
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The colours of the place you are in, on the page and on the edge of the phone's own bar.
+export const flood = (water, part) => { const r = document.documentElement; r.dataset.water = water; $('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(r).getPropertyValue(part).trim()); };
 const KEY = 'evolution-idle:save';
 export const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 export const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } };
