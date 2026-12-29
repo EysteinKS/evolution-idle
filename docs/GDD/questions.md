@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 112 questions · 74 agreed · 15 to test · 3 deferred · 20 open
+**Updated:** 2026-12-29 · 116 questions · 74 agreed · 19 to test · 3 deferred · 20 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -39,8 +39,12 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 
 E3 to E6, E8 and E9 were planned for a game without cards. These are now tried in the [playable version](features/playable.md), and a verdict on it answers them.
 
-- [R13](#r13) What ends a run? (E12)
-- [R14](#r14) Where should the damage go? (E12)
+- [R13](#r13) What ends a run? (E12, E14)
+- [R14](#r14) Where should the damage go? (E12, E14)
+- [C9](#c9) What ends a creature’s life? (E14)
+- [S6](#s6) What ends a society? (E14)
+- [L8](#l8) What happens to the rest when a layer is lost? (E14)
+- [L9](#l9) How do the layers make each other harder and easier? (E14)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
@@ -53,7 +57,7 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 - [T1](#t1) One unlock tree or several? (E7)
 - [T3](#t3) What do nodes give you? (E7)
 - [I3](#i3) How do you get back to where you were? (E4)
-- [U4](#u4) What should it look like? (E11)
+- [U4](#u4) What should it look like? (E11, E13)
 
 ## Deferred
 
@@ -349,6 +353,36 @@ Status: Agreed 2026-12-28. Every layer you reached. The layers should also feed 
 
 Status: Agreed 2026-12-28. Leave the door open.
 
+### L8
+
+**What happens to the rest when a layer is lost?** The owner, 2026-12-29: "We should also consider if losing the cell stage while at a later stage ends the run or not."
+
+Example: A creature is walking about when something eats the last part of its cell. 4 damage is left over.
+
+- The rest goes up **(pick)**: The layer above takes the 4, and you fill the cell again while the body pays. Only the top layer can end the run. So losing the cell ends it while you are a cell, and hurts later.
+- The run ends: Every layer is a way to lose, so three things need watching at once.
+- You fall back: The layer above goes too, and you play on from the one below.
+- Nothing more: An empty cell simply earns nothing until you fill it.
+
+The pick is one rule for all three layers: what a part can't take goes to the next part, and what a layer can't take goes to the layer above. With nothing above, the life is over.
+
+Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
+
+### L9
+
+**How do the layers make each other harder and easier?** The owner, 2026-12-29: "maybe there are trickle-down difficulty modifiers? Maybe even both ways?"
+
+Example: Your society makes medicine, so everything out there waits a turn longer. Its smoke makes the same things stronger.
+
+- One good and one bad link each way **(pick)**: Up, a rich cell feeds the body, but damage it can't take goes up as well. Down from the body, skin takes the first part of every hit, but the body eats of the cell's energy. Down from the society, medicine makes timers longer, but smoke makes what is out there stronger.
+- Only good links: A later layer is a reward for the ones below, and difficulty comes from outside.
+- Only from the top down: What you become decides how hard the old layers are.
+- One number: Every layer makes everything a little harder, the same way in every run.
+
+A link should change what you do in the other layer, not only a number there.
+
+Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
+
 ## Cells (M)
 
 ### M1
@@ -514,7 +548,7 @@ From earlier answers: You said nothing should ever stall.
 - It can shrink: Bad matches cost population, never the run.
 - It can go extinct: The run ends early with a smaller payout.
 
-Status: Agreed 2026-12-28. No. Confirmed by [R10](#r10).
+Status: Agreed 2026-12-28. No. Confirmed by [R10](#r10). Being reopened by [C9](#c9), since the owner asked on 2026-12-29 for ways to lose in every layer. Until that is answered, this stands.
 
 ### C7
 
@@ -540,6 +574,21 @@ Example: Your herd moves to the ice. Fur counts double there, legs half.
 - Keep it as it is: The cell's rules with other cards.
 
 Status: Open, reworded for cards 2026-12-29. The owner said it needs a prototype.
+
+### C9
+
+**What ends a creature’s life?** The owner, 2026-12-29: "I would also like for the two other stages to act differently in terms of losing conditions."
+
+Example: Your body eats 14 a turn and the cell brings 11. It has gone hungry for two turns.
+
+- It runs short **(pick)**: The body eats every turn, and big parts eat more. Three hungry turns in a row, and it is over. The choice is how big you dare to be.
+- It meets something larger: Rivals and winters, as in the cell, with other cards.
+- It grows old: A set number of turns, and the next generation takes over with what you leave it.
+- It loses its place: The habitat changes, and a body that doesn't fit has to change with it ([C8](#c8)).
+
+This would change [C6](#c6), where a species can't fail. The cell is threatened by something from outside. The pick makes the creature a threat to itself, through its size.
+
+Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
 ## Science (S)
 
@@ -597,6 +646,19 @@ Example: At the press you choose between the assembly line, which lets more card
 - Great works: Each mark is a goal with a condition your build must meet.
 
 Status: Open (new 2026-12-29)
+
+### S6
+
+**What ends a society?** From the same message as [C9](#c9): each stage should have its own way of losing.
+
+Example: The press earns twice as much with coal. Two more turns like that, and the air is full.
+
+- It does it to itself **(pick)**: All work makes smoke. Too much of it, and the society falls. The choice is how fast you dare to go.
+- It falls apart: Parts of different kinds pull in different directions, and too much strain splits it.
+- Another society: A rival with a deck of its own.
+- It can't fall: A society is the reward, and only what is below it can be lost.
+
+Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
 ## Builds (R)
 
@@ -759,7 +821,9 @@ The pick is now the mix: every encounter has a number and a timer. At zero it hi
 
 Not solved: cell decks hold about 25 cards in a first life and about 90 after eight, so running out would almost never happen unless attacks also eat cards, or decks get smaller.
 
-Status: To test in [E12](lab.md#experiments). The owner wants running out of cards to be possible, and is imagining timers and health. The rest is open.
+**The owner, 2026-12-29, after E12:** "The three in one sounds good for the cell stage." That is the mix above: timers and health, cards that can be eaten, and the ice as a very large encounter with a very long timer. The other two stages should end in other ways: [C9](#c9) and [S6](#s6).
+
+Status: To test in [E14](lab.md#experiments). For the cell, the owner has chosen the three in one. How it plays with parts as health ([R14](#r14)) is what is being tried.
 
 ### R14
 
@@ -771,7 +835,9 @@ Example: Something hungry has 6 left when its timer runs out.
 - The parts of the body: It takes 6 off the part it is aiming at. No extra number, but a bad turn can snowball.
 - Your cards: It eats your weakest card. Makes running out of cards a real danger.
 
-Status: To test in [E12](lab.md#experiments) (new 2026-12-29)
+**The owner, 2026-12-29:** "Maybe with the parts as health, leftover damage moving to the next part?" So the first part takes what it can, and the rest goes on to the next.
+
+Status: To test in [E14](lab.md#experiments). Leaning towards the parts as health, with what is left over moving on.
 
 ## Decks (D)
 
@@ -1309,7 +1375,9 @@ From earlier answers: You want to stay away from the petri dish, so I swapped ou
 
 The owner about the printed box, 2026-12-29: "the game starts to look too much like a generic mobile game", and "I do like the appearance of the trees and the card icons and how the suits look. But otherwise the different modals and menus might lack a bit of personality and UX refinement for efficient information delivery." So the card pictures, the suits and the trees stay, and what is around them is being tried in E11.
 
-Status: To test in [E11](lab.md#experiments), after [E1](lab.md#experiments). Needs to be seen.
+Of the three directions in E11 the owner asked for more of the field guide, 2026-12-29: "please do further refinement of the Field Guide look, seeing how it presents all information in the game". [E13](lab.md#experiments) takes it through every screen. That is an interest, not yet a choice.
+
+Status: To test in [E13](lab.md#experiments), after [E1 and E11](lab.md#experiments). Leaning towards the field guide.
 
 ### U5
 
