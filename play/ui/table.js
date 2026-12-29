@@ -1,5 +1,5 @@
 // The table: one run being played. Everything here shows the rules or asks them what would happen; it decides nothing itself.
-import * as R from '../rules/run.js'; import * as Me from '../rules/meta.js'; import { habit, routine } from '../rules/habit.js';
+import * as R from '../rules/run.js'; import * as Me from '../rules/meta.js'; import { habit, onward } from '../rules/habit.js';
 import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, pair } from '../rules/cards.js';
 import { art, suit, glyph } from './art.js'; import { living } from './living.js';
 import { $, el, clone, fmt, sign, low, cap, many, calm } from './util.js';
@@ -140,6 +140,11 @@ export function table(app, S, on) {
     if (g.won && !g.told) { g.told = 1; on.moment({ art: 'geneedit', h: M().sing ? 'Again, and deeper' : 'The singularity', t: `Life understands itself, on turn ${g.turn}. It has notes.`, small: 'You can keep playing this run, or start over when you like.' }); }
     if (g.over) on.moment({ art: 'giant', h: 'The comet lands', t: 'It was on time. You keep everything this run has earned.', b: 'Start over', then: () => on.over() });
     on.keep(); render(); }
+  // one card after another, so that you see what habit does
+  async function playOn() { const g = G(), n = {}; g.log = []; sel = sheet = null;
+    for (let i = 0; i < R.MOST; i++) { const b = onward(g, M()); if (!b) break; if (b.o) n[b.o.to] = (n[b.o.to] || 0) + 1; tab = b.l; const t = Object.entries(n).map(([k, c]) => `${c} ${WENT[k]}`); said = t.length ? `By habit: ${t.join(', ')}.` : 'Nothing out of habit this turn.';
+      busy(600); render(); if (b.o?.i !== undefined) life.pulse(b.o.i, 'earn'); await new Promise((ok) => setTimeout(ok, calm() ? 30 : 170)); if (G() !== g) return; }
+    busy(120); after(); }
   const WENT = { rise: 'sent up', merge: 'mixed in', act: 'put to use', meet: 'won', slot: 'moved in', push: 'swapped' };
   const acted = (b) => ({ rise: `${low(nm(b.b))} went up`, merge: `${low(nm(b.k))} was mixed in`, act: `${low(nm(b.k))} was put to use`, meet: `${low(nm(b.k))} won` })[b.o.to] || `${low(nm(b.k))} moved in`;
   function endTurn() {
@@ -168,7 +173,7 @@ export function table(app, S, on) {
     if (d.world) { sheet = () => worldSheet(+d.world); busy(120); return render(); }
     if (d.do === 'close') { sheet = null; busy(120); return render(); } if (d.do === 'act') { sheet = actSheet; busy(120); return render(); } if (d.do === 'hold') return commit({ to: 'hold' });
     if (d.do === 'skip') { R.skip(g); sel = sheet = null; said = 'You let them all go by.'; busy(200); on.keep(); return render(); } if (d.do === 'again') { R.again(g); sel = null; busy(250); on.keep(); return render(); }
-    if (d.do === 'end') return endTurn(); if (d.do === 'run') return on.page('run'); if (d.do === 'age') { sheet = ageSheet; busy(120); return render(); } if (d.do === 'routine') { g.log = []; const n = {}; for (const b of routine(g, M())) n[b.o.to] = (n[b.o.to] || 0) + 1; const t = Object.entries(n).map(([k, c]) => `${c} ${WENT[k]}`); said = t.length ? `By habit: ${t.join(', ')}.` : 'Nothing out of habit this turn.'; sel = sheet = null; busy(420); return after(); } if (d.do === 'auto') { M().auto.on = !byItself(); said = M().auto.on ? 'From the next turn on, the free draws play themselves.' : 'You play every card yourself.'; on.keep(); return render(); }
+    if (d.do === 'end') return endTurn(); if (d.do === 'run') return on.page('run'); if (d.do === 'age') { sheet = ageSheet; busy(120); return render(); } if (d.do === 'routine') return playOn(); if (d.do === 'auto') { M().auto.on = !byItself(); said = M().auto.on ? 'From the next turn on, the free draws play themselves.' : 'You play every card yourself.'; on.keep(); return render(); }
   }
   function deal(t) { if (calm()) return; at('bottom').querySelectorAll('.card').forEach((n, i) => { const r = n.getBoundingClientRect(); n.classList.remove('pop'); n.animate([{ transform: `translate(${t.left + t.width / 2 - r.left - r.width / 2}px,20px) rotate(-8deg) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, delay: i * 55, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); }); }
   function ageSheet() { const g = G(), left = R.ageLeft(g); return frame(`Age ${R.age(g)}`, `${many(left, 'turn')} left, then it gets harder.`, `<div class="facts"><p>When an age ends, everything out there grows, and every draw costs ${R.weather(g, 'cold') ? 'more' : '1.5 times as much'}.</p><p>Strangers leave. Hungry and poisonous things leave you a burden.</p><p>Nothing can kill you. Start over when going on isn’t worth it.</p></div>`); }
