@@ -62,7 +62,7 @@ export const KEYS = {
   chooseway: 'You choose your creature’s way of life freely.', choosepath: 'You choose your society’s path freely.', twoways: 'A creature lives by two ways of life at once.',
   immune: 'Cell cards can take part in encounters of the body.', infect: 'Every win of the body brings a stray bacterium to the cell deck.',
   loot: 'Something you have fed leaves three of its cards. You choose one.',
-  warm: 'The body adds half as much again, and draws cost a tenth more.', coldblood: 'All draws cost a fifth less.',
+  warm: 'The body adds 1.5 times as much, and draws cost a tenth more.', coldblood: 'All draws cost a fifth less.',
   big: 'The body has one place less, and its parts earn 60% more.', small: 'The body has one more place, and its cards count 1 less in encounters.',
   reflex: 'The cell can play its free draws by itself. You can switch it off.', habit: 'The creature can play its first draw by itself. You can switch it off.',
   bones: 'Your last species can turn up as old bones, with a card of its own.', museum: 'Fossils count double.',

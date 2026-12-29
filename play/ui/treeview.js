@@ -500,7 +500,7 @@ export function treeView(host, { trees, api, onBack }) {
       const open = s === 'shut' ? (way.some((x) => x.id === k.or) || !other ? way : [{ id: k.or, text: `You chose ${other.k.n}` }]) : done ? [] : way;
       body += `<div class="tv-needs"><h3>${s === 'shut' ? 'Shut by your choice' : open.length > 1 ? 'Opens with any one of these' : 'Opens with'}</h3>${open.map(row).join('')}${s === 'shut' ? '' : (open.length > 1 && goals.length ? '<h3>And this</h3>' : '') + goals.map(row).join('')}</div>`;
     } else if (s !== 'max') {
-      const p = cost(k), has = api.money(p.cur), later = p.n <= has, many = !one && k.max - l > 1, can = s === 'can', short = later ? esc(api.note || 'Not now') : `${fmt(ceil(p.n - has))} more ${p.cur} needed`;
+      const p = cost(k), has = api.money(p.cur), later = p.n <= has, many = !one && k.max - l > 1, can = s === 'can', short = later ? esc(api.note || 'Not now') : `${fmt(ceil(p.n - has))} more ${ceil(p.n - has) === 1 ? p.cur.slice(0, -1) : p.cur} needed`;
       body += can ? `<div class="tv-buy${many ? ' tv-two' : ''}"><button class="tv-act" data-act="buy"><b>Buy</b><span>${p.t}</span></button>${many ? `<button class="tv-act tv-soft" data-act="max"><b>Buy max</b><span>${bulk(k)}</span></button>` : ''}</div>` : `<div class="tv-buy"><button class="tv-act" disabled><b>${p.t}</b><span>${short}</span></button></div>`;
     }
     const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(w.k.n)}</b></span></button>`;

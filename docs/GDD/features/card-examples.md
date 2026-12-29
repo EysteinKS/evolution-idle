@@ -1,10 +1,10 @@
 # Example cards
 
-**Status:** Idea · **Updated:** 2026-12-28
+**Status:** Idea · **Updated:** 2026-12-29
 
 Examples to talk about, not a card list. Nothing here is agreed, and no number is balanced. The rules behind them are in [cards and decks](cards.md). Biology and history are from memory and must be checked before use.
 
-In an encounter every card counts as its suit and its strength: Bag beats Food, Food beats Thread, Thread beats Code, Code beats Bag. Otherwise the highest number wins ([D15](../questions.md#d15)).
+They were written before the first cards could be played. The cards and pairs you can try are in [the playable version](playable.md), and many of these grew into them. In an encounter the number decides, and one suit helps against each kind of threat ([D15](../questions.md#d15)).
 
 ## Cell
 

@@ -1,6 +1,6 @@
 # Cards and decks
 
-**Status:** Idea, being tried in the lab · **Updated:** 2026-12-28 · **Example:** [Three decks](https://eysteinks.github.io/evolution-idle/lab/e10-cards/) (experiment E10) and [33 example cards](card-examples.md)
+**Status:** Idea, being tried · **Updated:** 2026-12-29 · **Example:** [the playable version](playable.md), and [33 example cards](card-examples.md)
 
 The heart of the game, since 2026-12-28. The first section is agreed. After it comes what the prototype had to fill in, which is not agreed.
 
@@ -51,7 +51,9 @@ The heart of the game, since 2026-12-28. The first section is agreed. After it c
 
 > Every turn is a few small, real choices: which of these three, and where. Over months you learn what life can be made of. Serves pillars 1 to 3.
 
-## What the prototype fills in (not agreed)
+## What the first prototype filled in (not agreed)
+
+This is how E10 played. [The playable version](playable.md#filled-in-not-agreed) has changed some of it, most of all what it takes to send a card up.
 
 | Rule | How it is tried |
 |---|---|
@@ -148,3 +150,4 @@ The owner's outline, a first proposal, and [five theorycrafters](../../research/
 | 2026-12-28 | The owner's outline, a first proposal, a world deck, and the theorycrafters' findings |
 | 2026-12-28 | First points agreed. Rewritten for turns, with a circle of suits, sizes for world cards, and the egg |
 | 2026-12-28 | Second round of answers: turns, encounters by number and suit, nothing carried over but what is unlocked. First prototype |
+| 2026-12-29 | An independent test of E10, and the playable version that grew out of it |

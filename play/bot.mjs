@@ -16,6 +16,8 @@ export const STYLES = { careful, random: (G, M, plan, opts, r) => opts[Math.floo
 export const value = (G, M) => { const p = Me.payout(G, M); return p.genes + 1.3 * p.instincts + 1.6 * p.ideas; };
 export const FORCE = {};                          // for comparing forms: { 1: a way of life, 2: a society }
 export function answer(G, r = () => 0.5, want) { const { l, options: o } = G.ask; const top = G.lay[l].deck.filter((c) => KINDS[c.k].type !== 'Burden').sort((a, b) => b.v + (KINDS[b.k].fx ? 3 : 0) - a.v - (KINDS[a.k].fx ? 3 : 0)).slice(0, 2).map((c) => c.id); const nice = l === 2 ? o.filter((p) => p !== 'muddlers') : o, w = FORCE[l] || (want && o.includes(want)) ? FORCE[l] || want : (nice.length ? nice : o)[Math.floor(r() * 0.999 * (nice.length || o.length))]; R.settle(G, w, top, G.ask?.two ? o.find((x) => x !== w) : null); }
+const choose = (G) => { if (!G.loot) return; const c = G.loot.cards, v = c.map((x) => x.v + (KINDS[x.k].fx ? 1 : 0)); R.takeLoot(G, NOPICK.on ? -1 : v.indexOf(Math.max(...v))); };
+export const NOPICK = { on: false };                 // for comparing: never take what an age offers
 export function run(M, seed, { plan = PLAN, style = 'careful', track, last = 45, stop = true, way } = {}) {
   const G = R.newRun(M, seed); let x = seed; const r = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let plays = 0, draws = 0, best = 0, most = 0; const curve = [];
   while (G.turn <= last && !G.won && !G.over) {
@@ -23,13 +25,13 @@ export function run(M, seed, { plan = PLAN, style = 'careful', track, last = 45,
       if (G.ask) answer(G, r, way); const ls = [2, 1, 0].filter((l) => R.canDraw(G, l)); if (!ls.length) break;
       const e = R.earn(G).total, l = ls.find((q) => R.price(G, q) <= Math.max(G.energy * 0.6, e * 0.45)) ?? (R.price(G, ls.at(-1)) <= G.energy * 0.6 ? ls.at(-1) : -1); if (l < 0) break;
       if (!R.draw(G, l)) break; draws++; const opts = options(G); if (!opts.length) { R.skip(G); continue; }
-      const o = STYLES[style](G, M, plan, opts, r); track?.(G, opts, o); R.play(G, M, o.i, o.o); plays++; if (G.loot) R.takeLoot(G, 0); Me.checkGoals(G, M); if (G.won) break;
+      const o = STYLES[style](G, M, plan, opts, r); track?.(G, opts, o); R.play(G, M, o.i, o.o); plays++; choose(G); Me.checkGoals(G, M); if (G.won) break;
     }
     if (G.ask) answer(G, r, way); most = Math.max(most, R.earn(G).total);
     const v = value(G, M); curve.push(v); const rate = v / (G.turn + 6); if (G.turn >= 6) best = Math.max(best, rate);
     const near = [0, 1, 2].some((l) => G.lay[l].open && (l === 2 || !G.lay[l + 1].open) && G.lay[l].sent > R.need(G, l) * 0.55);
     if (stop && !G.chal && G.turn >= 12 && rate < best * (near ? 0.75 : 0.95)) break;
-    if (!G.won) R.endTurn(G);
+    if (!G.won) { R.endTurn(G); choose(G); }
   }
   return { G, plays, draws, most, curve };
 }

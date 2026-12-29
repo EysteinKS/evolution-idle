@@ -10,14 +10,14 @@ const CUR = ['gene', 'instinct', 'idea'], AHEAD = ['A creature', 'A society', 'T
 
 export function table(app, S, on) {
   // S: { M, G }, on: { keep, page(name), moment(m), toast(t), over() }
-  const root = el(`<main class="play"><header></header><div class="world"></div><nav class="layers"></nav><div class="board"><div class="heart"></div></div><div class="strip"></div><div class="bottom"></div></main>`);
+  const root = el(`<main class="play" hidden><header></header><div class="world"></div><nav class="layers"></nav><div class="board"><div class="heart"></div></div><div class="strip"></div><div class="bottom"></div></main>`);
   app.append(root); const at = (c) => $('.' + c, root), life = living($('.heart', root));
   let tab = 0, sel = null, sheet = null, said = '', quietUntil = 0, seen = new Set(), shown = '', saidTips = 0;
   const G = () => S.G, M = () => S.M, options = () => R.places(G(), sel), hasOpt = (to, x) => options().find((o) => o.to === to && (o.i ?? o.id) === x);
 
   let counted = null, counting = 0;                         // the energy number rolls to its new value
   function roll(to) { const n = $('.energy b span', root), from = counted ?? to; counted = to; cancelAnimationFrame(counting); if (!n || from === to || calm()) return; const t0 = performance.now(), step = (t) => { const q = Math.min(1, (t - t0) / 420), e = 1 - (1 - q) ** 3; n.textContent = fmt(from + (to - from) * e); if (q < 1 && n.isConnected) counting = requestAnimationFrame(step); }; n.textContent = fmt(from); counting = requestAnimationFrame(step); }
-  const l0 = (g) => `Earns its number, and ${g.hand?.l ? 'more' : R.PACE.kin} for every other part in its suit.`;
+  const l0 = (g) => `Earns its number, and ${g.hand?.l ? 'more' : R.PACE.kin} per other part in its suit.`;
 
   // ── what would happen ──
   function look(i, o) { const H = clone(G()), N = clone(M()); H.still = true; const inc = R.earn(H).total, en = H.energy; H.log = []; R.play(H, N, i, o); return { H, inc: R.earn(H).total - inc, energy: H.energy - en }; }
@@ -40,14 +40,14 @@ export function table(app, S, on) {
   const dots = (c, l) => `<span class="pips" aria-label="${many(c.p, 'dot')}">${Array.from({ length: R.maxDots(G(), l) }, (_, i) => `<i class="${i < c.p ? 'on' : ''}"></i>`).join('')}</span>`;
   function slot(l, c, i, e) {
     const g = G(), mine = g.hand?.l === l && sel !== null, here = mine ? options().filter((o) => o.i === i && 'slot push merge rise'.includes(o.to)) : [], where = `style="grid-column:${i % 2 ? 3 : 1};grid-row:${(i >> 1) + 1}"`; let tag = '';
-    if (here.length) { const h = g.hand.cards[sel], k = c && here.some((o) => o.to === 'merge') && known(c, h), o = here.find((x) => x.to === 'push') || here.find((x) => x.to === 'slot') || here[0], d = look(sel, o).inc; tag = k ? `<span class="tag star">${nm(k)}</span>` : `<span class="tag${d > 0 ? '' : ' soft'}">${sign(d)}</span>`; }
+    if (here.length) { const h = g.hand.cards[sel], k = c && here.some((o) => o.to === 'merge') && known(c, h), o = here.find((x) => x.to === 'push') || here.find((x) => x.to === 'slot') || here[0], d = look(sel, o).inc; const up = here.some((x) => x.to === 'rise'); tag = `<span class="tags">${k ? `<span class="tag star">${nm(k)}</span>` : `<span class="tag${d > 0 ? '' : ' soft'}">${sign(d)}</span>`}${up ? `<span class="tag up"><i class="g">${glyph('up')}</i>${R.weight(g, l, c)}</span>` : ''}</span>`; }
     if (!c) return `<button class="slot empty${here.length ? ' lit' : ''}" ${where} data-slot="${i}" aria-label="Empty place">${tag || '<span></span>'}</button>`;
     const none = !e && R.fxs(c).includes('none'), chip = none ? '' : l === 0 ? `+${fmt(e)}` : `+${Math.round((e / R.PACE.share) * 100)}%`;
     return `<button class="slot ${cls(c)}${mine ? (here.length ? ' lit' : ' dim') : ''}" ${where} data-slot="${i}" aria-label="${nameOf(c)} ${c.v}"><span class="v">${c.v}${suit(R.suits(c))}</span><span class="chip">${chip}</span>${pics(c)}<span class="nm">${nameOf(c)}</span>${dots(c, l)}${R.canRise(g, l, c) ? `<i class="ready">${glyph('up')}</i>` : ''}${tag}</button>`; }
   const suitsOf = (w) => (WORLD[w.k].type === 'Ground' ? '' : suit(w.help));
   function worldCard(w, l) {
     const g = G(), W = WORLD[w.k], mine = g.hand?.l === l && sel !== null, o = mine && options().filter((x) => x.id === w.id), hit = o && o.find((x) => x.to !== 'feed'); let tag = '';
-    if (hit) { const f = hit.to === 'meet' && R.force(g, l, g.hand.cards[sel], w) - w.v; tag = hit.to === 'lay' ? '<span class="tag soft">Lay</span>' : `<span class="tag ${f >= 0 ? (R.isClose(g, f) ? 'star' : '') : 'soft'}">${f < 0 ? `${-f} short` : R.isClose(g, f) ? 'Close win' : 'Wins'}</span>`; }
+    if (hit) { const f = hit.to === 'meet' && R.force(g, l, g.hand.cards[sel], w) - w.v; tag = hit.to === 'lay' ? '<span class="tag soft">Lay</span>' : `<span class="tag ${f >= 0 ? (R.isClose(g, f) ? 'close' : 'win') : 'soft'}">${f < 0 ? `${-f} short` : R.isClose(g, f) ? 'Close win' : f >= R.PACE.easy ? 'Easy' : 'Wins'}</span>`; }
     return `<button class="card ${W.type === 'Ground' || W.kind ? 'good' : 'bad'} ${W.type}${seen.has('w' + w.id) ? '' : ' pop'}${mine ? (o.length ? ' lit' : ' dim') : ''}" data-world="${w.id}" aria-label="${W.n}${w.stuck ? '' : ' ' + w.v}"><span class="v">${w.stuck ? '∞' : w.v}${suitsOf(w)}</span>${art(w.k)}<span class="nm">${W.short}</span>${w.fed.length ? `<span class="fed">${`<i>${glyph('star')}</i>`.repeat(w.fed.length)}</span>` : ''}${tag}</button>`; }
 
   // ── the screen ──
@@ -60,15 +60,15 @@ export function table(app, S, on) {
       <div class="energy"><b>${bolt()}<span>${fmt(g.energy)}</span></b><small>+${fmt(e.total)} a turn${e.lost ? `, <em>${fmt(e.lost)} lost</em>` : ''}</small></div>
       <button class="purse" data-do="run" aria-label="This run"><b class="n${open.length}">${CUR.map((k, l) => (l === 0 || g.lay[l].open ? `<span><i class="g">${glyph(k)}</i>${fmt(pay[Me.CURS[l]])}</span>` : '')).join('')}</b></button>`;
     roll(g.energy);
-    at('world').innerHTML = row.map((w) => worldCard(w, tab)).join('') || '<p class="none">Nothing out there. For now.</p>'; at('world').dataset.n = row.length;
+    at('world').innerHTML = row.map((w) => worldCard(w, tab)).join('') || `<p class="none">Nothing out there${open.length > 1 ? ` for the ${low(LAYERS[tab].name)}` : ''}. For now.</p>`; at('world').dataset.n = row.length;
     const next = R.nextWorld(g);
-    at('layers').innerHTML = open.map((l) => { const D = g.lay[l], n = R.need(g, l), done = l < 2 && g.lay[l + 1].open, f = done ? 100 : Math.min(100, (100 * D.sent) / n), foe = l !== tab && g.row.some((w) => WORLD[w.k].type === 'Visitor' && w.z === l && !WORLD[w.k].kind);
-      return `<button data-tab="${l}" aria-pressed="${l === tab}" ${g.hand && l !== g.hand.l ? 'disabled' : ''} style="--f:${f}%">${D.board.some((c) => c && R.canRise(g, l, c)) ? `<i class="rise g">${glyph('up')}</i>` : ''}<b>${LAYERS[l].name}</b> <small>${open.length === 1 ? `${D.sent} of ${n} sent up. ${AHEAD[l]} is next` : done ? (l ? `×${e.body.toFixed(1)}` : fmt(e.cell)) : open.length > 2 ? `${Math.floor(f)}%` : `${D.sent} of ${n}`}</small>${foe ? '<i class="dot"></i>' : ''}</button>`; }).join('');
+    at('layers').innerHTML = open.map((l) => { const D = g.lay[l], n = R.need(g, l), done = l < 2 && g.lay[l + 1].open, f = done ? 100 : Math.min(100, (100 * D.sent) / n), there = l === tab ? [] : g.row.filter((w) => WORLD[w.k].type === 'Visitor' && w.z === l), foe = there.length > 0, kind = foe && there.every((w) => WORLD[w.k].kind);
+      return `<button data-tab="${l}" aria-pressed="${l === tab}" ${g.hand && l !== g.hand.l ? 'disabled' : ''} style="--f:${f}%">${D.board.some((c) => c && R.canRise(g, l, c)) ? `<i class="rise g">${glyph('up')}</i>` : ''}<b>${LAYERS[l].name}</b> <small>${open.length === 1 ? `${D.sent} of ${n} sent up. ${AHEAD[l]} is next` : done ? (l ? `×${e.body.toFixed(1)}` : fmt(e.cell)) : open.length > 2 ? `${Math.floor(f)}%` : `${D.sent} of ${n}`}</small>${foe ? `<i class="dot${kind ? ' kind' : ''}" aria-label="${kind ? 'Somebody friendly is there' : 'Something is there'}"></i>` : ''}</button>`; }).join('');
     const B = at('board'); B.className = `board l${tab}`; for (const n of [...B.querySelectorAll('.slot')]) n.remove(); B.insertAdjacentHTML('beforeend', L.board.map((x, i) => slot(tab, x, i, e.slots[tab][i])).join(''));
     life.show({ layer: tab, way: g.way || 'hunter', form: g.path || 'muddlers', parts: L.board.map((x) => x && { k: x.k, s: R.suits(x), v: x.v, p: x.p }), weather: ['cold', 'dry', 'storm', 'dark', 'flood'].filter((k) => R.weather(g, k)), calm: calm() });
     const first = M().runs === 0 && g.turn < 4 && saidTips < 4 ? TIPS[g.hand ? (sel === null ? 1 : 2) : g.drawn ? 3 : 0] : '';
     const K = c && KINDS[c.k]; let strip;
-    if (c) { const hold = options().some((o) => o.to === 'hold'), extra = options().some((o) => ['quit', 'down'].includes(o.to)); strip = `<p><b>${nameOf(c)}.</b> ${first || [K.here, c.x && KINDS[c.x].here].filter(Boolean).map((x, i) => (i ? low(x) : x)).join(', and ').replace(/$/, '.').replace(/^\.$/, l0(g))}</p>${hold ? `<button data-do="hold"><i class="g">${glyph('hold')}</i>Hold</button>` : ''}<button data-do="act">${DEEDS[R.deedOf(c)].n}${extra ? ' …' : ''}</button>`; }
+    if (c) { const hold = options().some((o) => o.to === 'hold'), extra = options().some((o) => ['quit', 'down'].includes(o.to)); strip = `<p><b>${nameOf(c)}.</b> ${first || [K.here, c.x && KINDS[c.x].here].filter(Boolean).map((x, i) => (i ? low(x) : x)).join(', and ').replace(/$/, '.').replace(/^\.$/, l0(g))}</p>${hold ? `<button data-do="hold"><i class="g">${glyph('hold')}</i>Hold</button>` : ''}<button data-do="act" class="alt">${DEEDS[R.deedOf(c)].n}${extra ? ' …' : ''}<small>instead</small></button>`; }
     else if (g.hand) strip = `<p aria-live="polite">${[...new Set([said, first || `Choose one of ${g.hand.cards.length}.`])].filter(Boolean).join(' ')}</p>${R.canAgain(g) ? '<button data-do="again">Again</button>' : ''}<button data-do="skip">None</button>`;
     else strip = `<p aria-live="polite">${[said, first].filter(Boolean).join(' ') || idle(g, next)}</p>${M().auto.on !== undefined && (g.S.reflex || g.S.habit) ? `<button data-do="auto" aria-pressed="${!!M().auto.on}"><i class="g">${glyph('auto')}</i>${M().auto.on ? 'By itself' : 'By hand'}</button>` : ''}`;
     at('strip').innerHTML = strip;
@@ -77,6 +77,7 @@ export function table(app, S, on) {
       : open.map((l) => { const D = g.lay[l], p = R.price(g, l), n = R.waiting(g, l), can = R.canDraw(g, l), free = l === 0 && g.free > 0; return `<button class="deck l${l}" data-draw="${l}" ${can ? '' : 'disabled'}><b>${LAYERS[l].name}</b><small>${D.held.length ? `${D.held.length} held, ` : ''}${many(n, 'card')}</small><span class="price${p && g.energy < p ? ' far' : ''}">${n ? (free ? (g.free > 1 ? `${g.free} free` : 'Free') : g.drawn >= R.MOST ? 'Enough' : `${fmt(p)}${bolt()}`) : 'Empty'}</span></button>`; }).join('') + `<button class="end${open.some((l) => R.canDraw(g, l)) ? '' : ' go'}" data-do="end">End turn<small>+${fmt(e.total)}${bolt()}</small></button>`;
     for (const D of g.lay) for (const x of [...D.board, ...(cards || [])]) if (x) seen.add(x.id + x.k); for (const w of g.row) seen.add('w' + w.id);
     $('.sheet', root)?.remove(); $('.shade', root)?.remove(); if (sheet) { const h = sheet(); if (h) root.append(el('<div class="shade" data-do="close"></div>'), el(h)); else sheet = null; }
+    if (!root.hidden) on.depth(sheet ? 1 : 0);
   }
   function idle(g, next) { const q = Me.aim(M(), g), t = []; if (next) t.push(`Next out there: ${low(WORLD[next.k].n)}.`); if (R.blocked(g, tab)) t.push('Something is in the way. Nothing here can go up.'); if (q && t.length < 2) t.push(`<i class="g">${glyph('goal')}</i> ${q.t}`); return t.join(' '); }
 
@@ -139,7 +140,7 @@ export function table(app, S, on) {
     if (g.over) on.moment({ art: 'giant', h: 'The comet lands', t: 'It was on time. You keep everything this run has earned.', b: 'Start over', then: () => on.over() });
     on.keep(); render(); }
   function endTurn() {
-    const g = G(), age = R.age(g), en = g.energy, burden = g.lay.map((L) => L.disc.length); if (!R.endTurn(g)) return; sel = sheet = null; busy(420); const news = g.log.slice(), won = g.energy - en;
+    const g = G(), age = R.age(g), en = g.energy, burden = g.lay.map((L) => L.disc.length); Me.clock(g, M()); if (!R.endTurn(g)) return; sel = sheet = null; busy(420); const news = g.log.slice(), won = g.energy - en;
     const turnedOn = M().auto.on && (g.S.reflex || g.S.habit); if (turnedOn && !g.over) { const did = []; g.log = []; while (g.S.reflex && g.free > 0 && R.canDraw(g, 0) && !g.ask && !g.loot) { const b = habit(g, M(), 0); if (b) did.push(nm(b.k)); else break; } if (g.S.habit && !g.ask && !g.loot && g.lay[1].open && R.canDraw(g, 1) && R.price(g, 1) < g.energy * 0.4) { const b = habit(g, M(), 1); if (b) did.push(nm(b.k)); } if (did.length) news.push(`By habit: ${did.join(', ').toLowerCase()}.`); }
     said = news.filter((x) => !/^A new age/.test(x)).slice(-3).join(' '); if (R.age(g) > age) { const a = R.age(g); on.age(a, news.filter((x) => !/^A new age/.test(x))); }
     if (won > 0) setTimeout(() => { rising(`+${fmt(won)}`, $('.energy', root)); g.lay[tab].board.forEach((c, i) => c && life.pulse(i, 'earn')); }, 60);
@@ -167,7 +168,7 @@ export function table(app, S, on) {
     if (d.do === 'end') return endTurn(); if (d.do === 'run') return on.page('run'); if (d.do === 'age') { sheet = ageSheet; busy(120); return render(); } if (d.do === 'auto') { M().auto.on = !M().auto.on; on.keep(); return render(); }
   }
   function deal(t) { if (calm()) return; at('bottom').querySelectorAll('.card').forEach((n, i) => { const r = n.getBoundingClientRect(); n.classList.remove('pop'); n.animate([{ transform: `translate(${t.left + t.width / 2 - r.left - r.width / 2}px,20px) rotate(-8deg) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, delay: i * 55, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); }); }
-  function ageSheet() { const g = G(), left = R.ageLeft(g); return frame(`Age ${R.age(g)}`, `${many(left, 'turn')} left, then it gets harder.`, `<div class="facts"><p>When an age ends, everything out there grows, and every draw costs ${R.weather(g, 'cold') ? 'more' : 'half as much again'}.</p><p>Strangers leave. Hungry and poisonous things leave you a burden.</p><p>Nothing can kill you. Start over when going on isn’t worth it.</p></div>`); }
+  function ageSheet() { const g = G(), left = R.ageLeft(g); return frame(`Age ${R.age(g)}`, `${many(left, 'turn')} left, then it gets harder.`, `<div class="facts"><p>When an age ends, everything out there grows, and every draw costs ${R.weather(g, 'cold') ? 'more' : '1.5 times as much'}.</p><p>Strangers leave. Hungry and poisonous things leave you a burden.</p><p>Nothing can kill you. Start over when going on isn’t worth it.</p></div>`); }
 
-  return { render, show() { root.hidden = false; render(); }, hide() { root.hidden = true; life.still(); }, reset() { counted = null; tab = 0; sel = sheet = null; said = ''; seen = new Set(); }, say(t, l) { said = t; if (l !== undefined) tab = l; }, tab: () => tab };
+  return { render, show() { root.hidden = false; render(); }, hide() { root.hidden = true; life.still(); }, reset() { counted = null; tab = 0; sel = sheet = null; said = ''; seen = new Set(); }, say(t, l) { said = t; if (l !== undefined) tab = l; }, tab: () => tab, up() { sheet = null; render(); } };
 }
