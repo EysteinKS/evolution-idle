@@ -9,10 +9,10 @@ export const LAYERS = [
   { id: 'creature', name: 'Creature', into: 'the body', cur: 'instincts', next: 'a society' },
   { id: 'society', name: 'Society', into: 'the society', cur: 'ideas', next: 'the singularity' }];
 export const DEEDS = {
-  eat: { n: 'Eat', t: 'energy now' },
-  drift: { n: 'Drift', t: 'the world draws a card' },
-  copy: { n: 'Copy', t: 'your strongest part here gets a copy in the deck' },
-  store: { n: 'Store', t: 'your next draw is cheaper and shows one more card' },
+  eat: { n: 'Eat', t: 'energy now', w: 'energy, more for a higher number' },
+  drift: { n: 'Drift', t: 'the world draws a card', w: 'the oldest trouble is left behind, and the world draws a card' },
+  copy: { n: 'Copy', t: 'your strongest part here gets a copy in the deck', w: 'your strongest part here gets a copy in the deck' },
+  store: { n: 'Store', t: 'one more draw is free', w: 'one more draw is free' },
   engulf: { n: 'Engulf', t: 'swallows the biggest visitor here it can manage' },
   burn: { n: 'Burn', t: 'one to three turns of energy now' },
   release: { n: 'Let loose', t: 'every visitor here shrinks' },
@@ -35,7 +35,7 @@ export const KINDS = {
   vacuole: k(0, 'Vacuole', P, 'B', 3, 'fat', 'Grows by 1 every third turn', 'fills', 'A bag. That is the whole idea.'),
   ribosome: k(0, 'Ribosome', P, 'C', 3, 'memory', 'The first card you place each turn gets +1', 'first', 'Reads genes aloud, in protein.'),
   lysosome: k(0, 'Lysosome', P, 'FB', 4, 'gut', '3 more for every visitor here', 'perVisitor', 'A stomach the size of nothing.'),
-  plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Deeds in the cell count 2 more dots', 'deedplus', 'A spare gene, passed around like gossip.'),
+  plasmid: k(0, 'Plasmid', P, 'C', 3, 'ears', 'Cards at work in the cell are used up half as fast', 'deedplus', 'A spare gene, passed around like gossip.'),
   starch: k(0, 'Starch', P, 'FB', 3, 'fat', 'Energy you keep grows by a tenth, by a turn’s income at most', 'interest10', 'Sunshine, for later.'),
   foot: k(0, 'False foot', P, 'TB', 3, 'claws', '+3 in every encounter of the cell', 'grab', 'It is not a foot. It is just going that way.'),
   spindle: k(0, 'Spindle', P, 'CT', 3, 'eggs', 'Your strongest part here gets a copy every age', 'ageCopy', 'Pulls until there are two of you.'),
@@ -82,7 +82,7 @@ export const KINDS = {
   eggs: k(1, 'Eggs', P, 'B', 5, 'granary', 'Your strongest part here gets a copy every age', 'ageCopy', 'Plan B, in a box.'),
   burrow: k(1, 'Burrow', P, 'B', 6, 'mine', 'Every deck can hold one more card back', 'burrow', 'Occupied.'),
   placenta: k(1, 'Placenta', P, 'BC', 6, 'medicine', 'Cards you send up get +2', 'birth', 'Built with a gene from a virus. Really.'),
-  herd: k(1, 'Live in herds', H, 'BC', 6, 'laws', 'Shared suits count 1 more here', 'kin2', 'Somebody is always awake. Usually Kevin.'),
+  herd: k(1, 'Live in herds', H, 'BC', 6, 'laws', 'Chains count 1 more here', 'kin2', 'Somebody is always awake. Usually Kevin.'),
   wound: k(1, 'Old wound', X, 'F', 1, null, 'Earns nothing', 'none', 'What you get for looking away.', { deed: 'compost' }),
   parasite: k(1, 'Parasite', X, 'C', 2, null, 'Earns nothing. Fed to a visitor, it halves it', 'none', 'Family, by its own account.', { deed: 'spread' }),
   // ── society ──
@@ -111,7 +111,7 @@ export const KINDS = {
   granary: k(2, 'Granary', P, 'B', 8, 'idea', 'Energy you keep grows by a quarter, by a turn’s income at most', 'interest25', 'You store the grain. The mice hear about it.'),
   walls: k(2, 'Walls', P, 'B', 10, 'idea', 'Hungry things take half as much, and nothing can block the way up', 'wall', 'Keeps them out, or you in. Views differ.'),
   bank: k(2, 'Bank', P, 'B', 12, 'idea', 'Energy you keep grows by half, by a turn’s income at most', 'interest50', 'A granary for things you can’t eat.'),
-  laws: k(2, 'Laws', H, 'B', 9, 'idea', 'Shared suits count 1 more in the cell', 'kinAll', 'Queues, invented.'),
+  laws: k(2, 'Laws', H, 'B', 9, 'idea', 'Chains count 1 more in the cell', 'kinAll', 'Queues, invented.'),
   superstition: k(2, 'Superstition', X, 'C', 4, null, 'Earns nothing', 'none', 'It works if you believe it. It doesn’t work.', { deed: 'spread' }),
   smoke: k(2, 'Smoke', X, 'F', 3, null, 'Food in the cell earns a fifth less', 'soot', 'The smell of progress.', { deed: 'burn' }),
 };
@@ -195,7 +195,7 @@ export const RARE = [['mito', 'chloroplast', 'nucleus', 'cilia', 'skeleton'], ['
 export const WAYS = {
   hunter: { n: 'Hunter', s: 'F', plus: 'After every win of the body, the next creature draw is free. The body gets +3 in encounters.', minus: 'Something new turns up at the body every age.', line: 'Leans forward, even asleep.', genus: 'Rapax' },
   swarm: { n: 'Swarm', s: 'T', plus: 'Creature draws cost half. Every card you place on the body leaves a smaller copy in the deck, and in encounters a card counts 3 more for each of its kind in place.', minus: 'A kind that isn’t there counts 2 less.', line: 'One of them is probably in charge.', genus: 'Copiosus' },
-  herd: { n: 'Herd', s: 'C', plus: 'Shared suits on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take 1.5 times as much.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
+  herd: { n: 'Herd', s: 'C', plus: 'Chains on the body count 1 more, and strangers bring two cards.', minus: 'Hungry things take 1.5 times as much.', line: 'Agrees with itself, eventually.', genus: 'Gregarius' },
   rooted: { n: 'Rooted', s: 'B', plus: 'Body parts gather dots twice as fast, up to eight, and earn 1 more for each.', minus: 'A body part can’t be swapped out before it has three dots.', line: 'Not lazy. Committed.', genus: 'Sedens' } };
 export const WAY_OF = { F: 'hunter', T: 'swarm', C: 'herd', B: 'rooted' };
 export const PATHS = {
@@ -215,7 +215,7 @@ export const WATERS = {
   pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'The world draws two cards at a time, and whoever you beat leaves one card more.' },
   tide: { at: 'on a tidal flat', n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn the tide is in, and hands show 2 cards more. When it is out, they show 1 less.' },
   salt: { at: 'in a salt lake', n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'Parts settle twice as fast, but every layer has one place less.' },
-  ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.5 times as strong.' },
+  ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'The world only draws when an age begins, but what comes is 1.25 times as strong. What goes up counts 1.5 times.' },
   mud: { at: 'on a mudbank', n: 'Mudbank', icon: 'clay', line: 'Some say it all began in mud. The mud agrees.', t: 'What you mix in comes back as a plain card, and special pairs arrive with +4 for every age. The cell has one place less.' },
   deep: { at: 'in the dark deep', n: 'Dark deep', icon: 'dark', line: 'No light, no calendar, no two alike.', t: 'Every different kind in place adds 5% to everything. Two of a kind in one layer earn half.' },
   rain: { at: 'in a rain pool', n: 'Rain pool', icon: 'storm', line: 'Gone by Thursday.', t: 'Ages are two turns shorter, and you may take two of the changes they bring.' },
@@ -234,7 +234,7 @@ export const FINDS = {
   alphabet: f(0, 'Paper', 'writing', 'Every draw shows one more card', 'Now nothing can be forgotten. Pity.', { gives: { show0: 1, show1: 1, show2: 1 } }),
   pots: f(0, 'Pottery', 'clay', 'Every deck can hold back one more card, and what you hold back grows by 3 a turn', 'A bowl. Everything changed after the bowl.', { fx: 'cellar', gives: { hold: 1 } }),
   soap: f(0, 'Soap', 'bubble', 'Poison does nothing, and two burdens leave your decks every age', 'Strangely controversial at first.', { fx: 'clean', gives: { burden: 2 } }),
-  radio: f(1, 'Radio', 'song', 'Shared suits count 3 more in every layer', 'Is anybody there? Mostly adverts.', { gives: { kin0: 3, kin1: 3, kin2: 3 } }),
+  radio: f(1, 'Radio', 'song', 'Chains count 3 more in every layer', 'Is anybody there? Mostly adverts.', { gives: { kin0: 3, kin1: 3, kin2: 3 } }),
   zero: f(1, 'Zero', 'computer', 'Code earns double, in every layer', 'Nothing, written down at last.', { fx: 'compute' }),
   descent: f(1, 'Evolution', 'bones', 'The second of a kind counts double too on its way up', 'You will have questions about your grandparents.', { gives: { twice: 1 } }),
   line: f(1, 'The assembly line', 'steam', 'One more part goes up for nothing from every layer', 'Any colour, as long as it’s black.', { gives: { ups0: 1, ups1: 1, ups2: 1 } }),

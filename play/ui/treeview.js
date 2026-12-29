@@ -1,6 +1,6 @@
 // The unlock trees: where every node goes, how it is drawn, touch, and the panel at the bottom.
 // The rules come in through `api`. Nothing here knows what a node does.
-import * as pics from './art.js?v=1b0761d';
+import * as pics from './art.js?v=19c9372';
 
 const P = 112, Q = 106;                       // room for one node with its name, in world units (1 unit = 1 px at zoom 1)
 const SIZE = { small: 26, card: 33, key: 39 };
@@ -484,7 +484,8 @@ export function treeView(host, { trees, api, onBack }) {
   }
 
   /* the panel */
-  const cost = (k) => { const p = api.price(k); return { ...p, t: `${fmt(ceil(p.n))} ${p.cur}` }; };
+  const cost = (k) => { const p = api.price(k); return { ...p, t: coin(p.n, p.cur) }; };
+  const coin = (n, cur) => `${fmt(ceil(n))} ${ceil(n) === 1 ? cur.replace(/s$/, '') : cur}`;
   const bulk = (k) => { const m = api.many?.(k); return m ? `${m.times} level${m.times === 1 ? '' : 's'}, ${fmt(ceil(m.n))}` : 'all you can pay for'; };
   const byId = (id) => { for (let i = 0; i < trees.length; i++) { const j = trees[i].nodes.findIndex((k) => k.id === id); if (j >= 0) return { i, j, k: trees[i].nodes[j] }; } return null; };
   const fill = (html, e = panel) => { if (e.was !== html) e.was = e.innerHTML = html; };       // leaves a button alone while a finger is on it
@@ -501,7 +502,7 @@ export function treeView(host, { trees, api, onBack }) {
       const open = s === 'shut' ? (way.some((x) => x.id === k.or) || !other ? way : [{ id: k.or, text: `You chose ${other.k.n}` }]) : done ? [] : way;
       body += `<div class="tv-needs"><h3>${s === 'shut' ? 'Shut by your choice' : open.length > 1 ? 'Opens with any one of these' : 'Opens with'}</h3>${open.map(row).join('')}${s === 'shut' ? '' : (open.length > 1 && goals.length ? '<h3>And this</h3>' : '') + goals.map(row).join('')}</div>`;
     } else if (s !== 'max') {
-      const p = cost(k), has = api.money(p.cur), later = p.n <= has, many = !one && k.max - l > 1, can = s === 'can', short = later ? esc(api.note || 'Not now') : `${fmt(ceil(p.n - has))} more ${ceil(p.n - has) === 1 ? p.cur.slice(0, -1) : p.cur} needed`;
+      const p = cost(k), has = api.money(p.cur), later = p.n <= has, many = !one && k.max - l > 1, can = s === 'can', short = later ? esc(api.note || 'Not now') : `${coin(p.n - has, 'more ' + p.cur)} needed`;
       body += can ? `<div class="tv-buy${many ? ' tv-two' : ''}"><button class="tv-act" data-act="buy"><b>Buy</b><span>${p.t}</span></button>${many ? `<button class="tv-act tv-soft" data-act="max"><b>Buy max</b><span>${bulk(k)}</span></button>` : ''}</div>` : `<div class="tv-buy"><button class="tv-act" disabled><b>${p.t}</b><span>${short}</span></button></div>`;
     }
     if (s === 'can' && k.kind === 'small') body += allSmall();
@@ -510,19 +511,19 @@ export function treeView(host, { trees, api, onBack }) {
     if (focus && !panel.contains(document.activeElement)) panel.querySelector(`[data-act="${focus}"]`)?.focus();
   }
   // many small steps are one tap, not forty
-  const allSmall = () => { const r = api.small?.(trees[T].id) || { times: 0 }; return r.times < 5 ? '' : `<button class="tv-want tv-all" data-act="small">${I.all}<span>Buy every small step: <b>${r.times} levels, ${fmt(ceil(r.n))} ${trees[T].cur}</b></span></button>`; };
+  const allSmall = () => { const r = api.small?.(trees[T].id) || { times: 0 }; if (r.times < 5) return ''; const all = Object.entries(r.what || {}).sort((a, b) => b[1] - a[1]), some = all.slice(0, 3).map(([n, x]) => esc(n) + (x > 1 ? ` ×${x}` : '')).join(', '); return `<button class="tv-want tv-all" data-act="small">${I.all}<span>Buy every small step: <b>${r.times} levels, ${coin(r.n, trees[T].cur)}</b>${some ? `<small>${some}${all.length > 3 ? `, and ${all.length - 3} more` : ''}</small>` : ''}</span></button>`; };
   function sumPanel() {
     const t = trees[T], S = snap[T], spent = api.spent?.(t.id) || 0;
-    if (view === 'reset') { fill(`<header><div><h2>Take everything back?</h2><p>You get ${fmt(spent)} ${t.cur} back. Every node in this tree closes, and you choose again.</p></div></header><div class="tv-buy tv-two"><button class="tv-act tv-soft" data-act="sum"><b>Keep it</b></button><button class="tv-act" data-act="reset"><b>Take it back</b></button></div>`); return; }
-    fill(`<header><div><h2>${esc(t.name)}</h2><p>${S.got} of ${t.nodes.length} nodes full · ${fmt(spent)} ${t.cur} spent</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header><ul class="tv-signs">${[['max', 'Full', 'small'], ['can', 'Buy now', 'small'], ['poor', 'Too dear', 'small'], ['locked', 'Not open yet', 'small'], ['shut', 'Shut by a choice', 'small'], ['poor', 'Unlocks a card', 'card'], ['poor', 'Changes a rule', 'key']].map(([s, n, k]) => `<li><canvas data-s="${s}" data-k="${k}"></canvas>${n}</li>`).join('')}</ul>${allSmall()}${api.reset && spent ? `<button class="tv-act tv-soft" data-act="ask"><b>Take it all back</b><span>${fmt(spent)} ${t.cur}</span></button>` : ''}`);
+    if (view === 'reset') { fill(`<header><div><h2>Take everything back?</h2><p>You get ${coin(spent, t.cur)} back. Every node in this tree closes, and you choose again.</p></div></header><div class="tv-buy tv-two"><button class="tv-act tv-soft" data-act="sum"><b>Keep it</b></button><button class="tv-act" data-act="reset"><b>Take it back</b></button></div>`); return; }
+    fill(`<header><div><h2>${esc(t.name)}</h2><p>${S.got} of ${t.nodes.length} nodes full · ${coin(spent, t.cur)} spent</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header><ul class="tv-signs">${[['max', 'Full', 'small'], ['can', 'Buy now', 'small'], ['poor', 'Too dear', 'small'], ['locked', 'Not open yet', 'small'], ['shut', 'Shut by a choice', 'small'], ['poor', 'Unlocks a card', 'card'], ['poor', 'Changes a rule', 'key']].map(([s, n, k]) => `<li><canvas data-s="${s}" data-k="${k}"></canvas>${n}</li>`).join('')}</ul>${allSmall()}${api.reset && spent ? `<button class="tv-act tv-soft" data-act="ask"><b>Take it all back</b><span>${fmt(spent)} ${t.cur}</span></button>` : ''}`);
     for (const x of panel.querySelectorAll('canvas')) { const g = x.getContext('2d'), r = 1.5 * dpr / 2; x.width = x.height = 44 * dpr; g.scale(dpr * .5, dpr * .5); g.translate(44, 46); g.lineCap = g.lineJoin = 'round'; const k = x.dataset.k; node(g, { k: { kind: k, icon: k === 'card' ? 'mito' : k === 'key' ? 'nucleus' : 'enzyme' }, r: SIZE[k], tint: WASH.F, wash: WASH[k === 'small' ? 'F' : k === 'card' ? 'F' : 'C'] }, x.dataset.s, x.dataset.s === 'max' ? 1 : 0, r * 1.2, 1); }
   }
   function frameUi() {
-    const tabs = $('.tv-tabs'), S = snap[T], html = trees.map((t, i) => `<button role="tab" aria-selected="${i === T}" data-act="tab" data-i="${i}" class="${t.locked ? 'tv-far' : ''}"><b>${esc(t.name)}</b><small>${t.locked ? I.lock + 'not yet' : `${fmt(api.money(t.cur))} ${esc(t.cur)}`}</small>${!t.locked && snap[i].can ? '<i class="tv-dot" aria-label="Something to buy"></i>' : ''}</button>`).join('');
+    const tabs = $('.tv-tabs'), S = snap[T], html = trees.map((t, i) => `<button role="tab" aria-selected="${i === T}" data-act="tab" data-i="${i}" class="${t.locked ? 'tv-far' : ''}"><b>${esc(t.name)}</b><small>${t.locked ? I.lock + 'not yet' : coin(api.money(t.cur), t.cur)}</small>${!t.locked && snap[i].can ? '<i class="tv-dot" aria-label="Something to buy"></i>' : ''}</button>`).join('');
     if (tabs.was !== html) { const f = document.activeElement?.closest?.('.tv-tabs [data-i]')?.dataset.i; tabs.was = tabs.innerHTML = html; if (f) tabs.querySelector(`[data-i="${f}"]`)?.focus(); }
     const t = trees[T], list = S.can ? advised() : [], best = list[(list.findIndex((x) => x.q.i === sel) + 1) % (list.length || 1)] || null, lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
     $('.tv-tools').hidden = !!t.locked; const c = t.locked ? null : cheapest(), reach = t.locked || S.can ? 0 : t.nodes.filter((k, i) => S.s[i] === 'poor' && within(k)).length; nx.classList.toggle('tv-go', S.can > 0); nx.disabled = !S.can && !c;
-    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc(best.why || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
+    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc((W < 380 ? best.why?.replace('Leads to ', '→ ') : best.why) || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
   }
   const within = (k) => { const p = api.price(k); return p.n <= api.money(p.cur); };      // paid for, but not now: the host says so in `note`
   const cheapest = () => { if (!G[T]) return null; let b = null, low = Infinity; snap[T].s.forEach((s, i) => { if (s === 'poor') { const p = api.price(trees[T].nodes[i]), d = p.n - api.money(p.cur); if (d < low) { low = d; b = G[T].nodes[i]; } } }); return b; };
@@ -559,7 +560,7 @@ export function treeView(host, { trees, api, onBack }) {
     seenTree = i; el.dataset.shape = trees[i].shape; Object.assign(cam, whole()); if (trees[i].locked) { ask(); return; }
     if (at >= 0) { pick(at); return; }
     const S = snap[i], g = G[i], from = cams[i] || { ...(g.roots[0] ? g.nodes[g.roots[0].b] : g.nodes.find((q) => !q.k.from.length) || g.nodes[0]) }, can = g.nodes.filter((q) => S.s[q.i] === 'can'), soon = cheapest();
-    const q = can.length ? can.reduce((a, b) => (hypot(b.x - from.x, b.y - from.y) < hypot(a.x - from.x, a.y - from.y) ? b : a)) : soon || g.nodes.find((n) => !n.k.from.length) || g.nodes[0], by = g.nodes.filter((n) => hypot(n.x - q.x, n.y - q.y) < 330), mid = { x: q.x * .35 + .65 * by.reduce((a, n) => a + n.x, 0) / by.length, y: q.y * .35 + .65 * by.reduce((a, n) => a + n.y, 0) / by.length, k: q.k }, to = tame(spotOf(mid, home()));
+    const q = can.length ? can.reduce((a, b) => (hypot(b.x - from.x, b.y - from.y) < hypot(a.x - from.x, a.y - from.y) ? b : a)) : soon || g.nodes.find((n) => !n.k.from.length) || g.nodes[0], by = g.nodes.filter((n) => hypot(n.x - q.x, n.y - q.y) < 330), mid = { x: q.x * .35 + .65 * by.reduce((a, n) => a + n.x, 0) / by.length, y: q.y * .35 + .65 * by.reduce((a, n) => a + n.y, 0) / by.length, k: q.k }, bare = !cams[i] && g.roots.length > 2 && S.lv.every((x) => !x), to = tame(bare ? spotOf({ x: 0, y: 50, k: q.k }, NAMES + .02) : spotOf(mid, home()));   // the first time, you see the middle and the roads out of it
     if (!calm.matches) Object.assign(cam, { x: to.x, y: to.y, z: to.z * .6 }); fly(to, 480);
   }
 

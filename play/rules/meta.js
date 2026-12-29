@@ -1,6 +1,7 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
-import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=1b0761d';
-import { NODE, TREES, levelOf, sumUp } from './tree.js?v=1b0761d';
+import { chain } from './run.js?v=19c9372';
+import { KINDS, COMBOS, PLAIN, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=19c9372';
+import { NODE, TREES, levelOf, sumUp } from './tree.js?v=19c9372';
 
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 1, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
@@ -20,16 +21,19 @@ const made = (k) => (G) => !!G.st.made[k], full = (G, l) => G.lay[l].board.every
 const g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });
 export const GOALS = [
   g('first', 0, 'Somewhere to start', 'Send a part up.', 3, (G) => Object.keys(G.sent[0]).length > 0),
-  g('seven', 0, 'Seven beginnings', 'Find seven special pairs.', 5, (G, M) => foundPairs(M) >= 7),
+  g('chain', 0, 'Holding hands', 'Have a chain of five in the cell.', 5, (G) => Math.max(...chain(G, 0)) >= 5),
+  g('seven', 0, 'Seven beginnings', 'Combine cards into something new, seven times.', 5, (G, M) => foundPairs(M) >= 7),
+  g('busy', 0, 'All hands', 'Have four actions busy at once.', 6, (G) => G.lay.some((L) => Object.values(L.act).filter(Boolean).length > 3)),
+  g('colony', 0, 'Quite a crowd', 'Grow the cell into a colony.', 8, (G) => G.stage > 3),
   g('munch', 0, 'Worthy opponent', 'Beat something you have fed.', 5, (G) => G.st.fedWin > 0),
   g('mito', 0, 'The lodger', 'Make a mitochondrion. Somebody has to move in.', 6, made('mito')),
-  g('creature', 0, 'First creature', 'Send enough up from the cell.', 8, (G) => G.lay[1].open),
+  g('creature', 0, 'First creature', 'Grow the cell until something wakes up.', 8, (G) => G.lay[1].open),
   g('green', 0, 'Lunch from above', 'Make a chloroplast. It moved in the same way.', 10, made('chloroplast')),
   g('breath', 0, 'Deep breath', 'Turn oxygen into breathing.', 12, made('breather')),
   g('quiet', 0, 'Peace talks', 'Make a quiet virus.', 12, made('quiet')),
   g('nofood', 0, 'Living on air', 'Wake a creature with no Food in the cell.', 20, (G) => G.lay[1].open && G.st.nofood),
   g('munch3', 0, 'You made it worse', 'Beat something you have fed three times.', 25, (G) => G.st.fedWin > 2),
-  g('early', 0, 'Early bird', 'Wake a creature before turn 9.', 40, (G) => G.at1 && G.at1 < 9),
+  g('early', 0, 'Early bird', 'Wake a creature before turn 14.', 40, (G) => G.at1 && G.at1 < 14),
   g('mono', 0, 'One idea, many times', 'Fill the cell with a single suit.', 40, (G) => full(G, 0) && [...'FTCB'].some((s) => G.lay[0].board.every((c) => (KINDS[c.k].s + (c.x ? KINDS[c.x].s : '')).includes(s)))),
   g('hunter', 1, 'Top of the menu', 'As a hunter, win five encounters of the body in one run.', 6, (G) => is(G, 'hunter') && G.st.bodyWins >= 5),
   g('swarm', 1, 'We are many', 'As a swarm, have 20 cards in the creature deck.', 6, (G) => is(G, 'swarm') && deckSize(G, 1) >= 20),
@@ -52,7 +56,7 @@ export const GOALS = [
   g('edit', 2, 'Full circle', 'Make gene editing.', 15, made('geneedit')),
   g('towns', 2, 'Every kind of town', 'Have been all six kinds of society.', 25, (G, M) => new Set(Object.keys(M.shelf).map((k) => k.split(':')[1]).filter((p) => p && p !== 'none')).size >= 6),
   g('all', 2, 'Three layers deep', 'Fill the cell, the body and the society.', 25, (G) => G.lay[2].open && full(G, 0) && full(G, 1) && full(G, 2)),
-  g('pairs', 2, 'Taking notes', 'Find sixty special pairs.', 30, (G, M) => foundPairs(M) >= 60),
+  g('pairs', 2, 'Taking notes', 'Combine cards into something new, sixty times.', 30, (G, M) => foundPairs(M) >= 60),
   g('end', 2, 'The singularity', 'Send enough up from the society.', 100, (G) => G.won),
   g('end2', 2, 'It was in a hurry', 'Reach the singularity before turn 30.', 300, (G) => G.won && G.wonAt < 30)];
 const is = (G, w) => G.way === w || G.way2 === w, deckSize = (G, l) => { const L = G.lay[l]; return L.deck.length + L.disc.length + L.held.length + L.board.filter(Boolean).length; };
@@ -61,13 +65,13 @@ export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
 // A goal this run can no longer reach is not worth pointing at.
 const gone = (q, G) => !!G && ((G.way && WAYS[q.id] && !is(G, q.id)) || (G.lay[1].open && ['nofood', 'early'].includes(q.id)) || (q.id === 'early' && G.turn > 8) || (q.id === 'end2' && G.turn > 29) || (G.chal === 'pure' && /^Make /.test(q.t)));
 export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && !gone(q, G) && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
-export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
+export function checkGoals(G, M) { const got = []; M.acts = [...new Set([...(M.acts || []), ...G.acts])]; M.stage = Math.max(M.stage || 0, G.stage); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; (G.prize ??= {})[c] = (G.prize[c] || 0) + q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
 export const TARGETS = ['Wake a society', 'Again, when waking anything takes twice as much', 'And again, when it takes four times as much'];
 const c = (id, icon, n, t, line, gives, text) => ({ id, icon, n, t, line, gives, text });
 export const CHALLENGES = [
-  c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of a creature already sent up'),
+  c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of the way to a creature'),
   c('snow', 'cold', 'Snowball Earth', 'Cold never leaves, and nothing keeps it out.', 'White from pole to pole. Good for contrast.', { cheap0: 6, cheap1: 6, cheap2: 6 }, 'All draws cost 6% less'),
   c('mono', 'gene', 'Monoculture', 'Your first deck is one plain card, twelve times.', 'What could go wrong, all at once?', { combo: 1 }, 'Special pairs arrive with +1'),
   c('queen', 'quick', 'The Red Queen', 'Things out there grow nearly twice as fast.', 'You run, to stay where you are.', { mild: 6 }, 'Things out there grow 6% less'),
@@ -95,7 +99,8 @@ export const waterBonus = (M) => WATER_PAY * Object.values(M.waters || {}).reduc
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.038, 0.024, 0.015], pow: [1.25, 1.25, 1.25] };
+// A plain share of the growth, so that you can see what a run is worth, and the first one is worth something.
+export const PAY = { k: [1 / 18, 1 / 8, 1 / 9], pow: [1, 1, 1] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.
@@ -109,5 +114,5 @@ export function finish(G, M) {
   let fossil = null; if (G.way) { const parts = G.lay[1].board.filter(Boolean).map((x) => x.k), key = `${G.way}:${G.path || 'none'}`; fossil = { way: G.way, path: G.path, name: nameOf(G), parts, turn: G.turn, run: M.runs, isNew: !M.shelf[key] }; const old = M.shelf[key]; if (!old || old.best < G.lay[1].got) M.shelf[key] = { ...fossil, best: G.lay[1].got, n: (old?.n || 0) + 1 }; else old.n++; M.fossils = [...M.fossils.slice(-2), fossil]; }
   let rank = 0; if (G.chal) { if (G.lay[2].open && G.rank > (M.ranks[G.chal] || 0)) M.ranks[G.chal] = rank = G.rank; }
   const was = M.waters?.[G.water] || 0, at = G.water === 'sea' ? 0 : Math.min(2, reachedRank(G)), first = at > was ? at : 0; if (first) (M.waters ??= {})[G.water] = at; M.last = G.water; M.water = null;
-  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
+  if (G.won) M.sing = (M.sing || 0) + 1; M.chal = null; checkGoals(G, M); return { pay, prize: G.prize || {}, fossil, rank, chal: G.chal, water: first ? G.water : null, first, more: first ? WATER_PAY * (at - was) : 0 };
 }

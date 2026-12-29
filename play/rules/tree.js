@@ -7,20 +7,20 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=1b0761d';
+import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=19c9372';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, more = (n, t) => `${n} more ${t}${n === 1 ? '' : 's'}`;
 export const STATS = {
   energy: (n) => `You begin with ${n} more energy`,
   earn0: (n) => `The cell earns ${n}% more`,
-  kin0: (n) => `Shared suits in the cell count ${n} more`, kin1: (n) => `Shared suits on the body count ${n} more`, kin2: (n) => `Shared suits in the society count ${n} more`,
+  kin0: (n) => `Chains in the cell count ${n} more`, kin1: (n) => `Chains on the body count ${n} more`, kin2: (n) => `Chains in the society count ${n} more`,
   cheap0: (n) => `Cell draws cost ${n}% less`, cheap1: (n) => `Creature draws cost ${n}% less`, cheap2: (n) => `Society draws cost ${n}% less`,
   step: (n) => `Prices climb ${n}% less from draw to draw`, dear: (n) => `Prices climb ${n}% less from age to age`,
   eat: (n) => `Eating and burning give ${n}% more`,
   copy: (n) => `Copies arrive with +${n}`,
   drift: (n) => `The world draws from ${more(n, 'card')}, and takes the best`,
   dots0: (n) => `Parts in the cell start with ${n} dot${n === 1 ? '' : 's'}`, dots1: (n) => `Parts on the body start with ${n} dot${n === 1 ? '' : 's'}`, dots2: (n) => `Parts in the society start with ${n} dot${n === 1 ? '' : 's'}`,
-  deed: (n) => `Every deed counts ${more(n, 'dot')}`,
+  deed: (n) => `Cards at work lose a ${['third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] || `${3 + n}th`} of their number at a time, not a third`,
   merge: (n) => `Ordinary combining gives ${n} more`, combo: (n) => `Special pairs arrive with +${n}`,
   force0: (n) => `+${n} in encounters of the cell`, force1: (n) => `+${n} in encounters of the body`, force2: (n) => `+${n} in encounters of the society`,
   help: (n) => `The right suit counts ${n} more in encounters`, win: (n) => `A close win gives ${n} more`, close: (n) => `A win by up to ${2 + n} still counts as close`,
@@ -36,7 +36,7 @@ export const STATS = {
   first: (n) => `The first card you place each turn gets +${n}`, settle: (n) => `Each dot earns ${n} more in the cell`,
   share1: (n) => `The body adds ${n}% more`, share2: (n) => `The society adds ${n}% more`,
   seed1: (n) => `${n} card${n === 1 ? '' : 's'} of your choice wait${n === 1 ? 's' : ''} in the creature deck`, seed2: (n) => `${n} card${n === 1 ? '' : 's'} of your choice wait${n === 1 ? 's' : ''} in the society deck`,
-  ahead: (n) => `A run begins with ${n}% of a creature already sent up`, ahead2: (n) => `A creature wakes with ${n}% of a society already sent up`, grown: (n) => `A run begins with ${n} more ${n > 1 ? 'parts' : 'part'} in place, if there is room`,
+  ahead: (n) => `A run begins with ${n}% of the way to a creature`, ahead2: (n) => `A creature wakes with ${n}% of the way to a society`, grown: (n) => `A run begins with ${n} more ${n > 1 ? 'parts' : 'part'} in place, if there is room`,
   wake: (n) => `Everything that waits in the creature deck gets +${n}`, wake2: (n) => `Everything that waits in the society deck gets +${n}`,
   fossil: (n) => `Each kind of fossil gives ${n}% more of all you keep`, burden: (n) => `${n} burden${n === 1 ? '' : 's'} leave${n === 1 ? 's' : ''} your decks every age`,
   sell: (n) => `Cards you don’t choose give ${n}% of their number as energy`, keep: (n) => `Energy you keep grows by ${n}%, by a turn’s income at most`,
@@ -447,8 +447,8 @@ export function stateOf(M, n) { const l = levelOf(M, n.id); if (l >= n.max) retu
 export function buy(M, n, times = 1) { let k = 0; while (k < times && stateOf(M, n) === 'can') { M.cur[n.cur] -= priceOf(n, levelOf(M, n.id)); M.lv[n.id] = levelOf(M, n.id) + 1; k++; } if (k && n.world && M.world[n.world] === undefined) M.world[n.world] = n.world === 'light' ? 'dark' : 'hungry'; return k; }
 // All the small steps in one tree that you can pay for, cheapest first. Cards, rules and either-ors are yours to choose. Without `real` it only counts.
 export function buySmall(M, tree, real) {
-  const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur); let times = 0;
-  for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, n: had - N.cur[tree.cur] }; times++; } }
+  const N = real ? M : { ...M, cur: { ...M.cur }, lv: { ...M.lv }, world: { ...M.world } }, had = N.cur[tree.cur], small = tree.nodes.filter((n) => n.kind === 'small' && !n.or && n.cur === tree.cur), what = {}; let times = 0;
+  for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, what, n: had - N.cur[tree.cur] }; times++; what[best.n] = (what[best.n] || 0) + 1; } }
 export function textOf(n, level) {
   if (n.card) return `${title(n.card)} can go in ${KINDS[n.card].l ? `what waits for ${KINDS[n.card].l === 1 ? 'a creature' : 'a society'}` : 'your first deck'}. ${KINDS[n.card].here ? KINDS[n.card].here + '.' : 'A deed: it swallows the biggest visitor it can manage.'}`;
   if (n.world) return `It can turn up in your world. ${WORLD[n.world].t}. ${WORLD[n.world].type === 'Ground' ? 'Treasure brings trouble, and you choose which.' : ''}`.trim();
