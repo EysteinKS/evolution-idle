@@ -11,7 +11,7 @@
 
 - **Nothing is agreed until the owner says so.** Recommendations, "proposed" sections and habits from earlier projects are not decisions. When something undecided matters, ask or look in `questions.md`; don't assume.
 - **No game code before its rule is agreed.** Lab prototypes are not game code.
-- **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill.
+- **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill. The questionnaire on how the layers differ, `4c574240-345f-4be6-9a2e-de6a8e0f14c6`, stores its answers the same way.
 - The technical setup is undecided (question K12).
 
 ## Skills

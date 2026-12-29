@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-29 · 117 questions · 75 agreed · 19 to test · 3 deferred · 20 open
+**Updated:** 2026-12-29 · 123 questions · 75 agreed · 18 to test · 3 deferred · 27 open
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,13 +9,27 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
+**Asked with pictures** in the private questionnaire “How the layers differ”:
+
+- [L10](#l10) How different should the three layers be?
+- [C8](#c8) What does a creature do in a turn?
+- [C10](#c10) What is a creature’s body to play on?
+- [S1](#s1) What does a society do in a turn?
+- [D31](#d31) Do the three decks work the same way?
+- [L11](#l11) How do the layers meet what is out there?
+- [L12](#l12) How often does each layer get a turn?
+- [L13](#l13) What does the cell ask of you later on?
+- [C9](#c9) What ends a creature’s life?
+- [S6](#s6) What ends a society?
+
+**The rest:**
+
 Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows later stages.
 
 - [D30](#d30) Can a card be lost for good against an encounter?
 - [D28](#d28) Which card comes back to your hand?
 - [D29](#d29) What keeps a growing deck from becoming a heap?
 - [D26](#d26) How is a card in an action used up?
-- [C8](#c8) What does a creature do, besides growing?
 - [M4](#m4) What does your cell's identity do?
 - [R12](#r12) How do you learn which world comes next, and can you build for it?
 - [D17](#d17) How do you build a creature and command it with the same deck?
@@ -41,14 +55,11 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 
 - [R13](#r13) What ends a run? (E12, E14)
 - [R14](#r14) Where should the damage go? (E12, E14)
-- [C9](#c9) What ends a creature’s life? (E14)
-- [S6](#s6) What ends a society? (E14)
 - [L8](#l8) What happens to the rest when a layer is lost? (E14)
 - [L9](#l9) How do the layers make each other harder and easier? (E14)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
 - [C7](#c7) How does a cell run decide your creature? (E5)
-- [S1](#s1) How does the science layer play? (E8)
 - [R3](#r3) When do you put a build together? (E3)
 - [R5](#r5) What makes the next run different? (E4)
 - [R6](#r6) What makes the engine fun to build? (E2)
@@ -385,6 +396,55 @@ A link should change what you do in the other layer, not only a number there.
 
 Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
+### L10
+
+**How different should the three layers be?** The cell has found its game. The creature and the society still play like the cell with other cards. The other answers follow from this one.
+
+Example: You draw three cards and play one. In the cell it finds its neighbours, in the creature it changes the animal, in the society it changes a rule.
+
+- One game, three sets of cards: What you learn once is true everywhere, like the characters in Slay the Spire. Close to today.
+- One hand, three boards **(pick)**: You always draw three and play one, but what you play it on is different in each layer. You know how to play, but not what to do.
+- Three games that share cards: Each layer has rules of its own, and only the cards go across. Spore was criticised for being five separate games.
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
+
+### L11
+
+**How do the layers meet what is out there?** One world for all three is agreed ([D9](#d9)). How it feels in each layer is not.
+
+Example: The ice comes. The cell has two turns before it bites, the creature needs 12 warmth, and the society is asked whether it wants to burn more wood.
+
+- The same way: One row of things with a number, and size decides who they go for. With three layers that row is full.
+- One thing, met in three ways **(pick)**: The cell gets a timer, the creature a demand, and the society an offer to say yes or no to, as in Reigns. One event becomes three different problems, but every thing out there needs three sides.
+- The layer above is the world: The animal lives with the society, and the cell with what the animal eats. Only the outermost layer meets the world. It would change [D9](#d9).
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
+
+### L12
+
+**How often does each layer get a turn?** If all three move every turn, a late turn takes three times as long as an early one.
+
+Example: The cell has had nine turns, the creature three, and now the society gets its one.
+
+- All of them, every turn: One turn is a turn for everybody, and you choose which deck to spend on.
+- Slower the higher up **(pick)**: The larger the layer, the rarer its turn, and the larger the decision. Turns stay short, and there is a large one to look forward to. You choose less often which deck to draw from, so it would change [D3](#d3).
+- One at a time: You stay in one layer for a while, and the others wait. It would change [L1](#l1), where all three are alive at once.
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
+
+### L13
+
+**What does the cell ask of you later on?** It is agreed that it helps the creature adapt ([L3](#l3)). How much of your time that should take is not.
+
+Example: The cell looks after itself while you build the creature. Then something with teeth is one turn away, and it calls.
+
+- As much as before: You play it in full to the end, next to the others. It would change [L3](#l3).
+- It minds itself, and calls you **(pick)**: It plays the way you taught it, until something is about to go wrong or very right. You go back when something happens, not when it is due.
+- One standing order: Warm, heal or grow. The cell does it for the creature until you change your mind.
+- It becomes a part: When the creature wakes, the cell is pressed into one part of it, as strong as you built it. It would change [L1](#l1).
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
+
 ## Cells (M)
 
 ### M1
@@ -566,16 +626,18 @@ Status: To test in the [playable version](features/playable.md) (planned as E5).
 
 ### C8
 
-**What does a creature do, besides growing?** You wanted habitats, rivals and a food web ([C2](#c2)). The playable version has only rivals, and its creature plays like the cell.
+**What does a creature do in a turn?** You wanted habitats, rivals and a food web ([C2](#c2)). The playable version has only rivals, and its creature plays like the cell. Several can be chosen, one for each way of life.
 
-Example: Your herd moves to the ice. Fur counts double there, legs half.
+Example: It is cold. One of the young has fur, one has longer legs, one has jaws. The one with fur becomes the new parent, and next turn all three young have fur.
 
-- As one system **(pick)**: A habitat brings climate, food and rivals as world cards. You leaned this way.
-- Your way of life decides: Hunters face rivals, herds settle habitats. You found this relevant too.
-- One after another: Find a home, then food, then face rivals.
-- Keep it as it is: The cell's rules with other cards.
+- Choose who lives on **(pick)**: The three cards you draw are three young, and one of them becomes the new parent. It is evolution, and it is three cards, play one.
+- Answer the place: The place has a demand each turn, and your whole body answers it together. Then the place changes.
+- Meet one other: One opponent at a time, and it shows its next move, as in Slay the Spire. More of a fight than agreed, so it would change [D15](#d15).
+- Wander: Choose one of three ways on, as in FTL. What the body can do decides where it can go. Close to a map, so it would change [K3](#k3).
 
-Status: Open, reworded for cards 2026-12-29. The owner said it needs a prototype.
+“As one system” has become “Answer the place”. “Your way of life decides” is now choosing several. “Keep it as it is” is the first option in [L10](#l10).
+
+Status: Open, reworded and asked in “How the layers differ” 2026-12-29. The owner said it needs a prototype.
 
 ### C9
 
@@ -592,19 +654,35 @@ This would change [C6](#c6), where a species can't fail. The cell is threatened 
 
 Found with the simulated player in E14: always growing and never growing both lose every time. The liveliest part is fattening up, and then eating yourself through the lean season.
 
-Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
+Status: To test in [E14](lab.md#experiments), and asked in “How the layers differ” (new 2026-12-29)
+
+### C10
+
+**What is a creature's body to play on?** The cell is a ring where neighbours of a kind add up. The body can be a different puzzle.
+
+Example: Fur on the back keeps it warm. Fur on the legs keeps it quiet.
+
+- Places with a job **(pick)**: Head, back, belly and legs, and the same card does something else in each. Every card gets a second question, and you see the answer on the animal.
+- It grows outwards: Parts hang on parts. The tips earn most, and are the first to go.
+- A herd in a line: Each card is a whole animal, and the front one takes the hits, as in Super Auto Pets. You no longer build one body, so it would change [U3](#u3).
+- A ring, as today: Six places, and neighbours of a kind add up.
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
 
 ## Science (S)
 
 ### S1
 
-**How does the science layer play?** Evolve and Kittens Game already do jobs and buildings very well.
+**What does a society do in a turn?** Evolve and Kittens Game already do jobs and buildings very well. Several can be chosen.
 
-- Ideas in few slots **(pick)**: You choose which ideas a society holds at once, like Realm Grinder’s research.
-- A small civilisation: Jobs, buildings and food.
-- A timeline: Ages come in order, each with one big choice.
+Example: Cooking, writing and laws hold the three slots. Printing comes along, and one of them has to go.
 
-Status: To test in the [playable version](features/playable.md) (planned as E8). No leaning yet.
+- Ideas in few slots **(pick)**: Three ideas at a time, and each changes a rule in every layer, like research in Realm Grinder. The decisions are few and large, and felt all the way down.
+- A small civilisation: Cards are workplaces, and you share out your people, like the jobs in Kittens Game.
+- A timeline: Ages come in order, with one large choice each. What you turn down never happens.
+- It lives in the other two: No table of its own. Its cards are laid on the body and the cell, and change what is there.
+
+Status: Open, reworded with a new last option and asked in “How the layers differ” 2026-12-29. Was to be tested in the [playable version](features/playable.md) (planned as E8).
 
 ### S2
 
@@ -664,7 +742,7 @@ Example: The press earns twice as much with coal. Two more turns like that, and 
 
 Found with the simulated player in E14: all easy, all hard and only planting trees lose every time. With all three layers together the smoke hardly matters yet.
 
-Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
+Status: To test in [E14](lab.md#experiments), and asked in “How the layers differ” (new 2026-12-29)
 
 ## Builds (R)
 
@@ -1203,6 +1281,18 @@ Found with the simulated player, who plays carefully or throws the weakest card 
 It would be a third exception to "a deck rarely shrinks" ([D14](#d14)).
 
 Status: Open (new 2026-12-29)
+
+### D31
+
+**Do the three decks work the same way?** Today they do: draw three, play one, and the heap grows.
+
+Example: Late in a run the creature's deck has 150 cards, and nobody knows them.
+
+- All the same: Three heaps, one habit. Nothing new to learn.
+- Each its own habit **(pick)**: The cell has a heap, the creature a litter of three made from the last one, and the society an open shelf where you buy, as in Splendor. There is only one heap to know. The last two don't discard the way agreed in [D2](#d2), so it would change that.
+- One deck for everything: All cards in one heap, and the card you play decides which layer gets on with it. It would change [D3](#d3).
+
+Status: Open, asked in “How the layers differ” (new 2026-12-29)
 
 ## Trees (T)
 
