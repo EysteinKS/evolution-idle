@@ -49,7 +49,7 @@ export function table(app, S, on) {
   const suitsOf = (w) => (WORLD[w.k].type === 'Ground' ? '' : suit(w.help));
   function worldCard(w, l) {
     const g = G(), W = WORLD[w.k], mine = g.hand?.l === l && sel !== null, o = mine && options().filter((x) => x.id === w.id), hit = o && o.find((x) => x.to !== 'feed'); let tag = '';
-    if (hit) { const f = hit.to === 'meet' && R.force(g, l, g.hand.cards[sel], w) - w.v; tag = hit.to === 'lay' ? '<span class="tag soft">Lay</span>' : `<span class="tag ${f >= 0 ? (R.isClose(g, f) ? 'close' : 'win') : 'soft'}">${f < 0 ? `${-f} short` : R.isClose(g, f) ? 'Close win' : f >= R.PACE.easy ? 'Easy' : 'Wins'}</span>`; }
+    if (hit) { const tight = g.row.length > 5, f = hit.to === 'meet' && R.force(g, l, g.hand.cards[sel], w) - w.v; tag = hit.to === 'lay' ? '<span class="tag soft">Lay</span>' : `<span class="tag ${f >= 0 ? (R.isClose(g, f) ? 'close' : 'win') : 'soft'}">${f < 0 ? (tight ? `−${-f}` : `${-f} short`) : R.isClose(g, f) ? (tight ? 'Close' : 'Close win') : f >= R.PACE.easy ? 'Easy' : 'Wins'}</span>`; }
     return `<button class="card ${W.type === 'Ground' || W.kind ? 'good' : 'bad'} ${W.type}${seen.has('w' + w.id) ? '' : ' pop'}${mine ? (o.length ? ' lit' : ' dim') : ''}" data-world="${w.id}" aria-label="${W.n}${w.stuck ? '' : ' ' + w.v}"><span class="v">${w.stuck ? '∞' : w.v}${suitsOf(w)}</span>${art(w.k)}<span class="nm">${W.short}</span>${w.fed.length ? `<span class="fed">${`<i>${glyph('star')}</i>`.repeat(w.fed.length)}</span>` : ''}${tag}</button>`; }
 
   // ── the screen ──
@@ -65,7 +65,7 @@ export function table(app, S, on) {
     at('world').innerHTML = row.map((w) => worldCard(w, tab)).join('') || `<p class="none">Nothing out there${open.length > 1 ? ` for the ${low(LAYERS[tab].name)}` : ''}. For now.</p>`; at('world').dataset.n = row.length;
     const next = R.nextWorld(g);
     at('layers').innerHTML = open.map((l) => { const D = g.lay[l], n = R.need(g, l), done = l < 2 && g.lay[l + 1].open, f = done ? 100 : Math.min(100, (100 * D.sent) / n), there = l === tab ? [] : g.row.filter((w) => WORLD[w.k].type === 'Visitor' && w.z === l), foe = there.length > 0, kind = foe && there.every((w) => WORLD[w.k].kind);
-      return `<button data-tab="${l}" aria-pressed="${l === tab}" ${g.hand && l !== g.hand.l ? 'disabled' : ''} style="--f:${f}%">${R.ups(g, l) && D.board.some((c) => c && R.ready(g, l, c)) ? `<i class="rise g">${glyph('up')}</i>` : ''}<b>${LAYERS[l].name}</b> <small>${open.length === 1 ? `${D.sent} of ${n} sent up. ${AHEAD[l]} is next` : done ? (l ? `×${e.body.toFixed(1)}` : fmt(e.cell)) : open.length > 2 ? `${Math.floor(f)}%` : `${D.sent} of ${n}`}</small>${foe ? `<i class="dot${kind ? ' kind' : ''}" aria-label="${kind ? 'Somebody friendly is there' : 'Something is there'}"></i>` : ''}</button>`; }).join('');
+      return `<button data-tab="${l}" aria-pressed="${l === tab}" ${g.hand && l !== g.hand.l ? 'disabled' : ''} style="--f:${f}%">${R.ups(g, l) && D.board.some((c) => c && R.ready(g, l, c)) ? `<i class="rise g">${glyph('up')}</i>` : ''}<b>${LAYERS[l].name}</b> <small>${open.length === 1 ? `${D.sent} of ${n} sent up. ${AHEAD[l]} is next` : done ? (l ? `×${e.body < 100 ? e.body.toFixed(1) : fmt(e.body)}` : fmt(e.cell)) : open.length > 2 ? `${Math.floor(f)}%` : `${D.sent} of ${n}`}</small>${foe ? `<i class="dot${kind ? ' kind' : ''}" aria-label="${kind ? 'Somebody friendly is there' : 'Something is there'}"></i>` : ''}</button>`; }).join('');
     const B = at('board'); B.className = `board l${tab}`; for (const n of [...B.querySelectorAll('.slot')]) n.remove(); B.insertAdjacentHTML('beforeend', L.board.map((x, i) => slot(tab, x, i, e.slots[tab][i])).join(''));
     life.show({ layer: tab, way: g.way || 'hunter', form: g.path || 'muddlers', parts: L.board.map((x) => x && { k: x.k, s: R.suits(x), v: x.v, p: x.p }), weather: ['cold', 'dry', 'storm', 'dark', 'flood'].filter((k) => R.weather(g, k)), calm: calm() });
     const first = M().runs === 0 && g.turn < 4 && saidTips < 4 ? TIPS[g.hand ? (sel === null ? 1 : 2) : g.drawn ? 3 : 0] : '';
@@ -130,7 +130,7 @@ export function table(app, S, on) {
     const g = G(), l = g.hand.l, c = g.hand.cards[sel], from = root.querySelector(`[data-hand="${sel}"]`), to = target(o), en = g.energy, sent = g.lay[l].sent, b = o.i !== undefined && g.lay[l].board[o.i], row = g.row.length; if (!c) return;
     g.st.found = null; g.log = []; g.opened = 0; const isNew = new Set(Object.keys(M().met)); fly(from, to, from ? `<div class="${cls(c).replace(' pop', '')}">${from.innerHTML}</div>` : '');
     R.play(g, M(), sel, o); sel = null; sheet = null; busy(calm() ? 200 : 380); saidTips = Math.max(saidTips, g.turn > 2 ? 4 : saidTips);
-    const gained = g.energy - en; said = g.log.join(' ') || { slot: `${nm(c.k)} settles in.`, merge: b ? `${nameOf(g.lay[l].board[o.i])} grows to ${g.lay[l].board[o.i].v}.` : '', hold: `${nm(c.k)} waits for the next hand.`, rise: `${nm(b?.k)} goes up.`, lay: 'The ground takes it.', push: '', act: '' }[o.to] || '';
+    const gained = g.energy - en; said = brief(g.log) || { slot: `${nm(c.k)} settles in.`, merge: b ? `${nameOf(g.lay[l].board[o.i])} grows to ${g.lay[l].board[o.i].v}.` : '', hold: `${nm(c.k)} waits for the next hand.`, rise: `${nm(b?.k)} goes up.`, lay: 'The ground takes it.', push: '', act: '' }[o.to] || '';
     if (o.to === 'rise') said = `${nm(b.k)} goes up, for ${g.lay[l].sent - sent}. ${g.log.join(' ')}`;
     setTimeout(() => { const s = o.i !== undefined && root.querySelector(`[data-slot="${o.i}"]`); if (o.to === 'rise') { rising(`+${fmt(g.lay[l].sent - sent)}`, at('layers').querySelector(`[data-tab="${l}"]`), 'up'); life.pulse(o.i, 'up'); } else if (o.to === 'meet') life.pulse(0, g.row.length < row || g.log.some((x) => /dealt|over|stays|cracks|remember/.test(x)) ? 'win' : 'hurt'); else if (s) life.pulse(o.i, 'new'); if (gained > 0) rising(`+${fmt(gained)}`, $('.energy', root)); }, calm() ? 0 : 200);
     if (g.st.found) { const k = g.st.found; if (!isNew.has(k)) on.moment({ art: k, h: nm(k), t: `${KINDS[k].line} <b>${KINDS[k].here || 'It earns its number'}.</b>`, small: 'Written down in your collection.' }); else on.toast({ icon: 'combine', h: nm(k), t: 'Another way to make it.' }); }
@@ -146,12 +146,14 @@ export function table(app, S, on) {
     for (let i = 0; i < R.MOST; i++) { const b = onward(g, M()); if (!b) break; if (b.o) n[b.o.to] = (n[b.o.to] || 0) + 1; tab = b.l; const t = Object.entries(n).map(([k, c]) => `${c} ${WENT[k]}`); said = t.length ? `By habit: ${t.join(', ')}.` : 'Nothing out of habit this turn.';
       busy(600); render(); if (b.o?.i !== undefined) life.pulse(b.o.i, 'earn'); await new Promise((ok) => setTimeout(ok, calm() ? 30 : 170)); if (G() !== g) return; }
     busy(120); after(); }
+  // the latest news first in line, and only as much as there is room for
+  const brief = (list) => { const S = G().S, room = S.reflex || S.habit ? 100 : 140, out = []; for (const t of list.slice().reverse()) { if (out.length && out.join(' ').length + t.length > room) break; out.unshift(t); } return out.join(' '); };
   const WENT = { rise: 'sent up', merge: 'mixed in', act: 'put to use', meet: 'won', slot: 'moved in', push: 'swapped' };
   const acted = (b) => ({ rise: `${low(nm(b.b))} went up`, merge: `${low(nm(b.k))} was mixed in`, act: `${low(nm(b.k))} was put to use`, meet: `${low(nm(b.k))} won` })[b.o.to] || `${low(nm(b.k))} moved in`;
   function endTurn() {
     const g = G(), age = R.age(g), en = g.energy, burden = g.lay.map((L) => L.disc.length); Me.clock(g, M()); if (!R.endTurn(g)) return; sel = sheet = null; busy(420); const news = g.log.slice(), won = g.energy - en;
     const turnedOn = byItself() && (g.S.reflex || g.S.habit); if (turnedOn && !g.over) { const did = []; g.log = []; while (g.S.reflex && g.free > 0 && R.canDraw(g, 0) && !g.ask && !g.loot) { const b = habit(g, M(), 0); if (b) did.push(acted(b)); else break; } if (g.S.habit && !g.ask && !g.loot && g.lay[1].open && R.canDraw(g, 1) && R.price(g, 1) < g.energy * 0.4) { const b = habit(g, M(), 1); if (b) did.push(acted(b)); } if (did.length) news.push(`By habit, ${low(did.join(', '))}.`); }
-    said = news.filter((x) => !/^A new age/.test(x)).slice(-3).join(' '); if (R.age(g) > age) { const a = R.age(g); on.age(a, news.filter((x) => !/^A new age/.test(x))); }
+    said = brief(news.filter((x) => !/^A new age/.test(x))); if (R.age(g) > age) { const a = R.age(g); on.age(a, news.filter((x) => !/^A new age/.test(x))); }
     if (won > 0) setTimeout(() => { rising(`+${fmt(won)}`, $('.energy', root)); g.lay[tab].board.forEach((c, i) => c && life.pulse(i, 'earn')); }, 60);
     after(); }
 
@@ -167,7 +169,7 @@ export function table(app, S, on) {
   function tap(b) {
     const d = b.dataset, g = G(); if (!g || performance.now() < quietUntil) return;          // a double tap must never hit what appears underneath
     if (d.go) return commit(JSON.parse(d.go));
-    if (d.draw) { g.log = []; const t = b.getBoundingClientRect(); if (!R.draw(g, +d.draw)) return render(); said = g.log.join(' '); sel = sheet = null; busy(180); on.keep(); render(); deal(t); return; }
+    if (d.draw) { g.log = []; const t = b.getBoundingClientRect(); if (!R.draw(g, +d.draw)) return render(); said = brief(g.log); sel = sheet = null; busy(180); on.keep(); render(); deal(t); return; }
     if (d.tab) { tab = +d.tab; sheet = null; said = ''; return render(); }
     if (d.hand) { sheet = null; sel = sel === +d.hand ? null : +d.hand; return render(); }
     if (d.slot !== undefined) { const i = +d.slot, c = g.lay[tab].board[i]; if (sel !== null && options().some((o) => o.i === i)) sheet = () => slotSheet(i); else if (c) sheet = () => cardSheet(tab, i); else return; busy(120); return render(); }
