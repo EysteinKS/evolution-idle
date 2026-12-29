@@ -523,6 +523,8 @@ export function living(host) {
     show(st) { const l = S.layer, first = !on && !S.things.length, y = S.way; S.calm = !!st.calm || quiet.matches; take(S, st); if (first || l !== S.layer || y !== S.way && S.layer) fade = 0; canvas.setAttribute('aria-label', ['The cell', 'The creature', 'The society'][S.layer]); if (!on) size(); on = true; const n = S.things.find((o) => o.m === 0); if (n) { gaze = [n.i % 2 ? 1 : -1, 0.2]; gazeAt = t + 1; } ask(); },
     pulse(i, kind = 'earn') { if (!on || !FX[kind]) return; const o = S.things.find((u) => u.i === i && !u.gone), p = S.spots[i] || [62, S.H * 0.45], whole = kind === 'win', mid = [62, S.H * (S.layer ? 0.52 : 0.42)]; if (fx.length > 24) fx.shift();
       fx.push({ k: kind, i, x: whole ? mid[0] : p[0], y: whole ? mid[1] : p[1], s: o ? o.s : 'B', t: 0, l: LONG[kind] }); if (kind !== 'earn' && kind !== 'up') act = { k: kind, t: 0, l: LONG[kind] }; if (o) { o.e = 1; if (kind === 'earn' && !S.calm) o.mv += 2.6; if (kind === 'new' && !S.calm) { o.m = 0.02; o.mv = 5; } } if (kind !== 'win') { gaze = [clamp((p[0] - 62) / 30, -1, 1), clamp((p[1] - S.H * 0.45) / 50, -1, 1)]; gazeAt = t + 0.9; } if (kind === 'earn') jv += 3; else jv += 14; ask(); },
+    // where a part is drawn, in pixels from the corner of the picture
+    spot(i) { const p = S.spots[i], r = 1 / S.css; return p && [(p[0] * S.base[0] + S.base[1]) / r, (p[1] * S.base[0] + S.base[2]) / r]; },
     still() { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; } };
 }
 

@@ -61,13 +61,13 @@ export const foundPairs = (M) => Object.values(M.known).filter(Boolean).length;
 // A goal this run can no longer reach is not worth pointing at.
 const gone = (q, G) => !!G && ((G.way && WAYS[q.id] && !is(G, q.id)) || (G.lay[1].open && ['nofood', 'early'].includes(q.id)) || (q.id === 'early' && G.turn > 8) || (q.id === 'end2' && G.turn > 29) || (G.chal === 'pure' && /^Make /.test(q.t)));
 export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id]) || GOALS.find((q) => !M.goals[q.id] && !gone(q, G) && (q.l === 0 || M.reached >= q.l || G?.lay[q.l].open));
-export function checkGoals(G, M) { const got = []; for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
+export function checkGoals(G, M) { const got = []; M.acts = [...new Set([...(M.acts || []), ...G.acts])]; M.stage = Math.max(M.stage || 0, G.stage); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
 export const TARGETS = ['Wake a society', 'Again, when waking anything takes twice as much', 'And again, when it takes four times as much'];
 const c = (id, icon, n, t, line, gives, text) => ({ id, icon, n, t, line, gives, text });
 export const CHALLENGES = [
-  c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of a creature already sent up'),
+  c('comet', 'comet', 'Comet', 'The run ends after turn 20.', 'It is quite pretty, until it isn’t.', { ahead: 5 }, 'A run begins with 5% of the way to a creature'),
   c('snow', 'cold', 'Snowball Earth', 'Cold never leaves, and nothing keeps it out.', 'White from pole to pole. Good for contrast.', { cheap0: 6, cheap1: 6, cheap2: 6 }, 'All draws cost 6% less'),
   c('mono', 'gene', 'Monoculture', 'Your first deck is one plain card, twelve times.', 'What could go wrong, all at once?', { combo: 1 }, 'Special pairs arrive with +1'),
   c('queen', 'quick', 'The Red Queen', 'Things out there grow nearly twice as fast.', 'You run, to stay where you are.', { mild: 6 }, 'Things out there grow 6% less'),
@@ -95,7 +95,7 @@ export const waterBonus = (M) => WATER_PAY * Object.values(M.waters || {}).reduc
 export function extras(M) { const s = {}; for (const q of CHALLENGES) for (const [k, n] of Object.entries(q.gives)) if (M.ranks[q.id]) s[k] = (s[k] || 0) + n * M.ranks[q.id]; return s; }
 
 // ── starting over ──
-export const PAY = { k: [0.038, 0.024, 0.015], pow: [1.25, 1.25, 1.25] };
+export const PAY = { k: [0.008, 0.024, 0.015], pow: [1.25, 1.25, 1.25] };
 export function payout(G, M) { const s = G.S, shelf = 1 + shelfBonus(M, s) / 100, out = {};
   CURS.forEach((cur, l) => { out[cur] = Math.floor(PAY.k[l] * G.lay[l].got ** PAY.pow[l] * (1 + (s[cur] || 0) / 100) * shelf * (cur === 'genes' && s.quicklife ? 1.15 : 1) * (cur === 'ideas' && s.patent ? 1.3 : 1)); }); return out; }
 // What a run gives per turn, and when that was at its best. This is how you can see that a run is past its peak.
