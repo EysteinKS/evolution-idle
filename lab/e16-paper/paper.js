@@ -4,7 +4,9 @@ export const INK = '#17161c', SUIT = { F: '#f98f36', T: '#f4799b', C: '#9b90f4',
 export let DPR = Math.min(2, window.devicePixelRatio || 1);
 export const PARTS = {}, IMG = {}; const base = new URL('.', import.meta.url);
 export async function open() { Object.assign(PARTS, await (await fetch(new URL('parts.json', base))).json()); }
-export const need = (names) => Promise.all([...new Set(names)].filter((n) => PARTS[n] && !IMG[n]?.ok).map((n) => IMG[n]?.wait || (IMG[n] = { im: new Image(), ok: false }, IMG[n].wait = new Promise((yes) => { const im = IMG[n].im; im.onload = im.onerror = () => { IMG[n].ok = !!im.width; yes(); }; im.src = new URL(`parts/${n}.png`, base); }))));
+// A page that stands on its own can bring all the pictures in one file.
+const packed = {}; export const pack = (all) => Object.assign(packed, all);
+export const need = (names) => Promise.all([...new Set(names)].filter((n) => PARTS[n] && !IMG[n]?.ok).map((n) => IMG[n]?.wait || (IMG[n] = { im: new Image(), ok: false }, IMG[n].wait = new Promise((yes) => { const im = IMG[n].im; im.onload = im.onerror = () => { IMG[n].ok = !!im.width; yes(); }; im.src = packed[n] || new URL(`parts/${n}.png`, base); }))));
 
 // ── small sums ──
 export const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), rad = Math.PI / 180;
