@@ -116,7 +116,7 @@ const CELL = [['F', 'Appetite', 'F', `
 15 Clay | | | world clay | 12, 9
 16 Turgor | bubble | 5 | earnB 25 | 11:4, 13
 17 Fresh air | rays | | key fresh | 10`],
-['W', 'The workshop', '', `
+['W', 'Workshop', '', `
 1 Self-assembly | life | 3 | grown 1
 2 Room for one more | place | | key place0 | 1:1
 3 Settling in | life | 3 | heal 1 | 2

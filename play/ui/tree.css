@@ -20,7 +20,7 @@
 .tv-tools{position:relative;z-index:1}.tv-tools button{height:60px;display:grid;place-items:center}
 .tv .tv-next{display:grid;align-content:center;justify-items:end;text-align:right;padding:0 14px 0 4px;white-space:nowrap;gap:0}.tv-next b{font-size:19px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:clip}.tv-next small{font-size:13px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tv .tv-go{background:linear-gradient(118deg,transparent 22px,var(--yellow) 22.500px);color:var(--ink);padding-left:34px}
-.tv-panel{order:-1;width:100%;max-width:460px;background:var(--paper);color:var(--ink);display:grid;gap:10px;max-height:62vh;overflow:auto;padding:12px 12px 0;border-top:2.5px solid var(--ink);border-bottom:4px solid var(--paper)}
+.tv-panel{order:-1;width:100%;max-width:460px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow:auto;padding:12px 12px 0;border-top:2.5px solid var(--ink);border-bottom:4px solid var(--paper)}
 .tv-panel header{display:flex;align-items:center;gap:12px}.tv-panel header div{flex:1;min-width:0}
 .tv-panel h2{font-size:25px;line-height:1.02}.tv-panel header p{font-size:14px;margin-top:3px}.tv-panel header p b{font-family:var(--sans);font-weight:700}
 .tv-x{width:44px;height:44px;flex:none;display:grid;place-items:center;align-self:start;margin:-6px -6px 0 0!important}
@@ -31,7 +31,7 @@
 .tv-steps{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:8px;align-items:start;font-size:16px;line-height:1.24}.tv-steps .tv-i{margin-top:18px}.tv-steps small{display:block;font-size:13px}.tv-steps .tv-new{font-weight:700}.tv-steps .tv-new small{font-weight:500}
 .tv-buy{display:grid;margin:2px -12px 0!important}.tv-two{grid-template-columns:1fr 1fr}
 .tv .tv-act{min-height:60px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 14px;width:100%;text-align:right}.tv-act b{font-size:22px;line-height:1}.tv-act span{font-size:15px;line-height:1.1;color:var(--yellow);font-weight:700}
-.tv .tv-soft{background:var(--grey);color:var(--ink)}.tv .tv-soft span{color:inherit}.tv .tv-act:disabled{background:var(--grey);color:var(--ink)}.tv .tv-act:disabled span{color:inherit;font-weight:500}.tv-two .tv-act{display:grid;align-content:center;justify-items:start;text-align:left;gap:3px}.tv-panel>.tv-act{margin:2px -12px 0!important;width:auto}
+.tv .tv-soft{background:var(--paper);color:var(--ink);box-shadow:inset 0 2.5px var(--ink)}.tv .tv-soft span{color:inherit}.tv .tv-act:disabled{box-shadow:none;background:var(--grey);color:var(--ink)}.tv .tv-act:disabled span{color:inherit;font-weight:500}.tv-two .tv-act{display:grid;align-content:center;justify-items:start;text-align:left;gap:3px}.tv-panel>.tv-act{margin:2px -12px 0!important;width:auto}
 .tv-two .tv-soft{order:-1}.tv-or{font-size:15px}.tv .tv-or button{min-height:44px;padding:0 4px;margin:-14px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .tv-needs{display:grid;padding-bottom:12px!important}.tv-needs h3{font-size:16px;margin-bottom:5px!important}.tv-needs h3:not(:first-child){margin-top:9px!important}.tv-needs button,.tv-needs p{min-height:46px;display:flex;align-items:center;gap:9px;text-align:left;border-top:1.5px solid var(--ink);font-size:16px;line-height:1.2}.tv-needs span{flex:1}
 .tv .tv-want{min-height:46px;display:flex;align-items:center;gap:8px;font-size:15px;border-top:1.5px solid var(--ink);text-align:left}.tv-want .tv-i{width:20px;height:20px}.tv-want small{display:block;font-size:13px;line-height:1.2}.tv-want b{font-family:var(--sans);font-weight:700}.tv .tv-all{width:100%}
@@ -41,3 +41,4 @@
 @media(prefers-reduced-motion:no-preference){.tv-glow i{animation:tv-strike 3s linear infinite}@keyframes tv-strike{0%{transform:scale(1.4);opacity:1}3%,16%{transform:scale(1);opacity:1}16.1%,100%{transform:scale(1);opacity:0}}.tv-panel:not([hidden]){animation:tv-up .16s cubic-bezier(.1,.8,.2,1)}@keyframes tv-up{from{transform:translateY(100%)}}}
 @media(max-width:380px){.tv-next b.long{font-size:15px;letter-spacing:-.02em}}
 html.squat .tv-panel{max-height:calc(100vh - 124px)}html.squat .tv-signs{gap:3px 12px}html.squat .tv-signs canvas{width:36px;height:36px}
+.tv-panel>*{flex:none}.tv-panel>.tv-buy{margin-top:auto!important}.tv-next b.long{font-size:16px;letter-spacing:-.025em}@media(max-width:380px){.tv-next b.long{font-size:14.5px;letter-spacing:-.035em}}

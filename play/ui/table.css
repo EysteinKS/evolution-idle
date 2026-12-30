@@ -68,3 +68,4 @@ html.tall .play .foe .fig{--k:1}
 .play .fin.grand{top:0;display:flex;flex-direction:column;border-top:0;overflow:hidden}.play .fin.grand header{display:grid;gap:9px}.play .fin.grand>*{flex:none}.play .fin.grand>.made2{flex:1}
 .play .fin.grand .made2{--pale:var(--paper);--c:var(--paper)}.play .fin.grand .made2>.ic{--q:var(--paper);--wash:var(--paper)}
 @media(max-width:380px){.play .tabs button .h{font-size:16.5px;letter-spacing:-.015em}}
+.play .strip.act:has(.pay){padding-right:82px}.play .strip.act .pay{right:10px;top:7px}.play .foe .why{right:1px;width:18px}.play .foe .nm2{letter-spacing:-.02em}.play .card .nm{letter-spacing:-.035em}

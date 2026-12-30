@@ -332,7 +332,7 @@ const I = {
 const BUILT = new WeakMap(), PLACE = new Map();     // finished layouts and the last camera, kept when the screen is made again
 // Working out where every node goes takes a while. It is done in small pieces while nothing moves, so that the page opens at once later.
 export function warm(trees) { const jobs = trees.map((t) => [t, build(t)]), go = (d) => { const end = performance.now() + 8; while (jobs.length) { const [t, w] = jobs[0]; if (BUILT.has(t.nodes)) { jobs.shift(); continue; } const s = w.next(); if (s.done) { BUILT.set(t.nodes, s.value); jobs.shift(); } else if (d.timeRemaining() < 3 || performance.now() > end || Mo.busy()) { setTimeout(() => later(go), 30); return; } } }; setTimeout(() => later(go), 1500); }
-export function treeView(host, { trees, api, onBack }) {
+export function treeView(host, { trees, api, onBack, side = 0 }) {     // side: how much of the right edge is covered by something else while no panel is open
   const HIT = Mo.real(Mo.HIT), MOVE = Mo.real(Mo.MOVE), PAGE = Mo.real(Mo.PAGE), slow = Mo.real(1);      // the same three lengths as everywhere
   if (!document.querySelector('link[href*="tree.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('tree.css', import.meta.url).href; l.onload = () => { if (on) { size(); tab(T); } }; document.head.append(l); }
   const el = document.createElement('div'); el.className = 'tv'; el.hidden = true;
@@ -361,13 +361,13 @@ export function treeView(host, { trees, api, onBack }) {
 
   /* the camera: x, y is what sits in the middle of the canvas, z the zoom */
   const freeTop = () => top.offsetHeight + 4, freeBottom = () => H - foot.offsetHeight - 14, freeMid = () => (freeTop() + freeBottom()) / 2;
-  const fit = () => { const b = G[T].box, h = H - freeTop() - 78; return min((W - 8) / (b.x1 - b.x0), h / (b.y1 - b.y0)); };
-  const whole = () => { const b = G[T].box, z = fit(), mid = freeTop() + (H - freeTop() - 78) / 2; return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 - (mid - H / 2) / z, z }; };
+  const fit = () => { const b = G[T].box, h = H - freeTop() - 78; return min((W - 8 - side) / (b.x1 - b.x0), h / (b.y1 - b.y0)); };
+  const whole = () => { const b = G[T].box, z = fit(), mid = freeTop() + (H - freeTop() - 78) / 2; return { x: (b.x0 + b.x1) / 2 + side / 2 / z, y: (b.y0 + b.y1) / 2 - (mid - H / 2) / z, z }; };
   const home = () => clamp(min(W, 560) / 400, .88, 1.2);
   const zmin = () => fit(), zmax = 2;
   const tame = (q) => {                        // the tree can't be pushed off the screen
-    const b = G[T].box, z = clamp(q.z, zmin(), zmax), lead = panel.hidden ? .8 : .22, mid = (freeTop() + H - 78) / 2 - H / 2, hw = W / 2 / z * lead, hh = (H - freeTop() - 78) / 2 / z * lead;
-    const one = (v, a, d) => (a > d ? (a + d) / 2 : clamp(v, a, d)), y = one(q.y + mid / z, b.y0 + hh, b.y1 - hh) - mid / z, x = one(q.x, b.x0 + hw, b.x1 - hw);
+    const b = G[T].box, z = clamp(q.z, zmin(), zmax), lead = panel.hidden ? .8 : .22, mid = (freeTop() + H - 78) / 2 - H / 2, aside = panel.hidden ? side / 2 / z : 0, hw = (W / 2 / z - aside) * lead, hh = (H - freeTop() - 78) / 2 / z * lead;
+    const one = (v, a, d) => (a > d ? (a + d) / 2 : clamp(v, a, d)), y = one(q.y + mid / z, b.y0 + hh, b.y1 - hh) - mid / z, x = one(q.x - aside, b.x0 + hw, b.x1 - hw) + aside;
     const o = { x, y, z }; if (z < NEAR) return o;
     let d = 1e9, n = null; const cy = y + mid / z; for (const p of G[T].nodes) { const e = hypot(p.x - x, p.y - cy); if (e < d) { d = e; n = p; } }
     const reach = min(W, H * .7) * .4 / z; if (d > reach) { const f = 1 - reach / d; o.x += (n.x - x) * f; o.y += (n.y - cy) * f; } return o;
@@ -450,8 +450,8 @@ export function treeView(host, { trees, api, onBack }) {
       }
       // on the rim of the cell, letter by letter
       const f = g.frame, R = (f.R + f.rim) / 2, tm = (r.t0 + r.t1) / 2, mid = f.xy(R, tm); if (z > .6 && (mid.x < v.x0 - 330 || mid.x > v.x1 + 330 || mid.y < v.y0 - 330 || mid.y > v.y1 + 330)) return;
-      const under = sin(tm) > .12, size = dots ? 17 / z : clamp(17 / z, 40, 60) , font = (k) => (k ? `500 ${size * .9}px ${text}` : `800 ${size}px ${name}`), bits = [...n].map((ch) => [ch, 0]).concat([[' ', 0]], [...p.replace(/ /g, '')].map((ch) => [ch, 1])); if (can) bits.push([' ', 0], ['•', 2]);
-      const ws = bits.map(([ch, k]) => { if (k === 2) return size * .5; c.font = font(k); return c.measureText(ch).width; }), sum = ws.reduce((a, x) => a + x, 0), dir = under ? -1 : 1; let along = -sum / 2, t = tm; const speed = (a) => hypot(R * sin(a), R * f.sy * cos(a));
+      const under = sin(tm) > .12, speed = (a) => hypot(R * sin(a), R * f.sy * cos(a)), full = dots ? 17 / z : clamp(17 / z, 40, 60); let size = full; const font = (k) => (k ? `500 ${size * .9}px ${text}` : `800 ${size}px ${name}`), bits = [...n].map((ch) => [ch, 0]).concat([[' ', 0]], [...p.replace(/ /g, '')].map((ch) => [ch, 1])); if (can) bits.push([' ', 0], ['•', 2]);
+      const wide = () => bits.map(([ch, k]) => { if (k === 2) return size * .5; c.font = font(k); return c.measureText(ch).width; }), room = abs(r.t1 - r.t0) * (speed(tm) + speed(r.t0) + speed(r.t1)) / 3 - 14 / z; let ws = wide(), sum = ws.reduce((a, x) => a + x, 0); if (sum > room) { size *= max(.76, room / sum); ws = wide(); sum = ws.reduce((a, x) => a + x, 0); } const dir = under ? -1 : 1; let along = -sum / 2, t = tm;
       t = tm; for (let k = 0; k < 24; k++) t -= dir * (sum / 2 / 24) / speed(t);
       c.textAlign = 'center'; c.textBaseline = 'middle'; bits.forEach(([ch, k], j) => { const half = ws[j] / 2; t += dir * half / speed(t); const q = f.xy(R, t), a = Math.atan2(R * f.sy * cos(t), -R * sin(t)) + (under ? Math.PI : 0); if (ch !== ' ') { c.save(); c.translate(q.x, q.y); c.rotate(a); if (k === 2) { c.beginPath(); c.arc(0, 0, 4.5 / z, 0, TAU); c.fillStyle = ACT; c.fill(); c.lineWidth = 1.5 / z; c.strokeStyle = INK; c.stroke(); } else { c.font = font(k); c.fillStyle = k ? (has === all ? LIT : PALE) : LIGHT; c.fillText(ch, 0, size * .06); } c.restore(); } t += dir * half / speed(t); });
     });
@@ -488,6 +488,7 @@ export function treeView(host, { trees, api, onBack }) {
   const byId = (id) => { for (let i = 0; i < trees.length; i++) { const j = trees[i].nodes.findIndex((k) => k.id === id); if (j >= 0) return { i, j, k: trees[i].nodes[j] }; } return null; };
   const fill = (html, e = panel) => { if (e.was !== html) e.was = e.innerHTML = html; };       // leaves a button alone while a finger is on it
   function show() {
+    const same = view === 'node' && !panel.hidden && panel.dataset.view === trees[T].nodes[sel].id; if (same) panel.style.minHeight = panel.offsetHeight + 'px'; else panel.style.minHeight = '';
     const focus = document.activeElement?.closest?.('.tv-panel [data-act]')?.dataset.act, k = trees[T].nodes[sel]; panel.hidden = !view; panel.dataset.view = view === 'node' ? k.id : view || ''; el.classList.toggle('tv-open', !!view); if (!view) { fill(''); return; }
     if (view === 'sum' || view === 'reset') { sumPanel(); return; }
     const s = snap[T].s[sel], l = snap[T].lv[sel], one = k.max === 1, b = trees[T].branches[k.b], now = api.now(k) || '', next = s === 'max' ? '' : api.next(k) || '', other = k.or && byId(k.or), said = { small: b.name, card: 'Unlocks a card', key: 'Changes a rule' }[k.kind];
@@ -566,7 +567,7 @@ export function treeView(host, { trees, api, onBack }) {
   }
 
   /* fingers, mouse, keys */
-  const fingers = new Map(); let trail = [], grab = null, moved = 0, tapped = null;
+  const fingers = new Map(); let trail = [], grab = null, moved = 0, tapped = null, tapAt = -1e9;
   const at = (e) => { const r = map.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const hold = () => { const f = [...fingers.values()], m = f.length > 1 ? { x: (f[0].x + f[1].x) / 2, y: (f[0].y + f[1].y) / 2, d: hypot(f[0].x - f[1].x, f[0].y - f[1].y) } : { ...f[0], d: 0 }; grab = { m, cam: { ...cam } }; };
   map.addEventListener('pointerdown', (e) => { if (trees[T].locked || !G[T] || e.button > 0) return; map.setPointerCapture(e.pointerId); if (!fingers.size) moved = 0; fingers.set(e.pointerId, at(e)); trip = glide = null; trail = []; hold(); });
@@ -585,6 +586,7 @@ export function treeView(host, { trees, api, onBack }) {
   const settleDown = (vx, vy) => { const k = 150, d = hypot(vx, vy) * k, cap = min(W, H) * .8, f = d > cap ? cap / d : 1, to = tame({ x: cam.x - vx * k * f / cam.z, y: cam.y - vy * k * f / cam.z, z: cam.z }); if (hypot(to.x - cam.x, to.y - cam.y) * cam.z < .5) return; if (calm.matches) { Object.assign(cam, tame(cam)); ask(); return; } glide = { a: { ...cam }, b: to, t0: performance.now() }; ask(); };
   const hit = (p) => { const x = cam.x + (p.x - W / 2) / cam.z, y = cam.y + (p.y - H / 2) / cam.z; let b = null, low = 1e9; for (const q of G[T].nodes) { const d = hypot(q.x - x, (q.y + 6) - y), r = max(q.r + 16, 23 / cam.z); if (d < r && d < low) { low = d; b = q; } } return b; };
   function tap(p, t) {
+    tapAt = t;
     const x = cam.x + (p.x - W / 2) / cam.z, y = cam.y + (p.y - H / 2) / cam.z, twice = tapped && t - tapped.t < 320 && hypot(tapped.x - p.x, tapped.y - p.y) < 34; tapped = { ...p, t };
     if (cam.z < NEAR) { const q = G[T].nodes.reduce((a, b) => (hypot(b.x - x, b.y - y) < hypot(a.x - x, a.y - y) ? b : a)); if (view) unpick(); tapped = null; fly(tame(spotOf({ x: (x + q.x) / 2, y: (y + q.y) / 2, k: q.k }, home()))); return; }
     const q = hit(p); if (q && !(twice && q.i === sel)) { if (q.i !== sel && want !== q.k.id) want = null; pick(q.i); return; }
@@ -592,7 +594,7 @@ export function treeView(host, { trees, api, onBack }) {
     if (view && !q) unpick();
   }
   // The panel opens under the finger that tapped a node, and the same tap would press whatever button lands there.
-  el.addEventListener('click', (e) => { if (e.detail && tapped && e.timeStamp - tapped.t < 350 && !map.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const guard = (e) => { if (!el.isConnected) return document.removeEventListener('click', guard, true); if (e.detail && e.timeStamp - tapAt < 350 && !map.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }; document.addEventListener('click', guard, true);
   map.addEventListener('pointerup', lift); map.addEventListener('pointercancel', lift);
   map.addEventListener('wheel', (e) => { e.preventDefault(); if (trees[T].locked || !G[T]) return; const p = at(e); zoomAt(p.x, p.y, cam.z * exp(-clamp(e.deltaY * (e.deltaMode ? 24 : 1), -240, 240) * (e.ctrlKey ? .008 : .0016))); }, { passive: false });
   map.addEventListener('keydown', (e) => {
