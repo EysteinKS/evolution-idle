@@ -79,6 +79,28 @@ Things in them that are real: starch grows in rings that are not in the middle, 
 - **River**, half seen, is a crocodile's back above the water. At 24 px it is only waves.
 - **Many** is small in both. You see that there are many, not what they are.
 
+## The last icons, for the whole game
+
+Added for [the playable version](../../docs/GDD/features/playable.md), after the owner chose rock carving for what the world asks and half seen for visitors. The drawings that were there are unchanged.
+
+- **Sharp pen, ideas:** geneedit, computer, laws, coins, star (the singularity)
+- **Sharp pen, actions, goals and the rest:** eat, drift, copy, guard, bones, eggs, place (an empty place in the ring), life (a whole cell from outside)
+- **Rock carving and half seen:** air (the second great extinction), comet (the third)
+- **Only rock carving, what the world offers:** pool, iron, clay, salt, light, reef, amber
+
+The star is a black hole with a bright ring, wider than its own frame. Air is a volcano, because eruptions are the usual suspect for the largest extinction there was. Bones lie in a slab with the neck bent back, as fossils often do. The cell in the actions has a bean for a kernel: with dots beside it, it became a face, and then a skull. All of this is from memory too.
+
+**Weak:**
+
+- **Salt** is square crystals with steps in them, as salt grows. At 24 px it is a pattern of squares, or a maze.
+- **Drift** is a cell between lines of current. At 24 px it could be an eye.
+- **Star** is a planet with a ring to anybody who doesn't know pictures of black holes.
+- **Guard** is a wall in pieces round a cell, with something sharp bouncing off. The sharp thing is lost at 24 px.
+- **Iron** is an axe. It says what iron becomes, not what it is.
+- **Air** says volcano, not bad air. The dead animal at its foot, in the rock carving, is only a comb at 24 px.
+- **Light** and **rays** are both a sun as rock carvings. One rises over people, the other has a body.
+- **Eat**, **copy**, **guard** and **drift** share one cell on purpose, so what happens to it has to tell them apart.
+
 ## Checked, and not checked
 
 `check-screen.mjs` is clean at 360×640, 390×844 and 430×932, and `check-shift.mjs` at those and at 360×570: nothing moves on a tap, nothing scrolls, no text is cut. Text is 13 px or more and buttons 44 px or more. Black on each suit's colour is at least 6.6 to 1.
