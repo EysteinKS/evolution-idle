@@ -1,26 +1,17 @@
 # Questions
 
-**Updated:** 2026-12-29 · 124 questions · 75 agreed · 19 to test · 3 deferred · 27 open
+**Updated:** 2026-12-30 · 124 questions · 84 agreed · 16 to test · 3 deferred · 19 open · 2 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
-- **Statuses:** `Open`, `To test` (with the [lab experiment](lab.md) that should settle it), `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`.
+- **Statuses:** `Open`, `To test` (with the [lab experiment](lab.md) that should settle it), `Deferred` (with what would make it ready), `Agreed YYYY-MM-DD`, `Changed YYYY-MM-DD` (a later answer overrules it).
 - **Ids** never change and are never reused. The wording of an open question can change when another answer affects it, and is then marked "reworded".
 
 ## Up next
 
-**Asked with pictures** in the private questionnaire “How the layers differ”:
+The ten questions from “How the layers differ” were answered on 2026-12-30. A new questionnaire, on what "three games that share cards" means, is being made. Still open from before:
 
-- [L10](#l10) How different should the three layers be?
-- [C8](#c8) What does a creature do in a turn?
-- [C10](#c10) What is a creature’s body to play on?
-- [S1](#s1) What does a society do in a turn?
-- [D31](#d31) Do the three decks work the same way?
-- [L11](#l11) How do the layers meet what is out there?
-- [L12](#l12) How often does each layer get a turn?
-- [L13](#l13) What does the cell ask of you later on?
-- [C9](#c9) What ends a creature’s life?
-- [S6](#s6) What ends a society?
+- [L8](#l8) What happens to the rest when a layer is lost?
 
 **The rest:**
 
@@ -116,7 +107,7 @@ Status: Agreed 2026-12-28. Nothing worth copying as it was. The ideas may still 
 - One small board: A few fixed spaces, always in full view.
 - A free map: As before, with a better layout.
 
-Status: Agreed 2026-12-28. Nothing is placed. The owner also floated a globe shown between runs: "Maybe I change my build to benefit the world I spawn into to target certain unlocks? Not sure if this would be fun or just complicate things again." It is now an option in [R12](#r12).
+Status: Agreed 2026-12-28. Nothing is placed. The owner also floated a globe shown between runs: "Maybe I change my build to benefit the world I spawn into to target certain unlocks? Not sure if this would be fun or just complicate things again." It is now an option in [R12](#r12). For creatures, "Wander" ([C8](#c8), 2026-12-30) adds a choice between ways on. Still nothing to place.
 
 ### K4
 
@@ -395,6 +386,8 @@ Example: Your society makes medicine, so everything out there waits a turn longe
 
 A link should change what you do in the other layer, not only a number there.
 
+**The owner, 2026-12-30:** "Maybe creature encounters change based on society era as well? Same with the cell stage, things happening above could affect what the cell layer can encounter, like new viruses, bacteria, cancers..." So a layer above would not only make things harder or easier, but bring its own things to meet.
+
 Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
 
 ### L10
@@ -407,7 +400,9 @@ Example: You draw three cards and play one. In the cell it finds its neighbours,
 - One hand, three boards **(pick)**: You always draw three and play one, but what you play it on is different in each layer. You know how to play, but not what to do.
 - Three games that share cards: Each layer has rules of its own, and only the cards go across. Spore was criticised for being five separate games.
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+**The owner, 2026-12-30,** after choosing: "We should agreed on what 'three games that share cards' actually entail."
+
+Status: Agreed 2026-12-30. Three games that share cards. What that means in practice comes next.
 
 ### L11
 
@@ -419,7 +414,7 @@ Example: The ice comes. The cell has two turns before it bites, the creature nee
 - One thing, met in three ways **(pick)**: The cell gets a timer, the creature a demand, and the society an offer to say yes or no to, as in Reigns. One event becomes three different problems, but every thing out there needs three sides.
 - The layer above is the world: The animal lives with the society, and the cell with what the animal eats. Only the outermost layer meets the world. It would change [D9](#d9).
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. One thing, met in three ways.
 
 ### L12
 
@@ -431,7 +426,7 @@ Example: The cell has had nine turns, the creature three, and now the society ge
 - Slower the higher up **(pick)**: The larger the layer, the rarer its turn, and the larger the decision. Turns stay short, and there is a large one to look forward to. You choose less often which deck to draw from, so it would change [D3](#d3).
 - One at a time: You stay in one layer for a while, and the others wait. It would change [L1](#l1), where all three are alive at once.
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. Slower the higher up. So which deck to draw from is only a choice when more than one layer has its turn, which reopens [D3](#d3).
 
 ### L13
 
@@ -444,7 +439,7 @@ Example: The cell looks after itself while you build the creature. Then somethin
 - One standing order: Warm, heal or grow. The cell does it for the creature until you change your mind.
 - It becomes a part: When the creature wakes, the cell is pressed into one part of it, as strong as you built it. It would change [L1](#l1).
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. It minds itself, and calls you.
 
 ## Cells (M)
 
@@ -611,7 +606,7 @@ From earlier answers: You said nothing should ever stall.
 - It can shrink: Bad matches cost population, never the run.
 - It can go extinct: The run ends early with a smaller payout.
 
-Status: Agreed 2026-12-28. No. Confirmed by [R10](#r10). Being reopened by [C9](#c9), since the owner asked on 2026-12-29 for ways to lose in every layer. Until that is answered, this stands.
+Status: Changed 2026-12-30 by [C9](#c9): a creature can be lost in three ways. The first answer, 2026-12-28, was no. You may still end a run whenever you like, and nothing happens while the game is closed ([I5](#i5)).
 
 ### C7
 
@@ -638,7 +633,7 @@ Example: It is cold. One of the young has fur, one has longer legs, one has jaws
 
 “As one system” has become “Answer the place”. “Your way of life decides” is now choosing several. “Keep it as it is” is the first option in [L10](#l10).
 
-Status: Open, reworded and asked in “How the layers differ” 2026-12-29. The owner said it needs a prototype.
+Status: Agreed 2026-12-30. All four: choose who lives on, answer the place, meet one other, and wander. How they fit together is not settled. "Meet one other" reopens [D15](#d15) and "Wander" [K3](#k3).
 
 ### C9
 
@@ -655,7 +650,7 @@ This would change [C6](#c6), where a species can't fail. The cell is threatened 
 
 Found with the simulated player in E14: always growing and never growing both lose every time. The liveliest part is fattening up, and then eating yourself through the lean season.
 
-Status: To test in [E14](lab.md#experiments), and asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. Three of them: it runs short, it meets something larger, and it loses its place. A creature can therefore be lost, which changes [C6](#c6).
 
 ### C10
 
@@ -668,7 +663,7 @@ Example: Fur on the back keeps it warm. Fur on the legs keeps it quiet.
 - A herd in a line: Each card is a whole animal, and the front one takes the hits, as in Super Auto Pets. You no longer build one body, so it would change [U3](#u3).
 - A ring, as today: Six places, and neighbours of a kind add up.
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. Places with a job. The ring stays with the cell.
 
 ## Science (S)
 
@@ -683,7 +678,7 @@ Example: Cooking, writing and laws hold the three slots. Printing comes along, a
 - A timeline: Ages come in order, with one large choice each. What you turn down never happens.
 - It lives in the other two: No table of its own. Its cards are laid on the body and the cell, and change what is there.
 
-Status: Open, reworded with a new last option and asked in “How the layers differ” 2026-12-29. Was to be tested in the [playable version](features/playable.md) (planned as E8).
+Status: Agreed 2026-12-30. Three of them: ideas in few slots, a small civilisation, and a timeline. How they fit together is not settled.
 
 ### S2
 
@@ -743,7 +738,7 @@ Example: The press earns twice as much with coal. Two more turns like that, and 
 
 Found with the simulated player in E14: all easy, all hard and only planting trees lose every time. With all three layers together the smoke hardly matters yet.
 
-Status: To test in [E14](lab.md#experiments), and asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. It does it to itself, and another society.
 
 ## Builds (R)
 
@@ -856,9 +851,9 @@ Example: It is turn 40, the ice is coming, and your egg has room for one more ca
 - You decide: Nothing can kill you. The world gets harder until going on isn’t worth it.
 - Something you can see coming: A comet, say, in 60 turns. The run is about how far you get before it lands.
 
-Status: Agreed 2026-12-28. You decide. Nothing can kill you, and the world gets harder until going on isn’t worth it. What you unlock between runs makes you stronger and opens new ways to play. A comet and the like fit as challenges that unlock something.
+Status: Changed 2026-12-30: a life can also be lost ([R13](#r13), [C9](#c9), [S6](#s6)). The first answer, 2026-12-28: You decide. Nothing can kill you, and the world gets harder until going on isn’t worth it. What you unlock between runs makes you stronger and opens new ways to play. A comet and the like fit as challenges that unlock something.
 
-**The owner, 2026-12-29: "We need some logical ways for a run to end."** This asks for more than was agreed here, and would change "nothing can kill you". The options are in [R13](#r13). Until that is answered, this stands.
+**The owner, 2026-12-29: "We need some logical ways for a run to end."** This asks for more than was agreed here, and would change "nothing can kill you". The options are in [R13](#r13), and the owner chose endings for all three layers.
 
 ### R11
 
@@ -908,7 +903,9 @@ Not solved: cell decks hold about 25 cards in a first life and about 90 after ei
 
 **The owner, 2026-12-29, after E12:** "The three in one sounds good for the cell stage." That is the mix above: timers and health, cards that can be eaten, and the ice as a very large encounter with a very long timer. The other two stages should end in other ways: [C9](#c9) and [S6](#s6).
 
-Status: To test in [E14](lab.md#experiments). For the cell, the owner has chosen the three in one. How it plays with parts as health ([R14](#r14)) is what is being tried.
+**The owner, 2026-12-30:** "For cell encounters, maybe not have all of them deal direct damage? Some could maybe apply debuffs, or alter how you can use your deck (like disabling a card for an age)?"
+
+Status: To test. For the cell, the owner has chosen the three in one. Tried in [E14](lab.md#experiments) with parts as health ([R14](#r14)).
 
 ### R14
 
@@ -961,7 +958,7 @@ Example: Your creature is cold and a germ got in. The next draw can find fur, or
 - One card from each deck: You see one per layer and play one. Choosing the card is choosing the layer.
 - Only when something gets in: The cells rest until a germ or a meal calls them.
 
-Status: Agreed 2026-12-28. You choose which deck to draw from.
+Status: Agreed 2026-12-28. You choose which deck to draw from. Reopened in part by [L12](#l12), 2026-12-30: the higher layers have a turn less often.
 
 ### D4
 
@@ -1095,7 +1092,7 @@ Example: The rival shows Food 8, a big set of teeth. Your vacuole is only Bag 2,
 - The number, with help from the suit: The right suit adds 4. Milder, but the highest card was still right in 93%. (The board said 87%, which was the number for a mild circle.)
 - Attack and defence: Familiar from other games, but two numbers to read on every card.
 
-Status: Agreed 2026-12-28. The number, with help from the suit. Not full combat, but abstract encounters that fit more than fighting.
+Status: Agreed 2026-12-28. The number, with help from the suit. Not full combat, but abstract encounters that fit more than fighting. For creatures, "Meet one other" ([C8](#c8), 2026-12-30) is closer to a fight: one opponent that shows its next move.
 
 ### D16
 
@@ -1293,7 +1290,7 @@ Example: Late in a run the creature's deck has 150 cards, and nobody knows them.
 - Each its own habit **(pick)**: The cell has a heap, the creature a litter of three made from the last one, and the society an open shelf where you buy, as in Splendor. There is only one heap to know. The last two don't discard the way agreed in [D2](#d2), so it would change that.
 - One deck for everything: All cards in one heap, and the card you play decides which layer gets on with it. It would change [D3](#d3).
 
-Status: Open, asked in “How the layers differ” (new 2026-12-29)
+Status: Agreed 2026-12-30. All the same: draw three, play one, and used cards are shuffled back in every layer. What keeps a growing deck from becoming a heap nobody knows ([D29](#d29)) now matters for all three.
 
 ## Trees (T)
 
@@ -1486,7 +1483,7 @@ The owner about the printed box, 2026-12-29: "the game starts to look too much l
 
 Of the three directions in E11 the owner asked for more of the field guide, 2026-12-29: "please do further refinement of the Field Guide look, seeing how it presents all information in the game". [E13](lab.md#experiments) takes it through every screen. That is an interest, not yet a choice.
 
-Status: To test in [E13](lab.md#experiments), after [E1 and E11](lab.md#experiments). Leaning towards the field guide.
+Status: Agreed 2026-12-30. The field guide, with its animations. The owner: "The animations look cool. Please make sure the live page uses the new design with the animations."
 
 ### U5
 
@@ -1510,7 +1507,9 @@ Example: You put jaws on a hunter. In the first it gets a long snout, in the sec
 - Works **(pick)**: From inside. A black body cut open, where a part is a room and a chain is a pipe, after Fritz Kahn. It shows why it earns, and all three layers are clearly the same life. Some parts can't be seen from outside.
 - Colony: From its parts. No body, only organs in good order, after Haeckel's siphonophores. The strangest one, and every build draws itself. Hard to love at first sight, and weak for societies.
 
-Status: To test in [E15](lab.md#experiments) (new 2026-12-29)
+**The owner, 2026-12-30,** with a link to a [moving paper puppet](https://i.redd.it/s1l92bbxckai1.gif) put together from old engravings: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" There, each kind of part has one colour, the drawing on it is a real engraving, and pins hold the joints.
+
+Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments). Leaning towards cut paper, as jointed puppets.
 
 ## Making it (P)
 

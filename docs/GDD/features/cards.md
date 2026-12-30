@@ -48,7 +48,7 @@ The heart of the game, since 2026-12-28. The first section is agreed. After it c
 
 **Runs**
 
-- You decide when a run ends. Nothing can kill you, but the world gets harder until going on isn't worth it. What you unlock makes you stronger and opens new ways to play. A comet and the like can be challenges ([R10](../questions.md#r10)).
+- You may end a run whenever you like, and the world gets harder until going on isn't worth it. A life can also be lost, in a different way in each layer ([R13](../questions.md#r13), [C9](../questions.md#c9), [S6](../questions.md#s6), changed 2026-12-30). What you unlock makes you stronger and opens new ways to play. A comet and the like can be challenges ([R10](../questions.md#r10)).
 - A goal is a milestone with a condition ([R9](../questions.md#r9)).
 
 ## Goal
@@ -157,3 +157,4 @@ The owner's outline, a first proposal, and [five theorycrafters](../../research/
 | 2026-12-28 | Second round of answers: turns, encounters by number and suit, nothing carried over but what is unlocked. First prototype |
 | 2026-12-29 | An independent test of E10, and the playable version that grew out of it |
 | 2026-12-29 | Playing a card gives one back, and pairs show whether they are tried |
+| 2026-12-30 | A life can be lost. All three decks work the same way ([D31](../questions.md#d31)) |
