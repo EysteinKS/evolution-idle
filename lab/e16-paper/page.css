@@ -1,6 +1,6 @@
 /* The lab's own frame. Letters, inks and cards are E13's. */
 #app{display:grid;grid-template-rows:46px minmax(0,1fr)}
-.rounds{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);background:var(--ink);color:var(--paper);align-items:stretch}.rounds .h{font-size:19px;align-self:center;padding-left:12px;white-space:nowrap}.rounds button{padding:0 13px;font:800 15px/1 var(--serif);white-space:nowrap;min-width:44px}.rounds [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.rounds{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);background:var(--ink);color:var(--paper);align-items:stretch}.rounds .h{font-size:19px;align-self:center;padding-left:12px;white-space:nowrap}.rounds button{padding:0 10px;font:800 15px/1 var(--serif);white-space:nowrap;min-width:44px}.rounds [aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .r1,.r2,.r3{display:grid;min-height:0;position:relative}
 .r1{gap:0;grid-template-rows:auto minmax(0,1fr) auto auto auto 46px;background:var(--paper)}
 .ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:46px;background:var(--grey)}.ideas button{padding:0 6px 0 8px;font:800 14px/1.05 var(--serif);border-left:1.5px solid var(--ink);display:flex;align-items:center;gap:6px}.ideas button:first-child{border:0}.ideas b{font-size:22px;line-height:1}.ideas [aria-pressed=true]{background:var(--paper);box-shadow:inset 0 4px 0 var(--ink)}
@@ -32,3 +32,5 @@
 .endp3{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;gap:10px;min-height:0}.endp3>div{align-self:center;padding-right:10px}.endp3 .h{font-size:23px}.endp3 p{font-size:14px;margin-top:4px;line-height:1.22}
 .mint{display:grid;grid-template-columns:repeat(3,1fr)}.mint span{display:flex;align-items:center;gap:4px;padding:0 4px;border-left:1.5px solid var(--ink)}.mint span:first-child{border:0}.mint i{width:38px;height:44px;flex:none}.mint .h{font-size:13px}.mint .on{background:var(--ink);color:var(--paper)}
 @media(max-width:379px){.r3.creature .opts button{font-size:13px;padding:0 3px}}
+/* four rounds in the bar: a little less room each on a narrow phone */
+@media(max-width:409px){.rounds .h{font-size:17px;padding-left:9px}.rounds button{padding:0 7px;font-size:14px}}
