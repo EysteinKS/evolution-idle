@@ -40,7 +40,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E13 | **The whole game as a field guide:** the look the owner wanted more of, on every screen, with the rules of the playable version. A contents page opens each one | One | U4 | E11 |
 | E14 | **Three layers, three endings:** a cell that is attacked, a creature that runs short, a society that chokes itself, and all three together with links both ways | Cell, creature, society, all three | R13, R14, C9, S6, L8, L9 | E12 |
 | E15 | **The bodies:** how a cell, a creature and a society are drawn on the field guide's pages. Parts can be tapped on and off, and the body changes | Cut paper, works, colony | U6 | E13 |
-| E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in three rounds | Round one: three ideas for each layer. Round two: the best of them on real pages. Round three: moving, being made | U6, U7, C10 | E15 |
+| E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in three rounds | Round one: three ideas for each layer. Round two: the best of them on real pages. Round three: they walk, limp and swap parts, and ages pass | U6, U7, C10 | E15 |
 | E17 | **Trouble that moves in:** six things that don't bite, each as a small cell game, and one with all of them | Sleep, thief, fog, lodger, virus, sunlight, all six | R15 | E14 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 

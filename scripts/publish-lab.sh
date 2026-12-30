@@ -13,7 +13,7 @@ if [ "${1:-}" = --front-only ]; then
 else
   git archive HEAD lab | tar -x -C "$work" # only what is committed, never half-finished work
   rm -rf "$work"/lab/*/example "$work/lab/package.json" "$work/lab/e9-actions" # only needed for building, or set aside
-  find "$work/lab" \( -name '*.md' -o -name 'bot.mjs' -o -name 'states.mjs' \) -delete
+  find "$work/lab" \( -name '*.md' -not -name SOURCES.md -o -name 'bot.mjs' -o -name 'states.mjs' \) -delete
 fi
 rm -rf "$work/play"; git archive HEAD play | tar -x -C "$work"
 find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
@@ -25,8 +25,10 @@ sed -i -E "s#(ui/[a-z]*\.css|ui/main\.js|ui/icon-[0-9]*\.png)\"#\1?v=$v\"#g" "$w
 if [ -d "$work/lab/e13-guide" ]; then
   g=$(git log -1 --format=%h HEAD -- lab/e13-guide)
   find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.(js|css))'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
-  h=$(git log -1 --format=%h HEAD -- lab/e15-bodies)
-  [ -d "$work/lab/e15-bodies" ] && find "$work/lab/e15-bodies" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/rules/[a-z]*\.js)'#\1?v=$v'#g; s#(e13-guide/ui/[a-z]*\.js)'#\1?v=$g'#g; s#(e13-guide/ui/[a-z]*\.css)\"#\1?v=$g\"#g; s#((from|import\() ?'\./[a-z]*\.js)'#\1?v=$h'#g; s#\"(page\.css|main\.js)\"#\"\1?v=$h\"#g" {} +
+  for d in e15-bodies e16-paper; do
+    h=$(git log -1 --format=%h HEAD -- "lab/$d")
+    [ -d "$work/lab/$d" ] && find "$work/lab/$d" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/rules/[a-z]*\.js)'#\1?v=$v'#g; s#(e13-guide/(ui/)?[a-z]*\.js)'#\1?v=$g'#g; s#(e13-guide/ui/[a-z]*\.css)\"#\1?v=$g\"#g; s#((from|import\() ?'\./[a-z0-9]*\.js)'#\1?v=$h'#g; s#\"(page\.css|main\.js)\"#\"\1?v=$h\"#g; s#'parts\.json'#'parts.json?v=$h'#g" {} +
+  done
 fi
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi

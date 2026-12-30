@@ -1,0 +1,119 @@
+# E16: paper puppets
+
+**Question:** can the cell, the creature and the society be paper puppets, cut from old engravings, and still be this game?
+
+The owner, 2026-12-30, with a link to a short film: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" The film shows engravings printed in black on one-coloured paper, cut out roughly, joined with brass pins, on a torn-paper landscape. It is an inspiration. None of its pieces are here. Where ours come from: [SOURCES.md](SOURCES.md).
+
+## What is agreed, and what isn't
+
+- **Settled by the owner, 2026-12-30** (after round two, passed on by the session that runs this experiment): "Yes, make the town on the animal the main direction". The town rides on the animal, and every age lays a torn sheet round its legs, until the animal is the hill.
+- **Asked, and not answered yet:** should the cell and the creature be paper too, and how much of the page? ([U6](../../docs/GDD/questions.md#u6))
+- **Everything else is a pick, not an answer:** the cell cut from one sheet, the creature called "the beast", and one torn window in the page.
+
+## The pick
+
+| | How it works | Why |
+|---|---|---|
+| Colour | The suit is the paper. Two suits, two papers in one piece | The engraving is only black ink, so the suit always wins |
+| Creature: the beast | Five places: head, back, belly, legs, tail. **The place decides the cut, the card decides the print and the colour.** The shell card is a tortoise's shell as a back and a sea snail as a tail | Two builds never share an outline |
+| Cell: cut from one sheet | Neighbours of a kind are one piece of paper, like paper dolls. The fold between them is the link, and they move as one | The link needs no line or arrow |
+| Society: the hill is the animal | See above. What is under the ground turns to bone, and the cells lie in the black at the bottom | All three stages in one picture |
+| The page | One torn window. The rest stays flat | See "How much paper" |
+
+I stayed with the five places from the questionnaire. Five tags already fill the picture at 360 px, so a sixth place wasn't tried.
+
+## The rounds
+
+All of them are on the page. 1, 2 and 3 are at the top.
+
+**1. Wide.** Three ideas for each stage.
+
+| | A | B | C |
+|---|---|---|---|
+| Cell | *Pinned:* the best cut-outs, but pins mean nothing in a cell and the thread is a weak link | *A box:* lovely depth, but the rims eat a third of the room | *A wheel:* the links can't be missed, but it is a pie chart |
+| Creature | *The beast:* every build has its own outline | *The pattern:* stiff, and all builds look alike. Kept as the way out for cards without cuts | *Jumping jack:* funny once. Kept only as the symmetry of Rooted |
+| Society | *A theatre:* the frame takes the room and says "play" | *A cut hill:* tells the story, but the town gets small | *Carried:* the funniest, and crowded |
+
+**2. Real pages.** A's cut-outs with the wheel's clear links became the one sheet. The hill and the carried town became one idea.
+
+**3. Life.** Walking, limping, a part swapped, hurt or lost, four ways of living, a new age, an idea that arrives, smoke, and everything small. Tap "Slow" to see it at a quarter of the speed.
+
+## Life
+
+Times and curves are E13's (`motion.js`): 90, 160 and 260 ms. Any tap ends what is moving.
+
+- **Breathing** is drawn 6 times a second and walking 10, stiffly, like the film. Everything that happens is drawn at full speed.
+- **A part swapped:** the pin lets go and the old piece drops. The new one flies in from its card and hits, with scraps of its own colour, and the number is stamped. About 0.4 s.
+- **Hurt:** the piece is torn, the old number is struck out. In the cell, what one part can't take goes on to the next.
+- **An age passes:** the sun goes down, the old page slides off, and the workplaces unfold with new prints. About 0.6 s, then the numbers are stamped.
+- **A hurt leg** makes the animal limp and the whole town lean. In the last age nobody can see the leg, but the houses still lean.
+- **Four ways:** the hunter leans forward, the swarm is a mobile, the herd is three in step, and the rooted one stands on its tail with its legs in the air. Same five pieces, other pins.
+- **Reduced motion:** nothing moves by itself, and every change is there at once.
+
+## Can you see which card it is?
+
+Not from the cut-out alone. In the cell three of the first ones were "round thing with lines". So every tag shows **the card's own icon on its colour, then the number, then the sign**. Checked by drawing all 16 cell parts and all 12 creature cards at real size without the hand: every icon can be told apart. I know the cards, so somebody who doesn't should try it.
+
+"Smoke 4 of 10" and "5 turns left" are written out on slips in the sky. What happens at ten is not explained there.
+
+## How much paper can the page take?
+
+"Page" in round two switches between three amounts.
+
+- **None:** the picture is a flat box. Works, but the puppets look pasted in.
+- **One torn window** (the pick): the page is still the book, with one hole in it. Cards you can lift get a small shadow. Nothing behind words or numbers.
+- **All paper:** grain, tears and shadows everywhere. It stops being E13's book.
+
+## A new card
+
+About five cuts for a creature, one for a cell part or an idea. The slow part is finding a good engraving.
+
+1. Find a picture in a book that is clearly free to use, side view, few overlapping parts. Save it as `<folder>/<book number>/<picture>.png`.
+2. Read off the scissor line and the pin in the picture's own pixels, and add a line to `tools/cuts.json`: `"ears.head": {"src": "45873/i_594", "poly": [[x, y], …], "pin": [x, y], "rot": 0}`. The names are `<card>.head`, `.back`, `.belly`, `.legs`, `.tail`, `.cell` or `<thing>.town`.
+3. Run `python3 -I tools/cut.py <folder> ears`. It makes the ink pure black, thins it until the colour wins, cuts straight snips, and writes the picture and `parts.json`.
+4. Add the name to `CARDS` in `creature.js`, `CELLS` in `cell.js`, or `PRINT` in `society.js` (with the age each print begins).
+5. Look at "All the pieces" in round two. If a piece is too big or small beside the others, set it in `FIT`.
+6. Add the picture to `SOURCES.md`.
+
+A card without cuts can still be played: give it one print in `BORROW` in `creature.js`, and it is laid on five plain shapes. Skin, eggs and venom do that now.
+
+**What is left to cut** if this is chosen, with today's cards: 16 of 28 creature cards (80 cuts), 13 of 29 cell cards, and 10 of 28 ideas.
+
+## Size and speed
+
+- 106 pieces, 512 kB. The largest is 9.9 kB. Code and styles are 138 kB, plus 31 kB of cutting lines (`parts.json`).
+- With today's whole deck it would be about 1 MB.
+- `check-screen.mjs` finds nothing on the pages I ran it on, from all three rounds. About 350 random taps on each of three pages gave no errors.
+- Frames a second in a test browser **without a graphics card**, which is harder on the page than a phone:
+
+| | Normal speed | Processor slowed 4 times |
+|---|---|---|
+| Idle: cell, creature, society | 60 | 49 to 55 |
+| Walking: herd, swarm, camp | 60 | 31 to 33 |
+| Swapping a part twice a second | 59 | 23 |
+| A new age twice a second | 52 | 10 |
+
+So **60 frames idle is not proven** at the slow setting. The page's own code takes about 1 ms a frame at normal speed; the rest is laying pictures on each other, which a phone's graphics chip does. It has to be tried on a real phone.
+
+## Weak points
+
+- The cell is still the least readable of the three. The tags do the work.
+- Rooted with a long head looks more like an accident than a plant.
+- In the swarm the five small ones can't be told from each other, and the tags cover much of the big one.
+- A society shows one print per idea, and only houses, steam and sails change with the ages. A new age should change more.
+- On a tall phone the swarm hangs high, with empty sky under it.
+- What a people (farmers, warriors and so on) does to the look is not drawn. E15 had the same gap.
+- Ink from 13 books by many hands: some pieces are finer than others.
+- A new age has to paint its ground first. That is done while nothing happens, but two quick ages in a row can stutter on a slow phone.
+
+## My own filling-in, not agreed
+
+Which engraving stands for which card, the numbers and encounters, the six ages and their papers, the lines of text, that a hurt leg tilts the town, and that smoke knocks people over at ten.
+
+## Files
+
+`paper.js`: pieces, shadows, torn paper, and the stage in layers. `bits.js`: tags, slips, eyes, scraps. `cell.js`, `creature.js`, `society.js`: one stage each. `round1.js`, `round2.js`, `round3.js`, `small.js`: the pages. `state.js`, `main.js`, `page.css`. `parts/`, `parts.json`: the pieces. `tools/`: the scissors.
+
+It reads E13's `kit.js`, `art.js` and `motion.js` and the game's `cards.js`, and changes none of them.
+
+A state can be linked: `?r=3&m=society&age=5&smoke=.4&left=1&ideas=houses.24,steam.18`. `r` is the round, `m` is cell, creature, society or small, `a` the idea in round one, `way` the way of living, `paper` 0 to 2, `body` five cards from head to tail, `cell` a list. A card is `name.number.hurt`.

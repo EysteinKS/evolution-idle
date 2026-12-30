@@ -1634,7 +1634,11 @@ Example: You put jaws on a hunter. In the first it gets a long snout, in the sec
 
 **The owner, 2026-12-30,** with a link to a [moving paper puppet](https://i.redd.it/s1l92bbxckai1.gif) put together from old engravings: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" There, each kind of part has one colour, the drawing on it is a real engraving, and pins hold the joints.
 
-The society is settled ([U7](#u7)), and it is cut paper. The cell and the creature are not answered yet.
+The society is settled ([U7](#u7)), and it is cut paper. For the rest, after three rounds of puppets:
+
+- All three in paper, in one torn window **(pick)**: The page around them stays flat. The cards keep their icons, and everything you read stays clean.
+- All three in paper, and the page too: Grain and tears everywhere. More character, and busier to read.
+- Only creature and society in paper: The cell stays a black cell with icons. It is the weakest of the three as paper, because its cutouts only make sense with their tags.
 
 Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments), for the cell and the creature. Leaning towards cut paper, as jointed puppets.
 
