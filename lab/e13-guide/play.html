@@ -13,6 +13,6 @@
 import { SEE } from './see.js?v=aa88849';
 const id = new URLSearchParams(location.search).get('see'), see = id && SEE.find((x) => x.id === id), shown = see && (await (await fetch(`states/${see.state}.json`)).json());
 globalThis.LAB = { save: 'evolution-idle:guide', see, shown };
-await import('../../play/ui/main.js?v=aa88849');
+await import('../../play/ui/main.js?v=70d7fbe');
 </script></body>
 </html>

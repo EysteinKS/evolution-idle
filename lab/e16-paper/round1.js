@@ -1,5 +1,5 @@
 // Round one: wide. Three ideas for each layer, side by side, on nothing but the engravings themselves.
-import * as P from './paper.js?v=e385a5d'; import * as C from './creature.js?v=e385a5d'; import * as Cell from './cell.js?v=e385a5d'; import * as Soc from './society.js?v=e385a5d'; import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { KINDS } from '../../play/rules/cards.js?v=aa88849'; import { scraps } from './bits.js?v=e385a5d';
+import * as P from './paper.js?v=e385a5d'; import * as C from './creature.js?v=e385a5d'; import * as Cell from './cell.js?v=e385a5d'; import * as Soc from './society.js?v=e385a5d'; import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { KINDS } from '../../play/rules/cards.js?v=70d7fbe'; import { scraps } from './bits.js?v=e385a5d';
 import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=e385a5d';
 const IDEAS = {
   cell: [['Pinned', '<b>Cut out of microscope plates and pinned to black.</b> Neighbours of a kind are bound together with thread.', Cell.pinned], ['A box', '<b>You look down into a box.</b> Torn rims lie deeper and deeper, the parts hang at different heights, paper chains link them.', Cell.box], ['One wheel', '<b>Like the turning star charts in old books.</b> Neighbours of a kind are cut from one sheet, with only a fold between them.', Cell.wheel]],

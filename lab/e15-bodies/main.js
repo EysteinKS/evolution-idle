@@ -1,6 +1,6 @@
 // Three ways to draw one life. The state is the same whoever draws it: a list of parts, a way of living, a people.
 import * as A from './a.js?v=74c5e8a'; import * as B from './b.js?v=74c5e8a'; import * as C from './c.js?v=74c5e8a'; import { board, linked } from './board.js?v=74c5e8a'; import { seats, widths } from '../e13-guide/ui/body.js?v=aa88849';
-import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { art, glyph, suit } from '../e13-guide/ui/art.js?v=aa88849'; import { KINDS, WAYS, PATHS } from '../../play/rules/cards.js?v=aa88849';
+import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { art, glyph, suit } from '../e13-guide/ui/art.js?v=aa88849'; import { KINDS, WAYS, PATHS } from '../../play/rules/cards.js?v=70d7fbe';
 import { min, max, f } from './lib.js?v=74c5e8a';
 const DIR = [A, B, C], PICK = 1, app = document.querySelector('#app'), $ = (q) => app.querySelector(q), of = (l) => Object.keys(KINDS).filter((k) => KINDS[k].l === l);
 const val = (k, i = 0) => 6 + ((k.charCodeAt(0) * 7 + k.charCodeAt(k.length - 1) * 5 + k.length * 3 + i) % 25), mk = (s, n) => { const o = s.split(' ').filter(Boolean).map((x) => { if (x === '-') return null; const [k, v] = x.split(':'); return { k, v: +v || val(k) }; }); while (o.length < n) o.push(null); return o; };

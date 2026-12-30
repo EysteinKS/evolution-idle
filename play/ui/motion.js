@@ -6,7 +6,7 @@
 //  5. Every edge that travels is slanted, like the corner at the foot of the page.
 //  6. The game is always already saved. A tap ends all motion at once, and is carried out.
 // Only transform, opacity and clip-path move, so the browser never has to lay the page out again.
-import { el, calm, $ } from './util.js?v=aa88849';
+import { el, calm, $ } from './util.js?v=70d7fbe';
 
 export const HIT = 90, MOVE = 160, PAGE = 260;
 export const OUT = 'cubic-bezier(.1,.8,.2,1)', IN = 'cubic-bezier(.6,0,.95,.45)', STRIKE = 'cubic-bezier(.2,.9,.3,1)';

@@ -7,7 +7,7 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=aa88849';
+import { KINDS, WORLD, SUITS, isPlain } from './cards.js?v=70d7fbe';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, more = (n, t) => `${n} more ${t}${n === 1 ? '' : 's'}`;
 export const STATS = {

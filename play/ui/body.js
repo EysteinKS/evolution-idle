@@ -1,6 +1,6 @@
 // The body on the table: where the parts sit, what they sit in, and the vessels between them. The parts are buttons on top; this draws what is behind them.
 // Three layers, three kinds of plate. The cell is a black silhouette and you look into it. The creature stands on paper with a pointer from every part. The society is a map with roads.
-import { el, calm } from './util.js?v=aa88849';
+import { el, calm } from './util.js?v=70d7fbe';
 
 const FILL = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, INK = '#17161c', PAPER = '#fcfcfa';
 const TAU = Math.PI * 2, { sin, cos, abs, max, min, round } = Math, r1 = (x) => round(x * 10) / 10;
@@ -20,8 +20,8 @@ export function seats(layer, n, w, h, size = 1) {
   const k = layer ? 4 : 2.7, g = layer ? 1 : 0.76 + 0.24 * size, high = (t) => (layer ? cy - t / 2 - 11 : min((cy - t / 2 - 21) * (0.86 + 0.14 * size), (cx - t / 2 - 21) * g * 1.12)); let q; for (;;) { q = along(n, (cx - t / 2 - (layer ? 3 : 21)) * g, high(t), k, n % 2 === 0); if (q.len / n > t + 9 || t < 40) break; t -= 2; }
   return { t, at: q.at.map(([x, y]) => [cx + x, cy + y]), rx: (cx - t / 2 - 21) * g + t / 2 + 14, ry: high(t) + t / 2 + 15, lift: layer ? 0 : n % 2 ? h * 0.075 : 6, pic: layer ? [t + 10, t * 0.72, w - 2 * t - 20, h - t * 1.5] : null }; }
 
-// How wide each part is drawn: the higher its number, the larger, but never so small that you can't read it.
-export const widths = (t, vals) => { const top = max(1, ...vals.filter(Boolean)); return vals.map((v) => (v ? round(t * (0.78 + 0.22 * Math.sqrt(v / top))) : round(t * 0.86))); };
+// How wide each part is drawn: the higher its number, the larger, but never so small that you can't read it. By its own number only, so that no part changes because of another.
+export const widths = (t, vals) => vals.map((v) => (v ? round(t * (0.76 + 0.24 * Math.sqrt(v / (v + 6)))) : round(t * 0.86)));
 
 const outline = (cx, cy, rx, ry, ph, amp) => { const n = 11, P = Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU + 0.2, [x, y] = soft(a, rx, ry, 2.8), z = 1 + amp * (sin(i * 2.4 + ph) + 0.7 * sin(i * 1.1 + 2)) ; return [cx + x * z, cy + y * z]; });
   const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let d = `M${m(P[n - 1], P[0]).map(r1)}`; for (let i = 0; i < n; i++) d += `Q${P[i].map(r1)} ${m(P[i], P[(i + 1) % n]).map(r1)}`; return d + 'Z'; };

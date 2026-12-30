@@ -1,5 +1,5 @@
 // Round two: the best of round one, drawn again on real pages of the field guide.
-import * as P from './paper.js?v=e385a5d'; import * as C from './creature.js?v=e385a5d'; import * as Cell from './cell.js?v=e385a5d'; import * as Soc from './society.js?v=e385a5d'; import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { art, glyph } from '../e13-guide/ui/art.js?v=aa88849'; import { KINDS } from '../../play/rules/cards.js?v=aa88849'; import { scraps } from './bits.js?v=e385a5d';
+import * as P from './paper.js?v=e385a5d'; import * as C from './creature.js?v=e385a5d'; import * as Cell from './cell.js?v=e385a5d'; import * as Soc from './society.js?v=e385a5d'; import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { art, glyph } from '../e13-guide/ui/art.js?v=aa88849'; import { KINDS } from '../../play/rules/cards.js?v=70d7fbe'; import { scraps } from './bits.js?v=e385a5d';
 import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=e385a5d'; import { meadow } from './round1.js?v=e385a5d';
 // What a card would do in each place. Words for the pictures only, not rules.
 export const JOBS = { head: 'Meets', back: 'Shields', belly: 'Feeds', legs: 'Flees', tail: 'Keeps' };

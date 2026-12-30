@@ -1,6 +1,6 @@
 // The Field Guide kit: every piece that more than one page uses, as HTML. No rules, no state. See kit.html for all of it on one sheet.
-import { art, suit, glyph } from './art.js?v=aa88849'; import { fmt, sign } from './util.js?v=aa88849';
-import { KINDS } from '../rules/cards.js?v=aa88849'; import * as R from '../rules/run.js?v=aa88849';
+import { art, suit, glyph } from './art.js?v=70d7fbe'; import { fmt, sign } from './util.js?v=70d7fbe';
+import { KINDS } from '../rules/cards.js?v=70d7fbe'; import * as R from '../rules/run.js?v=70d7fbe';
 export const MINUS = '−';
 // the colours of a card, or of a kind given by name
 export const tint = (c) => { const s = typeof c === 'string' ? KINDS[c]?.s || 'B' : R.suits(c); return `k${s[0]}${s[1] ? ` and${s[1]}` : ''}`; };
@@ -24,11 +24,13 @@ export const rod = (n, { top = n, h = 90, w = 9, own = 0, bonus = 0, c = 'var(--
   return `<svg class="rod" width="${w}" height="${H.toFixed(1)}" viewBox="0 0 ${w} ${H.toFixed(1)}" aria-hidden="true">${o}</svg>`; };
 // How large a thing is drawn when its number is n and the largest here is top: never so small that you can't see what it is.
 export const sized = (n, top, max, min = max * 0.55) => Math.round(Math.max(min, max * Math.sqrt(Math.min(1, n / Math.max(1, top)))));
-export const scale = (f, { at, th } = {}) => `<span class="scale" style="--f:${Math.max(0, Math.min(100, f)).toFixed(1)}%${at === undefined ? '' : `;--at:${at}%`}${th ? `;--th:${th}px` : ''}"><i></i><u></u>${at === undefined ? '' : '<s></s>'}</span>`;
+export const scale = (f, { at, th } = {}) => `<span class="scale" style="--f:${Math.max(0, Math.min(100, f)).toFixed(1)}%${at === undefined ? '' : `;--at:${at}%`}${th ? `;--th:${th}px` : ''}"><i data-moves></i><u></u>${at === undefined ? '' : '<s></s>'}</span>`;
 
 // What is known about a pair: a kind it makes, 'join', 'no' when it was tried and makes nothing new, 'ask' when it never was.
 export const mark = (v, w = 26) => (v === 'ask' ? '<span class="mark" aria-label="never tried">?</span>' : v === 'no' ? `<span class="mark no" aria-label="makes nothing new">✕</span>` : v === 'join' ? `<span class="mark">+</span>` : `<span class="slip ${tint(v)}" style="height:${w}px">${art(v)}</span>`);
 export const pairof = (a, b, w = 26) => `<span class="over2" style="--w:${w}px"><i class="${tint(a)}"></i><i class="${tint(b)}"></i></span>`;
 // The foot of a page. go: what the button does, in the player's words. data: attributes for the button.
-export const foot = ({ back = 'Back', backData = 'data-do="close"', go, small = '', data = '', off = false }) => `<div class="foot${go ? '' : ' bare'}"><button class="corner${back.length > 4 ? ' long' : ''}" ${backData}>${back}</button>${go ? `<button class="go" ${data}${off ? ' disabled' : ''}>${go}${small ? `<small>${small}</small>` : ''}</button>` : ''}</div>`;
+export const foot = ({ back = 'Back', backData = 'data-do="close"', go, small = '', data = '', off = false }) => `<div class="foot${go ? '' : ' bare'}"><button class="corner${back.length > 5 ? ' long' : ''}" ${backData}>${back}</button>${go ? `<button class="go" ${data}${off ? ' disabled' : ''}>${go}${small ? `<small>${small}</small>` : ''}</button>` : ''}</div>`;
+// Room for the longest of `all`, with `now` in it: what stands below doesn't move when the words change. The others are there, but can't be seen or read.
+export const room = (now, all, tag = 'span') => { const long = [...new Set(all)].filter((x) => x && x !== now).sort((a, b) => bare(b).length - bare(a).length).slice(0, 8); return `<${tag} class="room"><span>${now}</span>${long.map((x) => `<span aria-hidden="true">${x}</span>`).join('')}</${tag}>`; }, bare = (x) => x.replace(/<[^>]+>/g, '');
 export const icon = (k) => glyph(k);

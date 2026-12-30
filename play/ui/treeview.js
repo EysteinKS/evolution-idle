@@ -1,7 +1,7 @@
 // The unlock trees: where every node goes, how it is drawn, touch, and the panel at the bottom.
 // The rules come in through `api`. Nothing here knows what a node does.
-import * as Mo from './motion.js?v=aa88849';
-import * as pics from './art.js?v=aa88849';
+import * as Mo from './motion.js?v=70d7fbe';
+import * as pics from './art.js?v=70d7fbe';
 
 const P = 112, Q = 106;                       // room for one node with its name, in world units (1 unit = 1 px at zoom 1)
 const SIZE = { small: 26, card: 33, key: 39 };
@@ -500,10 +500,10 @@ export function treeView(host, { trees, api, onBack }) {
   const byId = (id) => { for (let i = 0; i < trees.length; i++) { const j = trees[i].nodes.findIndex((k) => k.id === id); if (j >= 0) return { i, j, k: trees[i].nodes[j] }; } return null; };
   const fill = (html, e = panel) => { if (e.was !== html) e.was = e.innerHTML = html; };       // leaves a button alone while a finger is on it
   function show() {
-    const focus = document.activeElement?.closest?.('.tv-panel [data-act]')?.dataset.act, k = trees[T].nodes[sel]; panel.hidden = !view; el.classList.toggle('tv-open', !!view); if (!view) { fill(''); return; }
+    const focus = document.activeElement?.closest?.('.tv-panel [data-act]')?.dataset.act, k = trees[T].nodes[sel]; panel.hidden = !view; panel.dataset.view = view === 'node' ? k.id : view || ''; el.classList.toggle('tv-open', !!view); if (!view) { fill(''); return; }
     if (view === 'sum' || view === 'reset') { sumPanel(); return; }
     const s = snap[T].s[sel], l = snap[T].lv[sel], one = k.max === 1, b = trees[T].branches[k.b], now = api.now(k) || '', next = s === 'max' ? '' : api.next(k) || '', other = k.or && byId(k.or), said = { small: b.name, card: 'Unlocks a card', key: 'Changes a rule' }[k.kind];
-    const what = s === 'max' ? (one ? 'Yours' : `Level ${l}, the last`) : one ? '' : `Level ${l} of ${k.max}`;
+    const what = s === 'max' ? (one ? '' : `Level ${l}, the last`) : one ? '' : `Level ${l} of ${k.max}`;
     const dim = s === 'dark', nameOf = (id) => (snap[byId(id).i].s[byId(id).j] === 'dark' ? 'Something further off' : null);
     let body = dim ? `<p class="tv-does">Too far off to tell. Buy something next to it, and you see what it does.</p>` : one || s === 'max' ? `<p class="tv-does">${esc(s === 'max' ? now || api.next(k) : next)}</p>` : `<div class="tv-steps"><p><small>${l ? 'Now' : 'Now, level 0'}</small>${esc(now) || 'Nothing yet'}</p>${I.go}<p class="tv-new"><small>Level ${l + 1}</small>${esc(next)}</p></div>`;
     if (other && !dim && s !== 'shut' && s !== 'max') body += `<p class="tv-or">Buying this shuts <button data-act="to" data-id="${esc(k.or)}">${esc(other.k.n)}</button></p>`;
@@ -512,12 +512,13 @@ export function treeView(host, { trees, api, onBack }) {
       const row = (x) => (x.id && byId(x.id) ? `<button data-act="to" data-id="${esc(x.id)}"><span>${esc(nameOf(x.id) || x.text)}</span>${I.go}</button>` : `<p>${I.lock}<span>${esc(x.text)}</span></p>`);
       const open = s === 'shut' ? (way.some((x) => x.id === k.or) || !other ? way : [{ id: k.or, text: `You chose ${other.k.n}` }]) : done ? [] : way;
       body += `<div class="tv-needs"><h3>${s === 'shut' ? 'Shut by your choice' : open.length > 1 ? 'Opens with any one of these' : 'Opens with'}</h3>${open.map(row).join('')}${s === 'shut' ? (api.reset ? '<button data-act="ask"><span>Take the tree back, and choose again</span>' + I.go + '</button>' : '<p><span>Between runs you can take the tree back, and choose again.</span></p>') : (open.length > 1 && goals.length ? '<h3>And this</h3>' : '') + goals.map(row).join('')}</div>`;
-    } else if (s !== 'max') {
+    } let buy = s === 'max' ? '<div class="tv-buy"><button class="tv-act" disabled><b>Yours</b></button></div>' : '';       // the way to buy is the last thing in the panel, and as wide as before, so that you can tap it again and again
+    if (['can', 'poor'].includes(s)) {
       const p = cost(k), has = api.money(p.cur), later = p.n <= has, many = !one && k.max - l > 1, can = s === 'can', short = later ? esc(api.note || 'Not now') : `${coin(p.n - has, 'more ' + p.cur)} needed`;
-      body += can ? `<div class="tv-buy${many ? ' tv-two' : ''}"><button class="tv-act" data-act="buy"><b>Buy</b><span>${p.t}</span></button>${many ? `<button class="tv-act tv-soft" data-act="max"><b>Buy max</b><span>${bulk(k)}</span></button>` : ''}</div>` : `<div class="tv-buy"><button class="tv-act" disabled><b>${p.t}</b><span>${short}</span></button></div>`;
+      buy = `<div class="tv-buy${one ? '' : ' tv-two'}">${can ? `<button class="tv-act" data-act="buy"><b>Buy</b><span>${p.t}</span></button>` : `<button class="tv-act" disabled><b>${p.t}</b><span>${short}</span></button>`}${one ? '' : can && many ? `<button class="tv-act tv-soft" data-act="max"><b>Buy max</b><span>${bulk(k)}</span></button>` : `<button class="tv-act tv-soft" disabled><b>Buy max</b><span>${can ? 'one level left' : 'nothing yet'}</span></button>`}</div>`;
     }
     if (s === 'can' && k.kind === 'small') body += allSmall();
-    const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(nameOf(w.k.id) || w.k.n)}</b></span></button>`;
+    const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(nameOf(w.k.id) || w.k.n)}</b></span></button>`; body += buy;
     fill(`<header><span class="tv-pic tv-${k.kind} tv-is-${s}" style="--wash:${G[T].tint[k.b]}">${dim ? '<b class="tv-q">?</b>' : svgOf(k.icon, k.kind)}</span><div><h2>${dim ? 'Not known yet' : esc(k.n)}</h2><p>${esc(dim ? b.name : said)}${what && !dim ? ` · <b>${what}</b>` : ''}</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header>${body}`);
     if (focus && !panel.contains(document.activeElement)) panel.querySelector(`[data-act="${focus}"]`)?.focus();
   }
@@ -534,7 +535,7 @@ export function treeView(host, { trees, api, onBack }) {
     if (tabs.was !== html) { const f = document.activeElement?.closest?.('.tv-tabs [data-i]')?.dataset.i; tabs.was = tabs.innerHTML = html; if (f) tabs.querySelector(`[data-i="${f}"]`)?.focus(); }
     const t = trees[T], list = S.can ? advised() : [], best = list[(list.findIndex((x) => x.q.i === sel) + 1) % (list.length || 1)] || null, lock = $('.tv-veil'), nx = $('.tv-next'); lock.hidden = !t.locked; if (t.locked) lock.innerHTML = `${I.lock}<p>${esc(t.lockedText || 'You have not come this far yet.')}</p>`;
     $('.tv-tools').hidden = !!t.locked; const c = t.locked ? null : cheapest(), reach = t.locked || S.can ? 0 : t.nodes.filter((k, i) => S.s[i] === 'poor' && within(k)).length; nx.classList.toggle('tv-go', S.can > 0); nx.disabled = !S.can && !c;
-    fill(best ? `<b>${esc(best.q.k.n)}</b><small>${esc((W < 480 ? best.why?.replace('Leads to ', '→ ') : best.why) || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
+    fill(best ? `<b${best.q.k.n.length > 12 ? ' class="long"' : ''}>${esc(best.q.k.n)}</b><small>${esc((W < 480 ? best.why?.replace('Leads to ', '→ ') : best.why) || `${S.can} ready`)}</small>` : reach ? `<b>In reach</b><small>${reach} to buy later</small>` : c ? `<b>Closest</b><small>${fmt(ceil(api.price(c.k).n - api.money(api.price(c.k).cur)))} more ${esc(api.price(c.k).cur)}</small>` : '<b>All done</b>', nx);
   }
   const within = (k) => { const p = api.price(k); return p.n <= api.money(p.cur); };      // paid for, but not now: the host says so in `note`
   const cheapest = () => { if (!G[T]) return null; let b = null, low = Infinity; snap[T].s.forEach((s, i) => { if (s === 'poor') { const p = api.price(trees[T].nodes[i]), d = p.n - api.money(p.cur); if (d < low) { low = d; b = G[T].nodes[i]; } } }); return b; };
