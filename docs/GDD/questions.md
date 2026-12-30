@@ -11,8 +11,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 **Now:**
 
-- [U6](#u6) and [U7](#u7) How are the three layers drawn? 16 of 18 small choices are made. Links in the cell and the ground for the creature got more to choose from and wait for an answer.
-- [U8](#u8) How do the icons look? Less cute, but still ours. Asked in the icon workshop.
+Nothing waits for an answer. The three games are getting the chosen look, so that people can test them, see [E18](lab.md#experiments).
 
 **The rest:**
 
@@ -1646,20 +1645,16 @@ How much paper the page gets is no longer asked. The three versions hardly diffe
 
 **The owner, 2026-12-30:** "kinda hard to understand what I choose. I might like different looks for the different parts, but I fail to see what I actually choose". So it is asked again as one choice for each part, with the same page around every picture.
 
-Status: Partly agreed 2026-12-30. **Old prints for both the cell and the creature.** Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the old prints are used was asked again in finer steps, in the look workshop. The owner: "Please give me some more flexibility within my old prints choices." and "New round, more granularity."
+Status: Agreed 2026-12-30, in the look workshop ([E16](../../lab/e16-paper/README.md), where every option is listed). **Old prints for both the cell and the creature.** Each layer is drawn by itself: no cell inside the creature, and neither of them in the society.
 
-Settled there, 2026-12-30:
+- **The cell:** an engraved skin in pond water. Black ink on cream with the suit as a coloured edge, cut with rough scissors. Slips with icon, number and sign.
+- **Links in the cell** go from edge to edge, not from middle to middle, and are a tube of the same two rows of fat as the skin.
+- **The creature:** the same coloured edge. Brass pins at the joints. A big head on short legs. It breathes, and nothing else moves. It stands on old layers with fossils in them.
+- **The creature's numbers** show when it is tapped, and then on all pieces at once, as slips. (Owner: "All slips, when tapped.")
 
-- **Links go from edge to edge,** not from middle to middle. (Owner, 2026-12-30: "could we make it so that links go edge-to-edge instead of center to center?")
-- **The cell:** an engraved skin. Black ink on cream with the suit as a coloured edge. Cut with rough scissors. Slips with icon, number and sign. Pond water around it.
-- **The creature:** the same coloured edge. Brass pins at the joints. A big head on short legs. Numbers only when a piece is tapped. It breathes, and nothing else moves.
+My own reading, not agreed: when the game asks which piece a new card replaces, the slips show by themselves.
 
-Still open, after "could I get some more options for cell links, creature ground, society ground, ages and smoke?":
-
-- **Links in the cell.** Drawn cord so far. The owner then asked for "some cell link options that are DNA-like or generally more cell-like". New: vessels, DNA, a skin tube **(pick)**, a porter, a nerve, bubbles, one skin. A porter or a nerve can also show who helps whom, if the game needs that.
-- **Where the creature stands.** Museum plate so far. New: on old layers with fossils **(pick)**, glass dome, museum box, glacier, night.
-
-What it costs: with numbers only when tapped, two pieces can't be compared at a glance. If the game asks you to choose which piece a new card replaces, the numbers have to show at that moment.
+What the fossils mean is not decided. Earlier runs would be one idea.
 
 ### U7
 
@@ -1673,17 +1668,14 @@ Example: Your animal has a tortoise's back and a crocodile's snout. A camp is bu
 
 What it raises: if the creature is lost while the society lives on, something has to hold the town up. That belongs to [L8](#l8). How a limping animal shows in the town is also open.
 
-Status: Open again 2026-12-30, being tried in the look workshop, [E16](lab.md#experiments). The town on the animal is out. It had been recorded as agreed from "Yes, make the town on the animal the main direction". The owner, later the same day: "I didn't choose town on animal." and "I also don't like seeing the cell on the creature, and cells and the creature on the society view." So each layer is drawn by itself, and the society needs its own ground to stand on.
+Status: Agreed 2026-12-30, in the look workshop ([E16](../../lab/e16-paper/README.md), where every option is listed).
 
-Settled in the look workshop, 2026-12-30: old prints with the suit as a coloured edge, flags on the houses, and people who all have the head of your creature.
+- **A pop-up book.** The town stands on its open pages.
+- Old prints with the suit as a coloured edge, flags on the houses, and people who all have the head of your creature.
+- **An age changes three things:** a new sheet behind the town, newer houses, and a new ground on the pages.
+- **Smoke** is woodcut clouds that hang in the sky, more of them the more smoke there is.
 
-With more to choose from, the owner chose again the same evening, and may still change it: **a pop-up book** as the ground, **woodcut clouds** that hang in the sky, and with the ages **new houses and a new ground**.
-
-What there was to choose from:
-
-- **The ground.** An island before. New: cut-open earth with the earlier ages in it **(pick)**, small islands with bridges, a pop-up book, a small planet.
-- **What changes with the ages.** The owner: "maybe being able to select several options for ages, maybe the first two, plus the ground changing?" So several can be chosen now: a new sheet behind the town, newer houses, a new ground, a new sky, a new ink. It starts with the first three **(pick)**.
-- **Smoke.** The owner: "something like the cutouts of 1 and placement of 2?" So woodcut clouds that hang in the sky **(pick)**. Also new: whole plumes on strings, clouds and chimneys together, soot.
+The town on the animal is out. It had been recorded as agreed from "Yes, make the town on the animal the main direction". The owner, later the same day: "I didn't choose town on animal." and "I also don't like seeing the cell on the creature, and cells and the creature on the society view."
 
 ### U8
 
@@ -1699,7 +1691,9 @@ Example: the snail on the Shell card is an ammonite, and Jaws is a skull instead
 
 What makes today's icons cute is mostly the smiles and the round shapes, not the line or the colours.
 
-Status: Open. The answers are in the Claude artifact `7a29ecce-888d-4416-8330-ec19b89ca895`, collection `answers`, ids `ICON-CARDS`, `ICON-VISITORS`, `ICON-FACES`, `ICON-COLOUR`, `ICON-LINE` and `ICON-NOTE`.
+Status: Agreed 2026-12-30. **Cards:** sharp pen. **Visitors:** old prints, cut out of the same books as the pictures. **Faces:** nobody. **Colour:** beside the line. **Line:** as drawn.
+
+Still to do: some old prints are stand-ins, because the books have no such picture. The virus is the weakest.
 
 ## Making it (P)
 

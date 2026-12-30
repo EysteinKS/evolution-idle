@@ -51,7 +51,7 @@ The owner: "New round, more granularity." And earlier: "I fail to see what I act
 | Colour | Suit colours, hand tinted, **coloured edge** ✓, on a round |
 | Cut | Along the line, **rough scissors** ✓, torn |
 | Labels | **Slip with icon** ✓, number only, pin and flag, caption |
-| Links | One sheet, pins and thread, overlap, drawn cord ✓, vessels *, DNA *, **skin tube** *, porter *, nerve *, bubbles *, one skin * |
+| Links | One sheet, pins and thread, overlap, drawn cord, vessels *, DNA *, **skin tube** * ✓, porter *, nerve *, bubbles *, one skin * |
 | Around | Empty page, **pond water** ✓, blue paper |
 
 | Creature | |
@@ -59,20 +59,20 @@ The owner: "New round, more granularity." And earlier: "I fail to see what I act
 | Colour | Suit colours, **hand tinted**, coloured edge ✓, one colour |
 | Joints | **Brass pins** ✓, gummed tape, stitches, no seams |
 | Shape | As today, **big head** ✓, lanky, natural |
-| Labels | Slips, number only, **lines to names**, when tapped ✓ |
-| Ground | Cut paper, old landscape, bare page, museum plate ✓, **on old layers** *, glass dome *, museum box *, glacier *, night * |
+| Labels | Slips ✓, number only, **lines to names**, when tapped ✓. The owner's note: "All slips, when tapped." |
+| Ground | Cut paper, old landscape, bare page, museum plate, **on old layers** * ✓, glass dome *, museum box *, glacier *, night * |
 | Moves | On sticks, **it breathes** ✓, in jerks |
 
 | Society | |
 |---|---|
-| Ground | Street, hill, island ✓, theatre, map, **cut-open earth** *, small islands *, pop-up book *, small planet * |
+| Ground | Street, hill, island, theatre, map, **cut-open earth** *, small islands *, pop-up book * ✓, small planet * |
 | People | **People**, animals in coats, your creature ✓, nobody |
 | Colour | Suit colours, **hand tinted**, coloured edge ✓, only ink |
 | Labels | Slips, number only, **flags** ✓, written below |
-| Ages, several at once | **New sheet** ✓, **new houses**, **new ground** *, new sky *, new ink |
-| Smoke | Woodcut smoke ✓, torn paper, **woodcut clouds** *, hung plumes *, both *, ink stains, soot * |
+| Ages, several at once | **New sheet** ✓, **new houses** ✓, **new ground** * ✓, new sky *, new ink |
+| Smoke | Woodcut smoke, torn paper, **woodcut clouds** * ✓, hung plumes *, both *, ink stains, soot * |
 
-Bold is the pick, and what the picture starts with. ✓ is what the owner chose on 2026-12-30. A star is new since then. Every choice also has "None of these", and every layer has a note field.
+Bold is the pick, and what the picture starts with. ✓ is what the owner chose on 2026-12-30, and it is all recorded in U6 and U7. A star is new since then. Every choice also has "None of these", and every layer has a note field.
 
 **The second helping.** The owner then asked: "could I get some more options for cell links, creature ground, society ground, ages and smoke?" The five choices count as open again and say "new" until they are answered once more. The other thirteen are left alone. The new drawings are in `more.js`.
 
