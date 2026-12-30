@@ -1,6 +1,6 @@
 // One icon in one direction, as a small SVG. The colours come from the page: --i ink, --wash the second colour, --q what is cut out of the black, --c the ground.
-import { path } from './pen.js?v=5293716';
-import B from './d-same.js?v=5293716'; import T from './d-today.js?v=5293716'; import { sharp, engraved } from './d-lines.js?v=5293716'; import { wood } from './d-wood.js?v=5293716'; import { signs } from './d-signs.js?v=5293716'; import { inks } from './d-inks.js?v=5293716'; import { rock } from './d-rock.js?v=5293716'; import { dark } from './d-dark.js?v=5293716'; import { face, FACE } from './d-face.js?v=5293716';
+import { path } from './pen.js?v=eeb6266';
+import B from './d-same.js?v=eeb6266'; import T from './d-today.js?v=eeb6266'; import { sharp, engraved } from './d-lines.js?v=eeb6266'; import { wood } from './d-wood.js?v=eeb6266'; import { signs } from './d-signs.js?v=eeb6266'; import { inks } from './d-inks.js?v=eeb6266'; import { rock } from './d-rock.js?v=eeb6266'; import { dark } from './d-dark.js?v=eeb6266'; import { face, FACE } from './d-face.js?v=eeb6266';
 const L = (q) => [q].flat(2).filter(Boolean);
 const today = (k, { weight = 1 } = {}) => { const q = T[k]; if (!q) return null; const s = 2.500 * weight; return { lay: [['w', (q.w || '') + (q.u || '')], ['l', (q.w || '') + (q.l || ''), s], ['k', q.k || '']] }; };
 const same = (k, { weight = 1 } = {}) => { const q = B[k]; if (!q) return null; return { rot: q.rot, lay: [['l', path(L(q.b)), 2.500 * weight], ['w', path(L(q.f)) + path(L(q.u))], ['l', path(L(q.f)) + path(L(q.l)) + path(L(q.lx)), 2.500 * weight], ['k', path(L(q.k))], ['q', path(L(q.q))], ['p', path(L(q.p)), 2]] }; };

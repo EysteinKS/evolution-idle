@@ -1,6 +1,6 @@
 // "Signs": one solid shape, a few straight cuts. After the picture language of Otto Neurath and Gerd Arntz (Isotype, Vienna, 1930s).
 // k: black. q: cut out of it. c: cut lines. t: black lines, [line, width].
-import B, { SPIRAL, HELIX, LAMPREY, EEL, GILLS, WINGS, QUILLS } from './d-same.js?v=5293716'; import { stroke, path, E, N, O, U, V, Z, line, fringe } from './pen.js?v=5293716';
+import B, { SPIRAL, HELIX, LAMPREY, EEL, GILLS, WINGS, QUILLS } from './d-same.js?v=eeb6266'; import { stroke, path, E, N, O, U, V, Z, line, fringe } from './pen.js?v=eeb6266';
 const L = (q) => [q].flat(2).filter(Boolean), last = SPIRAL.length - 1, bar = (w) => () => w;
 const spike = (z, w) => L(z).map((q) => { const [a, b] = q.P, dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, n = [-dy / l * w, dx / l * w]; return Z(`${a.x + n[0]},${a.y + n[1]} ${b.x},${b.y} ${a.x - n[0]},${a.y - n[1]}`); });
 const rib = (n) => Array.from({ length: n }, (_, i) => { const k = last - 1 - Math.round(i * 1.6), a = SPIRAL[k], b = SPIRAL[k - 18] || SPIRAL[0], g = (t) => `${a[0] + (b[0] - a[0]) * t},${a[1] + (b[1] - a[1]) * t}`; return V(`${g(-0.1)} ${g(0.62)}`); });

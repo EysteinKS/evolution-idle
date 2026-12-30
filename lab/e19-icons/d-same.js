@@ -1,6 +1,6 @@
 // "Same pen": the line, the wash and the black of today's icons, but it draws the real thing.
 // f: outlines that get a wash. l: lines. k: solid black. p: paper on top of the black. u: wash without an outline. rot: turned as a whole. Faces are in d-face.js.
-import { O, U, Z, V, E, N, fringe, coil, line, turn, ribbon, move } from './pen.js?v=5293716';
+import { O, U, Z, V, E, N, fringe, coil, line, turn, ribbon, move } from './pen.js?v=eeb6266';
 const H = [1, -1].map((g) => Array.from({ length: 25 }, (_, i) => [24 + g * Math.cos((i / 24) * 6.2832) * 10.500, 3 + (i / 24) * 42])), rungs = [6.500, 10.500, 20, 24, 28, 37.500, 41.500].map((y) => { const w = Math.abs(Math.cos(((y - 3) / 42) * 6.2832)) * 10.500; return V(`${24 - w},${y} ${24 + w},${y}`); });
 const fit = (L, x0, y0, x1, y1) => { const X = L.map((p) => p[0]), Y = L.map((p) => p[1]), a = Math.min(...X), b = Math.min(...Y), k = Math.min((x1 - x0) / (Math.max(...X) - a), (y1 - y0) / (Math.max(...Y) - b)); return L.map(([x, y]) => [x0 + (x - a) * k, y0 + (y - b) * k]); };
 const spiral = fit(coil(23, 25, { r0: 1.700, turns: 2.7, end: 20, a0: 128, n: 18 }), 3, 4, 45.500, 44), sp = (i) => spiral[Math.max(0, Math.min(spiral.length - 1, i))], last = spiral.length - 1;

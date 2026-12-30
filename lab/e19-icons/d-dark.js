@@ -1,6 +1,6 @@
 // "Half seen", visitors only: a hole in the page, and only what the light catches.
 // q: lit. c: thin lit lines. k: black on the lit parts. m: half lit.
-import { E, O, U, V, Z, N, stroke, path, nib, hatch, rnd, seed } from './pen.js?v=5293716';
+import { E, O, U, V, Z, N, stroke, path, nib, hatch, rnd, seed } from './pen.js?v=eeb6266';
 const L = (q) => [q].flat(2).filter(Boolean);
 const HOLE = { hungry: '2,6 13,1 30,2 45,4 47,17 46,33 47,45 31,47 14,46 2,47 1,30 3,18', quick: '1,14 12,8 26,2 44,1 47,9 43,22 33,33 22,42 7,47 1,42 4,30', giant: '1,2 17,1 33,3 47,1 46,16 47,31 46,47 30,46 15,47 1,45 3,29 1,15', numb: '6,3 22,1 40,3 46,14 44,28 47,45 33,44 25,47 15,44 2,46 4,29 1,14', lodger: '7,8 19,2 34,3 45,12 47,26 42,40 28,47 13,45 3,35 1,20', thief: '1,9 14,2 31,1 45,8 47,24 45,41 38,47 21,44 6,47 3,31', virus: '12,3 24,1 37,3 41,15 38,25 46,34 47,47 35,46 24,43 12,47 1,46 3,33 11,24 7,14' };
 const tooth = (x, y, w, l, b = 0) => Z(`${x - w},${y} ${x + w},${y} ${x + b},${y + l}`);
