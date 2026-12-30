@@ -95,7 +95,7 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - Tabs for layers, upgrades and goals. (U1, U5)
 - The body is the engine: you see the parts at work. (U3)
 - The cell and the creature are cut from old engravings, as paper. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. Prints are black on cream, with the suit as a coloured edge, on all three layers. The cell has an engraved skin in pond water, the creature a big head and brass pins, and the people of the society have the creature’s head. The society stands on a pop-up book, under woodcut clouds, with new houses and a new ground in every age. The cell’s links are tubes of its own skin, from edge to edge. The creature stands on old layers with fossils. (U6, U7)
-- Icons on cards are drawn with a sharp pen, and nobody smiles. Visitors are rock carvings or half seen in the dark, which can be switched for now. (U8)
+- Icons on cards are drawn with a sharp pen, and nobody smiles. Who turns up at the cell is only half seen in the dark. What the world asks for, and treasures, are rock drawings. (U8)
 - Upright phone first. Scrolling is avoided, not banned. A view that is one thing fits on one screen. (K9, U2)
 - Nothing shifts when something is tapped. What isn’t part of the change stays where it is. (Owner, 2026-12-30)
 

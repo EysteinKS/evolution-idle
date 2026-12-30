@@ -1,20 +1,23 @@
 # The playable version
 
-The first version of Evolution Idle meant to be played for more than an evening. It grew out of [experiment E10](../lab/e10-cards/README.md). Agreed rules are in [docs/GDD](../docs/GDD/GDD.md). What this version adds on its own is listed in [the playable version](../docs/GDD/features/playable.md) and is not agreed.
+One life as three games played with the same cards: a cell, a creature, a society. It grew out of [experiment E18](../lab/e18-three/README.md). Agreed rules are in [docs/GDD](../docs/GDD/GDD.md). What this version adds on its own is listed in [the playable version](../docs/GDD/features/playable.md) and is not agreed.
 
 Plain web pages with ES modules. No framework, no build step, no libraries. The technical setup of the real game is undecided (K12).
 
 | Path | Holds |
 |---|---|
-| `rules/` | The game without any screen. `cards.js` the cards and the world, `run.js` one run, `tree.js` the three trees, `meta.js` what survives a run, `habit.js` how good a position is. No DOM, no `Math.random`, no clock |
-| `ui/` | The screens. `table.js` a run being played, `body.js` where parts sit, the cell around them and the threads between them, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `kit.js` the shared pieces of the look, `motion.js`, `moves.js` and `moments.js` what moves and when, `main.js` start and save |
-| `bot.mjs` | The simulated player: whole careers, ways of playing, tuning. Its first lines list what it can do |
-| `test.mjs` | Checks of the data and the rules, with thousands of random moves |
+| `rules/` | The game without any screen. `cards.js` the cards and the world, only words and numbers. `life.js` one life, `tree.js` the three trees, `meta.js` what survives a life, `mind.js` how good a move is, for "Auto" and for the simulated player. No DOM, no `Math.random`, no clock |
+| `ui/` | The screens. `table.js` a life being played, `draw.js` the three pictures in the middle, `pages.js` everything around a life, `treeview.js` the trees, `art.js` every picture and sign, `kit.js` the shared pieces of the look, `motion.js` and `moments.js` what moves and when, `main.js` start and save |
+| `ui/paper/` | The paper cutouts, from the [look workshop](../lab/e16-paper/README.md). Where the prints come from is in [SOURCES.md](ui/paper/SOURCES.md) |
+| `ui/icons/` | The icons, from the [icon workshop](../lab/e19-icons/README.md) |
+| `bot.mjs` | The simulated player: single lives, whole careers, how the choices compare. Its first lines list what it can do |
+| `test.mjs` | Checks of words, pictures and trees, then random lives against what must always hold (`test-rules.mjs`) |
+| `test-tap.mjs` | Plays whole lives in a browser, by tapping. The moves are the simulated player's, the taps are real |
 
-- **Look at it:** `python3 -m http.server 5200 --directory play`. `?seed=3` makes chance repeatable.
-- **After changing rules or trees:** `node test.mjs`, then `node bot.mjs career 4 30`, then `node bot.mjs later` (about ten minutes), which rewrites `ui/later.js`, the states behind "Jump ahead" in the settings.
-- **The lab opens the same screens.** `lab/e13-guide/play.html` sets `globalThis.LAB` with a save of its own, and can open one situation. So a change here shows there too.
-- **Previews never guess.** The table plays the move on a copy of the run and shows the difference.
+- **Look at it:** `python3 -m http.server 5200` from the root of the repository, then `/play/`. `?seed=3` makes chance repeatable.
+- **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (half a minute), then `node play/bot.mjs later`, which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
+- **After changing a screen:** `node play/test-tap.mjs`, also with `--from 12` and `--size 360x640`, and the checks under "Nothing shifts" below. `--shot folder` keeps a picture of everything new it meets.
+- **A state is never changed, only replaced.** Every move in `life.js` takes a life and returns a new one. So the table can play a move on the side and show the difference, and previews never guess.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 
 ## House style
@@ -27,35 +30,27 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 - Suits: Food `#f98f36`, Thread `#f4799b`, Code `#9b90f4`, Bag `#4cbf97`. Their marks: triangle, wave, diamond, ring. Colour never stands alone. A card with two signs is split on the diagonal.
 - Lettering: names and numbers in Besley, text in Libre Franklin. Never below 13 px. The dry remarks are in italic Besley, and never hold a rule or a number.
 - Flat inks only. No glow, no gradients, no soft shadows, no round corners on cards.
-- Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, flat fills, slightly funny. Real biology, dry humour.
-- On the table, a card looks like a card only while it is one: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number, its dots and what it earns.
+- **Icons** are drawn with a sharp pen: pointed nib, black shade, the suit's colour beside the line, and nobody smiles ([U8](../docs/GDD/questions.md#u8)). Who turns up at the cell is only half seen, in the dark. What the world asks for, and treasures, are rock drawings.
+- **The three pictures in the middle** are cut from old engravings, black on cream, with the suit as a coloured edge ([U6](../docs/GDD/questions.md#u6), [U7](../docs/GDD/questions.md#u7)). Each layer is drawn by itself: no cell in the creature, and neither of them in the society.
+- On the table, a card looks like a card only while it is one: in the hand. Once it is part of something it is a cutout, with a slip that says what it is and its number.
 - **Everything is paper or ink when it moves.** Paper slides, folds and is put down. Ink is struck or wiped on. Things come from where they were. A strike takes 90 ms, a move 160 ms, a page 260 ms (`ui/motion.js`). Any tap ends all motion and counts at once, and the game is saved before anything moves.
 - Text contrast at least 4.5:1. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling, and so must 360 x 570, a phone browser with its bars out.
 - **Nothing shifts.** After a tap, everything it was not about stands where it stood, and every view fits on one screen. Rows have a fixed height, `Kit.room()` keeps room for the longest text, and what comes and goes lies on top. What is meant to move has `data-moves`. Check it with [`check-shift.mjs`](../.claude/skills/mobile-game-ui/scripts/check-shift.mjs):
 
   ```
   python3 -m http.server 5200        # from the root of the repository
-  node .claude/skills/mobile-game-ui/scripts/check-shift.mjs "http://localhost:5200/lab/e13-guide/play.html?see=cell" --ready 'html[data-ready]'
+  node .claude/skills/mobile-game-ui/scripts/check-shift.mjs "http://localhost:5200/play/?seed=7" --ready 'html[data-ready]' --walk 60 --favour ".card,.lit,.strip.act,.big,.go"
   ```
 
-  The other names after `see=` are in `lab/e13-guide/see.js`. Add `--walk 300` for random play.
+  With `--eval` it can begin from a save.
 
 ## Contracts between the parts
 
-**Pictures** (`ui/art.js`): `art(key)` returns an SVG string. Every card, world card and glyph has a key. `glyph(key)` is for signs in one colour (`currentColor`).
+**Pictures** (`ui/art.js`): `pen(key)` a card, `half(key)` a visitor, `rock(key)` what the world asks, and `art(key)` whichever there is. All return an SVG string. `glyph(key)` is for signs in one colour (`currentColor`).
 
-**The living picture** (`ui/living.js`): the middle of the board on the creature and the society, with the parts around it. The cell is drawn by `body.js`.
+**The pictures in the middle** (`ui/draw.js`): `cell(ring)`, `beast(body, way, askKey, turn)` and `town(T, age, body)` return what `stage()` in `ui/paper/paper.js` draws. `seats()`, `spotsOf()` and `flags()` say where the slips go. `figure()` is a still picture, for fossils.
 
-```js
-const L = living(host)            // host: a positioned element, about 124 x 250 px on a small phone, larger on others
-L.show({ layer, way, form, parts, weather, calm })
-// layer 0 cell (unused now), 1 creature, 2 society · way 'hunter' | 'herd' | 'swarm' | 'rooted' (creature and society)
-// parts: array of { k, s, v, p } or null, in the order of the places · weather: array of 'cold' | 'dry' | 'storm' | 'dark' | 'flood'
-L.pulse(i, kind)                  // place i just did something: 'earn' | 'new' | 'up' | 'win' | 'hurt'
-L.spot(i)                         // where part i is drawn, in pixels, for the thin line that points at it
-L.still()                         // stop drawing (another screen is open); show() starts again
-portrait(state, size)             // a still picture of a creature as an SVG string or canvas data URL, for the fossil shelf
-```
+**A life** (`rules/life.js`): `start(options)` begins one. `tell()`, `ahead()`, `preview()`, `born()` and `site()` say what a move would do. `play()`, `endTurn()`, `sendUp()`, `generation()`, `lift()`, `build()`, `staff()`, `keep()` and `rule()` do it. `G.at` is the layer whose turn it is.
 
 **The tree screen** (`ui/treeview.js`)
 

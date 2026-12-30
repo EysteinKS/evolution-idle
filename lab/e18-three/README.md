@@ -44,7 +44,7 @@ How many of 40 to 60 lives get through the ice:
 
 ## The switch
 
-The small slip in the upper left corner of the cell and the creature. “Rock” draws everything from outside as rock carvings, “Dark” as something half seen. It changes the visitors, what the world asks, the lodger in the ring and the virus card. Which one stays is open ([U8](../../docs/GDD/questions.md#u8)).
+The small slip in the upper left corner of the cell and the creature. “Rock” draws everything from outside as rock carvings, “Dark” as something half seen. It changes the visitors, what the world asks, the lodger in the ring and the virus card. The owner chose both on 2026-12-30, each for its own thing: rock for what the world asks, dark for visitors ([U8](../../docs/GDD/questions.md#u8)). The [playable version](../../docs/GDD/features/playable.md) does that, without a switch.
 
 ## Testing with people
 

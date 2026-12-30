@@ -1,5 +1,5 @@
 // Plays whole lives in a browser, by tapping what a player would tap. The moves are the simulated player's, the taps are real.
-//   node play/test-tap.mjs [--from 0|4|12|26|36] [--lives 1] [--size 390x844] [--seed 7] [--shot folder] [--save file.json]
+//   node play/test-tap.mjs [--from 0|3|12|32|40] [--lives 1] [--size 390x844] [--seed 7] [--shot folder] [--save file.json]
 // from: a new player, or what somebody has after so many lives. Fails on a script error, or when nothing that is tapped gets any further
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { mkdirSync, readFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(`--${n}`); return i < 0 ? d : args[i + 1]; };

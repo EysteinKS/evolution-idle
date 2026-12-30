@@ -18,19 +18,11 @@ fi
 rm -rf "$work/play"; git archive HEAD play | tar -x -C "$work"
 find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
 # one name per version for every file, so a browser never mixes old and new ones
-v=$(git log -1 --format=%h HEAD -- play)
-find "$work/play" -name '*.js' -exec sed -i -E "s#((from|import\() ?'\./[a-z/]*\.js|from '\.\./[a-z/]*\.js)'#\1?v=$v'#g" {} +
-sed -i -E "s#(ui/[a-z]*\.css|ui/main\.js|ui/icon-[0-9]*\.png)\"#\1?v=$v\"#g" "$work/play/index.html" "$work/play/manifest.json"
-# the lab's field guide shows the screens in play/: the same names there, or everything would be loaded twice
-if [ -d "$work/lab/e13-guide" ]; then
-  g=$(git log -1 --format=%h HEAD -- lab/e13-guide)
-  find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.(js|css))'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
-  p16=$(git log -1 --format=%h HEAD -- lab/e16-paper); p19=$(git log -1 --format=%h HEAD -- lab/e19-icons)
-  for d in e15-bodies e16-paper e18-three e19-icons; do
-    h=$(git log -1 --format=%h HEAD -- "lab/$d")
-    [ -d "$work/lab/$d" ] && find "$work/lab/$d" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/rules/[a-z]*\.js)'#\1?v=$v'#g; s#(e13-guide/(ui/)?[a-z]*\.js)'#\1?v=$g'#g; s#(e13-guide/ui/[a-z]*\.css)\"#\1?v=$g\"#g; s#((from|import\() ?'\./[a-z0-9-]*\.js)'#\1?v=$h'#g; s#(e16-paper/[a-z0-9]*\.js)'#\1?v=$p16'#g; s#(e19-icons/[a-z0-9]*\.(js|css))(['\"])#\1?v=$p19\3#g; s#\"(page\.css|icons\.css|main\.js)\"#\"\1?v=$h\"#g; s#'parts\.json'#'parts.json?v=$h'#g" {} +
-  done
-fi
+stamp() { find "$1" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#((from|import\(|import) ?'\.\.?/[A-Za-z0-9_./-]*\.js)'#\1?v=$2'#g; s#((src|href)=\"[A-Za-z0-9_./-]*\.(js|css))\"#\1?v=$2\"#g; s#'parts\.json'#'parts.json?v=$2'#g" {} +; }
+v=$(git log -1 --format=%h HEAD -- play); stamp "$work/play" "$v"
+sed -i -E "s#(ui/icon-[0-9]*\.png)\"#\1?v=$v\"#g" "$work/play/index.html" "$work/play/manifest.json"
+# these experiments use each other's files, so they share one version
+l=$(git log -1 --format=%h HEAD -- lab); for d in e13-guide e15-bodies e16-paper e18-three e19-icons; do if [ -d "$work/lab/$d" ]; then stamp "$work/lab/$d" "$l"; fi; done
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi
 git -C "$work" commit -q -m "Publish the site from $(git rev-parse --short HEAD)" -m "${PUBLISH_TRAILER:-}"

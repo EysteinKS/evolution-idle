@@ -5,7 +5,7 @@ import { FAM, KINDS, SPECIAL, PLAIN, FAMS, face, signOf, isPlain, pair, mixOf, A
 // S is never changed during a life, so every position shares it
 const copy = (o) => { if (o === null || typeof o !== 'object') return o; if (Array.isArray(o)) { const n = o.length, a = new Array(n); for (let i = 0; i < n; i++) a[i] = copy(o[i]); return a; } const q = {}; for (const k in o) q[k] = k === 'S' ? o.S : copy(o[k]); return q; }, clone = copy, sum = (l, f) => l.reduce((a, x, i) => a + f(x, i), 0);
 export const GEN = 3, AGE = 9, ERA = 36, HAND = 3, SLOTS = 3, BAD = 3, ROOM = 7;
-export const TUNE = { places: 4, food: 8, extra: 6, climb: 3, base: 4, grow: 0.6, steep: 0.0004, trouble: 3.6, tgrow: 0.35, wild: 2, end: 2.4, need1: 260, need2: 1000, ask: 5, askGen: 1.05, askSteep: 0.02, askTurn: 0.12, askEnd: 1.5, folk0: 8, folkUp: 3, feeds: 2, line: 24, trees: 1, price0: 11, priceUp: 5, eats: 0.85, crowd: 0.5, few: 3, raid: 1.6, tools: 25, mix: 2, card: 3, body: 1 };
+export const TUNE = { places: 4, food: 8, extra: 6, climb: 3, base: 4, grow: 0.6, steep: 0.0004, trouble: 3.6, tgrow: 0.35, wild: 2, end: 2.4, need1: 260, need2: 1500, ask: 5, askGen: 1.05, askSteep: 0.02, askTurn: 0.12, askEnd: 1.5, folk0: 8, folkUp: 3, feeds: 2, line: 24, trees: 1, price0: 11, priceUp: 5, eats: 0.85, crowd: 0.5, few: 3, raid: 1.6, tools: 25, mix: 2, card: 3, body: 1 };
 
 // chance is part of the position, so a position can be copied and played again
 const rnd = (G) => { G.s = (G.s + 0x6d2b79f5) | 0; let t = Math.imul(G.s ^ (G.s >>> 15), 1 | G.s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

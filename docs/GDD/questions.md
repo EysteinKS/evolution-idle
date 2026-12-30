@@ -1693,7 +1693,12 @@ What makes today's icons cute is mostly the smiles and the round shapes, not the
 
 Status: Agreed 2026-12-30. **Cards:** sharp pen. **Faces:** nobody. **Colour:** beside the line. **Line:** as drawn.
 
-**Visitors:** first old prints, and soon after: "Could I maybe get an in-game toggle for encounter icons between rock drawings and half-seen?" So both are in the three games, [E18](lab.md#experiments), and can be switched during play. Which one stays is open.
+**Visitors:** first old prints, and soon after: "Could I maybe get an in-game toggle for encounter icons between rock drawings and half-seen?" Both were in the three games, [E18](lab.md#experiments), to be compared in play. Shown four ways side by side, the owner chose the fourth, 2026-12-30: "Pick D."
+
+- **Rock drawings** for what the world asks of the creature, and for treasures.
+- **Half seen** for everybody who turns up at the cell, for the virus and the lodger.
+
+So there is no switch in the game. The one in E18 stays, as a record of the comparison.
 
 ## Making it (P)
 
