@@ -1,6 +1,6 @@
 # The playable version
 
-**Status:** Idea · **Updated:** 2026-12-29 · **Play:** [on the site](https://eysteinks.github.io/evolution-idle/play/) · **Code and technique:** [play/](../../../play/README.md)
+**Status:** Idea · **Updated:** 2026-12-30 · **Play:** [on the site](https://eysteinks.github.io/evolution-idle/play/) · **Code and technique:** [play/](../../../play/README.md)
 
 The owner asked for a playable version with deeper gameplay, better screens and trees with hundreds of nodes. It grew out of experiment [E10](../../../lab/e10-cards/README.md). It shows every agreed rule that can be shown, and it had to fill a lot of gaps. **Nothing in the second half of this page is agreed.** It is there to be played, kept, changed or thrown out.
 
@@ -17,7 +17,7 @@ The owner asked for a playable version with deeper gameplay, better screens and 
 | The world draws at the start and when you make it: by drifting, by clearing an obstacle ([D11](../questions.md#d11)) | The row at the top |
 | A part pushed out does its deed on the way, and comes back to your hand ([D12](../questions.md#d12)) | "Swap, and eat" |
 | Decks don't shrink. Playing a card gives one back to your hand, except on an empty place and in an action ([D14](../questions.md#d14)) | The small card on the deck, and in your next hand |
-| An action is a slot that takes a card and works until the card is used up. Encounters are kept clearly apart ([D25](../questions.md#d25)) | Actions: a brass tray at the bottom that asks for a sign. Encounters: blue banners at the top that ask for a number |
+| An action is a slot that takes a card and works until the card is used up. Encounters are kept clearly apart ([D25](../questions.md#d25)) | Actions: a row of signs at the bottom that ask for a sign. Encounters: on the blue strip at the top, each next to a measuring rod, asking for a number |
 | Parts that count each other are the best engine so far ([R6](../questions.md#r6)) | Chains: threads between neighbours |
 | The first creature takes about a week, a society about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)) | The simulated player wakes its first creature in run 7 to 11, its first society in run 39 to 45, and reaches the singularity in run 50 to 52. At two resets a day that is four to six days, and about three weeks. "Jump ahead" in the settings shows later stages |
 | Encounters are a number and help from a suit. You can feed what you can't beat ([D15](../questions.md#d15), [D16](../questions.md#d16)) | The row at the top |
@@ -114,7 +114,7 @@ Over ten runs each, after 12 and after 24 lives, the simulated player gets betwe
 - **The fossil shelf** has 28 places, and each fossil adds to what a run pays.
 - **Five of the open ideas are in the trees as late nodes,** so they can be tried: copies that change by themselves, giving a card up for a bill later, choosing what a beaten enemy leaves, joining two cards into one, and a plague only the cell can fight.
 
-**The look,** "the printed box", is a new proposal and replaces "water and paper" here. It borrows from printed card games and idle games: flat inks, thick lines, decks that look like decks, a hand held as a fan, and one large energy number. Yellow means you can do something, green grows, red costs you. Your cards have a white border and the cards of the world a black one. Which look the game gets is still open ([U4](../questions.md#u4)).
+**The look** is the field guide, agreed 2026-12-30 ([U4](../questions.md#u4)). Its rules are in the [house style](../../../play/README.md#house-style). What each ink means, the titles, the jokes and the names of the tabs are filled in. The bodies in the middle may become paper cutouts ([U6](../questions.md#u6)).
 
 ## Not there yet
 
@@ -147,6 +147,7 @@ Seven independent testers have played it through the screens, three of them as f
 
 ## Changelog
 
+- 2026-12-30 — Sixth version: the whole game in the field guide look, with its animations, at the owner's request ([U4](../questions.md#u4)). New icon and front page. No rules changed, and saves carry over.
 - 2026-12-29 — Far-off nodes in the trees hide what they give, at the owner's request. The page for the singularity shows again: two parts of the code had used the same mark, so most lives never saw it.
 - 2026-12-29 — Fifth version, after the owner asked for a more refined look: a new look for every screen, from the table to the trees. No rules changed.
 - 2026-12-29 — Fourth version, after the owner had looked for what got lost: playing a card gives one back, actions and encounters are divided in place, colour, shape and wording, mixing shows what you have and haven't tried, trees can be taken back, draws have no limit, and layers send each other more cards.

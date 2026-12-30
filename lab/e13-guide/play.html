@@ -7,5 +7,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap">
 <link rel="stylesheet" href="ui/kit.css"><link rel="stylesheet" href="ui/table.css"><link rel="stylesheet" href="ui/pages.css"><link rel="stylesheet" href="ui/tree.css">
 </head>
-<body><div id="app"></div><script type="module" src="ui/main.js"></script></body>
+<body><div id="app"></div>
+<script type="module">
+// The same screens as play/, with a save of its own. ?see=… opens one situation from the contents, and saves nothing.
+import { SEE } from './see.js';
+const id = new URLSearchParams(location.search).get('see'), see = id && SEE.find((x) => x.id === id), shown = see && (await (await fetch(`states/${see.state}.json`)).json());
+globalThis.LAB = { save: 'evolution-idle:guide', see, shown };
+await import('../../play/ui/main.js');
+</script></body>
 </html>

@@ -2,9 +2,11 @@
 
 **Question:** does this look carry everything the game has to say? ([U4](../../docs/GDD/questions.md#u4))
 
+**Verdict, 2026-12-30:** yes. The owner: "The animations look cool. Please make sure the live page uses the new design with the animations." The screens have moved to `play/ui/`, and this experiment now shows those.
+
 The owner, 2026-12-29: "please do further refinement of the Field Guide look, seeing how it presents all information in the game." The direction comes from [E11](../e11-direction/README.md). The card pictures, the suits and the trees stay, as asked.
 
-`index.html` is a contents page with a picture of every screen. A tap opens that situation, and you can play on from there. Nothing done from a picture is saved. `play.html` alone is the game from the first cell, with a save of its own. The rules are the ones in `play/`, read directly, so there is one set of rules and two looks.
+`index.html` is a contents page with a picture of every screen. A tap opens that situation, and you can play on from there. Nothing done from a picture is saved. `play.html` alone is the game from the first cell, with a save of its own. Rules and screens are the ones in `play/`.
 
 ## What the look does
 
@@ -41,13 +43,11 @@ The five inks and their meanings, all titles and jokes, the fossils in their lay
 | `see.js` | The contents: every screen, the question it answers, and how to get there |
 | `states/` | Lives the simulated player has lived, one for each situation. Made by `states.mjs` |
 | `shots/` | The pictures on the contents page |
-| `ui/kit.*` | Shared pieces: plates, discs, keys, tabs, the foot. `kit.html` shows them all |
-| `ui/motion.js`, `ui/moves.js`, `ui/moments.js` | What moves, and when. `motion.html` shows it |
-| `ui/table.*`, `ui/pages.*` | Playing, and everything between lives |
+| `ui/` | Only pointers to `play/ui/`, for this page and other experiments that use the pieces. `kit.html` shows them all, `motion.html` shows what moves |
 
 ## Changed since the first round
 
-- Far-off tree nodes show a question mark until something next to them is bought ([T6](../../docs/GDD/questions.md#t6)). The same is done in the playable version.
+- Far-off tree nodes show a question mark until something next to them is bought ([T6](../../docs/GDD/questions.md#t6)). 
 
 ## Known weaknesses
 

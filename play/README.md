@@ -7,30 +7,30 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | Path | Holds |
 |---|---|
 | `rules/` | The game without any screen. `cards.js` the cards and the world, `run.js` one run, `tree.js` the three trees, `meta.js` what survives a run, `habit.js` how good a position is. No DOM, no `Math.random`, no clock |
-| `ui/` | The screens. `table.js` a run being played, `body.js` where parts sit, the cell around them and the threads between them, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `main.js` start and save |
+| `ui/` | The screens. `table.js` a run being played, `body.js` where parts sit, the cell around them and the threads between them, `pages.js` everything around it, `treeview.js` the trees, `living.js` the picture in the middle, `art.js` every picture and sign, `kit.js` the shared pieces of the look, `motion.js`, `moves.js` and `moments.js` what moves and when, `main.js` start and save |
 | `bot.mjs` | The simulated player: whole careers, ways of playing, tuning. Its first lines list what it can do |
 | `test.mjs` | Checks of the data and the rules, with thousands of random moves |
 
 - **Look at it:** `python3 -m http.server 5200 --directory play`. `?seed=3` makes chance repeatable.
 - **After changing rules or trees:** `node test.mjs`, then `node bot.mjs career 4 30`, then `node bot.mjs later` (about ten minutes), which rewrites `ui/later.js`, the states behind "Jump ahead" in the settings.
+- **The lab opens the same screens.** `lab/e13-guide/play.html` sets `globalThis.LAB` with a save of its own, and can open one situation. So a change here shows there too.
 - **Previews never guess.** The table plays the move on a copy of the run and shows the difference.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 
 ## House style
 
-**The printed box.** Made to look like a well printed card game, not like an app: flat inks, cut card, thick ink lines. No glow, no gradients, no thin outlines, no box around a box. This is a proposal ([U4](../docs/GDD/questions.md#u4)), not an agreed look.
+**A field guide.** A cheap, clever science book from about 1960, printed in few flat inks. The owner chose it on 2026-12-30 ([U4](../docs/GDD/questions.md#u4)). It was worked out in [E13](../lab/e13-guide/README.md), which shows every page and every motion.
 
-- **Three depths, from light to dark.** The surface at the top (`--sky`) is out there: energy and encounters. The water in the middle (`--sea`) is what you are. The bed at the bottom (`--bed`) is yours: actions, decks, hand. Every water has its own three colours.
-- **A colour means one thing.** Yellow `#ffd02b`: you can do this now. Green `#8fdc6a`, or `#1c7038` on light: it grows. Red `#c4281c`: it costs you. Blue `#2467b8`: out there. If something is yellow and does nothing when tapped, that is a bug.
-- **White border: your card. Black border: a card of the world.**
-- Ink `#17202e`, softer ink `#475467`, card `#fcfdf9`, pale `#e6ecec`.
+- **A page's ink says what it is about.** Blue `#63b7e6`: out there. Black `#17161c`: inside you. White `#fcfcfa`: a decision of yours. Yellow `#ffd43a`: time and this life. Red `#ef5237`: challenges and endings. Small yellow marks mean you can do this now.
+- **Every page answers one question,** and the answer is the largest thing on it. Show it before you say it.
+- **The bottom edge is always the same:** back on the left, the choice on the right, with what it costs or gives. Between lives, tabs stand along the right edge.
 - Suits: Food `#f98f36`, Thread `#f4799b`, Code `#9b90f4`, Bag `#4cbf97`. Their marks: triangle, wave, diamond, ring. Colour never stands alone. A card with two signs is split on the diagonal.
-- Lettering: names and numbers in Londrina Solid, text in Alegreya Sans. Never below 13 px. Londrina has no multiplication sign, so write `x`.
-- Numbers on top of a picture are white with an ink edge. They get no pill behind them.
+- Lettering: names and numbers in Besley, text in Libre Franklin. Never below 13 px. The dry remarks are in italic Besley, and never hold a rule or a number.
+- Flat inks only. No glow, no gradients, no soft shadows, no round corners on cards.
 - Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, flat fills, slightly funny. Real biology, dry humour.
-- A deck looks like a stack of cards and has its price printed on it. The hand is a fan. An action is a slot shaped like the card it wants.
-- On the table, a card looks like a card only while it is one: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number above, its dots on the left and what it earns below.
-- Text contrast at least 4.5:1, in all nine waters. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
+- On the table, a card looks like a card only while it is one: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number, its dots and what it earns.
+- **Everything is paper or ink when it moves.** Paper slides, folds and is put down. Ink is struck or wiped on. Things come from where they were. A strike takes 90 ms, a move 160 ms, a page 260 ms (`ui/motion.js`). Any tap ends all motion and counts at once, and the game is saved before anything moves.
+- Text contrast at least 4.5:1. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
 
 ## Contracts between the parts
 

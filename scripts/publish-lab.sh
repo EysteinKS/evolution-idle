@@ -20,11 +20,11 @@ find "$work/play" \( -name '*.md' -o -name '*.mjs' \) -delete
 # one name per version for every file, so a browser never mixes old and new ones
 v=$(git log -1 --format=%h HEAD -- play)
 find "$work/play" -name '*.js' -exec sed -i -E "s#((from|import\() ?'\./[a-z/]*\.js|from '\.\./[a-z/]*\.js)'#\1?v=$v'#g" {} +
-sed -i -E "s#(ui/(style|tree)\.css|ui/main\.js)\"#\1?v=$v\"#g" "$work/play/index.html"
-# the field guide runs on the rules in play/: the same names there, or every rule would be loaded twice
+sed -i -E "s#(ui/[a-z]*\.css|ui/main\.js|ui/icon-[0-9]*\.png)\"#\1?v=$v\"#g" "$work/play/index.html" "$work/play/manifest.json"
+# the lab's field guide shows the screens in play/: the same names there, or everything would be loaded twice
 if [ -d "$work/lab/e13-guide" ]; then
   g=$(git log -1 --format=%h HEAD -- lab/e13-guide)
-  find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.js)'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
+  find "$work/lab/e13-guide" \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i -E "s#(play/(rules|ui)/[a-z]*\.(js|css))'#\1?v=$v'#g; s#((from|import\() ?'\.\.?/[a-z]*\.js)'#\1?v=$g'#g; s#(ui/(kit|table|pages|tree)\.css|ui/main\.js)\"#\1?v=$g\"#g" {} +
   h=$(git log -1 --format=%h HEAD -- lab/e15-bodies)
   [ -d "$work/lab/e15-bodies" ] && find "$work/lab/e15-bodies" \( -name '*.js' -o -name '*.html' \) -exec sed -i -E "s#(play/rules/[a-z]*\.js)'#\1?v=$v'#g; s#(e13-guide/ui/[a-z]*\.js)'#\1?v=$g'#g; s#(e13-guide/ui/[a-z]*\.css)\"#\1?v=$g\"#g; s#((from|import\() ?'\./[a-z]*\.js)'#\1?v=$h'#g; s#\"(page\.css|main\.js)\"#\"\1?v=$h\"#g" {} +
 fi
