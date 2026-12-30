@@ -1571,7 +1571,7 @@ Status: Agreed 2026-12-28. Tabs.
 - Lists may scroll: Only inside a panel, never the page.
 - Where it feels natural: Avoid it, don’t ban it.
 
-Status: Agreed 2026-12-28. Where it feels natural: avoid scrolling, don’t ban it.
+Status: Agreed 2026-12-28. Where it feels natural: avoid scrolling, don’t ban it. Sharpened by the owner 2026-12-30: “no interfaces shift when clicking something, and trying to avoid scrolling on views that should be single views”.
 
 ### U3
 

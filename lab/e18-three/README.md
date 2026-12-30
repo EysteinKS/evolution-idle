@@ -41,3 +41,5 @@ How many of 40 to 60 lives get through the ice:
 - Combining cards, trees and what you keep between runs are not in it.
 - A simulated player can't tell whether it is fun, or too much to keep in mind.
 - Not tried on a real phone.
+
+Nothing on the page shifts after a tap, except the chosen card, which lifts a little. Visitors keep their column, and cards their place in the hand, for as long as they are there.

@@ -95,7 +95,8 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - Tabs for layers, upgrades and goals. (U1, U5)
 - The body is the engine: you see the parts at work. (U3)
 - The cell and the creature are cut from old engravings, as paper. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the society is drawn is open. (U6, U7)
-- Upright phone first. Scrolling is avoided, not banned. (K9, U2)
+- Upright phone first. Scrolling is avoided, not banned. A view that is one thing fits on one screen. (K9, U2)
+- Nothing shifts when something is tapped. What isn’t part of the change stays where it is. (Owner, 2026-12-30)
 
 **Trees**
 

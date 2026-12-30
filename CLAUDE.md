@@ -21,6 +21,6 @@ In `.claude/skills/`: `gdd`, `idle-game-design`, `mobile-game-ui`, `idle-balance
 ## Rules
 
 - This repository is **public**. Don't copy details from private repositories into it.
-- Screens are designed for an upright phone. Avoid scrolling, and use it only where it feels natural. Check them with `check-screen.mjs` from the `mobile-game-ui` skill.
+- Screens are designed for an upright phone. Avoid scrolling, and use it only where it feels natural. Nothing shifts when something is tapped. Check both with `check-screen.mjs` and `check-shift.mjs` from the `mobile-game-ui` skill.
 - Work on a branch. Never force-push `main`.
 - Ask questions with an id, options and a recommendation.
