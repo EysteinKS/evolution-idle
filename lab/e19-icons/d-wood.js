@@ -1,5 +1,5 @@
 // Woodcut: a black block, and everything that is light has been cut away with a gouge. The same outlines, seen at night.
-import B from './d-same.js?v=47db7c0'; import { stroke, nib, hatch, path, E, O, U, V, Z, rnd, seed, walk, inside } from './pen.js?v=47db7c0';
+import B from './d-same.js?v=b6c934c'; import { stroke, nib, hatch, path, E, O, U, V, Z, rnd, seed, walk, inside } from './pen.js?v=b6c934c';
 const L = (q) => [q].flat(2).filter(Boolean), clamp = (x) => Math.max(0, Math.min(1, x));
 const lit = (u, v) => clamp(1.02 - u * 0.62 - v * 0.72), side = (u, v) => clamp(0.9 - v * 1.15), left = (u, v) => clamp(0.95 - u * 1.1);
 const block = (k) => { const r = rnd(seed(k) + 5), j = () => (r() - 0.5) * 1.3, P = []; for (let i = 0; i < 6; i++) P.push([1 + i * 9.2 + j(), 0.8 + j() * 0.7]); for (let i = 1; i < 6; i++) P.push([47.2 + j() * 0.7, 0.8 + i * 9.2 + j()]); for (let i = 4; i >= 0; i--) P.push([1 + i * 9.2 + j(), 47.2 + j() * 0.7]); for (let i = 4; i > 0; i--) P.push([0.8 + j() * 0.7, 0.8 + i * 9.2 + j()]); return 'M' + P.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L') + 'z'; };

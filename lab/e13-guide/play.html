@@ -5,14 +5,14 @@
 <title>Evolution Idle: a field guide</title><meta name="theme-color" content="#fcfcfa">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap">
-<link rel="stylesheet" href="ui/kit.css?v=aa88849"><link rel="stylesheet" href="ui/table.css?v=aa88849"><link rel="stylesheet" href="ui/pages.css?v=aa88849"><link rel="stylesheet" href="ui/tree.css?v=aa88849">
+<link rel="stylesheet" href="ui/kit.css?v=b6c934c"><link rel="stylesheet" href="ui/table.css?v=b6c934c"><link rel="stylesheet" href="ui/pages.css?v=b6c934c"><link rel="stylesheet" href="ui/tree.css?v=b6c934c">
 </head>
 <body><div id="app"></div>
 <script type="module">
 // The same screens as play/, with a save of its own. ?see=… opens one situation from the contents, and saves nothing.
-import { SEE } from './see.js?v=aa88849';
+import { SEE } from './see.js?v=b6c934c';
 const id = new URLSearchParams(location.search).get('see'), see = id && SEE.find((x) => x.id === id), shown = see && (await (await fetch(`states/${see.state}.json`)).json());
 globalThis.LAB = { save: 'evolution-idle:guide', see, shown };
-await import('../../play/ui/main.js?v=70d7fbe');
+await import('./ui/main.js?v=b6c934c');
 </script></body>
 </html>

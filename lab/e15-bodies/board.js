@@ -1,6 +1,6 @@
 // The board of the game page, with any of the three directions behind the parts. The parts themselves are the game's own discs.
-import * as Kit from '../e13-guide/ui/kit.js?v=aa88849'; import { seats, widths } from '../e13-guide/ui/body.js?v=aa88849'; import { KINDS } from '../../play/rules/cards.js?v=70d7fbe';
-import { S, f, sin, cos, atan2, TAU, rnd, c, l, p, P, D, INK, PAPER, BLUE, at, hypot } from './lib.js?v=74c5e8a';
+import * as Kit from '../e13-guide/ui/kit.js?v=b6c934c'; import { seats, widths } from '../e13-guide/ui/body.js?v=b6c934c'; import { KINDS } from '../e13-guide/rules/cards.js?v=b6c934c';
+import { S, f, sin, cos, atan2, TAU, rnd, c, l, p, P, D, INK, PAPER, BLUE, at, hypot } from './lib.js?v=b6c934c';
 export const signs = (q) => KINDS[q.k].s;
 // who is linked: neighbours in the ring that share a sign
 export const linked = (parts) => { const n = parts.length, out = []; if (n < 2) return out; for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = parts[i], b = parts[j]; if (n === 2 && i) break; if (!a || !b) continue; const s = [...signs(a)].find((x) => signs(b).includes(x)); if (s) out.push({ i, j, s }); } return out; };

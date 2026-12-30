@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17161c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui/kit.css?v=aa88849">
+<link rel="stylesheet" href="ui/kit.css?v=b6c934c">
 <style>
 html,body{overflow:auto;height:auto;background:var(--paper)}main{max-width:760px;margin:auto}
 .cov{background:var(--ink);color:var(--paper);padding:22px 14px 0}.cov h1{font-size:clamp(46px,14vw,84px);line-height:.88;letter-spacing:-.035em}.cov p{font-size:16px;line-height:1.36;margin-top:14px;max-width:34em}
@@ -29,7 +29,7 @@ section>h2{font-size:27px;padding:15px 14px 13px;position:sticky;top:0;z-index:2
   <div class="end"><p>The look is a proposal, and so are the words. The rules are those of the playable version, where nothing can kill you yet. How a life ends is being tried on its own.</p><a href="motion.html">How it moves, one motion at a time</a><br><a href="../index.html">All experiments</a></div>
 </main>
 <script type="module">
-import { PARTS } from './see.js?v=aa88849';
+import { PARTS } from './see.js?v=b6c934c';
 document.querySelector('#parts').innerHTML = PARTS.map(([n, ink, l]) => `<section><h2 class="h on-${ink}">${n}</h2><div class="set">${l.map((x) => `<a href="play.html?see=${x.id}"><img src="shots/${x.id}.webp" alt="" loading="lazy" width="390" height="844"><span><b class="h">${x.n}</b><br>${x.q}</span></a>`).join('')}</div></section>`).join('');
 // a copy of the game you have been playing: the game itself is only read, never changed
 const b = document.querySelector('#mine'), say = (t) => { b.querySelector('span').textContent = t; }; let mine = null, had = null, sure = false; try { mine = localStorage.getItem('evolution-idle:save'); had = localStorage.getItem('evolution-idle:guide'); } catch { /* no storage here */ }
