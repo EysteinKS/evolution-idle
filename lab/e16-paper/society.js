@@ -1,7 +1,7 @@
 // The society in paper, three ways. State: { age 0..5, ideas: [four slots of {k, v}], heads: the animal it is made of, smoke 0..1, left: turns left of the age, cell: [suits] }
-import { PARTS, piece, plain, lay, pin, string, sheet, torn, ring, smooth, trace, mix, rng, hash, SUIT, INK, PALE, PAPER, CLOUD, canvas, DPR, rad, lerp, clamp, toothed } from './paper.js?v=c656935';
+import { PARTS, piece, plain, lay, pin, string, sheet, torn, ring, smooth, trace, mix, rng, hash, SUIT, INK, PALE, PAPER, CLOUD, canvas, DPR, rad, lerp, clamp, toothed } from './paper.js?v=c7255ff';
 import { KINDS } from '../../play/rules/cards.js?v=aa88849';
-import { ticket, note, eyes, FONT, SANS } from './bits.js?v=c656935'; import { puppet, take, cols as ccols } from './creature.js?v=c656935'; import { layMid } from './cell.js?v=c656935';
+import { ticket, note, eyes, FONT, SANS } from './bits.js?v=c7255ff'; import { puppet, take, cols as ccols } from './creature.js?v=c7255ff'; import { layMid } from './cell.js?v=c7255ff';
 export const AGES = ['The camp', 'The fields', 'The alphabet', 'The press', 'The engine', 'The grid'];
 // One idea, one card. What is printed on it follows the age: [from age, piece].
 export const PRINT = { houses: [[0, 'dolmen'], [1, 'hut'], [2, 'porch'], [5, 'block']], fire: [[0, 'kettle']], cooking: [[0, 'pot']], farming: [[0, 'cow']], mine: [[0, 'mine']], steam: [[0, 'beam'], [4, 'engine']], wheel: [[0, 'wheel']], sails: [[0, 'ship'], [4, 'balloon']], roads: [[0, 'coach']], post: [[0, 'post']], printing: [[0, 'press']], telescope: [[0, 'telescope']], granary: [[0, 'hive']], walls: [[0, 'furnace']], bank: [[0, 'dome']], stories: [[0, 'lantern']], irontools: [[0, 'axe']], computer: [[0, 'clock']] };

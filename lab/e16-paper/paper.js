@@ -3,7 +3,7 @@
 export const INK = '#17161c', SUIT = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, PAPER = '#fcfcfa', PALE = '#f6f1e2';
 export let DPR = Math.min(2, window.devicePixelRatio || 1);
 export const PARTS = {}, IMG = {}; const base = new URL('.', import.meta.url);
-export async function open() { Object.assign(PARTS, await (await fetch(new URL('parts.json?v=c656935', base))).json()); }
+export async function open() { Object.assign(PARTS, await (await fetch(new URL('parts.json?v=c7255ff', base))).json()); }
 export const need = (names) => Promise.all([...new Set(names)].filter((n) => PARTS[n] && !IMG[n]?.ok).map((n) => IMG[n]?.wait || (IMG[n] = { im: new Image(), ok: false }, IMG[n].wait = new Promise((yes) => { const im = IMG[n].im; im.onload = im.onerror = () => { IMG[n].ok = !!im.width; yes(); }; im.src = new URL(`parts/${n}.png`, base); }))));
 
 // ── small sums ──
