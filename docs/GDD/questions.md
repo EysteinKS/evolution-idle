@@ -11,7 +11,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 **Now:**
 
-- [U6](#u6) and [U7](#u7) How are the three layers drawn? 13 of 18 small choices are settled. Five are open again with more to choose from: links, the ground for creature and society, ages, and smoke.
+- [U6](#u6) and [U7](#u7) How are the three layers drawn? 16 of 18 small choices are made. Links in the cell and the ground for the creature got more to choose from and wait for an answer.
 
 **The rest:**
 
