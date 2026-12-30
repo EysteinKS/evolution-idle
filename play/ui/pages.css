@@ -102,3 +102,12 @@ html:not(.tall) .low .h.long{font-size:21px;line-height:25.5px}
 .seg button{letter-spacing:-.01em}
 .eqs .pin{width:26px;height:26px}.kinds .mk .pin .ic,.eqs .pin .ic{width:76%;height:76%}.kinds .mk .pin{outline:2px solid var(--paper);display:grid}
 .fr .slab.mini,.fr .slab:has(>.suit:only-child){min-width:23px;padding:0 3px}.figs .fr{min-width:0;max-width:100%}.figs .fr:has(>.ic:nth-child(3)){gap:1px}.figs .fr:has(>.ic:nth-child(3))>.ic{width:33px;height:33px}
+html:not(.tall) .places{margin-right:36px!important}html:not(.tall) .places>button:last-child{padding-right:2px!important}
+.swim{display:block;overflow:hidden;position:relative}
+.swim .pool{position:absolute;left:0;right:0}
+@media(max-width:380px){.places .ic,.places .pic{width:22px;height:22px}.places .h{font-size:13.5px}}
+html.squat .figs>div{padding:3px 0!important}html.squat .figs p{font-size:13px;line-height:1.15}html.squat .figs .h{font-size:15px}html.squat .spotted{gap:4px 6px!important;padding-top:7px!important}
+.lead.small{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center}.lead.small dt{display:grid;place-items:center}.lead.small dt>.ic,.lead.small dt>.glyph{width:34px;height:34px}.lead.small dt>.glyph{width:26px;height:26px}
+.fr .plate .suit{display:none}.fr .plate>.pc{left:6%;width:88%;bottom:18%}.fr .plate>.n{display:none}
+html.squat .spotted button{max-width:50px;max-height:50px}@media(max-width:380px){.seg button{font-size:13.5px;letter-spacing:-.025em;padding:0 2px}}
+.lead dd{margin:0}.p-help .seg button{flex:auto;font-size:13px}html.squat .p-help .foot.bare{margin-top:-18px}

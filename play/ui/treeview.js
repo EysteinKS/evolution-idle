@@ -507,7 +507,7 @@ export function treeView(host, { trees, api, onBack }) {
     }
     if (s === 'can' && k.kind === 'small') body += allSmall();
     const w = want && want !== k.id && byId(want); if (w) body += `<button class="tv-want" data-act="want">${I.back}<span>Back to <b>${esc(nameOf(w.k.id) || w.k.n)}</b></span></button>`; body += buy;
-    fill(`<header><span class="tv-pic tv-${k.kind} tv-is-${s}" style="--wash:${G[T].tint[k.b]}">${dim ? '<b class="tv-q">?</b>' : svgOf(k.icon, k.kind)}</span><div><h2>${dim ? 'Not known yet' : esc(k.n)}</h2><p>${esc(dim ? b.name : said)}${what && !dim ? ` · <b>${what}</b>` : ''}</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header>${body}`);
+    fill(`<header><span class="tv-pic tv-${k.kind} tv-is-${s}" style="--wash:${G[T].tint[k.b]}">${dim ? '<b class="tv-q">?</b>' : pics.sign(k.icon)}</span><div><h2>${dim ? 'Not known yet' : esc(k.n)}</h2><p>${esc(dim ? b.name : said)}${what && !dim ? ` · <b>${what}</b>` : ''}</p></div><button class="tv-x" data-act="close" aria-label="Close">${I.x}</button></header>${body}`);
     if (focus && !panel.contains(document.activeElement)) panel.querySelector(`[data-act="${focus}"]`)?.focus();
   }
   // many small steps are one tap, not forty

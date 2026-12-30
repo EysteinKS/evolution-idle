@@ -9,10 +9,10 @@ export const newMeta = () => ({ v: 3, cur: { genes: 0, instincts: 0, ideas: 0 },
 export const DECK = 12;
 const nodes = TREES.flatMap((t) => t.nodes);
 export const unlocked = (M, l) => nodes.filter((n) => n.card && n.l === l && M.lv[n.id]).map((n) => n.card);
-export const deckKinds = (M) => [...Object.values(PLAIN), ...unlocked(M, 0)], most = (f) => (isPlain(f) ? 6 : 2), deckCount = (d) => Object.values(d).reduce((a, b) => a + b, 0);
+export const deckKinds = (M) => [...Object.values(PLAIN), ...unlocked(M, 0)], waitKinds = (M, l) => (l ? [...Object.values(PLAIN), ...unlocked(M, l)] : deckKinds(M)), most = (f) => (isPlain(f) ? 6 : 2), deckCount = (d) => Object.values(d).reduce((a, b) => a + b, 0);
 export const seedRoom = (M, l) => sumUp(M)['seed' + l] || 0, treasures = (M) => nodes.filter((n) => n.world && M.lv[n.id]).map((n) => n.world), ideasOf = (M) => nodes.filter((n) => n.idea && M.lv[n.id]).map((n) => n.idea);
 // After a tree has been taken back: nothing in a deck or in the world that you no longer have.
-export function tidy(M) { const have = (l) => (l ? unlocked(M, l) : deckKinds(M)); [['deck', 0], ['deck1', 1], ['deck2', 2]].forEach(([d, l]) => { for (const k of Object.keys(M[d])) if (!have(l).includes(k)) delete M[d][k]; while (l && deckCount(M[d]) > seedRoom(M, l)) { const k = Object.keys(M[d]).at(-1); if (!--M[d][k]) delete M[d][k]; } });
+export function tidy(M) { const have = (l) => waitKinds(M, l); [['deck', 0], ['deck1', 1], ['deck2', 2]].forEach(([d, l]) => { for (const k of Object.keys(M[d])) if (!have(l).includes(k)) delete M[d][k]; while (l && deckCount(M[d]) > seedRoom(M, l)) { const k = Object.keys(M[d]).at(-1); if (!--M[d][k]) delete M[d][k]; } });
   const plain = Object.values(PLAIN); while (deckCount(M.deck) < DECK) { const k = plain.sort((a, b) => (M.deck[a] || 0) - (M.deck[b] || 0))[0]; M.deck[k] = (M.deck[k] || 0) + 1; } for (const w of Object.keys(M.world)) if (!treasures(M).includes(w)) delete M.world[w]; }
 
 // ── a life begins with everything you own ──
@@ -79,7 +79,7 @@ export const CHALLENGES = [
   c('snow', 'cold', 'Snowball Earth', 'The cell makes a third less food.', 'White from pole to pole. Good for contrast.', { earn0: 10 }, 'The cell makes 10% more food'),
   c('mono', 'gene', 'Monoculture', 'Your first deck is one plain card, twelve times.', 'What could go wrong, all at once?', { combo: 1 }, 'What you mix gets +1'),
   c('queen', 'quick', 'The Red Queen', 'Things out there grow nearly twice as fast.', 'You run, to stay where you are.', { mild: 4 }, 'What is out there grows 4% less from turn to turn'),
-  c('alone', 'stars', 'Nobody else', 'No treasures, and no card when an age ends.', 'The universe is quiet. You check the batteries.', { gifts: 2 }, 'The card you choose at the end of an age gets +2'),
+  c('alone', 'night', 'Nobody else', 'No treasures, and no card when an age ends.', 'The universe is quiet. You check the batteries.', { gifts: 2 }, 'The card you choose at the end of an age gets +2'),
   c('pure', 'bubble', 'No mixing', 'Nothing can be mixed.', 'Everyone keeps to themselves, and nothing happens.', { startF: 1, startT: 1, startC: 1, startB: 1 }, 'Every card in your first deck starts with +1'),
   c('poor', 'lean', 'Hand to mouth', 'Half of your food is gone at the end of every turn.', 'No cupboards.', { food: 12 }, 'You begin with 12 more food'),
   c('dying', 'bones', 'The Great Dying', 'With every age, the strongest card of a deck dies out.', 'Nine in ten didn’t make it. You are the tenth.', { up0: 1, up1: 1 }, 'What goes up gets +1')];

@@ -3,6 +3,8 @@ import { icon, shapes as drawn } from './icons/draw.js';
 export const pen = (k, small = 0) => icon('sharp', k, small), half = (k, small = 0) => icon('dark', k, small), rock = (k, small = 0) => icon('rock', k, small);
 // whatever has that key: a card first, then something from the world, then somebody
 export const art = (k, small = 0) => pen(k, small) || rock(k, small) || half(k, small) || pen('gene', small);
+// and what stands on a node in a tree: a drawing, or else a sign
+export const sign = (k) => pen(k) || rock(k) || glyph(k);
 // the same as shapes, for the trees. A key without a drawing gets its sign
 export const shapes = drawn;
 const o = (x, y, r, s = r) => `M${x - r} ${y}a${r} ${s} 0 1 0 ${2 * r} 0a${r} ${s} 0 1 0 ${-2 * r} 0z`, h = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;

@@ -76,7 +76,7 @@ export const PATHS = {
   travellers: { n: 'Travellers', icon: 'wheel', needs: ['longlegs', 'fins', 'wings'], t: 'Whoever carries, carries 1 more', line: 'Home is wherever the soup is.' },
   storytellers: { n: 'Storytellers', icon: 'stories', needs: ['song', 'eyes', 'brain'], t: 'Whoever thinks has 1 idea more', line: 'It was this big, and it had wings.' },
   warriors: { n: 'Warriors', icon: 'walls', needs: ['claws', 'jaws', 'teeth'], t: 'Every hit on the cell is 3 smaller', line: 'They started it. Everybody says so.' },
-  muddlers: { n: 'Muddlers', icon: 'laws', needs: [], t: '3 more people, and no plan', line: 'It has worked so far. Nobody knows why.' } };
+  muddlers: { n: 'Muddlers', icon: 'laws', needs: [], t: '3 more people, and no plan', line: 'It has worked so far.' } };
 // Ideas: each changes a rule in all three games, and each brings trouble of its own. e: how far the town must have come
 export const IDEAS = {
   cooking: { n: 'Cooking', s: 'F', e: 0, icon: 'cooking', cell: 'Food parts make double', body: 'Eats a quarter less', town: 'Whoever feeds, feeds 1 more', bad: 'virus', why: 'Cattle bring measles' },
