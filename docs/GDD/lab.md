@@ -43,6 +43,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in four rounds | Round one: three ideas for each layer. Round two: the best of them on real pages. Round three: they walk, limp and swap parts, and ages pass. Round four, the look workshop: six choices for each layer, seen at once in one large picture. Five of them got more options after the first answers | U6, U7, C10 | E15 |
 | E17 | **Trouble that moves in:** six things that don't bite, each as a small cell game, and one with all of them | Sleep, thief, fog, lodger, virus, sunlight, all six | R15 | E14 |
 | E18 | **Three games that share cards:** one life of 36 turns, with the cell every turn, the creature every third and the society every ninth | From the start, from the creature, or from the society. Four ways of life, seven ideas | L10, L14 to L17, C11, S7, L8, D3 | E14, E16, E17 |
+| E19 | **Icons:** a workshop for the icons of cards and visitors, seen on real cards, slips and encounters | Eight ways for the cards and six for the visitors, then faces, colour and line | U8 | E16 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
@@ -99,3 +100,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-30 | E18, three games that share cards, built on the deal. The owner: “Three games in one seems fine. Will probably need some human testing for feedback.” So the idea stands, and whether people can follow it is not known. How to test it is in [its README](../../lab/e18-three/README.md#testing-with-people) |
 | 2026-12-30 | The look workshop (E16, round four), after the owner asked for more granularity within old prints. 13 of 18 choices are settled |
 | 2026-12-30 | More options in the look workshop for links, both grounds, ages and smoke. Several can be chosen for the ages. Ages, society ground and smoke are answered; links and the creature’s ground are not |
+| 2026-12-30 | E19, the icon workshop, after the owner asked for something slightly less cutesy. Waiting for answers |

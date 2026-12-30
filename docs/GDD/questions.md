@@ -12,6 +12,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 **Now:**
 
 - [U6](#u6) and [U7](#u7) How are the three layers drawn? 16 of 18 small choices are made. Links in the cell and the ground for the creature got more to choose from and wait for an answer.
+- [U8](#u8) How do the icons look? Less cute, but still ours. Asked in the icon workshop.
 
 **The rest:**
 
@@ -1683,6 +1684,22 @@ What there was to choose from:
 - **The ground.** An island before. New: cut-open earth with the earlier ages in it **(pick)**, small islands with bridges, a pop-up book, a small planet.
 - **What changes with the ages.** The owner: "maybe being able to select several options for ages, maybe the first two, plus the ground changing?" So several can be chosen now: a new sheet behind the town, newer houses, a new ground, a new sky, a new ink. It starts with the first three **(pick)**.
 - **Smoke.** The owner: "something like the cutouts of 1 and placement of 2?" So woodcut clouds that hang in the sky **(pick)**. Also new: whole plumes on strings, clouds and chimneys together, soot.
+
+### U8
+
+**How do the icons on cards and visitors look?** The owner, 2026-12-30: "I would want something slightly less cutesy. See if we can find something close to our current look, and maybe some options for new direction, playing both with the UI or with the cutout design." Asked with every choice shown on real cards, in the icon workshop, [E19](lab.md#experiments).
+
+Example: the snail on the Shell card is an ammonite, and Jaws is a skull instead of a mouth.
+
+- **Cards:** as today, same pen (today's line, but the real thing drawn), sharp pen **(pick)** (pointed nib and black shade), two inks, signs, engraved, woodcut, old print.
+- **Visitors:** as the cards, as today, rock carving **(pick)**, half seen, woodcut, old print. Something quite unlike the cards helps to tell encounters from actions.
+- **Who has a face:** everybody, only visitors **(pick)**, only eyes, nobody.
+- **Colour:** beside the line **(pick)**, in the line, white paper, only black, on black.
+- **Line:** fine, as drawn **(pick)**, heavy.
+
+What makes today's icons cute is mostly the smiles and the round shapes, not the line or the colours.
+
+Status: Open. The answers are in the Claude artifact `7a29ecce-888d-4416-8330-ec19b89ca895`, collection `answers`, ids `ICON-CARDS`, `ICON-VISITORS`, `ICON-FACES`, `ICON-COLOUR`, `ICON-LINE` and `ICON-NOTE`.
 
 ## Making it (P)
 
