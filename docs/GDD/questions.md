@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-30 · 132 questions · 93 agreed · 15 to test · 3 deferred · 19 open · 2 changed by a later answer
+**Updated:** 2026-12-30 · 132 questions · 92 agreed · 14 to test · 3 deferred · 21 open · 2 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -11,7 +11,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 **Now:**
 
-- [U6](#u6) How should the living thing itself be drawn? Asked again, one part at a time and with pictures, since the owner found the choice hard to see.
+- [U6](#u6) and [U7](#u7) How are the three layers drawn? Old prints, but how? Asked in small steps in the look workshop.
 
 **The rest:**
 
@@ -1626,7 +1626,7 @@ Example: You put jaws on a hunter. In the first it gets a long snout, in the sec
 
 **The owner, 2026-12-30,** with a link to a [moving paper puppet](https://i.redd.it/s1l92bbxckai1.gif) put together from old engravings: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" There, each kind of part has one colour, the drawing on it is a real engraving, and pins hold the joints.
 
-The society is settled ([U7](#u7)), and it is cut paper. For the other two, one choice each, in the private “Pick the looks”. They don't have to match.
+One choice for each layer, in the private “Pick the looks”. They don't have to match.
 
 The cell:
 
