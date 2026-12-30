@@ -1,5 +1,5 @@
 // Players made of rules. `mind` is what the cell does when it minds itself. The careful one is used to tune the numbers, and to play up to a later point.
-import * as R from './rules.js?v=d663707';
+import * as R from './rules.js?v=ab7029f';
 const cellWorth = (G) => { const { G: A, ev } = R.ahead(G); let s = 0; for (const [i, p] of A.cell.ring.entries()) s += !p ? 0 : p.rogue ? -14 - p.v : p.f === 'lodger' ? -5 : 5 + p.v * 1.5 + R.earns(A, i) * 2.6; for (const c of [...A.cell.hand, ...A.cell.deck, ...A.cell.disc]) s += c.f === 'virus' ? -5 : 1.6 + c.v * 0.7; for (const w of A.row) s -= w.k === 'cold' ? w.n * 1.4 : (R.TROUBLE.includes(w.k) ? (w.here ? 9 : 7) : 0) + w.n * 1.5; for (const e of ev) if (e.k === 'up') s -= 12 + e.d * 3; return s + Math.min(60, A.food) * 0.25; };
 export const plays = (G) => G.cell.hand.flatMap((_, h) => R.targets(G).filter((t) => R.ok(G, h, t)).map((t) => [h, t]));
 export const bestPlay = (G, paid = true) => { let top = cellWorth(G) + 0.01, b = null; for (const [h, t] of plays(G)) { if (!paid && R.extra(G, t)) continue; const v = cellWorth(R.play(G, h, t)); if (v > top) { top = v; b = [h, t]; } } return b; };

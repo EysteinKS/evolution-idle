@@ -1,5 +1,5 @@
 // The three pictures. All of them are cut from the old prints of E16. The numbers lie on top, as buttons, in main.js.
-import * as P from '../e16-paper/paper.js?v=e385a5d'; import * as Cell from '../e16-paper/cell.js?v=e385a5d'; import * as Beast from '../e16-paper/creature.js?v=e385a5d'; import * as Town from '../e16-paper/society.js?v=e385a5d'; import { KINDS } from '../../play/rules/cards.js?v=70d7fbe'; import * as R from './rules.js?v=d663707';
+import * as P from '../e16-paper/paper.js?v=5b66114'; import * as Cell from '../e16-paper/cell.js?v=5b66114'; import * as Beast from '../e16-paper/creature.js?v=5b66114'; import * as Town from '../e16-paper/society.js?v=5b66114'; import { KINDS } from '../../play/rules/cards.js?v=70d7fbe'; import * as R from './rules.js?v=ab7029f';
 const { lerp } = P;
 export async function ready() { await P.open(); // number and sign stay, so every face of a card has the sign of its family
   for (const [f, [b, t, s]] of Object.entries(R.FAM)) for (const k of [f, b, t]) KINDS[k].s = s; KINDS.lodger = { ...KINDS.mito, s: 'N' }; P.SUIT.N = '#c9ccc8'; P.PARTS['lodger.cell'] = P.PARTS['mito.cell']; P.SUIT.R = '#ef5237';
