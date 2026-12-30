@@ -214,33 +214,21 @@ const mixed = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slic
 const soil = (t, light) => (light ? mixed(t, '#ffffff', .5) : mixed(t, '#17161c', .62));      // the ground of a region: its own ink, thin on white paper, or deep in the black
 const LIT = '#ffffff', DARK = '#17161c', NEAR = .42, NAMES = .84;   // below NEAR nodes are dots, from NAMES on they carry their name
 const SPARE = ['#e8c95a', '#63b7e6', '#c4c8c4', '#9bd15c'];           // regions without a suit
-const svgOf = (key, kind) => {
-  const g = () => { try { return pics.glyph?.(key) || ''; } catch { return ''; } }, a = () => { try { return pics.art?.(key) || ''; } catch { return ''; } };
-  const known = (s) => s && (key === 'idea' || s !== safeIdea()); const x = a();
-  if (kind === 'card') return x;
-  return known(x) ? x : g() || x;
-};
-let ideaArt; const safeIdea = () => ideaArt ??= (() => { try { return pics.art('no such picture'); } catch { return ''; } })();
-// An SVG string as shapes a canvas can draw. Understands what our pictures use: paths and circles.
+// A drawing as shapes a canvas can draw. w: colour beside the line, l: a line, k: ink, q: cut out of the ink, g: the ground
 const parsed = new Map();
-function shapes(key, kind) {
-  const id = kind === 'card' ? 'c:' + key : key; if (parsed.has(id)) return parsed.get(id);
-  const out = [], src = svgOf(key, kind), root = src.match(/<svg[^>]*>/)?.[0] || '', at = (t, n) => t.match(new RegExp(`[\\s"]${n}="([^"]*)"`))?.[1];
-  const box = (at(root, 'viewBox') || '0 0 48 48').split(/[ ,]+/).map(Number), solid = at(root, 'fill') === 'currentColor';
-  for (const [t, tag] of src.matchAll(/<(path|circle|ellipse|rect|line)\b[^>]*>/g)) {
-    let p; const n = (k) => +(at(t, k) || 0);
-    if (tag === 'path') p = new Path2D(at(t, 'd') || ''); else { p = new Path2D(); if (tag === 'circle') p.arc(n('cx'), n('cy'), n('r'), 0, TAU); else if (tag === 'ellipse') p.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, TAU); else if (tag === 'rect') p.rect(n('x'), n('y'), n('width'), n('height')); else { p.moveTo(n('x1'), n('y1')); p.lineTo(n('x2'), n('y2')); } }
-    const f = at(t, 'fill') ?? (solid ? 'currentColor' : ''), wash = /\bwash\b/.test(at(t, 'class') || '');
-    out.push({ p, wash, fill: !wash && !!f && f !== 'none', line: !wash && at(t, 'stroke') !== 'none' && !(solid && !at(t, 'stroke')), w: +(at(t, 'stroke-width') || at(root, 'stroke-width') || 2.3) });
-  }
-  const r = { box, out }; parsed.set(id, r); return r;
+function shapes(key) {
+  if (parsed.has(key)) return parsed.get(key); const q = pics.shapes(key), out = [];
+  if (q.lay.length) for (const [t, d, w] of q.lay) out.push({ p: new Path2D(d), t, w: w || 2.3 });
+  else for (const [t, tag, d] of [...pics.glyph(key).matchAll(/<path([^>]*?) d="([^"]*)"/g)].map((m) => [m[1], 0, m[2]])) out.push({ p: new Path2D(d), t: /fill=/.test(t) ? 'k' : 'l', w: 2.4 });
+  const r = { size: q.lay.length ? 48 : 24, rot: q.rot, scale: q.scale, out }; parsed.set(key, r); return r;
 }
 const sprites = new Map(), STEPS = [28, 40, 56, 80, 112, 160, 224, 320];
 function sprite(key, kind, tone, wash, px) {
   const s = STEPS.find((x) => x >= px) || 320, id = `${key}|${kind}|${tone}|${wash}|${s}`; let c = sprites.get(id); if (c) return c;
   if (sprites.size > 700) sprites.clear();
-  c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), { box, out } = shapes(key, kind); g.scale(s / box[2], s / box[3]); g.translate(-box[0], -box[1]); g.lineCap = g.lineJoin = 'round';
-  for (const o of out) { if (o.wash) { if (wash) { g.fillStyle = wash; g.fill(o.p); } continue; } g.fillStyle = g.strokeStyle = tone; g.lineWidth = o.w; if (o.fill) g.fill(o.p); if (o.line) g.stroke(o.p); }
+  c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), { size, rot, scale, out } = shapes(key), h = size / 2; g.scale(s / size, s / size); g.lineCap = g.lineJoin = 'round';
+  // washed and cut-out shapes need a second colour. Without one, what is cut out is really cut out
+  for (const o of out) { if (o.t === 'w' && !wash) continue; g.save(); if (o.t === 'w') g.translate(1.3, 1.3); if (scale !== 1 || rot) { g.translate(h, h); g.scale(scale, scale); g.rotate((rot * Math.PI) / 180); g.translate(-h, -h); } g.fillStyle = g.strokeStyle = o.t === 'w' || o.t === 'q' || o.t === 'g' ? wash || '#000' : tone; if ((o.t === 'q' || o.t === 'g') && !wash) g.globalCompositeOperation = 'destination-out'; g.lineWidth = o.w; if (o.t === 'l') g.stroke(o.p); else g.fill(o.p); g.restore(); }
   sprites.set(id, c); return c;
 }
 const ROSE = Array.from({ length: 72 }, (_, i) => { const a = i / 72 * TAU, r = 1 + .055 * cos(a * 9); return [cos(a) * r, sin(a) * r]; });

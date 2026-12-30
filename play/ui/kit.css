@@ -120,3 +120,8 @@ b,.b{font-weight:700}.k{font-weight:800}
 .mo-scene .row{display:flex;align-items:flex-end;border-bottom:3px solid var(--paper);padding:0 10px}.mo-scene .row span{width:42px;height:calc(var(--h) + 26px);background:var(--c);clip-path:polygon(50% 0,100% 26px,100% 100%,0 100%,0 26px)}
 .mo-scene.comet{width:0;height:0}.mo-scene.comet b{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:var(--ink)}.mo-scene.comet i{position:absolute;left:-46px;bottom:0;width:92px;height:560px;background:var(--ink);transform-origin:50% 100%;transform:rotate(41deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .mo-scene.ring{border-radius:50%}
+
+/* the first page, while the pictures are cut out */
+.wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--blue);text-align:center;padding:24px}.wait .v{margin-top:8px;font-size:18px}.wait button{margin-top:14px;background:var(--ink);color:var(--paper);min-height:52px;padding:0 20px;font:800 18px/1 var(--serif)}
+/* the icons on a card, on a part and in a row */
+.kF{--pale:#ffd3a3}.kT{--pale:#ffc9d6}.kC{--pale:#d9d3ff}.kB{--pale:#c2f0dd}.kN{--pale:#e4e2da}.plate .ic,.disc .ic,.opt .pic .ic{--off:1.3px}.plate.burden{--c:var(--ink)}

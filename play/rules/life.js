@@ -5,7 +5,7 @@ import { FAM, KINDS, SPECIAL, PLAIN, FAMS, face, signOf, isPlain, pair, mixOf, A
 // S is never changed during a life, so every position shares it
 const copy = (o) => { if (o === null || typeof o !== 'object') return o; if (Array.isArray(o)) { const n = o.length, a = new Array(n); for (let i = 0; i < n; i++) a[i] = copy(o[i]); return a; } const q = {}; for (const k in o) q[k] = k === 'S' ? o.S : copy(o[k]); return q; }, clone = copy, sum = (l, f) => l.reduce((a, x, i) => a + f(x, i), 0);
 export const GEN = 3, AGE = 9, ERA = 36, HAND = 3, SLOTS = 3, BAD = 3, ROOM = 7;
-export const TUNE = { places: 4, food: 8, extra: 6, climb: 3, base: 4, grow: 0.6, steep: 0.0004, trouble: 3.6, tgrow: 0.35, wild: 2, end: 2.4, need1: 260, need2: 1000, ask: 5, askGen: 1.05, askSteep: 0.02, askTurn: 0.12, askEnd: 1.5, folk0: 8, folkUp: 3, feeds: 2, line: 24, trees: 1, price0: 11, priceUp: 5, eats: 0.85, crowd: 0.5, few: 3, raid: 1.6, mix: 2, card: 3, body: 1 };
+export const TUNE = { places: 4, food: 8, extra: 6, climb: 3, base: 4, grow: 0.6, steep: 0.0004, trouble: 3.6, tgrow: 0.35, wild: 2, end: 2.4, need1: 260, need2: 1000, ask: 5, askGen: 1.05, askSteep: 0.02, askTurn: 0.12, askEnd: 1.5, folk0: 8, folkUp: 3, feeds: 2, line: 24, trees: 1, price0: 11, priceUp: 5, eats: 0.85, crowd: 0.5, few: 3, raid: 1.6, tools: 25, mix: 2, card: 3, body: 1 };
 
 // chance is part of the position, so a position can be copied and played again
 const rnd = (G) => { G.s = (G.s + 0x6d2b79f5) | 0; let t = Math.imul(G.s ^ (G.s >>> 15), 1 | G.s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -110,7 +110,9 @@ export function endTurn(G0, keep) { const x = ahead(G0), G = x.G, C = G.cell; G.
 function next(G) { G.at = 0; G.turn++; G.gift = null; const t = (G.turn - 1) % GEN, C = G.cell, room = () => G.row.filter((w) => !ENDS.includes(w.k)).length, most = own(G, 'calm') ? 2 : 3;
   while (C.ring.length < places(G)) C.ring.push(null); if (room() < most) (t === 1 && (!G.first || G.turn > 9) ? trouble : biter)(G); if (water(G, 'pond') && t === 0 && room() < most + 1) biter(G); else if (Object.values(G.world).length && room() < most && rnd(G) < 0.06 * Object.values(G.world).filter(Boolean).length) trouble(G);
   if (t === 0 && rnd(G) < (own(G, 'open') ? 0.9 : own(G, 'closed') ? 0.25 : 0.4) + own(G, 'find') / 100) treasure(G);
-  if (ERA - ((G.turn - 1) % ERA) === 9) G.row.unshift({ ...visitor(G, ENDS[(era(G) - 1) % 3], endN(G), 9), aim: 0 }); wakeCell(G, G.held); G.held = 0; return note(G); }
+  if (ERA - ((G.turn - 1) % ERA) === 9) G.row.unshift({ ...visitor(G, ENDS[(era(G) - 1) % 3], endN(G), 9), aim: 0 });
+  // four places out there, and no more: whoever came last has to wait for another day
+  while (G.row.length > 4) { const i = G.row.findLastIndex((w) => !w.here && !ENDS.includes(w.k)); if (i < 0) break; G.row.splice(i, 1); } wakeCell(G, G.held); G.held = 0; return note(G); }
 // The great extinctions: at the end of every fourth age, seen nine turns ahead
 export const endN = (G) => Math.round(size(G, TUNE.base, TUNE.grow) * TUNE.end + 2), endIn = (G) => ERA - ((G.turn - 1) % ERA), endKind = (G) => ENDS[(era(G) - 1) % 3];
 export const places = (G) => Math.max(3, Math.min(ROOM, TUNE.places + own(G, 'place0') + (G.body.egg > (own(G, 'ahead') / 100) * need(G, 1) || G.body.on ? 1 : 0) - (['salt', 'mud'].includes(G.water) ? 1 : 0)));
@@ -184,7 +186,9 @@ export const starNear = (G) => G.town.had.length >= STAR.after;
 export const price = (G) => Math.max(3, Math.round((TUNE.price0 + TUNE.priceUp * Math.max(0, G.town.had.length - 1) - (has(G, 'writing') ? 4 : 0) - (stands(G, 'printing') ? 3 : 0)) * (has(G, 'computer') ? 0.75 : 1) * (1 - own(G, 'cheapidea') / 100) * (own(G, 'commons') ? 0.75 : 1) * (starNear(G) ? 1.6 * (1 - own(G, 'need3') / 100) : 1)));
 export const raid = (G) => (G.town.ages < (G.new2 ? 3 : 1) ? 0 : Math.max(0, Math.round((G.town.ages + 1) * TUNE.raid) - own(G, 'force2')));
 // what one pair of hands does there in a generation
-export const does = (G, w) => { const s = sign(w), k = face(w.f, 2); return ({ F: TUNE.feeds + (has(G, 'cooking') ? 1 : 0) + (path(G, 'farmers') ? 1 : 0) + (k === 'farming' ? 1 : 0), T: 1 + (has(G, 'sails') ? 1 : 0) + (path(G, 'travellers') ? 1 : 0) + (k === 'wheel' ? 1 : 0), C: 1 + (has(G, 'printing') ? 1 : 0) + (path(G, 'storytellers') ? 1 : 0) + (k === 'telescope' ? 1 : 0), B: 1 + (has(G, 'walls') ? 1 : 0) }[s]) * (has(G, 'steam') ? 2 : 1) * (k === 'steam' ? 2 : 1) * (1 + own(G, 'town' + s) / 100); };
+// A large house has room, and better tools: 1 more for every 25 of its number
+export const tools = (w) => Math.floor(w.v / TUNE.tools);
+export const does = (G, w) => { const s = sign(w), k = face(w.f, 2); return (tools(w) + { F: TUNE.feeds + (has(G, 'cooking') ? 1 : 0) + (path(G, 'farmers') ? 1 : 0) + (k === 'farming' ? 1 : 0), T: 1 + (has(G, 'sails') ? 1 : 0) + (path(G, 'travellers') ? 1 : 0) + (k === 'wheel' ? 1 : 0), C: 1 + (has(G, 'printing') ? 1 : 0) + (path(G, 'storytellers') ? 1 : 0) + (k === 'telescope' ? 1 : 0), B: 1 + (has(G, 'walls') ? 1 : 0) }[s]) * (has(G, 'steam') ? 2 : 1) * (k === 'steam' ? 2 : 1) * (1 + own(G, 'town' + s) / 100); };
 export function output(G) { const o = { food: 0, ideas: 0, smoke: 0, carry: 0 }; if (!G.town.on) return o; const st = has(G, 'steam') ? 2 : 1; for (const w of G.town.works) { if (!w?.at) continue; const s = sign(w), n = w.at * does(G, w); if (s === 'F') o.food += n; if (s === 'C') o.ideas += n; if (s === 'T') { o.carry += n; if (face(w.f, 2) === 'sails') o.food += w.at; } if (s === 'B') o.smoke -= n; else o.smoke += w.at * st * (face(w.f, 2) === 'steam' ? 2 : 1); } o.smoke -= TUNE.trees + own(G, 'trees') + (has(G, 'laws') ? 2 : 0); for (const k in o) o[k] = Math.round(o[k]); return o; }
 export const idle = (G) => G.town.people - sum(G.town.works, (w) => w?.at || 0);
 const trim = (G) => { while (idle(G) < 0 && G.town.works.some((x) => x?.at)) { const w = G.town.works.filter((x) => x?.at).sort((a, b) => b.at - a.at)[0]; w.at--; } };

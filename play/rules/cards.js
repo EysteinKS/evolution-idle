@@ -35,9 +35,9 @@ export const mixOf = (a, b) => (FAM[a] && FAM[b] ? MIX[pair(a, b)] || null : nul
 
 // ── actions of the cell: a card goes in, works every turn, and is used up ──
 export const ACTS = {
-  eat: { n: 'Eat', s: 'F', at: 1, t: (n) => `Gives ${n} food every turn, and less each time` },
-  guard: { n: 'Guard', s: 'B', at: 4, t: (n) => `Takes ${n} off the first hit every turn, and less each time` },
-  drift: { n: 'Drift', s: 'T', at: 8, t: (n) => `Whoever is ${n} or less comes no closer. Something may float by` },
+  eat: { n: 'Eat', s: 'F', at: 4, t: (n) => `Gives ${n} food every turn, and less each time` },
+  guard: { n: 'Guard', s: 'B', at: 7, t: (n) => `Takes ${n} off the first hit every turn, and less each time` },
+  drift: { n: 'Drift', s: 'T', at: 10, t: (n) => `Whoever is ${n} or less comes no closer. Something may float by` },
   copy: { n: 'Copy', s: 'C', at: 13, t: (n) => `Every turn, a copy of your strongest part goes into the deck, up to ${n}` } };
 
 // ── out there ──
