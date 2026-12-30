@@ -104,6 +104,7 @@ The simulated player gets most for the cell's tree in the crowded pond, the rain
 - **41 goals,** the fossil shelf with 28 places, and 10% more of everything you keep for every singularity.
 - **Waiting cards** go into the creature's and the society's deck when they wake. The room for them comes from the trees.
 - **The first life is a guided one.** It says one thing at a time, where it happens. The creature's tab is there from the start, asleep, and the society is a question mark until a creature has woken.
+- **Pages of their own:** the first pair you ever find, waking a creature or a society, the end of an age, and the ends that take everything: the ice, bad air, the comet, and the singularity.
 - **An old save is not lost.** What you had earned is given back to spend again, because the trees sell other things now.
 - **All numbers,** and every word that isn't in a question's answer.
 
