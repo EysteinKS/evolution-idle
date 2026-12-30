@@ -1,22 +1,22 @@
 # E16: where the paper comes from
 
-Every piece in `parts/` is cut from a printed picture in an old book: 106 pieces from 84 pictures in 13 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces and trees, `.folk` are the coats of the people. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](tools/cuts.json).
+Every piece in `parts/` is cut from a printed picture in an old book: 123 pieces from 96 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](tools/cuts.json).
 
-The clouds, the sun, the string, the brass pins, the eyes and the paper itself are drawn by the code. The icons on the tags are the game's own.
+The clouds, the sun, the string, the brass pins, the eyes and the paper itself are drawn by the code. So are, in round four, the ruled water and sky, the engraved skin of the cell, the cord, the island, the stage, the street, the frame of the museum plate and all the colouring. The icons on the tags are the game's own.
 
 ## How sure is it?
 
-- **United States:** all 13 books were printed before 1929, so the pictures are in the public domain.
+- **United States:** all 14 books were printed before 1929, so the pictures are in the public domain. One scan (Agricola) is of a 1950 reprint, which calls itself complete and unchanged, of the book from 1912. Its woodcuts are from 1556.
 - **Norway and the rest of Europe:** 70 years after the artist's death, or 70 years after printing when the artist is unknown.
-  - *Clear:* Hooke (died 1703), Riou (1900), de Neuville (1885), Mützel (1893).
+  - *Clear:* the woodcuts in Agricola (1556), Hooke (died 1703), Riou (1900), de Neuville (1885), Mützel (1893).
   - *Safe by age:* the books from the 1860s and 1870s. Their engravers are mostly not named, and somebody who worked then would have had to live past 1954 for it to matter.
-  - *Least sure:* Routledge's book, printed in 1900 with new pictures added to those from 1876. 18 pieces come from it. The pictures I looked at are unsigned except one ("Collings", `telescope.town`, whose dates I haven't found). Being unsigned from 1900 they are free as anonymous work, but I haven't been able to prove that nobody is named anywhere. The newest are the St. Paul Building, the Linotype and the dome.
+  - *Least sure:* Routledge's book, printed in 1900 with new pictures added to those from 1876. 23 pieces come from it. The pictures I looked at are unsigned except two: "Collings" (`telescope.town`, whose dates I haven't found) and "Swain" (`map.scene`, a map from the magazine *The Engineer* from the 1880s or 1890s. Not checked which Swain). Being unsigned from 1900 they are free as anonymous work, but I haven't been able to prove that nobody is named anywhere. The newest are the St. Paul Building, the Linotype, the dome and the map.
   - The Dutch Brehm has no year on its title page. Its pictures come from the German work of the 1860s to 1880s, as far as I know; not checked.
 - **Not used on purpose:** ClipArt ETC, rawpixel, and other sites with terms of their own.
 - **Project Gutenberg's own licence** covers its texts and its name. The pictures without its name are not bound by it. If somebody republishes whole books, that is another matter.
-- **No portraits.** The people are four coats and bodies without heads. The head is always the player's own animal.
+- **No portraits that I know of.** In rounds one to three the people are four coats without heads, and the head is the player's own animal. Round four also has four whole people. They are small figures doing a job in a picture of something else, and none of them is named in the book.
 
-This is a careful reading by somebody who isn't a lawyer. Before a release that costs money, swap the 18 from Routledge or have them checked.
+This is a careful reading by somebody who isn't a lawyer. Before a release that costs money, swap the 23 from Routledge or have them checked.
 
 ## Cassell's Natural History, vol. 2
 
@@ -47,10 +47,12 @@ Louis Figuier (1819–1894), London, 1868 or 1869. [Project Gutenberg 47626](htt
 | `membrane.cell` | Fig. 21. Faujasina | 93 | `i_110` |
 | `virus.cell` | Fig. 23. Siderolites calcitrapoides (Lamarck) | 93 | `i_111a` |
 | `vacuole.cell` | Fig. 26. Dactylopora cylindracea (Lamarck) | 95 | `i_112b` |
+| `slipper.bit`, `split.bit` | Fig. 28. Propagation of an Infusoria by spontaneous division | 104 | `i_121` |
 | `mito.cell` | Fig. 29. Paramecium aurelia and its Parasites | 105 | `i_122` |
 | `fibre.cell` | Fig. 31. Vibrion baguette (Müller), magnified 300 times | 108 | `i_125b` |
 | `gene.cell` | Fig. 32. Spirillum tournoyant (Ehr.), magnified 300 times | 109 | `i_126a` |
 | `chloroplast.cell` | Figs. 34 and 35. Volvox globator (Müller), magnified 700 times | 110 | `i_127` |
+| `dart.bit`, `monad.bit` | Fig. 36 (the scan says 86). Euglenia viridis (Ehr.), magnified 350 times | 111 | `i_128` |
 | `flagellum.cell` | Fig. 40. Stentor Muelleri, magnified 75 times | 114 | `i_131` |
 | `receptor.cell` | Fig. 50. Another form of the coral polyp (Lacaze-Duthiers) | 130 | `i_147a` |
 | `shell.belly` | Fig. 211. Chiton magnificus (Deshayes) | 410 | `i_463` |
@@ -69,7 +71,7 @@ Louis Figuier, New York 1870. [Project Gutenberg 45873](https://www.gutenberg.or
 |---|---|---|---|
 | `wings.legs` | Figs. 56–59 (feet of birds) | 188 | `i_207a` |
 | `longlegs.head` | Fig. 135. Sacred Ibis (Ibis religiosa) | 349 | `i_368` |
-| `longlegs.back`, `longlegs.belly`, `longlegs.legs`, `longlegs.tail` | Fig. 153. The Ostrich (Struthio camelus) | 387 | `i_406` |
+| `longlegs.back`, `longlegs.belly`, `longlegs.legs`, `longlegs.tail`, `neck.part` | Fig. 153. The Ostrich (Struthio camelus) | 387 | `i_406` |
 | `song.head`, `song.belly` | Fig. 174. Cock, Hen, and Chickens | 429 | `i_449` |
 | `eyes.tail` | Fig. 178. Domestic Peacock (Pavo cristatus) | 444 | `i_462` |
 | `song.tail` | Fig. 255. The Lyretail (Mænura paradisea) | 552 | `i_569` |
@@ -94,9 +96,11 @@ Louis Figuier, London, no year in the scan (the book first came out in English i
 
 | Pieces | Picture | Page | File |
 |---|---|---|---|
+| `hill.scene` | Plate II. Mountain and basaltic crater of La Coupe d’Ayzac, in the Vivarais | 46 | `illo056` |
 | `fir.town` | Fig. 63. Sphenophyllum restored | 153 | `illo163` |
 | `brain.belly` | Fig. 118. Meandrina Dædalæa | 252 | `illo262` |
 | `starch.cell` | Fig. 143. Cypris spinigera | 298 | `illo309a` |
+| `shore.scene` | Plate XXIII. Ideal Landscape of the Eocene Period | 328 | `illo339` |
 
 ## Primitive Man
 
@@ -139,16 +143,20 @@ Robert Routledge, London 1900 (first edition 1876). [Project Gutenberg 54475](ht
 | `engine.town` | Fig. 10a. G.N.R. Express Passenger Locomotive | 19 | `fig010a` |
 | `coach.town` | Fig. 12. Hancock’s Steam Omnibus | 21 | `fig012` |
 | `furnace.town` | Fig. 17. Blast Furnace (Obsolete Type) | 42 | `fig017` |
+| `tower.town` | Fig. 26c. The Eiffel Tower | 76 | `fig026c` |
 | `block.town` | Fig. 26d. St. Paul Building, N.Y. | 78 | `fig026d` |
+| `gent.man` | Fig. 50. Gower Street Station, Metropolitan Railway | 115 | `fig050` |
 | `ship.town` | Fig. 73. H.M.S. Captain | 154 | `fig073` |
 | `plume.town` | Fig. 114. Explosion of 432 lbs. of gun-cotton in 27 feet of water | 234 | `fig114` |
-| `winder.folk` | Fig. 116. Harvey’s Torpedo | 237 | `fig116` |
+| `winder.folk`, `winder.man` | Fig. 116. Harvey’s Torpedo | 237 | `fig116` |
 | `porter.folk` | Fig. 147b. Living Model of the Cantilever Principle | 291 | `fig147b` |
+| `map.scene` | Fig. 147d. Map of the Tower Bridge and its Approaches | 298 | `fig147d` |
 | `dome.town` | Fig. 147f. Sketch (St Paul’s, with the towers of a bridge) | 302 | `fig147f` |
 | `printer.folk` | Fig. 160. Napier’s Platen Machine | 318 | `fig160` |
 | `mine.town` | Fig. 184. The Diamond Drill Machinery for deep Bores | 363 | `fig184` |
 | `telescope.town` | Fig. 224. The Sorby-Browning Micro-Spectroscope | 433 | `fig224` |
 | `brain.head` | Fig. 237. Muscles of Eyes | 459 | `fig237` |
+| `retina.scene` | Fig. 242 (the back of an eye, seen through an ophthalmoscope) | 467 | `fig242` |
 | `post.town` | Fig. 282. The Double-Needle Instrument | 554 | `fig282` |
 | `light.town` | Fig. 303. The Eddystone Lighthouse | 594 | `fig303` |
 | `press.town` | Fig. 313a. The Linotype Machine | 645 | `fig313a` |
@@ -160,8 +168,10 @@ J. G. Wood (1827–1889), 1877. [Project Gutenberg 53300](https://www.gutenberg.
 
 | Pieces | Picture | Page | File |
 |---|---|---|---|
+| `angler.man` | Nemertes; “playing” a fish | 93 | `i_093_lg` |
 | `hut.town` | Nest of nshiego mbouvé; African tree-hut | 160 | `i_160_lg` |
 | `porch.town` | Nests of Myrapetra, with porches | 183 | `i_183_lg` |
+| `painter.man` | Bee varnishing cells; painter varnishing wood | 220 | `i_220_lg` |
 | `brain.legs` | Foot of aard-vark, of mole-cricket and of mole; spades | 226 | `i_226_lg` |
 | `lantern.town` | Magic lantern | 295 | `i_295_lg` |
 | `diver.folk` | Rat-tailed maggots; diver with air-tube | 385 | `i_385_lg` |
@@ -175,6 +185,7 @@ Robert H. Thurston (1839–1903), 1878, this printing 1886. [Project Gutenberg 3
 |---|---|---|---|
 | `kettle.town` | Fig. 6. Branca’s Steam-Engine, A.D. 1629 | 16 | `illo044` |
 | `wheel.town` | Fig. 87. The Feathering Paddle-Wheel | 271 | `illo299` |
+| `tractor.town` | Fig. 119. Road and Farm Locomotive | 357 | `illo384` |
 
 ## Marvels of Pond-life
 
@@ -192,3 +203,11 @@ Robert Hooke (1635–1703), London 1665. [Project Gutenberg 15491](https://www.g
 | Pieces | Picture | Page | File |
 |---|---|---|---|
 | `spore.cell` | Schem. 12, fig. 2: blue mould | – | `scheme-12` |
+
+## De Re Metallica
+
+Georgius Agricola (1494–1555), Basel 1556, in the English edition by Herbert Clark Hoover and Lou Henry Hoover, London 1912. [Project Gutenberg 38015](https://www.gutenberg.org/ebooks/38015). Only the old woodcuts are used, none of the Hoovers' text. Basilius Wefring made many of the sketches, says the introduction.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `smoke.town`, `smoke2.town` | Bellows for blast furnaces | 359 | `fig359` |
