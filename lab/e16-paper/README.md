@@ -38,6 +38,8 @@ All of them are on the page. 1, 2 and 3 are at the top.
 
 **3. Life.** Walking, limping, a part swapped, hurt or lost, four ways of living, a new age, an idea that arrives, smoke, and everything small. Tap "Slow" to see it at a quarter of the speed.
 
+**Added after the owner found the choice hard to see:** a cell in cut paper that keeps the cards' own pictures (round two, "Parts: icons", or `?r=2&m=cell&icons=1`). It is now the pick for the cell.
+
 ## Life
 
 Times and curves are E13's (`motion.js`): 90, 160 and 260 ms. Any tap ends what is moving.

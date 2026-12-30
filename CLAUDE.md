@@ -11,7 +11,7 @@
 
 - **Nothing is agreed until the owner says so.** Recommendations, "proposed" sections and habits from earlier projects are not decisions. When something undecided matters, ask or look in `questions.md`; don't assume.
 - **No game code before its rule is agreed.** Lab prototypes are not game code.
-- **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill. Two questionnaires store their answers the same way: "How the layers differ", `4c574240-345f-4be6-9a2e-de6a8e0f14c6` (recorded), and "Three games, one card", `7508c8a3-c7f1-4943-9bd6-b1a8c06d3b24`.
+- **Answers come in on a private board**, the Claude artifact `e5153191-3785-4d98-be1d-9d21c68c5331`. Read its `answers` collection (one document per question id: `choice`, `note`, `later`), then record them with the `gdd` skill. Two questionnaires store their answers the same way: "How the layers differ", `4c574240-345f-4be6-9a2e-de6a8e0f14c6` (recorded), and "Three games, one card", `7508c8a3-c7f1-4943-9bd6-b1a8c06d3b24` (recorded). So does "Pick the looks", `888bc338-227c-4aa6-974c-b67c9614a430`, for question U6.
 - The technical setup is undecided (question K12).
 
 ## Skills

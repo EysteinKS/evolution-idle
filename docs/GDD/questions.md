@@ -1626,11 +1626,22 @@ Example: You put jaws on a hunter. In the first it gets a long snout, in the sec
 
 **The owner, 2026-12-30,** with a link to a [moving paper puppet](https://i.redd.it/s1l92bbxckai1.gif) put together from old engravings: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" There, each kind of part has one colour, the drawing on it is a real engraving, and pins hold the joints.
 
-The society is settled ([U7](#u7)), and it is cut paper. For the rest, after three rounds of puppets:
+The society is settled ([U7](#u7)), and it is cut paper. For the other two, one choice each, in the private “Pick the looks”. They don't have to match.
 
-- All three in paper, in one torn window **(pick)**: The page around them stays flat. The cards keep their icons, and everything you read stays clean.
-- All three in paper, and the page too: Grain and tears everywhere. More character, and busier to read.
-- Only creature and society in paper: The cell stays a black cell with icons. It is the weakest of the three as paper, because its cutouts only make sense with their tags.
+The cell:
+
+- As it is now: Flat ink, and the card's own pictures. The cleanest.
+- Cut paper **(pick)**: The same pictures on snipped card, and neighbours of a kind cut from one sheet. It goes with the society, and you still know every card.
+- Old prints: Drawings from microscope books. Beautiful, but you need the tags to know what is what.
+
+The creature:
+
+- As it is now: A cartoon animal, with its cards in circles around it.
+- Flat shapes: A bright animal made of simple shapes, with its cards around it.
+- Black works: You look into it, and every card is a room inside.
+- Old prints **(pick)**: A paper puppet, where every card is a piece of the body, so nothing has to stand around it.
+
+How much paper the page gets is no longer asked. The three versions hardly differed, so it is one torn window around the picture, filled in by the maker.
 
 **The owner, 2026-12-30:** "kinda hard to understand what I choose. I might like different looks for the different parts, but I fail to see what I actually choose". So it is asked again as one choice for each part, with the same page around every picture.
 
