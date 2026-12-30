@@ -75,14 +75,19 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 
 **Three games that share cards** (agreed 2026-12-30)
 
-- The layers are three games that share cards. (L10) What that means in practice is the next thing to agree on.
+- The layers are three games that share cards. **Cards go up. Rules and trouble come down.** In the cell you arrange, with the creature you adapt, and in the society you govern. (L10)
+- **One card, three faces.** A card that is sent up turns over: Engulf 5 becomes Jaws 5, and later Cooking 5. The number and the sign stay, and what it does is new. It is gone from where it was. (L14, L15)
+- What you find out higher up changes how the games below are played. (L15)
+- **Three and three.** Three turns are a generation, and three generations are an age. The number is fixed and shown. (L16)
+- **When a layer is lost, the rest goes up.** What a part can't take goes to the next part, and what a layer can't take goes to the layer above. Only the top layer can end the run. (L8)
+- **Trouble.** Not everything out there bites. Some puts cards to sleep, steals one, moves in, slips in bad cards, or turns a part against you. It says beforehand what it will do. Beat it and it is undone, and it ends with the age. (R15)
+- **Trouble comes from above too.** Each age brings its own, like cholera with towns, and so do your choices. (L17)
 - The three decks work the same way: draw three, play one, and used cards are shuffled back in. (D31)
 - One thing comes at all three layers, and each meets it in its own way: the cell gets a timer, the creature a demand, the society an offer. (L11)
 - The higher the layer, the less often it has a turn. (L12)
 - Once there is a creature, the cell minds itself, and calls you when something is about to go wrong or very right. (L13)
-- **The creature** chooses who lives on, answers the place, meets one other, and wanders. (C8) Its body is places with a job: head, back, belly and legs, and a card does something else in each. (C10) It ends when it runs short, meets something larger, or loses its place. (C9)
-- **The society** holds ideas in few slots, shares out its people as a small civilisation, and goes through ages with one large choice each. (S1) It ends by its own smoke, or by another society. (S6)
-- **Asked for, not worked out:** things out there that do more to a cell than hit it, such as putting a card to sleep for an age (R13), and layers above that change what the ones below can meet, such as new viruses, bacteria and cancers (L9).
+- **The creature** chooses who lives on, answers the place, meets one other, and wanders. (C8) Everybody plays the same game, and the way of life decides what you meet most. (C11) Its body is places with a job: head, back, belly and legs, and a card does something else in each. (C10) It ends when it runs short, meets something larger, or loses its place. (C9)
+- **The society** holds ideas in few slots, shares out its people as a small civilisation, and goes through ages with one large choice each. (S1) It is one machine: work gives ideas and smoke, enough ideas end the age, and one of them is kept in a slot, where it changes a rule in all three games. (S7) It ends by its own smoke, or by another society. (S6)
 
 **Screens**
 
@@ -106,7 +111,7 @@ Each one has a question or a lab experiment that settles it.
 | A reset wipes everything, but runs must not feel like the same game from the start every time | R5, I3 |
 | Version one should last half a year and reach the singularity, but each loop is to be played before the next is added | P3 |
 | No tapping, but an active player should be two to three times faster, so the gain has to come from choices | E2 in [the lab](lab.md) |
-| Layers should feed into each other, but how is still open | E5, E6 |
+| Cards go up and rules come down (L15), but how much one good card is worth in the next game is still open | D24, E18 |
 | Three games that share cards, but each new game is more to learn, and new systems should arrive one at a time | L10, K6 |
 | All three decks work the same and never shrink, so a late deck has far more cards than anyone can know | D29 |
 | The higher layers have a turn less often, but you choose which deck to draw from | L12, D3 |
@@ -187,3 +192,4 @@ Working names.
 | 2026-12-29 | Decks that don't shrink, and marks for pairs that are tried and untried. Records checked against everything the owner has written |
 | 2026-12-30 | Three games that share cards, how creature and society play and end, and the look. The pitch and the second pillar reworded to match |
 | 2026-12-30 | The society is drawn as a town on the animal |
+| 2026-12-30 | What "three games that share cards" means: cards go up, rules and trouble come down |

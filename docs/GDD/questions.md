@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-30 · 132 questions · 85 agreed · 17 to test · 3 deferred · 25 open · 2 changed by a later answer
+**Updated:** 2026-12-30 · 132 questions · 93 agreed · 15 to test · 3 deferred · 19 open · 2 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,16 +9,9 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-**Asked with pictures** in the private questionnaire “Three games, one card”. It opens with a proposal for the whole, in one line: cards go up, rules and trouble come down.
+**Now:**
 
-- [L14](#l14) What is a card, across three games?
-- [L15](#l15) What does one game give the next?
-- [L16](#l16) How do the three clocks fit together?
-- [C11](#c11) How do the creature's four things fit together?
-- [S7](#s7) How do work, ideas and ages fit together?
-- [R15](#r15) What may something out there do to your cell, besides biting?
-- [L17](#l17) How does life above change what the cell meets?
-- [L8](#l8) What happens to the rest when a layer is lost?
+- [U6](#u6) How should the living thing itself be drawn? Asked again, one part at a time and with pictures, since the owner found the choice hard to see.
 
 **The rest:**
 
@@ -53,7 +46,6 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 
 - [R13](#r13) What ends a run? (E12, E14)
 - [R14](#r14) Where should the damage go? (E12, E14)
-- [L8](#l8) What happens to the rest when a layer is lost? (E14)
 - [L9](#l9) How do the layers make each other harder and easier? (E14)
 - [M5](#m5) How does the cell meet its surroundings? (E9)
 - [M8](#m8) How do you steer what the cell does? (E9)
@@ -379,7 +371,7 @@ In E14 the rest goes to one more part, and then up. A huge hit therefore never e
 
 With a cell that minds itself ([L13](#l13)), “The run ends” could lose the run while you look at something else. With a body that can go hungry ([C9](#c9)), “Nothing more” isn't quite nothing: an empty cell brings no food, and three hungry turns end the creature. It may do what the pick does without a rule of its own.
 
-Status: To test in [E14](lab.md#experiments), and asked in “Three games, one card” (2026-12-30)
+Status: Agreed 2026-12-30. The rest goes up. Only the top layer can end the run.
 
 ### L9
 
@@ -408,9 +400,9 @@ Example: You draw three cards and play one. In the cell it finds its neighbours,
 - One hand, three boards **(pick)**: You always draw three and play one, but what you play it on is different in each layer. You know how to play, but not what to do.
 - Three games that share cards: Each layer has rules of its own, and only the cards go across. Spore was criticised for being five separate games.
 
-**The owner, 2026-12-30,** after choosing: "We should agreed on what 'three games that share cards' actually entail."
+**The owner, 2026-12-30,** after choosing: "We should agreed on what 'three games that share cards' actually entail." The answer to the proposal in “Three games, one card”, the same day: "We have a deal". It says: cards go up, rules and trouble come down. In the cell you arrange, with the creature you adapt, and in the society you govern.
 
-Status: Agreed 2026-12-30. Three games that share cards. What that means in practice comes next.
+Status: Agreed 2026-12-30. Three games that share cards. What it means is agreed in [L14](#l14), [L15](#l15), [L16](#l16), [L17](#l17), [C11](#c11), [S7](#s7), [R15](#r15) and [L8](#l8), and tried in [E18](lab.md#experiments).
 
 ### L11
 
@@ -461,7 +453,7 @@ Example: Engulf, Jaws and Cooking are one family, all Food. You send up an Engul
 
 The pick means numbers can be no higher in the society than in the cell. In the playable version they are, so all three need balancing again. What it takes to send a card up is still open ([D24](#d24)).
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. One card, three faces.
 
 ### L15
 
@@ -475,7 +467,7 @@ Example: The cell is doing well. The creature above it is hungry, and the societ
 
 A little of “What it makes” is needed whatever is chosen: a creature can only run short ([C9](#c9)) if something feeds it.
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. Cards go up, and rules come down. A little food has to flow up as well, or a creature could not run short.
 
 ### L16
 
@@ -489,7 +481,7 @@ Example: The cell has had two turns. Does the creature get one now?
 
 “Three” is a first guess for the simulated player. The rule is that the number is fixed and shown.
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. Three and three. The number three is a first guess, to be checked with the simulated player.
 
 ### L17
 
@@ -508,7 +500,7 @@ What the examples rest on:
 - The pump in Broad Street, London, 1854: the cesspit was about three feet from the well ([Science History Institute](https://www.sciencehistory.org/stories/magazine/john-snow-hunts-the-blue-death/)).
 - Percivall Pott, 1775, blamed soot for the chimney sweeps' cancer. It is usually called the first cancer traced to a job ([Wikipedia](https://en.wikipedia.org/wiki/Percivall_Pott)).
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. Each age brings its own, and your choices do too.
 
 ## Cells (M)
 
@@ -746,7 +738,7 @@ Example: Three young, and snow. You are a herd.
 
 The opponents and the road were marked as changes to [D15](#d15) and [K3](#k3) when they were chosen. In the pick they are small: one opponent, or a choice of three ways on.
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. One game, four leanings.
 
 ## Science (S)
 
@@ -837,7 +829,7 @@ The first and the third go together: one machine in the end, introduced one part
 
 Smoke is what ends a society that does it to itself ([S6](#s6)).
 
-Status: Open, asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. One machine, brought in one part at a time over the first runs.
 
 ## Builds (R)
 
@@ -1046,7 +1038,7 @@ Proposed rules, so that it feels fair:
 
 Tried in [E17](lab.md#experiments), which can be played: six kinds of trouble that move in and stay, until you beat them or the age ends. Putting one card to sleep changed nothing for the simulated player, two whole signs did. The thief gave the clearest choice, and the lodger the closest one: if you leave it be to the end of the age, it becomes a part of you.
 
-Status: To test in [E17](lab.md#experiments), and asked in “Three games, one card” (new 2026-12-30)
+Status: Agreed 2026-12-30. All of them except fog. In the questionnaire the owner chose sleep, moves in, and turns a part against you. After trying E17 they agreed to keep the thief and the virus too. "Takes from your hand" is out.
 
 ## Decks (D)
 
@@ -1639,6 +1631,8 @@ The society is settled ([U7](#u7)), and it is cut paper. For the rest, after thr
 - All three in paper, in one torn window **(pick)**: The page around them stays flat. The cards keep their icons, and everything you read stays clean.
 - All three in paper, and the page too: Grain and tears everywhere. More character, and busier to read.
 - Only creature and society in paper: The cell stays a black cell with icons. It is the weakest of the three as paper, because its cutouts only make sense with their tags.
+
+**The owner, 2026-12-30:** "kinda hard to understand what I choose. I might like different looks for the different parts, but I fail to see what I actually choose". So it is asked again as one choice for each part, with the same page around every picture.
 
 Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments), for the cell and the creature. Leaning towards cut paper, as jointed puppets.
 
