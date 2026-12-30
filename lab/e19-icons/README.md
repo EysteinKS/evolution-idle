@@ -55,6 +55,30 @@ I looked at the old books in [SOURCES.md](SOURCES.md) while I drew. **The rest i
 - **Sharp pen:** the shade under the bird looks a little like ribs.
 - **Some choices do nothing together.** Rock carving and Half seen have no faces. Two inks, Old print and Rock carving have no line to make thicker. A woodcut has no second colour.
 
+## The rest of the icons, for the three games
+
+Added after the answers, for [E18](../e18-three/README.md): 27 cards with the sharp pen, and eight more from outside, each both as a rock carving and half seen. The workshop page doesn't show them. `sheet.html?game` does, by layer and suit. The 22 drawings the owner chose from are unchanged.
+
+- **Cell:** starch, chloroplast, flagellum, fibre, receptor, nucleus, membrane, spore
+- **Creature:** gut, teeth, fins, claws, brain, song, fur, skin
+- **Society:** farming, fire, wheel, roads, telescope, printing, granary, walls
+- **Without a suit of their own:** medicine, swarm, smoke
+- **From outside:** many, cold, rays, and what the world asks: rival, night, winter, river, lean
+
+`icon('sharp', 'spore', { face: 'none', small: 1 })` returns the drawing for a slip. For visitors it is `'rock'` or `'dark'`. A direction without a drawing for a key returns `''`. Two inks, Signs, Today and Old print don't have the new ones.
+
+Things in them that are real: starch grows in rings that are not in the middle, many spores of early land plants carry a mark with three arms, and a rock carving in the north of Norway shows somebody on skis, with long ears. That one, the figures with a sun for a head, and the Bronze Age disc with the moon and stars gave me the manner for winter, rays and night. I had no pictures of them beside me, so this is from memory too.
+
+**Weak:**
+
+- **Smoke** can be read as a tree in a pot when it is small.
+- **Fur** is a shaggy animal, and at 24 px mostly a hairy heap.
+- **Fibre** is a frayed rope. It says thread, but not muscle.
+- **Roads** is a black field at 24 px, and the milestone looks like a gravestone.
+- **Rays** as a rock carving is a sun with a small body. At 24 px it could be a germ. The first try had a ring for a head and looked like the virus, so the sun is solid now.
+- **River**, half seen, is a crocodile's back above the water. At 24 px it is only waves.
+- **Many** is small in both. You see that there are many, not what they are.
+
 ## Checked, and not checked
 
 `check-screen.mjs` is clean at 360×640, 390×844 and 430×932, and `check-shift.mjs` at those and at 360×570: nothing moves on a tap, nothing scrolls, no text is cut. Text is 13 px or more and buttons 44 px or more. Black on each suit's colour is at least 6.6 to 1.
@@ -63,7 +87,7 @@ I looked at the old books in [SOURCES.md](SOURCES.md) while I drew. **The rest i
 
 ## Tools
 
-- `sheet.html` shows every icon in every direction. `?d=same,sharp&s=84,24&f=all&w=1.3&c=night` picks directions, sizes, faces, line and colour.
+- `sheet.html` shows every icon in every direction. `?d=same,sharp&s=84,24&f=all&w=1.3&c=night` picks directions, sizes, faces, line and colour. `?game` shows what the three games need, and `?k=fire.F,cold.W` only those, on that colour.
 - `tools/cut-prints.py` cuts the old prints, from books that are not in the repository.
 - `tools/bake-scenes.cjs` bakes the pictures behind the slips out of E16.
 - `tools/build.mjs <folder>` makes a copy of the page that stands on its own.
