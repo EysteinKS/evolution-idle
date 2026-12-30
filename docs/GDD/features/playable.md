@@ -110,6 +110,15 @@ The simulated player gets most for the cell's tree in the crowded pond, the rain
 
 ## Not there yet
 
+Agreed, but the three games left them out or changed them:
+
+- **A replaced part does its deed on the way out** ([D12](../questions.md#d12)). Here it only comes back to your hand.
+- **A card can be given to a rival, or put into the world** ([D16](../questions.md#d16)). It can be held back, once that is bought.
+- **You choose which deck to draw from** ([D3](../questions.md#d3)). Here every layer draws from its own deck when it has its turn, as [L12](../questions.md#l12) already hinted.
+- **One world deck for all three layers, where size decides who meets it** ([D9](../questions.md#d9)). Here only the cell finds treasures.
+
+And not built:
+
 - **A creature that wanders, and a food web** ([C8](../questions.md#c8), [C2](../questions.md#c2)). It meets one other, and chooses roads, but there is no place it lives in.
 - **Cell shapes** ([M6](../questions.md#m6)).
 - **A globe that shows the next world** ([R12](../questions.md#r12)).
