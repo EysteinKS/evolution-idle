@@ -42,6 +42,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E15 | **The bodies:** how a cell, a creature and a society are drawn on the field guide's pages. Parts can be tapped on and off, and the body changes | Cut paper, works, colony | U6 | E13 |
 | E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in three rounds | Round one: three ideas for each layer. Round two: the best of them on real pages. Round three: they walk, limp and swap parts, and ages pass | U6, U7, C10 | E15 |
 | E17 | **Trouble that moves in:** six things that don't bite, each as a small cell game, and one with all of them | Sleep, thief, fog, lodger, virus, sunlight, all six | R15 | E14 |
+| E18 | **Three games that share cards:** one life of 36 turns, with the cell every turn, the creature every third and the society every ninth | From the start, from the creature, or from the society. Four ways of life, seven ideas | L10, L14 to L17, C11, S7, L8, D3 | E14, E16, E17 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
 **E10 grew into [the playable version](features/playable.md) (2026-12-29),** at the owner's request, before a verdict on E10 itself. The verdict on the playable version replaces it.
@@ -95,3 +96,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-30 | E17, trouble that moves in, after the owner asked for encounters that do more than hit |
 | 2026-12-30 | E16, after round two the owner chose the town on the animal as the main direction for society ([U7](questions.md#u7)) |
 | 2026-12-30 | E16, “Pick the looks”: old prints for the cell and the creature. No town on the animal, no cell in the creature, and neither of them in the society. A new round with finer choices ([U6](questions.md#u6), [U7](questions.md#u7)) |
+| 2026-12-30 | E18, three games that share cards, built on the deal. Not judged by the owner yet |
