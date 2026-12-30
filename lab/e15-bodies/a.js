@@ -1,6 +1,6 @@
 // A · From outside. Cut from flat paper: discs, slices, leaves and straight lines. No outline anywhere, and nothing that a compass and a ruler can't make.
 import { INK, PAPER, BLUE, YELLOW, RED, GREY, MIST, SOFT, S, W, WAYINK, TAU, sin, cos, abs, min, max, PI, f, rad, lerp, at, P, p, c, e, l, g, mv, D, bend, clip, times, rnd, amount, ft, hypot, atan2, you, eyes, stamp, blob } from './lib.js?v=74c5e8a';
-import { KINDS } from '../../play/rules/cards.js?v=f93af39';
+import { KINDS } from '../../play/rules/cards.js?v=aa88849';
 
 const has = (b) => { const m = {}; for (const q of b) if (q) m[q.k] = max(m[q.k] || 0, q.v || 1); return m; };
 // the eye: rings, as on a target. `look` moves the pupil

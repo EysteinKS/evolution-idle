@@ -1,6 +1,6 @@
 // C · No body at all. Only the parts, grown into organs and strung together with the greatest order, as in the animals that really live like this: siphonophores, blue buttons, salps, sea pens. Drawn with the pen of the cards.
 import { INK, PAPER, BLUE, YELLOW, RED, GREY, SOFT, S, W, TAU, sin, cos, abs, min, max, PI, f, rad, lerp, at, P, p, c, e, l, g, mv, D, bend, clip, times, rnd, amount, ft, hypot, atan2, you, eyes, stamp, blob, soot } from './lib.js?v=74c5e8a';
-import { KINDS } from '../../play/rules/cards.js?v=f93af39';
+import { KINDS } from '../../play/rules/cards.js?v=aa88849';
 const sg = (k) => KINDS[k].s, LW = 1.7, on = 'stroke-linejoin="round" stroke-linecap="round"';
 // the card's own printing: a flat patch of colour, a little beside the line
 const pr = (d, ink, w = LW, fill = ink) => `<path class="patch" d="${d}" fill="${fill}" transform="translate(2 1.6)"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" ${on}/>`, ln = (d, w = LW) => l(d, w, INK, on);

@@ -4,9 +4,9 @@
 // a wink of light e after a pulse, and an offset in time d. The scene of the layer draws them, spot() remembers where.
 
 const TAU = Math.PI * 2, W = 124;
-const INK = '#17202e', SOFT = '#3d4a63', PAPER = '#fcfdf9', LAMP = '#ffd84a', BONE = '#ffffff', LEAF = '#9bd15c', DEEPLEAF = '#3f7d34';
-const WASH = { F: '#fbad66', T: '#f893ae', C: '#b0a6f8', B: '#6fcfab' }, DEEP = { F: '#c25a0c', T: '#c22a62', C: '#5546c4', B: '#0e7a5c' };
-const GLOW = { F: '#ffcf8f', T: '#ffc3dc', C: '#d3ccff', B: '#c4f5e2' };
+const INK = '#17161c', SOFT = '#55565e', PAPER = '#fcfcfa', LAMP = '#ffd43a', BONE = '#ffffff', LEAF = '#9bd15c', DEEPLEAF = '#3f7d34';
+const WASH = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, DEEP = { F: '#c25a0c', T: '#c22a62', C: '#5546c4', B: '#0e7a5c' };
+const GLOW = { F: '#ffd3a3', T: '#ffc9d6', C: '#d9d3ff', B: '#c2f0dd' };
 const { sin, cos, abs, max, min, floor, hypot, atan2, PI, exp } = Math;
 const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 // something that happens now and then: 0 most of the time, a bump of length len once every period
@@ -457,13 +457,12 @@ function weather(S, t) {
 }
 
 // ---------- pulses: short, bright, over in half a second ----------
-const FX = {
-  earn(f, z) { glow(f.x, f.y, 17 + 9 * z, GLOW[f.s], 1 - z); g.globalAlpha = (1 - z) * 0.8; dot(f.x, f.y, 11 + 9 * ease(z), null, 2.2 * (1 - z) + 0.3, '#fffbe8'); g.globalAlpha = 1; for (let i = 0; i < 3; i++) { const q = clamp(z * 1.25 - i * 0.11); if (q > 0 && q < 1) { const x = f.x + (i - 1) * 7 + sin(q * 5 + i) * 2.5, y = f.y - 6 - ease(q) * 38; glow(x, y, 9, GLOW[f.s], sin(q * PI)); dot(x, y, 2.9 * (1 - q * 0.5), '#fffbe8', 1.5, DEEP[f.s]); } } },
-  new(f, z) { const e = 1 - (1 - z) ** 3, r = 7 + 22 * e; g.globalAlpha = 1 - z * z; dot(f.x, f.y, r, null, 5 * (1 - z) + 0.6, '#fffbe8'); dot(f.x, f.y, r, null, 2 * (1 - z) + 0.3, DEEP[f.s]); for (let i = 0; i < 7; i++) { const a = i * TAU / 7 + 0.3, c = cos(a), v = sin(a), u = r + 4, l = 6 * (1 - z) + 0.5, p = [[f.x + c * u, f.y + v * u], [f.x + c * (u + l), f.y + v * (u + l)]]; line(p, 4, '#fffbe8'); line(p, 2, DEEP[f.s]); } g.globalAlpha = 1; },
-  up(f, z) { const q = z * z * 0.7 + z * 0.3, y = lerp(f.y, -26, q), a = min(1, (1 - z) * 4); glow(f.x, f.y, 22 * (1 - z) + 6, GLOW[f.s], 1 - z); at(f.x, (y + lerp(y, f.y, 1 - z * 0.7)) / 2 + 8, 0, 0.2, 1, () => glow(0, 0, max(16, (f.y - y) * 0.9 + 12), GLOW[f.s], 0.95 * a)); glow(f.x, y, 17, '#fffbe8', a); at(f.x, y, z * 2, 1.6, 1.6, () => draw('M0-7L1.700-1.700 7 0 1.700 1.700 0 7-1.700 1.700-7 0-1.700-1.700z', '#fffbe8', 1.2, DEEP[f.s])); for (let i = 0; i < 5; i++) { const u = clamp(z * 1.3 - i * 0.1); if (u > 0 && u < 1) dot(f.x + sin(i * 2.4 + u * 5) * 7, lerp(f.y, -10, u * u), 1.3, '#fffbe8', 0); } },
-  win(f, z) { glow(f.x, f.y, 60, '#ffe9a8', sin(z * PI) * 0.55); for (let i = 0; i < 9; i++) { const a = -PI / 2 + (i - 4) * 0.36, r = 22 + 46 * (1 - (1 - z) ** 2), s = sin(PI * min(1, z * 1.1)) * (0.7 + rnd(i) * 0.5); at(f.x + cos(a) * r * 0.9, f.y + sin(a) * r * 1.15 + z * z * 14, z * 3 + i, s, s, () => draw('M0-5L1.200-1.200 5 0 1.200 1.200 0 5-1.200 1.200-5 0-1.200-1.200z', i % 2 ? '#fff6c9' : LAMP, 1, '#a9782f')); } },
+const FX = {      // flat marks of ink, struck and gone
+  earn(f, z) { if (z < 0.7) dot(f.x, f.y, 14, null, 2.6, '#17161c'); },
+  new(f, z) { if (z < 0.8) { dot(f.x, f.y, 15, null, 3.2, '#17161c'); if (z > 0.3) dot(f.x, f.y, 21, null, 1.6, '#17161c'); } },
+  up() {}, win() {},
   hurt(f, z) { g.globalAlpha = 1 - z * z; for (let i = 0; i < 6; i++) { const a = i * TAU / 6 - 0.5, r = 9 + 17 * Math.sqrt(z), l = 8 * (1 - z) + 1, p = [[f.x + cos(a) * r, f.y + sin(a) * r], [f.x + cos(a) * (r + l), f.y + sin(a) * (r + l)]]; line(p, 5, '#fff1d6'); line(p, 2.4, '#8a4a22'); } g.globalAlpha = 1; } };
-const LONG = { earn: 0.62, new: 0.5, up: 0.7, win: 0.8, hurt: 0.45 };
+const LONG = { earn: 0.12, new: 0.2, up: 0.1, win: 0.8, hurt: 0.3 };
 
 // ---------- the engine ----------
 const grown = (v) => clamp(0.8 + 0.13 * Math.log2(max(1, +v || 1)), 0.8, 1.6);
@@ -514,7 +513,7 @@ export function living(host) {
   return {
     show(st) { const l = S.layer, first = !on && !S.things.length, y = S.way; S.calm = !!st.calm || quiet.matches; take(S, st); if (first || l !== S.layer || y !== S.way && S.layer) fade = 0; canvas.setAttribute('aria-label', ['The cell', 'The creature', 'The society'][S.layer]); if (!on) size(); on = true; const n = S.things.find((o) => o.m === 0); if (n) { gaze = [n.i % 2 ? 1 : -1, 0.2]; gazeAt = t + 1; } ask(); },
     pulse(i, kind = 'earn') { if (!on || !FX[kind]) return; const o = S.things.find((u) => u.i === i && !u.gone), p = S.spots[i] || [62, S.H * 0.45], whole = kind === 'win', mid = [62, S.H * (S.layer ? 0.52 : 0.42)]; if (fx.length > 24) fx.shift();
-      fx.push({ k: kind, i, x: whole ? mid[0] : p[0], y: whole ? mid[1] : p[1], s: o ? o.s : 'B', t: 0, l: LONG[kind] }); if (kind !== 'earn' && kind !== 'up') act = { k: kind, t: 0, l: LONG[kind] }; if (o) { o.e = 1; if (kind === 'earn' && !S.calm) o.mv += 2.6; if (kind === 'new' && !S.calm) { o.m = 0.02; o.mv = 5; } } if (kind !== 'win') { gaze = [clamp((p[0] - 62) / 30, -1, 1), clamp((p[1] - S.H * 0.45) / 50, -1, 1)]; gazeAt = t + 0.9; } if (kind === 'earn') jv += 3; else jv += 14; ask(); },
+      fx.push({ k: kind, i, x: whole ? mid[0] : p[0], y: whole ? mid[1] : p[1], s: o ? o.s : 'B', t: 0, l: LONG[kind] }); if (kind !== 'earn' && kind !== 'up') act = { k: kind, t: 0, l: LONG[kind] }; if (o) { o.e = 1; if (kind === 'earn' && !S.calm) o.mv += 1.2; if (kind === 'new' && !S.calm) { o.m = 0.02; o.mv = 5; } } if (kind !== 'win') { gaze = [clamp((p[0] - 62) / 30, -1, 1), clamp((p[1] - S.H * 0.45) / 50, -1, 1)]; gazeAt = t + 0.9; } if (kind === 'earn') jv += 3; else jv += 14; ask(); },
     // where a part is drawn, in pixels from the corner of the picture
     spot(i) { const p = S.spots[i], r = 1 / S.css; return p && [(p[0] * S.base[0] + S.base[1]) / r, (p[1] * S.base[0] + S.base[2]) / r]; },
     still() { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; } };
@@ -523,14 +522,14 @@ export function living(host) {
 // ---------- the fossil shelf ----------
 // A creature as an old engraving pressed into stone. Gives a PNG as a data URL, for <img src>.
 const shelf = new Map();
-export function portrait(state, size = 96) {
-  const id = size + JSON.stringify([state.layer ?? 1, state.way, state.form, (state.parts || []).map((c) => c && [c.k, c.s, c.v])]); if (shelf.has(id)) return shelf.get(id);
+export function portrait(state, size = 96, flat0 = false) {
+  const id = (flat0 ? 'f' : '') + size + JSON.stringify([state.layer ?? 1, state.way, state.form, (state.parts || []).map((c) => c && [c.k, c.s, c.v])]); if (shelf.has(id)) return shelf.get(id);
   const keep = g, n = Math.round(size * 2), make = () => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }, a = make(), S = fresh(), x = a.getContext('2d', { willReadFrequently: true }); S.calm = true; S.look = [0.4, -0.1]; S.sky = {}; take(S, { layer: 1, ...state, weather: [] });
-  g = x; g.lineCap = g.lineJoin = 'round'; DARK = true; RIM = 0; let top = n * 0.08;
+  g = x; g.lineCap = g.lineJoin = 'round'; DARK = !flat0; RIM = 0; let top = n * 0.08;
   if (S.layer === 1) { const q = gather(S), A = frame(S.way, q, 1.9, S), w = A.box[1] - A.box[0] + 8, hh = A.box[2] + 10 + (S.way === 'rooted' && (q.brain || q.ears || q.nerves) ? 14 : 0) + (S.way === 'swarm' ? 26 : 0), k = min(n * 0.8 / w, n * 0.78 / hh); S.base = [1, 0, 0]; g.setTransform(k, 0, 0, k, n / 2 - (A.box[0] + A.box[1]) / 2 * k, n / 2 + (hh / 2 - 4 - (S.way === 'swarm' ? 13 : 0)) * k); top = n / 2 - hh / 2 * k; g.lineWidth = 1; beast(S.way, q, 1.9, S);
     if (S.way === 'swarm') for (const [ax, ay, s, i] of [[-24, -34, 0.42, 1], [2, -42, 0.36, 2], [27, -36, 0.44, 3], [-26, 14, 0.4, 4], [24, 15, 0.38, 5]]) at(ax, ay, 0, s, s, () => beast('swarm', { size: 1, wings: q.wings, tail: q.tail, legs: q.legs }, i * 2, S, true)); }
   else { S.H = 210; const k = n / 210; S.base = [k, (n - W * k) / 2, 0]; g.setTransform(k, 0, 0, k, (n - W * k) / 2, 0); (S.layer ? townScene : cellScene)(S, 21.5, 0); }
-  DARK = false;
+  DARK = false; if (flat0) { g = keep; const url = a.toDataURL(); shelf.set(id, url); return url; }
   // light becomes lines: the darker, the thicker
   const im = x.getImageData(0, 0, n, n), d = im.data, step = max(4.6, n / 46); for (let i = 0, y = 0; y < n; y++) { const deep = lerp(0.42, 1.5, clamp((y - top) / (n - 2 * top))); for (let u = 0; u < n; u++, i += 4) { if (d[i + 3] < 8) { d[i + 3] = 0; continue; } const l = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255, r = clamp((0.95 - l) * 0.95 * (deep + 0.35 * (u / n - 0.5))), v = (y + sin(u * 8 / n) * n * 0.034 + u * 0.12) / step, c = (u * 0.8 - y * 0.75) / step, f = abs(v - floor(v) - 0.5) * 2, e = abs(c - floor(c) - 0.5) * 2; let q = clamp((r - f) * 4 + 0.5); if (l < 0.5) q = max(q, clamp((0.55 - l) * 2.4 - e + 0.4) * 1.2); if (l < 0.27) q = 1; const w = min(1, q) * 0.92; d[i] = lerp(238, 42, w); d[i + 1] = lerp(226, 26, w); d[i + 2] = lerp(198, 16, w); } }
   x.putImageData(im, 0, 0);
