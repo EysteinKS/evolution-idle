@@ -1,0 +1,69 @@
+# E19: icons
+
+**Question:** how should the icons on the cards and the visitors look, if they are to be less cute and still belong to this game?
+
+The owner, 2026-12-30: "I would want something slightly less cutesy. See if we can find something close to our current look, and maybe some options for new direction, playing both with the UI or with the cutout design."
+
+**Nothing here is answered yet.** The page shows my picks until the owner taps something.
+
+## The page
+
+`index.html`. One real situation at the top: visitors, a picture with slips, and a hand of cards. Below it one question at a time, and only that thing changes. "All icons" shows all 22 at two sizes, and "Together" shows the three layers with everything chosen. Any card direction goes with any direction for visitors. Where a choice changes nothing, the page says so.
+
+15 cards, five for each layer, and seven visitors: hungry, quick, enormous, numbing, lodger, thief, virus.
+
+## The questions
+
+Answers are stored under these ids, in the collection `answers`. `choice` holds the option's name. Every question also has "None of these".
+
+| Id | Options | My pick |
+|---|---|---|
+| `ICON-CARDS` | Today, Same pen, Sharp pen, Two inks, Signs, Engraved, Woodcut, Old print | **Sharp pen** |
+| `ICON-VISITORS` | As the cards, Today, Rock carving, Half seen, Woodcut, Old print | **Rock carving** |
+| `ICON-FACES` | Everybody, Only visitors, Only eyes, Nobody | **Only visitors** |
+| `ICON-COLOUR` | Beside the line, In the line, White paper, Only black, On black | **Beside the line** |
+| `ICON-LINE` | Fine, As drawn, Heavy | **As drawn** |
+| `ICON-NOTE` | A free note | |
+
+- **Close to today:** Same pen is the smallest step, with today's line but the real thing drawn: a skull, a helix, an ammonite. Sharp pen is one step further, with a pointed nib and black shade.
+- **From the UI:** Two inks, Signs.
+- **From the cutouts:** Engraved, Woodcut, Old print. For visitors also Rock carving and Half seen.
+
+**Why these picks.** The cute part is mostly the smiles and the round shapes, not the line or the colours. So Sharp pen keeps what the owner said they like and changes what is drawn. Rock carving makes a visitor look like something from elsewhere, also without the blue. Signs is the runner-up, and the best of all at 24 px.
+
+My picks overlap in one place: rock carvings have no faces, so "Only visitors" then means that nobody has a face.
+
+## What I had in mind
+
+I looked at the old books in [SOURCES.md](SOURCES.md) while I drew. **The rest is from memory.** I checked the facts in text afterwards, but I didn't have pictures of them beside me. No icon is copied from a game or an icon set.
+
+- **Signs:** [Isotype](https://plato.stanford.edu/entries/neurath/visual-education.html), the picture charts by Otto Neurath and Gerd Arntz from the 1920s and 1930s.
+- **Two inks:** Charley Harper's pictures in [The Giant Golden Book of Biology](https://charleyharperprints.com/articles/golden-book-of-biology/), 1961.
+- **Woodcut:** Thomas Bewick's [white lines cut out of a black block](https://emuseum.toledomuseum.org/objects/43169/a-general-history-of-quadrupeds), 1790, and older books of beasts.
+- **Rock carving:** the pecked figures at [Tanum](https://smarthistory.org/rock-carvings-tanum) in Sweden, and rock paintings of running people and animals from Africa.
+- **Engraved:** small stock pictures on seed packets and in printers' catalogues.
+- **The things themselves:** textbook drawings of an enzyme with its pieces and of a virus that lands on bacteria, and the round mouth of a lamprey for Hungry.
+
+## What is weak
+
+- **Old print at 24 px.** Sails, stories, snippet and steam are hard to tell apart. Five of them are stand-ins, the virus most of all.
+- **Engraved** turns grey on the slips.
+- **Two inks** loses its pale parts on the slips, most of all long legs and cilia.
+- **Woodcut** leaves only a frame of the suit's colour, so the suits are weaker in a hand.
+- **Half seen:** Enormous is one big eye, and could be taken for the Eyes card.
+- **Rock carving:** Hungry could be any beast with a big mouth, and the lodger (an animal inside an animal) has to be learnt.
+- **Sharp pen:** the shade under the bird looks a little like ribs.
+- **Some choices do nothing together.** Rock carving and Half seen have no faces. Two inks, Old print and Rock carving have no line to make thicker. A woodcut has no second colour.
+
+## Checked, and not checked
+
+`check-screen.mjs` is clean at 360×640, 390×844 and 430×932, and `check-shift.mjs` at those and at 360×570: nothing moves on a tap, nothing scrolls, no text is cut. Text is 13 px or more and buttons 44 px or more. Black on each suit's colour is at least 6.6 to 1.
+
+**Not checked:** a real phone, daylight, people who don't see all colours, whether somebody new can tell what the icons are, and storing answers in the real database. That was only tried with a stand-in.
+
+## Tools
+
+- `sheet.html` shows every icon in every direction. `?d=same,sharp&s=84,24&f=all&w=1.3&c=night` picks directions, sizes, faces, line and colour.
+- `tools/cut-prints.py` cuts the old prints, from books that are not in the repository.
+- `tools/bake-scenes.cjs` bakes the pictures behind the slips out of E16.
+- `tools/build.mjs <folder>` makes a copy of the page that stands on its own.
