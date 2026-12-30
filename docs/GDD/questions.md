@@ -1645,7 +1645,7 @@ How much paper the page gets is no longer asked. The three versions hardly diffe
 
 **The owner, 2026-12-30:** "kinda hard to understand what I choose. I might like different looks for the different parts, but I fail to see what I actually choose". So it is asked again as one choice for each part, with the same page around every picture.
 
-Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments), for the cell and the creature. Leaning towards cut paper, as jointed puppets.
+Status: Partly agreed 2026-12-30. **Old prints for both the cell and the creature.** Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the old prints are used is asked again in finer steps, in the look workshop. The owner: "Please give me some more flexibility within my old prints choices." and "New round, more granularity."
 
 ### U7
 
@@ -1659,7 +1659,7 @@ Example: Your animal has a tortoise's back and a crocodile's snout. A camp is bu
 
 What it raises: if the creature is lost while the society lives on, something has to hold the town up. That belongs to [L8](#l8). How a limping animal shows in the town is also open.
 
-Status: Agreed 2026-12-30. The town on the animal, as the main direction. The owner: "Yes, make the town on the animal the main direction". The drawings themselves are still being tried in E16.
+Status: Open again 2026-12-30, being tried in the look workshop, [E16](lab.md#experiments). The town on the animal is out. It had been recorded as agreed from "Yes, make the town on the animal the main direction". The owner, later the same day: "I didn't choose town on animal." and "I also don't like seeing the cell on the creature, and cells and the creature on the society view." So each layer is drawn by itself, and the society needs its own ground to stand on.
 
 ## Making it (P)
 

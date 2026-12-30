@@ -94,3 +94,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-30 | E16, paper puppets, after the owner linked to a moving paper cutout |
 | 2026-12-30 | E17, trouble that moves in, after the owner asked for encounters that do more than hit |
 | 2026-12-30 | E16, after round two the owner chose the town on the animal as the main direction for society ([U7](questions.md#u7)) |
+| 2026-12-30 | E16, “Pick the looks”: old prints for the cell and the creature. No town on the animal, no cell in the creature, and neither of them in the society. A new round with finer choices ([U6](questions.md#u6), [U7](questions.md#u7)) |

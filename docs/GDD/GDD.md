@@ -94,7 +94,7 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - Nothing is placed on a map. (K3)
 - Tabs for layers, upgrades and goals. (U1, U5)
 - The body is the engine: you see the parts at work. (U3)
-- The society is a town that rides on the animal it is made of. Every age lays a torn sheet of paper round the animal's legs, until it is the hill the town stands on. (U7)
+- The cell and the creature are cut from old engravings, as paper. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the society is drawn is open. (U6, U7)
 - Upright phone first. Scrolling is avoided, not banned. (K9, U2)
 
 **Trees**
@@ -191,5 +191,6 @@ Working names.
 | 2026-12-28 | Turns agreed instead of time, with nothing happening while away. First card prototype |
 | 2026-12-29 | Decks that don't shrink, and marks for pairs that are tried and untried. Records checked against everything the owner has written |
 | 2026-12-30 | Three games that share cards, how creature and society play and end, and the look. The pitch and the second pillar reworded to match |
-| 2026-12-30 | The society is drawn as a town on the animal |
+| 2026-12-30 | The society is drawn as a town on the animal. Taken back the same day |
+| 2026-12-30 | The cell and the creature are cut from old engravings, and each layer is drawn by itself |
 | 2026-12-30 | What "three games that share cards" means: cards go up, rules and trouble come down |
