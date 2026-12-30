@@ -49,6 +49,10 @@ Long text or enlarged system fonts may still overflow. Let a panel scroll as a l
 - The back button closes the top panel first.
 - Ask for confirmation only for what can't be undone, and show the result in the question.
 
+## Nothing shifts
+
+**After a tap, everything the tap was not about stands exactly where it stood.** Give a row the height of its longest text, a number the width of its longest value, and put what comes and goes on top of the page or in a place kept free for it. A part taken out of a row leaves a gap. Only the thing you tapped may lift, and only a page may turn.
+
 ## Numbers
 
 - Tabular figures, so digits don't jump. Update four to ten times a second at most.
@@ -72,4 +76,15 @@ Run the checker on any page, example or build:
 node .claude/skills/mobile-game-ui/scripts/check-screen.mjs <url-or-file> [--shot folder]
 ```
 
-It opens the page on three phone sizes and a desktop size and reports page scrolling, scrolling panels, content cut off at the sides, small touch targets and small text. Then look at the screenshots: the checker can't tell whether a screen is clear or good looking.
+It opens the page on three phone sizes and a desktop size and reports page scrolling, scrolling panels, content cut off at the sides, small touch targets and small text.
+
+Then check that nothing shifts:
+
+```
+node .claude/skills/mobile-game-ui/scripts/check-shift.mjs <url-or-file> [--size 360x640] [--ready "<selector>"] [--shot folder]
+node .claude/skills/mobile-game-ui/scripts/check-shift.mjs <url-or-file> --walk 300 --seed 1        # random taps, one after another
+```
+
+It taps every button, each from a fresh start, on 360 x 640, 360 x 570 (a phone browser with its bars out), 390 x 844 and 430 x 932. It reports what stayed on the screen but moved or grew, views that scroll, and text that is cut off. Mark what is meant to move with `data-moves`, a view that is meant to scroll with `data-scrolls`, and a part of the page that shows one of several views with `data-view="name"`. All options are in its first lines.
+
+Look at the screenshots: the checker can't tell whether a screen is clear or good looking.
