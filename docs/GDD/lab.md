@@ -1,6 +1,6 @@
 # The lab
 
-**Status:** Agreed way of working, round one in progress · **Updated:** 2026-12-29
+**Status:** Agreed way of working, round one in progress · **Updated:** 2026-12-30
 
 A set of small playable experiments that settle what can't be decided on paper. It serves the answers to [K10](questions.md#k10), [P1](questions.md#p1) and [P2](questions.md#p2).
 
@@ -40,7 +40,7 @@ If no version is worth another run, the question goes back to the drawing board.
 | E13 | **The whole game as a field guide:** the look the owner wanted more of, on every screen, with the rules of the playable version. A contents page opens each one | One | U4 | E11 |
 | E14 | **Three layers, three endings:** a cell that is attacked, a creature that runs short, a society that chokes itself, and all three together with links both ways | Cell, creature, society, all three | R13, R14, C9, S6, L8, L9 | E12 |
 | E15 | **The bodies:** how a cell, a creature and a society are drawn on the field guide's pages. Parts can be tapped on and off, and the body changes | Cut paper, works, colony | U6 | E13 |
-| E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in three rounds | To come | U6, C10 | E15 |
+| E16 | **Paper puppets:** the bodies again, as jointed cutouts from old engravings, in three rounds | Round one: three ideas for each layer. Round two: the best of them on real pages. Round three: moving, being made | U6, U7, C10 | E15 |
 | E17 | **Trouble that moves in:** six things that don't bite, each as a small cell game, and one with all of them | Sleep, thief, fog, lodger, virus, sunlight, all six | R15 | E14 |
 | E9 | **What the cell does:** Kin plus the same four actions, steered in three ways. Each run starts in a puddle you pick, and a button jumps to the same cell inside a body | One thing at a time, split the effort, answer what turns up | M8, M4, M5 | E2 |
 
@@ -93,3 +93,4 @@ If no version is worth another run, the question goes back to the drawing board.
 | 2026-12-30 | E13 became the look of the playable version, at the owner's request |
 | 2026-12-30 | E16, paper puppets, after the owner linked to a moving paper cutout |
 | 2026-12-30 | E17, trouble that moves in, after the owner asked for encounters that do more than hit |
+| 2026-12-30 | E16, after round two the owner chose the town on the animal as the main direction for society ([U7](questions.md#u7)) |

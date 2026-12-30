@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-30 · 131 questions · 84 agreed · 17 to test · 3 deferred · 25 open · 2 changed by a later answer
+**Updated:** 2026-12-30 · 132 questions · 85 agreed · 17 to test · 3 deferred · 25 open · 2 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -66,8 +66,7 @@ E3 to E6, E8 and E9 were planned for a game without cards. These are now tried i
 - [T1](#t1) One unlock tree or several? (E7)
 - [T3](#t3) What do nodes give you? (E7)
 - [I3](#i3) How do you get back to where you were? (E4)
-- [U4](#u4) What should it look like? (E11, E13)
-- [U6](#u6) How should the living thing itself be drawn? (E15)
+- [U6](#u6) How should the living thing itself be drawn? (E15, E16)
 
 ## Deferred
 
@@ -1635,7 +1634,23 @@ Example: You put jaws on a hunter. In the first it gets a long snout, in the sec
 
 **The owner, 2026-12-30,** with a link to a [moving paper puppet](https://i.redd.it/s1l92bbxckai1.gif) put together from old engravings: "Could we try a few rounds of cell/creature/society design based on this paper cutout design?" There, each kind of part has one colour, the drawing on it is a real engraving, and pins hold the joints.
 
-Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments). Leaning towards cut paper, as jointed puppets.
+The society is settled ([U7](#u7)), and it is cut paper. The cell and the creature are not answered yet.
+
+Status: To test in [E16](lab.md#experiments), after [E15](lab.md#experiments), for the cell and the creature. Leaning towards cut paper, as jointed puppets.
+
+### U7
+
+**How is the society drawn?** Asked with pictures from the paper puppets, [E16](lab.md#experiments).
+
+Example: Your animal has a tortoise's back and a crocodile's snout. A camp is built on it. Four ages later there is a skyscraper, and the animal has become the ground.
+
+- The town on the animal **(pick)**: The town rides on the creature it is made of. Every age lays a torn sheet of paper round its legs, until it has turned grey and is the hill the town stands on. The cells lie at the bottom. All three layers are in one picture, and it looks like no other game. The animal gets small on a phone.
+- A toy theatre: An idea is let down on a string, people are pushed up on sticks, and an age is a new backcloth. Easy to read, but it says nothing about where the town came from.
+- A cut hill: Cells at the bottom, the animal above them, and a torn sheet for every age. The town only stands there. It went into the first option.
+
+What it raises: if the creature is lost while the society lives on, something has to hold the town up. That belongs to [L8](#l8). How a limping animal shows in the town is also open.
+
+Status: Agreed 2026-12-30. The town on the animal, as the main direction. The owner: "Yes, make the town on the animal the main direction". The drawings themselves are still being tried in E16.
 
 ## Making it (P)
 
