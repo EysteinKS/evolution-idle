@@ -42,6 +42,10 @@ How many of 40 to 60 lives get through the ice:
 - While every part made food, arranging the ring didn't matter. Now only links do.
 - Taking an idea whenever it is offered: steam 80%, medicine 71%, sails 65%, cooking 63%, writing 58%, walls 55%, printing 40%, in 20 to 24 lives each. Steam is probably too good and printing too weak.
 
+## The switch
+
+The small slip in the upper left corner of the cell and the creature. “Rock” draws everything from outside as rock carvings, “Dark” as something half seen. It changes the visitors, what the world asks, the lodger in the ring and the virus card. Which one stays is open ([U8](../../docs/GDD/questions.md#u8)).
+
 ## Testing with people
 
 The owner, 2026-12-30: "Three games in one seems fine. Will probably need some human testing for feedback." A proposal, not agreed:
