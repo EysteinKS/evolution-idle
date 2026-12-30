@@ -12,6 +12,7 @@ A cut:  "claws.head": {"src":"47626/i_557", "poly":[[x,y],…] or none, "auto":1
   pin   where the brass pin goes: the neck, the hip, the root of the tail, the middle of the back's lower edge
   flip  mirror first (animals here look right), then rot: degrees clockwise
   size  longest side of the finished file; snip: how coarse the scissors are; edge: paper left round the drawing
+  clean [[x0,y0,x1,y1],…] letters and other bits to wipe out first; raw: take the print as it is, black below this grey (whole scenes)
 """
 import json, math, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
@@ -82,6 +83,7 @@ def snips(pts, e):
 
 def cut(books, name, c):
     im = ImageOps.grayscale(Image.open(find(books, c['src'])))
+    for b in c.get('clean', []): im.paste(255, tuple(b))
     W, H = im.size; poly = c.get('poly') or [[0, 0], [W, 0], [W, H], [0, H]]; size = c.get('size', 360); auto = c.get('auto')
     x0, x1 = max(0, min(p[0] for p in poly) - 6), min(W, max(p[0] for p in poly) + 6); y0, y1 = max(0, min(p[1] for p in poly) - 6), min(H, max(p[1] for p in poly) + 6)
     box = im.crop((x0, y0, x1, y1)); a = math.radians(c.get('rot', 0)); fl = -1 if c.get('flip') else 1
@@ -106,10 +108,11 @@ def cut(books, name, c):
         mask = Image.new('L', box.size, 0); ImageDraw.Draw(mask).polygon(P, fill=255)
     # Never more than so much ink: under it the colour of the card has to stay the card's colour.
     room = mask.histogram()[255] or 1; g, blk, most = c.get('dark', .97), c.get('black', 26), c.get('most', MOST.get(name.split('.')[1], .36))
-    while True:
+    while not c.get('raw'):
         ink = ImageChops.multiply(print_(g, blk), mask); full = ink.histogram()[255] / room
         if full <= most or g < .5: break
         g -= .03; blk = max(8, blk - 3)
+    if c.get('raw'): ink = ImageChops.multiply(box.point(lambda v: 255 if v < c['raw'] else 0), mask)
     bx = (max(0, int(min(p[0] for p in P)) - 2), max(0, int(min(p[1] for p in P)) - 2), min(box.size[0], int(max(p[0] for p in P)) + 3), min(box.size[1], int(max(p[1] for p in P)) + 3))
     ink = ink.crop(bx); one = ink.point(lambda v: 1 if v > 127 else 0, 'L'); out = Image.new('P', ink.size); out.putdata(one.tobytes() if hasattr(one, 'tobytes') else list(one.getdata())); out.putpalette([255, 255, 255, 0, 0, 0])
     os.makedirs(os.path.join(HERE, 'parts'), exist_ok=True); path = os.path.join(HERE, 'parts', name + '.png'); out.save(path, bits=1, transparency=0, optimize=True)

@@ -6,25 +6,26 @@ The owner, 2026-12-30, with a link to a short film: "Could we try a few rounds o
 
 ## What is agreed, and what isn't
 
-- **Settled by the owner, 2026-12-30** (after round two, passed on by the session that runs this experiment): "Yes, make the town on the animal the main direction". The town rides on the animal, and every age lays a torn sheet round its legs, until the animal is the hill.
-- **Asked, and not answered yet:** should the cell and the creature be paper too, and how much of the page? ([U6](../../docs/GDD/questions.md#u6))
-- **Everything else is a pick, not an answer:** the cell cut from one sheet, the creature called "the beast", and one torn window in the page.
+- **Settled by the owner, 2026-12-30:** old prints for both the cell and the creature. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society ([U6](../../docs/GDD/questions.md#u6)).
+- **Out:** the town on the animal. It was written down here as settled after round two. The owner, later the same day: "I didn't choose town on animal." Rounds one to three still show it, as they were ([U7](../../docs/GDD/questions.md#u7)).
+- **Asked, and not answered yet:** how the old prints are used, and what the society stands on. That is round four.
+- **Everything else is a pick, not an answer.**
 
-## The pick
+## The pick in rounds one to three
 
 | | How it works | Why |
 |---|---|---|
 | Colour | The suit is the paper. Two suits, two papers in one piece | The engraving is only black ink, so the suit always wins |
 | Creature: the beast | Five places: head, back, belly, legs, tail. **The place decides the cut, the card decides the print and the colour.** The shell card is a tortoise's shell as a back and a sea snail as a tail | Two builds never share an outline |
 | Cell: cut from one sheet | Neighbours of a kind are one piece of paper, like paper dolls. The fold between them is the link, and they move as one | The link needs no line or arrow |
-| Society: the hill is the animal | See above. What is under the ground turns to bone, and the cells lie in the black at the bottom | All three stages in one picture |
+| Society: the hill is the animal (out) | The town rides on the animal, and every age lays a torn sheet round its legs, until the animal is the hill. What is under the ground turns to bone, and the cells lie in the black at the bottom | All three stages in one picture |
 | The page | One torn window. The rest stays flat | See "How much paper" |
 
 I stayed with the five places from the questionnaire. Five tags already fill the picture at 360 px, so a sixth place wasn't tried.
 
 ## The rounds
 
-All of them are on the page. 1, 2 and 3 are at the top.
+All of them are on the page. 1, 2, 3 and 4 are at the top.
 
 **1. Wide.** Three ideas for each stage.
 
@@ -39,6 +40,52 @@ All of them are on the page. 1, 2 and 3 are at the top.
 **3. Life.** Walking, limping, a part swapped, hurt or lost, four ways of living, a new age, an idea that arrives, smoke, and everything small. Tap "Slow" to see it at a quarter of the speed.
 
 **Added after the owner found the choice hard to see:** a cell in cut paper that keeps the cards' own pictures (round two, "Parts: icons", or `?r=2&m=cell&icons=1`). It is now the pick for the cell.
+
+## Round four: the look workshop
+
+The owner: "New round, more granularity." And earlier: "I fail to see what I actually choose". So there is one big picture of one layer, and one choice at a time under it. A tap changes that one thing in the picture and nothing else on the page. The same parts are in it all the time. The small pictures are drawn by the same code, with everything else as you have chosen it.
+
+| Cell | |
+|---|---|
+| Body | Black sheet, **engraved skin**, jelly, eye plate |
+| Colour | Suit colours, hand tinted, **coloured edge**, on a round |
+| Cut | Along the line, **rough scissors**, torn |
+| Labels | **Slip with icon**, number only, pin and flag, caption |
+| Links | One sheet, pins and thread, overlap, **drawn cord** |
+| Around | Empty page, **pond water**, blue paper |
+
+| Creature | |
+|---|---|
+| Colour | Suit colours, **hand tinted**, coloured edge, one colour |
+| Joints | **Brass pins**, gummed tape, stitches, no seams |
+| Shape | As today, **big head**, lanky, natural |
+| Labels | Slips, number only, **lines to names**, when tapped |
+| Ground | Cut paper, old landscape, bare page, **museum plate** |
+| Moves | On sticks, **it breathes**, in jerks |
+
+| Society | |
+|---|---|
+| Ground | Street, hill, **island**, theatre, map |
+| People | **People**, animals in coats, your creature, nobody |
+| Colour | Suit colours, **hand tinted**, coloured edge, only ink |
+| Labels | Slips, number only, **flags**, written below |
+| Ages | New sheet, **new houses**, new ink |
+| Smoke | **Woodcut smoke**, torn paper, ink stains |
+
+Bold is the pick, and what the picture starts with. Every choice also has "None of these", and every layer has a note field.
+
+- **The picks go together.** The labels carry the suit, so the prints can look like old prints. In the cell that isn't enough, because the parts are small and the links go by suit. So there the suit is also the edge.
+- **Hand tinted** isn't one colour for each piece. Every print has two or three washes that run into each other and a little over the lines, as in plates coloured by hand.
+- **The skin** is two rows of fat molecules with proteins through it, as a cell membrane is built. **The pond** has real plankton from *The Ocean World*. **The smoke** is from a mining book of 1556.
+- **New houses:** the same card gets a newer print in every age. A dolmen, a hut, a house with a porch and a tower block are all "Houses".
+
+**Dropped on the way:** "on a round" for the creature and the society, because a round behind a leg or a mine looks like a sticker. Part names in the cell's captions, because long names ran into each other: it says "fig. 3". The map as the pick for the society: the most unusual, but grey and too busy at 360 px.
+
+**What is hard to see:** the four joints differ only in small places, so their small pictures are cut close. "It breathes" and "in jerks" look alike in a still picture. With reduced motion nothing moves, so there they can't be told apart.
+
+**Answers** are kept on the device at once (`answers.js`), and in the page's database when it is opened as an artifact. Something nobody touched isn't an answer. "This is it" on the last view stores everything as shown. The ids are `CELL-BODY`, `BEAST-SHAPE`, `TOWN-GROUND` and so on, and `NOTE-CELL`, `NOTE-CREATURE`, `NOTE-SOCIETY`.
+
+`node tools/build-workshop.mjs <folder>` makes a folder that stands on its own, with only what round four needs. `node tools/tap-all.mjs <url> 360 640` taps every option of every choice, and says if anything on the page moved and which options look most alike.
 
 ## Life
 
@@ -72,7 +119,7 @@ About five cuts for a creature, one for a cell part or an idea. The slow part is
 
 1. Find a picture in a book that is clearly free to use, side view, few overlapping parts. Save it as `<folder>/<book number>/<picture>.png`.
 2. Read off the scissor line and the pin in the picture's own pixels, and add a line to `tools/cuts.json`: `"ears.head": {"src": "45873/i_594", "poly": [[x, y], …], "pin": [x, y], "rot": 0}`. The names are `<card>.head`, `.back`, `.belly`, `.legs`, `.tail`, `.cell` or `<thing>.town`.
-3. Run `python3 -I tools/cut.py <folder> ears`. It makes the ink pure black, thins it until the colour wins, cuts straight snips, and writes the picture and `parts.json`.
+3. Run `python3 -I tools/cut.py <folder> ears`. It makes the ink pure black, thins it until the colour wins, cuts straight snips, and writes the picture and `parts.json`. `"clean": [[x1, y1, x2, y2], …]` wipes out boxes that belong to something else, and `"raw": 128` takes the print as it is, black below that grey, for whole scenes.
 4. Add the name to `CARDS` in `creature.js`, `CELLS` in `cell.js`, or `PRINT` in `society.js` (with the age each print begins).
 5. Look at "All the pieces" in round two. If a piece is too big or small beside the others, set it in `FIT`.
 6. Add the picture to `SOURCES.md`.
@@ -83,10 +130,11 @@ A card without cuts can still be played: give it one print in `BORROW` in `creat
 
 ## Size and speed
 
-- 106 pieces, 512 kB. The largest is 9.9 kB. Code and styles are 138 kB, plus 31 kB of cutting lines (`parts.json`).
+- Rounds one to three: 106 pieces, 512 kB, the largest 9.9 kB. With round four: 123 pieces, 736 kB, the largest 65 kB (the map). Code and styles are 234 kB, plus 30 kB of cutting lines (`parts.json`).
 - With today's whole deck it would be about 1 MB.
 - `check-screen.mjs` finds nothing on the pages I ran it on, from all three rounds. About 350 random taps on each of three pages gave no errors.
-- Frames a second in a test browser **without a graphics card**, which is harder on the page than a phone:
+- Round four, with the processor slowed 4 times: a tap changes the picture in at most 64 ms, and the society idles at about 45 frames a second.
+- Rounds one to three, frames a second in a test browser **without a graphics card**, which is harder on the page than a phone:
 
 | | Normal speed | Processor slowed 4 times |
 |---|---|---|
@@ -105,7 +153,7 @@ So **60 frames idle is not proven** at the slow setting. The page's own code tak
 - A society shows one print per idea, and only houses, steam and sails change with the ages. A new age should change more.
 - On a tall phone the swarm hangs high, with empty sky under it.
 - What a people (farmers, warriors and so on) does to the look is not drawn. E15 had the same gap.
-- Ink from 13 books by many hands: some pieces are finer than others.
+- Ink from 14 books by many hands: some pieces are finer than others.
 - A new age has to paint its ground first. That is done while nothing happens, but two quick ages in a row can stutter on a slow phone.
 
 ## My own filling-in, not agreed
@@ -114,8 +162,8 @@ Which engraving stands for which card, the numbers and encounters, the six ages 
 
 ## Files
 
-`paper.js`: pieces, shadows, torn paper, and the stage in layers. `bits.js`: tags, slips, eyes, scraps. `cell.js`, `creature.js`, `society.js`: one stage each. `round1.js`, `round2.js`, `round3.js`, `small.js`: the pages. `state.js`, `main.js`, `page.css`. `parts/`, `parts.json`: the pieces. `tools/`: the scissors.
+`paper.js`: pieces, shadows, torn paper, and the stage in layers. `bits.js`: tags, slips, eyes, scraps. `cell.js`, `creature.js`, `society.js`: one stage each. `prints.js`: the same prints coloured, inked and cut in other ways, for round four. `round1.js`, `round2.js`, `round3.js`, `small.js`, `round4.js`: the pages. `answers.js`: where round four keeps its answers. `state.js`, `main.js`, `page.css`, `round4.css`. `parts/`, `parts.json`: the pieces. `tools/`: the scissors, the check and the builder.
 
 It reads E13's `kit.js`, `art.js` and `motion.js` and the game's `cards.js`, and changes none of them.
 
-A state can be linked: `?r=3&m=society&age=5&smoke=.4&left=1&ideas=houses.24,steam.18`. `r` is the round, `m` is cell, creature, society or small, `a` the idea in round one, `way` the way of living, `paper` 0 to 2, `body` five cards from head to tail, `cell` a list. A card is `name.number.hurt`.
+A state can be linked: `?r=3&m=society&age=5&smoke=.4&left=1&ideas=houses.24,steam.18`. `r` is the round, `m` is cell, creature, society or small, `a` the idea in round one, `way` the way of living, `paper` 0 to 2, `body` five cards from head to tail, `cell` a list. A card is `name.number.hurt`. In round four `m` is cell, creature, society or all, and `c` is which choice is open, from 0.
