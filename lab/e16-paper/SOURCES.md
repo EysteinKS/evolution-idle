@@ -1,6 +1,6 @@
 # E16: where the paper comes from
 
-Every piece in `parts/` is cut from a printed picture in an old book: 123 pieces from 96 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](tools/cuts.json).
+Every piece in `parts/` is cut from a printed picture in an old book: 132 pieces from 103 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](tools/cuts.json).
 
 The clouds, the sun, the string, the brass pins, the eyes and the paper itself are drawn by the code. So are, in round four, the ruled water and sky, the engraved skin of the cell, the cord, the island, the stage, the street, the frame of the museum plate and all the colouring. The icons on the tags are the game's own.
 
@@ -97,10 +97,17 @@ Louis Figuier, London, no year in the scan (the book first came out in English i
 | Pieces | Picture | Page | File |
 |---|---|---|---|
 | `hill.scene` | Plate II. Mountain and basaltic crater of La Coupe d’Ayzac, in the Vivarais | 46 | `illo056` |
+| `spiny.fossil` | Fig. 17. Paradoxides Bohemicus, Bohemia | 100 | `illo110` |
+| `trilobite.fossil` | Fig. 18. Back of Asaphus caudatus | 105 | `illo115a` |
+| `scorpion.fossil` | Fig. 24. Eurypterus remipes, the left half | 111 | `illo121` |
 | `fir.town` | Fig. 63. Sphenophyllum restored | 153 | `illo163` |
+| `ammonite.fossil` | Fig. 90. Ammonites Turneri, from the Lower Lias | 215 | `illo225` |
 | `brain.belly` | Fig. 118. Meandrina Dædalæa | 252 | `illo262` |
+| `crozier.fossil` | Fig. 125. Crioceras Duvallii | 274 | `illo285` |
 | `starch.cell` | Fig. 143. Cypris spinigera | 298 | `illo309a` |
 | `shore.scene` | Plate XXIII. Ideal Landscape of the Eocene Period | 328 | `illo339` |
+| `skull.fossil` | Fig. 183. Head of Ursus spelæus, the cave bear | 398 | `illo409` |
+| `ice.scene` | XXXI. Glaciers of Switzerland | 446 | `illo456` |
 
 ## Primitive Man
 
@@ -210,4 +217,4 @@ Georgius Agricola (1494–1555), Basel 1556, in the English edition by Herbert C
 
 | Pieces | Picture | Page | File |
 |---|---|---|---|
-| `smoke.town`, `smoke2.town` | Bellows for blast furnaces | 359 | `fig359` |
+| `smoke.town`, `smoke2.town`, `cloud.town`, `cloud2.town` | Bellows for blast furnaces | 359 | `fig359` |

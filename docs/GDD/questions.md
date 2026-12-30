@@ -11,7 +11,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 **Now:**
 
-- [U6](#u6) and [U7](#u7) How are the three layers drawn? Old prints, but how? Asked in small steps in the look workshop.
+- [U6](#u6) and [U7](#u7) How are the three layers drawn? 13 of 18 small choices are settled. Five are open again with more to choose from: links, the ground for creature and society, ages, and smoke.
 
 **The rest:**
 
@@ -1645,7 +1645,19 @@ How much paper the page gets is no longer asked. The three versions hardly diffe
 
 **The owner, 2026-12-30:** "kinda hard to understand what I choose. I might like different looks for the different parts, but I fail to see what I actually choose". So it is asked again as one choice for each part, with the same page around every picture.
 
-Status: Partly agreed 2026-12-30. **Old prints for both the cell and the creature.** Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the old prints are used is asked again in finer steps, in the look workshop. The owner: "Please give me some more flexibility within my old prints choices." and "New round, more granularity."
+Status: Partly agreed 2026-12-30. **Old prints for both the cell and the creature.** Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the old prints are used was asked again in finer steps, in the look workshop. The owner: "Please give me some more flexibility within my old prints choices." and "New round, more granularity."
+
+Settled there, 2026-12-30:
+
+- **The cell:** an engraved skin. Black ink on cream with the suit as a coloured edge. Cut with rough scissors. Slips with icon, number and sign. Pond water around it.
+- **The creature:** the same coloured edge. Brass pins at the joints. A big head on short legs. Numbers only when a piece is tapped. It breathes, and nothing else moves.
+
+Still open, after "could I get some more options for cell links, creature ground, society ground, ages and smoke?":
+
+- **Links in the cell.** Drawn cord so far. New: pinned strip, vessels **(pick)**, chain, one skin, arrows.
+- **Where the creature stands.** Museum plate so far. New: on old layers with fossils **(pick)**, glass dome, museum box, glacier, night.
+
+What it costs: with numbers only when tapped, two pieces can't be compared at a glance. If the game asks you to choose which piece a new card replaces, the numbers have to show at that moment.
 
 ### U7
 
@@ -1660,6 +1672,14 @@ Example: Your animal has a tortoise's back and a crocodile's snout. A camp is bu
 What it raises: if the creature is lost while the society lives on, something has to hold the town up. That belongs to [L8](#l8). How a limping animal shows in the town is also open.
 
 Status: Open again 2026-12-30, being tried in the look workshop, [E16](lab.md#experiments). The town on the animal is out. It had been recorded as agreed from "Yes, make the town on the animal the main direction". The owner, later the same day: "I didn't choose town on animal." and "I also don't like seeing the cell on the creature, and cells and the creature on the society view." So each layer is drawn by itself, and the society needs its own ground to stand on.
+
+Settled in the look workshop, 2026-12-30: old prints with the suit as a coloured edge, flags on the houses, and people who all have the head of your creature.
+
+Still open, with more to choose from:
+
+- **The ground.** An island so far. New: cut-open earth with the earlier ages in it **(pick)**, small islands with bridges, a pop-up book, a small planet.
+- **What changes with the ages.** The owner: "maybe being able to select several options for ages, maybe the first two, plus the ground changing?" So several can be chosen now: a new sheet behind the town, newer houses, a new ground, a new sky, a new ink. It starts with the first three **(pick)**.
+- **Smoke.** The owner: "something like the cutouts of 1 and placement of 2?" So woodcut clouds that hang in the sky **(pick)**. Also new: whole plumes on strings, clouds and chimneys together, soot.
 
 ## Making it (P)
 

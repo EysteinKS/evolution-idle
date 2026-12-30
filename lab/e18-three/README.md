@@ -33,6 +33,14 @@ How many of 40 to 60 lives get through the ice:
 - While every part made food, arranging the ring didn't matter. Now only links do.
 - Taking an idea whenever it is offered: steam 80%, medicine 71%, sails 65%, cooking 63%, writing 58%, walls 55%, printing 40%, in 20 to 24 lives each. Steam is probably too good and printing too weak.
 
+## Testing with people
+
+The owner, 2026-12-30: "Three games in one seems fine. Will probably need some human testing for feedback." A proposal, not agreed:
+
+- Three to five people who don't know the game, one at a time, on their own phone. Ten minutes, "From the start". Say nothing, and note where they stop or tap something that isn't a button.
+- Then ask: What were you trying to do? Which of the three did you like best, and which did you forget about? What made you lose or win? Did you send a card up, and why? Would you play again?
+- It works if most of them, unasked, can say that cards move up, and can name one thing in one game that changed another. If they play only the cell, the three are too much at once, and the creature should come later in the first runs.
+
 ## Not solved
 
 - The herd is the weakest way of life. A choice between two roads is worth less than it looks.

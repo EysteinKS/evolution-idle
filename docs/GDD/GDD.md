@@ -94,7 +94,7 @@ Agreed 2026-12-28. The ids lead to the options and notes in [questions.md](quest
 - Nothing is placed on a map. (K3)
 - Tabs for layers, upgrades and goals. (U1, U5)
 - The body is the engine: you see the parts at work. (U3)
-- The cell and the creature are cut from old engravings, as paper. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. How the society is drawn is open. (U6, U7)
+- The cell and the creature are cut from old engravings, as paper. Each layer is drawn by itself: no cell inside the creature, and neither of them in the society. Prints are black on cream, with the suit as a coloured edge, on all three layers. The cell has an engraved skin in pond water, the creature a big head and brass pins, and the people of the society have the creature’s head. Links, grounds, ages and smoke are open. (U6, U7)
 - Upright phone first. Scrolling is avoided, not banned. A view that is one thing fits on one screen. (K9, U2)
 - Nothing shifts when something is tapped. What isn’t part of the change stays where it is. (Owner, 2026-12-30)
 
@@ -195,3 +195,4 @@ Working names.
 | 2026-12-30 | The society is drawn as a town on the animal. Taken back the same day |
 | 2026-12-30 | The cell and the creature are cut from old engravings, and each layer is drawn by itself |
 | 2026-12-30 | What "three games that share cards" means: cards go up, rules and trouble come down |
+| 2026-12-30 | Most of the look settled: 13 of 18 small choices |

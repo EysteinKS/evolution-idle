@@ -47,32 +47,40 @@ The owner: "New round, more granularity." And earlier: "I fail to see what I act
 
 | Cell | |
 |---|---|
-| Body | Black sheet, **engraved skin**, jelly, eye plate |
-| Colour | Suit colours, hand tinted, **coloured edge**, on a round |
-| Cut | Along the line, **rough scissors**, torn |
-| Labels | **Slip with icon**, number only, pin and flag, caption |
-| Links | One sheet, pins and thread, overlap, **drawn cord** |
-| Around | Empty page, **pond water**, blue paper |
+| Body | Black sheet, **engraved skin** ✓, jelly, eye plate |
+| Colour | Suit colours, hand tinted, **coloured edge** ✓, on a round |
+| Cut | Along the line, **rough scissors** ✓, torn |
+| Labels | **Slip with icon** ✓, number only, pin and flag, caption |
+| Links | One sheet, pins and thread, overlap, drawn cord ✓, pinned strip *, **vessels** *, chain *, one skin *, arrows * |
+| Around | Empty page, **pond water** ✓, blue paper |
 
 | Creature | |
 |---|---|
-| Colour | Suit colours, **hand tinted**, coloured edge, one colour |
-| Joints | **Brass pins**, gummed tape, stitches, no seams |
-| Shape | As today, **big head**, lanky, natural |
-| Labels | Slips, number only, **lines to names**, when tapped |
-| Ground | Cut paper, old landscape, bare page, **museum plate** |
-| Moves | On sticks, **it breathes**, in jerks |
+| Colour | Suit colours, **hand tinted**, coloured edge ✓, one colour |
+| Joints | **Brass pins** ✓, gummed tape, stitches, no seams |
+| Shape | As today, **big head** ✓, lanky, natural |
+| Labels | Slips, number only, **lines to names**, when tapped ✓ |
+| Ground | Cut paper, old landscape, bare page, museum plate ✓, **on old layers** *, glass dome *, museum box *, glacier *, night * |
+| Moves | On sticks, **it breathes** ✓, in jerks |
 
 | Society | |
 |---|---|
-| Ground | Street, hill, **island**, theatre, map |
-| People | **People**, animals in coats, your creature, nobody |
-| Colour | Suit colours, **hand tinted**, coloured edge, only ink |
-| Labels | Slips, number only, **flags**, written below |
-| Ages | New sheet, **new houses**, new ink |
-| Smoke | **Woodcut smoke**, torn paper, ink stains |
+| Ground | Street, hill, island ✓, theatre, map, **cut-open earth** *, small islands *, pop-up book *, small planet * |
+| People | **People**, animals in coats, your creature ✓, nobody |
+| Colour | Suit colours, **hand tinted**, coloured edge ✓, only ink |
+| Labels | Slips, number only, **flags** ✓, written below |
+| Ages, several at once | **New sheet** ✓, **new houses**, **new ground** *, new sky *, new ink |
+| Smoke | Woodcut smoke ✓, torn paper, **woodcut clouds** *, hung plumes *, both *, ink stains, soot * |
 
-Bold is the pick, and what the picture starts with. Every choice also has "None of these", and every layer has a note field.
+Bold is the pick, and what the picture starts with. ✓ is what the owner chose on 2026-12-30. A star is new since then. Every choice also has "None of these", and every layer has a note field.
+
+**The second helping.** The owner then asked: "could I get some more options for cell links, creature ground, society ground, ages and smoke?" The five choices count as open again and say "new" until they are answered once more. The other thirteen are left alone. The new drawings are in `more.js`.
+
+- **Several ages at once:** "maybe being able to select several options for ages, maybe the first two, plus the ground changing?" The picture starts with those three. A tap adds one or takes it away, and the last one stays. The answer is a list of names.
+- **The ground follows the ages** on all nine grounds: moss with tracks, ploughed fields, slabs, cobbles, rails, and a road. On the hill it is printed over the engraving, and the map fills in with streets. In the cut-open earth every age leaves a layer, with three things from it.
+- **Smoke:** "something like the cutouts of 1 and placement of 2?" The curls are cut from the same woodcut and hang where the torn paper hung. One cloud in the first age, four from the press on. The soot also gets thicker with the ages.
+- **Fossils** under the creature and the town are from *The World Before the Deluge*: a bear's skull, two ammonites, two trilobites and a sea scorpion. What they mean in the game is not decided. Earlier runs would be one idea.
+- **Weak:** on the small planet tall houses lean almost out of the picture. The rope bridges are partly behind houses. On the hill, slabs and cobbles are hard to see. The arrows are the least like an old print.
 
 - **The picks go together.** The labels carry the suit, so the prints can look like old prints. In the cell that isn't enough, because the parts are small and the links go by suit. So there the suit is also the edge.
 - **Hand tinted** isn't one colour for each piece. Every print has two or three washes that run into each other and a little over the lines, as in plates coloured by hand.
@@ -130,7 +138,7 @@ A card without cuts can still be played: give it one print in `BORROW` in `creat
 
 ## Size and speed
 
-- Rounds one to three: 106 pieces, 512 kB, the largest 9.9 kB. With round four: 123 pieces, 736 kB, the largest 65 kB (the map). Code and styles are 234 kB, plus 30 kB of cutting lines (`parts.json`).
+- Rounds one to three: 106 pieces, 512 kB, the largest 9.9 kB. With round four: 132 pieces, 826 kB, the largest 65 kB (the map). Code and styles are 234 kB, plus 30 kB of cutting lines (`parts.json`).
 - With today's whole deck it would be about 1 MB.
 - `check-screen.mjs` finds nothing on the pages I ran it on, from all three rounds. About 350 random taps on each of three pages gave no errors.
 - Round four, with the processor slowed 4 times: a tap changes the picture in at most 64 ms, and the society idles at about 45 frames a second.
@@ -162,7 +170,7 @@ Which engraving stands for which card, the numbers and encounters, the six ages 
 
 ## Files
 
-`paper.js`: pieces, shadows, torn paper, and the stage in layers. `bits.js`: tags, slips, eyes, scraps. `cell.js`, `creature.js`, `society.js`: one stage each. `prints.js`: the same prints coloured, inked and cut in other ways, for round four. `round1.js`, `round2.js`, `round3.js`, `small.js`, `round4.js`: the pages. `answers.js`: where round four keeps its answers. `state.js`, `main.js`, `page.css`, `round4.css`. `parts/`, `parts.json`: the pieces. `tools/`: the scissors, the check and the builder.
+`paper.js`: pieces, shadows, torn paper, and the stage in layers. `bits.js`: tags, slips, eyes, scraps. `cell.js`, `creature.js`, `society.js`: one stage each. `prints.js`: the same prints coloured, inked and cut in other ways, for round four. `more.js`: the second helping of links, grounds, ages and smoke. `round1.js`, `round2.js`, `round3.js`, `small.js`, `round4.js`: the pages. `answers.js`: where round four keeps its answers. `state.js`, `main.js`, `page.css`, `round4.css`. `parts/`, `parts.json`: the pieces. `tools/`: the scissors, the check and the builder.
 
 It reads E13's `kit.js`, `art.js` and `motion.js` and the game's `cards.js`, and changes none of them.
 
