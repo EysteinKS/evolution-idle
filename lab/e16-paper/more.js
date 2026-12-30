@@ -1,6 +1,6 @@
 // Round four, second helping. The owner asked for more options for five choices: what joins the parts of a cell, where the creature
 // stands, where the society stands, what changes with the ages, and the smoke. The first options of each are in cell.js, creature.js and society.js.
-import { PARTS, lay, pin, string, sheet, torn, ring, smooth, trace, mix, rng, INK, PAPER, DPR, lerp, clamp, rad, toothed, canvas } from './paper.js';
+import { PARTS, lay, string, sheet, torn, ring, smooth, trace, mix, rng, INK, PAPER, DPR, lerp, clamp, rad, toothed, canvas } from './paper.js';
 import { print, layer, ruled, stipple, scene, CREAM } from './prints.js';
 
 const TAU = Math.PI * 2;
@@ -12,28 +12,6 @@ const foot = (g, q, x, y, a = 0, o) => q && lay(g, q, x, y - (q.h - q.pad - q.y)
 
 // ───────────── the cell: what joins two parts ─────────────
 
-/** Links of a chain, every other one seen from the side. */
-export function chain(g, a, b, col) {
-  along(g, a, b, (l) => {
-    const n = Math.max(3, Math.round(l / 11) | 1), p = l / (n - 1), pale = mix(col, '#ffffff', 0.12);
-    const oval = (x) => { g.beginPath(); g.ellipse(x, 0, p * 0.86, 6.6, 0, 0, TAU); };
-    for (let i = 0; i < n; i += 2) {
-      const x = i * p;
-      g.save(); drop(g); g.strokeStyle = INK; g.lineWidth = 6.6; oval(x); g.stroke(); g.restore();
-      g.strokeStyle = pale; g.lineWidth = 3.9; oval(x); g.stroke();
-      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.1; g.beginPath(); g.ellipse(x, -0.5, p * 0.86, 6.6, 0, 3.5, 5.3); g.stroke();
-      g.strokeStyle = INK; g.lineWidth = 0.8;
-      for (let j = 0; j < 6; j++) { const t = 0.25 + j * 0.3, X = x + Math.cos(t) * p * 0.86, Y = Math.sin(t) * 6.6; g.beginPath(); g.moveTo(X - Math.cos(t) * 2, Y - Math.sin(t) * 2); g.lineTo(X + Math.cos(t) * 2, Y + Math.sin(t) * 2); g.stroke(); }
-    }
-    for (let i = 1; i < n; i += 2) {
-      const x = i * p, L = p * 1.05;
-      g.save(); drop(g, 1.4); g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = 6.8; g.beginPath(); g.moveTo(x - L, 0); g.lineTo(x + L, 0); g.stroke(); g.restore();
-      g.lineCap = 'round'; g.strokeStyle = mix(col, INK, 0.12); g.lineWidth = 4; g.beginPath(); g.moveTo(x - L, 0); g.lineTo(x + L, 0); g.stroke();
-      g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - L, -1); g.lineTo(x + L * 0.5, -1); g.stroke();
-    }
-  });
-}
-
 // A line that gets thinner, as a closed shape.
 const taper = (P, w0, w1) => {
   const n = P.length, up = [], low = [];
@@ -42,46 +20,84 @@ const taper = (P, w0, w1) => {
 };
 const bend = ([x0, y0], [cx, cy], [x1, y1], n = 9) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, s = 1 - t; return [s * s * x0 + 2 * s * t * cx + t * t * x1, s * s * y0 + 2 * s * t * cy + t * t * y1]; });
 
-/** A blood vessel: one trunk between them, and branches that spread out over both parts. */
-export function vessel(g, a, b, col, r, seed) {
+/** All of these go from the edge of one part to the edge of the next, and are drawn before the parts, so their ends lie under the paper. */
+const under = 7;
+const shades = (col) => ({ c: col, hi: mix(col, '#ffffff', 0.34), lo: mix(col, INK, 0.3) });
+
+/** A blood vessel: one trunk in the gap, split in three towards each part. */
+export function vessel(g, a, b, col, t, seed) {
   along(g, a, b, (l) => {
-    const R = rng(seed * 13 + 5), m = l / 2, W = clamp(r * 0.26, 7, 11), L = [];
-    L.push([bend([-2, 0], [m, l * 0.1 * (seed % 2 ? 1 : -1)], [l + 2, 0]), W, W]);
-    for (const s of [-1, 1]) {
-      const x0 = s < 0 ? 0 : l;
-      [-1.05, -0.36, 0.3, 1].forEach((t) => {
-        const an = t + (R() - 0.5) * 0.26, len = r * (0.6 + R() * 0.24) * (Math.abs(t) > 0.7 ? 0.86 : 1.05), X = x0 + s * Math.cos(an) * len, Y = Math.sin(an) * len, c = [x0 + s * len * 0.5, Y * 0.18];
-        const P = bend([x0 - s * 3, 0], c, [X, Y]); L.push([P, W * 0.62, 1.1]);
-        const [mx, my] = P[5], a2 = an + (t > 0 ? -0.75 : 0.75), l2 = len * 0.42; L.push([bend([mx, my], [mx + s * l2 * 0.5, my + Math.sin(an) * 3], [mx + s * Math.cos(a2) * l2, my + Math.sin(a2) * l2], 6), W * 0.3, 0.8]);
-      });
-    }
+    const m = l / 2, W = 9.5, L = [[bend([m - l * 0.2, 0], [m, 1.6 * (seed % 2 ? 1 : -1)], [m + l * 0.2, 0]), W, W]];
+    for (const s of [-1, 1]) for (const q of [-1, 0, 1]) L.push([bend([m + s * l * 0.12, 0], [m + s * l * 0.3, q * 3], [m + s * (m + under + 3), q * 15.5]), W * 0.74, q ? 4 : 5.4]);
     const all = (d, c) => { g.fillStyle = c; for (const [P, w0, w1] of L) { trace(g, taper(P, w0 + d, w1 + d)); g.fill(); } };
-    g.save(); drop(g, 1.6); all(2.8, INK); g.restore(); all(0, mix(col, '#ffffff', 0.08));
-    g.strokeStyle = INK; g.lineWidth = 0.75; const [T] = L[0];
-    for (let i = 0; i < l / 3; i++) { const q = T[Math.min(T.length - 1, Math.round((i / (l / 3)) * (T.length - 1)))], x = (i / (l / 3)) * l; g.beginPath(); g.moveTo(x, q[1] + W * 0.46); g.quadraticCurveTo(x + 1.6, q[1] + W * 0.2, x + 1, q[1] + W * 0.02); g.stroke(); }
-    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.4; g.beginPath(); T.slice(1, -1).forEach(([x, y]) => g.lineTo(x, y - W * 0.24)); g.stroke();
+    g.save(); drop(g, 1.8); all(6, '#fffaf0'); g.restore(); all(2.6, INK); all(0, mix(col, '#ffffff', 0.08));
+    // a swelling that travels along it, as when something is pumped
+    const x = (((t * 0.45 + seed * 0.3) % 1) + 1) % 1 * l; g.fillStyle = shades(col).hi; g.beginPath(); g.ellipse(x, 0, 4.4, 3, 0, 0, TAU); g.fill();
+    g.strokeStyle = INK; g.lineWidth = 0.75; for (let i = 2; i < l - 2; i += 2.8) { g.beginPath(); g.moveTo(i, W * 0.46); g.quadraticCurveTo(i + 1.5, W * 0.24, i + 1, W * 0.02); g.stroke(); }
   });
 }
 
-/** A strip of paper in the suit's colour, with a brass pin at each end: the same joints as the creature has. */
-export function strap(g, a, b, col, seed) {
+/** Two strands that wind round each other, with rungs between them. It turns slowly. */
+export function helix(g, a, b, col, t, seed) {
   along(g, a, b, (l) => {
-    const r = rng(seed + 11), j = () => (r() - 0.5) * 3, H = 8, P = [[-11, -H + j()], [-7, -H - 1], [l * 0.5, -H + j()], [l + 10, -H + 1 + j()], [l + 12, -1], [l + 9, H + j()], [l * 0.45, H - 1 + j()], [-8, H + j()], [-12, 1]];
-    g.save(); drop(g, 2.6); trace(g, P); g.lineJoin = 'round'; g.lineWidth = 4.4; g.strokeStyle = g.fillStyle = '#fffaf0'; g.stroke(); g.fill(); g.restore();
-    trace(g, P); g.fillStyle = col; g.fill(); g.save(); g.clip(); toothed(g, 0, 0, 0.8); g.strokeStyle = 'rgba(23,22,28,.62)'; g.lineWidth = 0.9;
-    for (let x = -14; x < l + 14; x += 3.4) { g.beginPath(); g.moveTo(x, H + 3); g.lineTo(x + 4, H - 3.4 - 3 * Math.abs(Math.sin(x * 0.3))); g.stroke(); }
-    g.restore(); g.strokeStyle = 'rgba(23,22,28,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(8, -3.4); g.lineTo(l - 8, -3.4); g.stroke();
+    const H = 9.6, x0 = -under, x1 = l + under, turn = clamp(l / Math.max(1, Math.round(l / 38)), 33, 48), th = (x) => (x / turn) * TAU + t * 0.7 + seed, Y = (x, k) => H * Math.sin(th(x) + (k ? Math.PI : 0)), Z = (x, k) => Math.cos(th(x) + (k ? Math.PI : 0)), { hi, lo } = shades(col), C = [col, hi];
+    const run = (k, front, w, c) => { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); let on = 0; for (let x = x0; x <= x1; x += 1) { if (front === null || (Z(x, k) >= -0.04) === front) { on ? g.lineTo(x, Y(x, k)) : g.moveTo(x, Y(x, k)); on = 1; } else on = 0; } g.stroke(); };
+    g.lineCap = 'butt'; g.lineJoin = 'round';
+    // the paper it is cut from
+    g.save(); drop(g, 2); g.fillStyle = '#fffaf0'; g.beginPath(); for (let x = x0; x <= x1; x += 1.5) g.lineTo(x, -Math.abs(Y(x, 0)) - 4.4); for (let x = x1; x >= x0; x -= 1.5) g.lineTo(x, Math.abs(Y(x, 0)) + 4.4); g.closePath(); g.fill(); g.restore();
+    for (const k of [0, 1]) { run(k, false, 5.6, INK); run(k, false, 3.2, lo); }
+    for (let x = x0 + 2; x < x1; x += 5) { const y = Y(x, 0); if (Math.abs(y) < 3.4) continue; g.lineWidth = 1.9; g.strokeStyle = INK; g.beginPath(); g.moveTo(x, y); g.lineTo(x, -y); g.stroke(); g.lineWidth = 0.9; g.strokeStyle = hi; g.beginPath(); g.moveTo(x, y); g.lineTo(x, 0); g.stroke(); }
+    for (const k of [0, 1]) { run(k, true, 6.4, INK); run(k, true, 4, C[k]); }
+    // hatching on the strand that lies in front
+    g.strokeStyle = INK; g.lineWidth = 0.75; for (const k of [0, 1]) for (let x = x0; x < x1; x += 2.7) { if (Z(x, k) < 0.25) continue; const y = Y(x, k); g.beginPath(); g.moveTo(x - 0.8, y + 2); g.lineTo(x + 0.6, y - 0.2); g.stroke(); }
   });
-  pin(g, ...a, 5); pin(g, ...b, 5);
 }
 
-/** Dashes and two arrowheads, as in a school book: these two do something together. */
-export function arrows(g, a, b, col) {
+/** A tube of the cell's own skin: two rows of fat on each side, wide where it meets the parts, with small things passing through. */
+export function neck(g, a, b, col, t, seed) {
   along(g, a, b, (l) => {
-    const line = (x0, x1) => { g.beginPath(); g.moveTo(x0, 0); g.lineTo(x1, 0); g.stroke(); }, head = (x, s) => { g.beginPath(); g.moveTo(x, 0); g.lineTo(x - s * 14, -8.6); g.lineTo(x - s * 10, 0); g.lineTo(x - s * 14, 8.6); g.closePath(); };
-    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = '#fffaf0'; g.save(); drop(g, 1.4); g.lineWidth = 8; line(2, l - 2); g.lineWidth = 7; for (const [x, s] of [[-5, -1], [l + 5, 1]]) { head(x, s); g.stroke(); g.fill(); } g.restore();
-    g.strokeStyle = INK; g.lineWidth = 2.8; g.lineCap = 'butt'; g.setLineDash([5, 3.4]); line(8, l - 8); g.setLineDash([]);
-    g.lineWidth = 1.7; g.lineJoin = 'miter'; for (const [x, s] of [[-5, -1], [l + 5, 1]]) { head(x, s); g.fillStyle = col; g.fill(); g.stroke(); }
+    const x0 = -under - 3, x1 = l + under + 3, E = (x) => { const q = Math.abs((x - l / 2) / (l / 2 + under + 3)); return 11.5 + 8.5 * q ** 2.6; }, side = (d, s) => { const L = []; for (let x = x0; x <= x1; x += 2) L.push([x, s * (E(x) - d)]); return L; }, shape = (d) => trace(g, [...side(d, -1), ...side(d, 1).reverse()]);
+    g.save(); drop(g, 2.4); shape(-1.8); g.fillStyle = '#fffaf0'; g.fill(); g.restore(); shape(0); g.fillStyle = '#f6ecd3'; g.fill(); shape(7.6); g.fillStyle = mix(col, '#ffffff', 0.16); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.9; g.stroke();
+    g.save(); shape(7.8); g.clip(); for (let i = 0; i < 4; i++) { const x = ((((i / 4 + t * 0.16 + seed * 0.13) % 1) + 1) % 1) * (l + 24) - 12, y = 1.8 * Math.sin(i * 2.3 + t * 1.3), q = 1.9 + (i % 3) * 0.55; g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); } g.restore();
+    g.lineCap = 'round'; for (const s of [-1, 1]) for (let x = x0; x <= x1; x += 3.5) { const e = s * E(x); g.strokeStyle = INK; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, e - s * 2); g.lineTo(x + 0.3, e - s * 6); g.stroke(); for (const d of [0.6, 7.2]) { g.fillStyle = s > 0 && d < 1 ? '#4d463c' : '#fffaf0'; g.lineWidth = 0.85; g.beginPath(); g.arc(x, e - s * d, 1.6, 0, TAU); g.fill(); g.stroke(); } }
+  });
+}
+
+/** A rail of small balls with a walking protein on it that carries a bag. Kinesin does this inside every cell of yours. */
+export function porter(g, a, b, col, t, seed) {
+  along(g, a, b, (l) => {
+    const x0 = -under, x1 = l + under, { hi } = shades(col), R = 2.35;
+    g.save(); drop(g, 2); g.fillStyle = '#fffaf0'; g.fillRect(x0, -1.6, x1 - x0, 12.6); g.restore(); g.fillStyle = INK; g.fillRect(x0, -0.6, x1 - x0, 10.6);
+    for (let j = 0; j < 3; j++) for (let x = x0 + (j % 2) * R; x < x1; x += R * 2) { g.fillStyle = (Math.round((x - x0) / (R * 2)) + j) % 3 ? hi : '#fff3d6'; g.beginPath(); g.arc(x, 1.4 + j * 3.4, R - 0.35, 0, TAU); g.fill(); }
+    // two feet that take turns, a stalk, and the bag
+    const n = 7, S = (l + 34) / n, p = ((((t * 0.11 + seed * 0.37 + 0.28) % 1) + 1) % 1) * n, i = Math.floor(p), f = p - i, e = f < 0.6 ? (f / 0.6) ** 2 * (3 - 2 * (f / 0.6)) : 1, X = (k) => -17 + k * S, back = X(i - 1) + e * 2 * S, still = X(i), up = Math.sin(Math.min(1, f / 0.6) * Math.PI) * 4, hip = (back + still) / 2, sw = Math.sin(t * 2.1 + seed) * 1.1;
+    const leg = (x, y, c) => { for (const [w, q] of [[3.6, INK], [1.7, c]]) { g.strokeStyle = q; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(hip, -10); g.quadraticCurveTo((hip + x) / 2 + 1.6, -5 - y, x, -2.6 - y); g.stroke(); } g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x + 0.8, -2.4 - y, 3.9, 2.5, 0, 0, TAU); g.fill(); g.stroke(); };
+    const top = [hip + sw - 1.4, -25]; g.save(); drop(g, 1.8); g.strokeStyle = '#fffaf0'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(hip, -10); g.lineTo(...top); g.stroke(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(...top, 11.4, 0, TAU); g.fill(); g.restore();
+    leg(back, up, '#fff3d6'); leg(still, 0, '#fff3d6'); for (const [w, q] of [[3.8, INK], [1.8, '#fff3d6']]) { g.strokeStyle = q; g.lineWidth = w; g.beginPath(); g.moveTo(hip, -9); g.quadraticCurveTo(hip - 2, -13, ...top); g.stroke(); }
+    g.fillStyle = INK; g.beginPath(); g.arc(...top, 9.7, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(...top, 8.3, 0, TAU); g.fill(); g.strokeStyle = '#fffaf0'; g.lineWidth = 1.1; g.beginPath(); g.arc(...top, 6.3, 3.4, 5.2); g.stroke(); g.strokeStyle = INK; g.lineWidth = 0.8; for (let j = 0; j < 5; j++) { g.beginPath(); g.arc(...top, 7.4 - j * 1.35, 0.25 + j * 0.1, 1.75 - j * 0.12); g.stroke(); }
+  });
+}
+
+/** A nerve ending that nearly reaches the next part. What it says crosses the gap as small dots. */
+export function nerve(g, a, b, col, t, seed) {
+  along(g, a, b, (l) => {
+    const { hi } = shades(col), gap = clamp(l * 0.24, 8, 12), e = l - gap, B = Math.min(11, e * 0.5), arm = (d) => { const L = []; const top = [[-under - 2, -7.5], [e * 0.18, -3.8], [Math.max(e - B - 5, e * 0.3), -3.4], [e - B * 0.75, -9.5], [e - 1.5, -12.5], [e, -10]]; top.forEach(([x, y]) => L.push([x, y - d])); [...top].reverse().forEach(([x, y]) => L.push([x + (x === e ? d : 0), -y + d])); return smooth(L); };
+    // the dish that listens
+    const dish = (d) => { g.beginPath(); g.moveTo(l + under + 4, -15 - d); g.quadraticCurveTo(l - 3 - d, -14 - d, l - 2.5 - d, 0); g.quadraticCurveTo(l - 3 - d, 14 + d, l + under + 4, 15 + d); g.closePath(); };
+    g.save(); drop(g, 2); g.fillStyle = '#fffaf0'; g.strokeStyle = '#fffaf0'; trace(g, arm(2.6)); g.fill(); dish(2.6); g.fill(); g.restore();
+    for (const [d, c] of [[1.2, INK], [0, col]]) { g.fillStyle = c; trace(g, arm(d)); g.fill(); dish(d); g.fill(); }
+    g.fillStyle = hi; g.strokeStyle = INK; g.lineWidth = 0.9; for (const [x, y, q] of [[e - 4.2, -5.2, 2.2], [e - 4, 4.8, 2.4], [e - B * 0.8, 0, 2.5]]) { g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); }
+    g.lineWidth = 0.75; for (let x = 0; x < e - B; x += 2.6) { g.beginPath(); g.moveTo(x, 3.4); g.quadraticCurveTo(x + 1.4, 1.6, x + 0.8, 0.2); g.stroke(); } for (let y = -9; y < 10; y += 3) { g.beginPath(); g.moveTo(l + 1.5, y); g.lineTo(l + 7, y * 1.06); g.stroke(); }
+    const r = rng(seed * 7 + 3); for (let i = 0; i < 7; i++) { const q = (((r() + t * (0.5 + r() * 0.4)) % 1) + 1) % 1, y = -9 + i * 3 + Math.sin(t * 2 + i) * 0.8; g.fillStyle = i % 2 ? INK : mix(col, INK, 0.25); g.beginPath(); g.arc(lerp(e + 1.6, l - 4, q), y, 1.35, 0, TAU); g.fill(); }
+  });
+}
+
+/** Small bags that leave one part and sink into the next. */
+export function bubbles(g, a, b, col, t, seed) {
+  along(g, a, b, (l) => {
+    const n = Math.max(3, Math.round((l + 16) / 14.5)), Q = Array.from({ length: n + 1 }, (_, i) => { const z = (((t * 0.12) % 1) + 1) % 1, u = (i + z) / (n + 1), k = (i + Math.floor(t * 0.12)) * 5 + seed; return [lerp(-13, l + 13, u), Math.sin(u * 7 + seed * 2) * 2.6, 6.6 + 2 * Math.sin(u * 9.3 + seed)]; }), { hi } = shades(col), each = (f) => Q.forEach(([x, y, q]) => { g.beginPath(); g.arc(x, y, f(q), 0, TAU); g.fill(); });
+    g.save(); drop(g, 2); g.fillStyle = '#fffaf0'; each((q) => q + 2.6); g.restore();
+    for (const [x, y, q] of Q) { g.fillStyle = INK; g.beginPath(); g.arc(x, y, q + 0.9, 0, TAU); g.fill(); g.fillStyle = '#fff3d6'; g.beginPath(); g.arc(x, y, q - 0.3, 0, TAU); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(x, y, q - 1.8, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(x, y, q - 2.7, 0, TAU); g.fill(); g.fillStyle = hi; g.beginPath(); g.arc(x - q * 0.2, y - q * 0.24, q * 0.24, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.6; for (let j = 0; j < 10; j++) { const w = (j / 10) * TAU; g.beginPath(); g.moveTo(x + Math.cos(w) * (q - 0.3), y + Math.sin(w) * (q - 0.3)); g.lineTo(x + Math.cos(w) * (q - 1.8), y + Math.sin(w) * (q - 1.8)); g.stroke(); } }
   });
 }
 

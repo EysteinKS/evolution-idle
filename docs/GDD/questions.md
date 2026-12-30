@@ -1649,12 +1649,13 @@ Status: Partly agreed 2026-12-30. **Old prints for both the cell and the creatur
 
 Settled there, 2026-12-30:
 
+- **Links go from edge to edge,** not from middle to middle. (Owner, 2026-12-30: "could we make it so that links go edge-to-edge instead of center to center?")
 - **The cell:** an engraved skin. Black ink on cream with the suit as a coloured edge. Cut with rough scissors. Slips with icon, number and sign. Pond water around it.
 - **The creature:** the same coloured edge. Brass pins at the joints. A big head on short legs. Numbers only when a piece is tapped. It breathes, and nothing else moves.
 
 Still open, after "could I get some more options for cell links, creature ground, society ground, ages and smoke?":
 
-- **Links in the cell.** Drawn cord so far. New: pinned strip, vessels **(pick)**, chain, one skin, arrows.
+- **Links in the cell.** Drawn cord so far. The owner then asked for "some cell link options that are DNA-like or generally more cell-like". New: vessels, DNA, a skin tube **(pick)**, a porter, a nerve, bubbles, one skin. A porter or a nerve can also show who helps whom, if the game needs that.
 - **Where the creature stands.** Museum plate so far. New: on old layers with fossils **(pick)**, glass dome, museum box, glacier, night.
 
 What it costs: with numbers only when tapped, two pieces can't be compared at a glance. If the game asks you to choose which piece a new card replaces, the numbers have to show at that moment.
@@ -1675,9 +1676,11 @@ Status: Open again 2026-12-30, being tried in the look workshop, [E16](lab.md#ex
 
 Settled in the look workshop, 2026-12-30: old prints with the suit as a coloured edge, flags on the houses, and people who all have the head of your creature.
 
-Still open, with more to choose from:
+With more to choose from, the owner chose again the same evening, and may still change it: **a pop-up book** as the ground, **woodcut clouds** that hang in the sky, and with the ages **new houses and a new ground**.
 
-- **The ground.** An island so far. New: cut-open earth with the earlier ages in it **(pick)**, small islands with bridges, a pop-up book, a small planet.
+What there was to choose from:
+
+- **The ground.** An island before. New: cut-open earth with the earlier ages in it **(pick)**, small islands with bridges, a pop-up book, a small planet.
 - **What changes with the ages.** The owner: "maybe being able to select several options for ages, maybe the first two, plus the ground changing?" So several can be chosen now: a new sheet behind the town, newer houses, a new ground, a new sky, a new ink. It starts with the first three **(pick)**.
 - **Smoke.** The owner: "something like the cutouts of 1 and placement of 2?" So woodcut clouds that hang in the sky **(pick)**. Also new: whole plumes on strings, clouds and chimneys together, soot.
 

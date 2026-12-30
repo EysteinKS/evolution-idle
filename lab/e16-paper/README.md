@@ -51,7 +51,7 @@ The owner: "New round, more granularity." And earlier: "I fail to see what I act
 | Colour | Suit colours, hand tinted, **coloured edge** ✓, on a round |
 | Cut | Along the line, **rough scissors** ✓, torn |
 | Labels | **Slip with icon** ✓, number only, pin and flag, caption |
-| Links | One sheet, pins and thread, overlap, drawn cord ✓, pinned strip *, **vessels** *, chain *, one skin *, arrows * |
+| Links | One sheet, pins and thread, overlap, drawn cord ✓, vessels *, DNA *, **skin tube** *, porter *, nerve *, bubbles *, one skin * |
 | Around | Empty page, **pond water** ✓, blue paper |
 
 | Creature | |
@@ -80,7 +80,8 @@ Bold is the pick, and what the picture starts with. ✓ is what the owner chose 
 - **The ground follows the ages** on all nine grounds: moss with tracks, ploughed fields, slabs, cobbles, rails, and a road. On the hill it is printed over the engraving, and the map fills in with streets. In the cut-open earth every age leaves a layer, with three things from it.
 - **Smoke:** "something like the cutouts of 1 and placement of 2?" The curls are cut from the same woodcut and hang where the torn paper hung. One cloud in the first age, four from the press on. The soot also gets thicker with the ages.
 - **Fossils** under the creature and the town are from *The World Before the Deluge*: a bear's skull, two ammonites, two trilobites and a sea scorpion. What they mean in the game is not decided. Earlier runs would be one idea.
-- **Weak:** on the small planet tall houses lean almost out of the picture. The rope bridges are partly behind houses. On the hill, slabs and cobbles are hard to see. The arrows are the least like an old print.
+- **Weak:** on the small planet tall houses lean almost out of the picture. The rope bridges are partly behind houses. On the hill, slabs and cobbles are hard to see. The porter and the nerve are small on a phone.
+- **Links, once more:** "DNA-like or generally more cell-like" and "edge-to-edge instead of center to center". So the pinned strip, the chain and the arrows went out, because they are tools and not cells. All links now start at the edge of the cut-out, which is read from the picture itself, and lie under its paper. The parts are 14% smaller and move along the oval until every gap is equally wide. The porter is kinesin, a protein that really walks like this. The skin tube is real too: cells grow thin tubes to each other and pass things through.
 
 - **The picks go together.** The labels carry the suit, so the prints can look like old prints. In the cell that isn't enough, because the parts are small and the links go by suit. So there the suit is also the edge.
 - **Hand tinted** isn't one colour for each piece. Every print has two or three washes that run into each other and a little over the lines, as in plates coloured by hand.
