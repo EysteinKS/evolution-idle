@@ -1,5 +1,5 @@
 // The three pictures, as the owner chose them in the look workshop (U6, U7). The drawing itself is E16's. The numbers lie on top, as buttons, in main.js.
-import * as P from '../e16-paper/paper.js'; import * as Cell from '../e16-paper/cell.js'; import * as Beast from '../e16-paper/creature.js'; import * as Town from '../e16-paper/society.js'; import { KINDS } from '../../play/rules/cards.js'; import * as R from './rules.js';
+import * as P from '../e16-paper/paper.js'; import * as Cell from '../e16-paper/cell.js'; import * as Beast from '../e16-paper/creature.js'; import * as Town from '../e16-paper/society.js'; import { KINDS } from '../e13-guide/rules/cards.js'; import * as R from './rules.js';
 const { lerp, rng, INK, PAPER } = P, S = (t, f, p = 0) => Math.sin((t * f + p) * 6.283);
 export const LOOK = {
   cell: { ...Cell.plate.base, body: 'skin', colour: 'edge', cut: 'wide', labels: 'tag', join: 'neck', around: 'pond', still: 1 },

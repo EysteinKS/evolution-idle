@@ -1,5 +1,5 @@
 // node states.mjs: lives played by the simulated player, stopped where something is worth looking at. The contents page opens them.
-import * as R from '../../play/rules/run.js'; import * as Me from '../../play/rules/meta.js'; import { KINDS, WORLD, combo, isPlain } from '../../play/rules/cards.js'; import { worth, lite } from '../../play/rules/habit.js'; import { LATER } from '../../play/ui/later.js'; import { answer, shop } from '../../play/bot.mjs';
+import * as R from './rules/run.js'; import * as Me from './rules/meta.js'; import { KINDS, WORLD, combo, isPlain } from './rules/cards.js'; import { worth, lite } from './rules/habit.js'; import { LATER } from './ui/later.js'; import { answer, shop } from './bot.mjs';
 import { writeFileSync } from 'node:fs';
 const clone = (o) => JSON.parse(JSON.stringify(o)), TIPS = 'act-eat,act-store,act-drift,act-copy,draw,pick,put,end,back,link,sky,paid,rise,more,plenty,meet,help,slow,mix,come,body,both,town,purse,age'.split(',');
 const calm = (M) => { M.tips = Object.fromEntries(TIPS.map((t) => [t, 1])); return M; };

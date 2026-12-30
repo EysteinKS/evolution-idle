@@ -1,5 +1,5 @@
 // Round two: the best of round one, drawn again on real pages of the field guide.
-import * as P from './paper.js'; import * as C from './creature.js'; import * as Cell from './cell.js'; import * as Soc from './society.js'; import * as Kit from '../e13-guide/ui/kit.js'; import { art, glyph } from '../e13-guide/ui/art.js'; import { KINDS } from '../../play/rules/cards.js'; import { scraps } from './bits.js';
+import * as P from './paper.js'; import * as C from './creature.js'; import * as Cell from './cell.js'; import * as Soc from './society.js'; import * as Kit from '../e13-guide/ui/kit.js'; import { art, glyph } from '../e13-guide/ui/art.js'; import { KINDS } from '../e13-guide/rules/cards.js'; import { scraps } from './bits.js';
 import { T, chip, TABS, value, cellSuits, societyState } from './state.js'; import { meadow } from './round1.js';
 // What a card would do in each place. Words for the pictures only, not rules.
 export const JOBS = { head: 'Meets', back: 'Shields', belly: 'Feeds', legs: 'Flees', tail: 'Keeps' };

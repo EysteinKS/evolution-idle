@@ -1,6 +1,6 @@
 // The society in paper, three ways. State: { age 0..5, ideas: [four slots of {k, v}], heads: the animal it is made of, smoke 0..1, left: turns left of the age, cell: [suits] }
 import { PARTS, piece, plain, lay, pin, string, sheet, torn, ring, smooth, trace, mix, rng, hash, SUIT, INK, PALE, PAPER, CLOUD, canvas, DPR, rad, lerp, clamp, toothed } from './paper.js';
-import { KINDS } from '../../play/rules/cards.js';
+import { KINDS } from '../e13-guide/rules/cards.js';
 import { ticket, note, eyes, FONT, SANS } from './bits.js'; import { puppet, take, cols as ccols } from './creature.js'; import { layMid } from './cell.js';
 export const AGES = ['The camp', 'The fields', 'The alphabet', 'The press', 'The engine', 'The grid'];
 // One idea, one card. What is printed on it follows the age: [from age, piece].

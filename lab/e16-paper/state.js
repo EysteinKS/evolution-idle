@@ -1,5 +1,5 @@
 // What the three rounds share: the life in front of you, and small helpers.
-import * as P from './paper.js'; import { PLACES, CARDS } from './creature.js'; import { KINDS } from '../../play/rules/cards.js';
+import * as P from './paper.js'; import { PLACES, CARDS } from './creature.js'; import { KINDS } from '../e13-guide/rules/cards.js';
 const Q = new URLSearchParams(location.search);
 const list = (k, d) => (Q.get(k) ? Q.get(k).split(',').map((x) => { const [n, v, u] = x.split('.'); return KINDS[n] ? { k: n, v: +v || KINDS[n].v || 9, hurt: +u || 0 } : null; }) : d);
 const body = list('body', [['jaws', 14], ['shell', 17], ['gut', 9], ['longlegs', 8], ['fins', 6]].map(([k, v]) => ({ k, v })));

@@ -1,6 +1,6 @@
 // Three ways to draw one life. The state is the same whoever draws it: a list of parts, a way of living, a people.
 import * as A from './a.js'; import * as B from './b.js'; import * as C from './c.js'; import { board, linked } from './board.js'; import { seats, widths } from '../e13-guide/ui/body.js';
-import * as Kit from '../e13-guide/ui/kit.js'; import { art, glyph, suit } from '../e13-guide/ui/art.js'; import { KINDS, WAYS, PATHS } from '../../play/rules/cards.js';
+import * as Kit from '../e13-guide/ui/kit.js'; import { art, glyph, suit } from '../e13-guide/ui/art.js'; import { KINDS, WAYS, PATHS } from '../e13-guide/rules/cards.js';
 import { min, max, f } from './lib.js';
 const DIR = [A, B, C], PICK = 1, app = document.querySelector('#app'), $ = (q) => app.querySelector(q), of = (l) => Object.keys(KINDS).filter((k) => KINDS[k].l === l);
 const val = (k, i = 0) => 6 + ((k.charCodeAt(0) * 7 + k.charCodeAt(k.length - 1) * 5 + k.length * 3 + i) % 25), mk = (s, n) => { const o = s.split(' ').filter(Boolean).map((x) => { if (x === '-') return null; const [k, v] = x.split(':'); return { k, v: +v || val(k) }; }); while (o.length < n) o.push(null); return o; };

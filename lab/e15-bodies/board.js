@@ -1,5 +1,5 @@
 // The board of the game page, with any of the three directions behind the parts. The parts themselves are the game's own discs.
-import * as Kit from '../e13-guide/ui/kit.js'; import { seats, widths } from '../e13-guide/ui/body.js'; import { KINDS } from '../../play/rules/cards.js';
+import * as Kit from '../e13-guide/ui/kit.js'; import { seats, widths } from '../e13-guide/ui/body.js'; import { KINDS } from '../e13-guide/rules/cards.js';
 import { S, f, sin, cos, atan2, TAU, rnd, c, l, p, P, D, INK, PAPER, BLUE, at, hypot } from './lib.js';
 export const signs = (q) => KINDS[q.k].s;
 // who is linked: neighbours in the ring that share a sign

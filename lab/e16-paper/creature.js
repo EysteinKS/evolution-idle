@@ -1,6 +1,6 @@
 // The creature as a jointed puppet. Five places, each with a brass pin. The place says which piece is cut, the card says out of what.
 import { PARTS, piece, lay, spot, pin, string, SUIT, INK, PALE, canvas, DPR, rad, torn, ring, lerp, hash } from './paper.js';
-import { KINDS } from '../../play/rules/cards.js'; import { ticket } from './bits.js';
+import { KINDS } from '../e13-guide/rules/cards.js'; import { ticket } from './bits.js';
 export const PLACES = ['head', 'back', 'belly', 'legs', 'tail'], NAMES = { head: 'Head', back: 'Back', belly: 'Belly', legs: 'Legs', tail: 'Tail' };
 export const CARDS = ['jaws', 'teeth', 'gut', 'claws', 'longlegs', 'fins', 'wings', 'song', 'eyes', 'brain', 'shell', 'fur'];
 export const signs = (k) => [...(KINDS[k]?.s || 'B')], cols = (k) => signs(k).slice(0, 2).map((s) => SUIT[s]);

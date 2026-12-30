@@ -1,6 +1,6 @@
 // The cell in paper, three ways. A list of parts in a ring; neighbours of a kind are linked.
 import { PARTS, piece, lay, shadowOf, tear, clamp, pin, string, sheet, torn, ring, trace, ragged, rng, hash, SUIT, INK, PALE, PAPER, mix, canvas, DPR, rad, toothed, lerp, IMG, plain } from './paper.js';
-import { KINDS } from '../../play/rules/cards.js';
+import { KINDS } from '../e13-guide/rules/cards.js';
 import { ticket, eyes, picture, sign, FONT } from './bits.js';
 export const CELLS = ['enzyme', 'mito', 'starch', 'chloroplast', 'fibre', 'flagellum', 'cilia', 'skeleton', 'gene', 'nucleus', 'receptor', 'virus', 'bubble', 'vacuole', 'membrane', 'spore'];
 export const signs = (k) => [...KINDS[k].s]; const cols = (k) => signs(k).slice(0, 2).map((s) => SUIT[s]);

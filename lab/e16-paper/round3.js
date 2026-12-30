@@ -1,5 +1,5 @@
 // Round three: life. The puppets move, lose pieces and get new ones, with the timing of the field guide (play/ui/motion.js).
-import * as P from './paper.js'; import * as C from './creature.js'; import * as Cell from './cell.js'; import * as Soc from './society.js'; import * as Kit from '../e13-guide/ui/kit.js'; import * as M from '../e13-guide/ui/motion.js'; import { KINDS, WAYS } from '../../play/rules/cards.js'; import { scraps } from './bits.js';
+import * as P from './paper.js'; import * as C from './creature.js'; import * as Cell from './cell.js'; import * as Soc from './society.js'; import * as Kit from '../e13-guide/ui/kit.js'; import * as M from '../e13-guide/ui/motion.js'; import { KINDS, WAYS } from '../e13-guide/rules/cards.js'; import { scraps } from './bits.js';
 import { T, chip, TABS, value, cellSuits, societyState } from './state.js'; import { small } from './small.js';
 const { HIT, MOVE, PAGE } = M;
 // the same curves as the pages, worked out for a canvas
