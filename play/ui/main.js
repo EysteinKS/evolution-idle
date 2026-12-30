@@ -30,7 +30,7 @@ const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.bod
 const waiting = []; let showing = 0;                                     // one at a time, so they never cover more than one line
 function toast(t) { waiting.push(t); if (waiting.length > 4) waiting.shift(); if (!showing) nextToast(); }
 function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return; }
-  const n = el(`<button class="toast">${glyph(t.icon)}<span><b>${t.h}</b><small>${t.t}</small></span></button>`), sit = () => { if (document.querySelector('.p-end,.p-sure')?.checkVisibility()) return gone(); const r = document.querySelector('.play:not([hidden]) .strip')?.getBoundingClientRect(); toasts.style.top = r?.height ? `${r.top + r.height / 2 - n.offsetHeight / 2}px` : '8px'; }, still = setInterval(sit, 150),
+  const n = el(`<button class="toast" data-moves>${glyph(t.icon)}<span><b>${t.h}</b><small>${t.t}</small></span></button>`), sit = () => { if (document.querySelector('.p-end,.p-sure')?.checkVisibility()) return gone(); const r = document.querySelector('.play:not([hidden]) .strip')?.getBoundingClientRect(); toasts.style.top = r?.height ? `${r.top + r.height / 2 - n.offsetHeight / 2}px` : '8px'; }, still = setInterval(sit, 150),
     gone = () => { clearInterval(still); clearTimeout(showing); if (!n.isConnected) return; if (!n.checkVisibility()) { n.remove(); return nextToast(); } Mo.slideOff(n, '103%', '0', { ms: Mo.HIT * 1.5, then: () => { n.remove(); nextToast(); } }); };
   n.onclick = gone; toasts.append(n); sit(); const t0 = t.at || 0; Mo.slide(n, '-103%', '0', { at: t0 }); Mo.strike($('.glyph', n), { at: t0 + 120, from: 1.8 }); showing = setTimeout(gone, waiting.length ? 1900 : 3000); }
 
