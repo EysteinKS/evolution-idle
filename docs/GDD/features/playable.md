@@ -89,14 +89,16 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 
 | Water | Its rule |
 |---|---|
-| Vent field | Every Food part makes 2 more, but half the food you keep is lost with every generation |
-| Crowded pond | There is always one more out there, and whoever you beat leaves a card |
+| Vent field | Every Food part makes 2 more, but a quarter of the food you keep is lost with every generation |
+| Crowded pond | There is always one more out there, and whoever you beat leaves a card as strong as they were |
 | Tidal flat | Every other turn you draw two cards more, and in between one less |
 | Salt lake | What stays in the ring grows twice as fast, but the cell has one place less |
 | Under the ice | What turns up is 1.25 times as strong, and so is every card that goes up |
 | Mudbank | Mixing adds 3 more, but the cell has one place less |
 | Dark deep | Every different kind in the ring makes 2 food. Links make half |
 | Rain pool | After every generation all your cards grow by 1, and everybody out there grows twice as fast |
+
+The simulated player gets most for the cell's tree in the crowded pond, the rain pool and the vent field, and most for the creature's in the mudbank and under the ice. In the vent field and the crowded pond it never reached a society in seven lives each, so those two may be too hard later on.
 
 - **Eight challenges** with three ranks each: wake a creature, wake a society, and wake a society when waking anything takes twice as much.
 - **41 goals,** the fossil shelf with 28 places, and 10% more of everything you keep for every singularity.

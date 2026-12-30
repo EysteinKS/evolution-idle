@@ -111,3 +111,4 @@ html.squat .figs>div{padding:3px 0!important}html.squat .figs p{font-size:13px;l
 .fr .plate .suit{display:none}.fr .plate>.pc{left:6%;width:88%;bottom:18%}.fr .plate>.n{display:none}
 html.squat .spotted button{max-width:50px;max-height:50px}@media(max-width:380px){.seg button{font-size:13.5px;letter-spacing:-.025em;padding:0 2px}}
 .lead dd{margin:0}.p-help .seg button{flex:auto;font-size:13px}html.squat .p-help .foot.bare{margin-top:-18px}
+html.squat .runp{gap:6px;padding-bottom:8px}html.squat .runp .keep+.s{display:none}html.squat .slabs button{min-height:46px;padding:5px 10px}html.squat .seg button{padding-inline:4px}html.tall .p-shelf:has(.strata){--low:78px}

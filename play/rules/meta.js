@@ -16,8 +16,8 @@ export function tidy(M) { const have = (l) => waitKinds(M, l); [['deck', 0], ['d
   const plain = Object.values(PLAIN); while (deckCount(M.deck) < DECK) { const k = plain.sort((a, b) => (M.deck[a] || 0) - (M.deck[b] || 0))[0]; M.deck[k] = (M.deck[k] || 0) + 1; } for (const w of Object.keys(M.world)) if (!treasures(M).includes(w)) delete M.world[w]; }
 
 // ── a life begins with everything you own ──
-export function newLife(M, seed) { const S = sumUp(M); for (const [k, n] of Object.entries(extras(M))) S[k] = (S[k] || 0) + n; const deck1 = { ...M.deck1 }, last = S.bones && M.fossils.at(-1)?.parts[0]; if (last) deck1[last] = (deck1[last] || 0) + 1;
-  return start({ seed, S, deck: M.deck, deck1, deck2: M.deck2, world: M.world, acts: M.acts, water: waterOf(M), chal: M.chal?.id, rank: M.chal?.rank || 1, first: !M.runs, new2: M.reached < 2 }); }
+export function newLife(M, seed, water = waterOf(M)) { const S = sumUp(M); for (const [k, n] of Object.entries(extras(M))) S[k] = (S[k] || 0) + n; const deck1 = { ...M.deck1 }, last = S.bones && M.fossils.at(-1)?.parts[0]; if (last) deck1[last] = (deck1[last] || 0) + 1;
+  return start({ seed, S, deck: M.deck, deck1, deck2: M.deck2, world: M.world, acts: M.acts, water, chal: M.chal?.id, rank: M.chal?.rank || 1, first: !M.runs, new2: M.reached < 2 }); }
 
 // ── goals: a milestone with a condition, none of them secret ──
 const made = (k) => (G) => !!G.st.made[k], met = (k, n) => (G) => (G.st.met[k] || 0) >= n, is = (G, w) => G.body.way === w || G.body.way2 === w, g = (id, l, n, t, pay, ok) => ({ id, l, n, t, pay, ok });

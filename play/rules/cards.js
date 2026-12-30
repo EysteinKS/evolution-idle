@@ -97,8 +97,8 @@ export const STAR = { id: 'star', n: 'The singularity', icon: 'star', after: 5 }
 // ── where a life begins ──
 export const WATERS = {
   sea: { at: 'in the open sea', n: 'Open sea', icon: 'river', line: 'Water, in every direction.', t: 'No rule of its own.' },
-  vents: { at: 'in a vent field', n: 'Vent field', icon: 'fire', line: 'Boiling, poisonous, and the best address in town.', t: 'Every Food part makes 2 more, but half the food you keep is lost with every generation.' },
-  pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'There is always one more out there, and whoever you beat leaves a card.' },
+  vents: { at: 'in a vent field', n: 'Vent field', icon: 'fire', line: 'Boiling, poisonous, and the best address in town.', t: 'Every Food part makes 2 more, but a quarter of the food you keep is lost with every generation.' },
+  pond: { at: 'in a crowded pond', n: 'Crowded pond', icon: 'many', line: 'Everybody is somebody’s lunch.', t: 'There is always one more out there, and whoever you beat leaves a card as strong as they were.' },
   tide: { at: 'on a tidal flat', n: 'Tidal flat', icon: 'pool', line: 'Twice a day, the sea forgets about you.', t: 'Every other turn you draw two cards more, and in between one less.' },
   salt: { at: 'in a salt lake', n: 'Salt lake', icon: 'salt', line: 'Few neighbours. Excellent storage.', t: 'What stays in the ring grows twice as fast, but the cell has one place less.' },
   ice: { at: 'under the ice', n: 'Under the ice', icon: 'cold', line: 'So quiet you can hear yourself divide.', t: 'What turns up is 1.25 times as strong, and so is every card that goes up.' },

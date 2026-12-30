@@ -1,6 +1,6 @@
 # E16: where the paper comes from
 
-Every piece in `parts/` is cut from a printed picture in an old book: 132 pieces from 103 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](tools/cuts.json).
+Every piece in `parts/` is cut from a printed picture in an old book: 132 pieces from 103 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](../../../lab/e16-paper/tools/cuts.json).
 
 The clouds, the sun, the string, the brass pins, the eyes and the paper itself are drawn by the code. So are, in round four, the ruled water and sky, the engraved skin of the cell, the cord, the island, the stage, the street, the frame of the museum plate and all the colouring. The icons on the tags are the game's own.
 

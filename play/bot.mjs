@@ -2,7 +2,7 @@
 //   node bot.mjs later                writes ui/later.js, the states behind Jump ahead
 //   node bot.mjs lives [n]            how far one life gets, with nothing and with a lot bought
 //   node bot.mjs career [seeds] [runs]  whole careers: what is bought after each life, and when the first creature and society wake
-//   node bot.mjs ways|waters|ideas [n]  how the choices compare. T=need1=70,grow=0.3 tries other numbers
+//   node bot.mjs ways|waters|ideas [n] [only,these]  how the choices compare: a life takes some seconds. SAVE=1 begins from an earlier career (0 to 3). T=need1=70,grow=0.3 tries other numbers
 import * as R from './rules/life.js'; import * as Mi from './rules/mind.js'; import { WAYS, WATERS, IDEAS, PATHS } from './rules/cards.js';
 for (const kv of (process.env.T || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); if (!(k in R.TUNE)) throw k; R.TUNE[k] = +v; }
 export function live(o, p = {}, max = 400) { let G = R.start(o), n = 0; while (!G.over && G.turn < max && n++ < 3000) { G = Mi.step(G, p); if (p.until?.(G)) break; } return G; }
@@ -28,3 +28,9 @@ if (main && what === 'career') { const N = +a || 4, K = +b || 20, f = (x, d = 0)
 
 // ── the states behind Jump ahead: what a player has after so many lives ──
 if (main && what === 'later') { const { writeFileSync } = await import('node:fs'), all = {}; career(0, 40, (k, G, f, M) => { if ([3, 12, 32, 40].includes(k + 1)) { const m = structuredClone(M); m.seen = { news: 1, deck: 1, help: 1, 'act:eat': 1, 'act:guard': 1, 'act:drift': 1, 'act:copy': 1, ...(k > 4 ? { wait: 1, world: 1, challenge: 1 } : {}) }; all[k + 1] = JSON.stringify(m); } }); writeFileSync(new URL('./ui/later.js', import.meta.url), `// What a simulated player had after so many lives, for looking at later parts of the game. Made by: node play/bot.mjs later\nconst S = {\n${Object.entries(all).map(([k, v]) => `  ${k}: '${v.replace(/'/g, "\\'")}'`).join(',\n')} };\nexport const LATER = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, () => JSON.parse(v)]));\n`); console.log(Object.keys(all).join(), Object.values(all).map((x) => x.length).join()); }
+
+// ── how the choices compare: the same lives, after 32 lives of a career, with one choice made for them ──
+if (main && ['ways', 'waters', 'ideas'].includes(what)) { const { LATER } = await import('./ui/later.js'), N = +a || 8, M0 = LATER[Object.keys(LATER)[process.env.SAVE || 2]](), rows = { ways, waters: Object.keys(WATERS), ideas: Object.keys(IDEAS) }[what].filter((k) => !b || b.split(',').includes(k)).map((k) => { const pay = [0, 0, 0], turns = []; let up = 0, town = 0, had = 0;
+    for (let i = 0; i < N; i++) { const M = structuredClone(M0); M.salt = i; let G = Me.newLife(M, 77 * i + 3, what === 'waters' ? k : undefined), n = 0; if (what === 'ways') G.S = { ...G.S, chooseway: 1 };
+      while (!G.over && G.turn < 200 && n++ < 3000) G = Mi.step(G, { way: what === 'ways' ? k : ways[i % 4], idea: what === 'ideas' ? (l) => (l.includes(k) ? k : 0) : undefined }); if (what === 'ideas' && !G.town.had.includes(k)) continue; had++; const f = Me.payout(G, M); Me.CURS.forEach((c, l) => (pay[l] += f[c])); turns.push(G.turn); up += G.body.on; town += G.town.on; }
+    const per = (x) => (x / Math.max(1, had)).toFixed(0).padStart(6); return [k.padEnd(12), String(had).padStart(3), 'lives  turn', per(turns.reduce((x, y) => x + y, 0)), ' creature', per(up * 100) + '%', ' society', per(town * 100) + '%', '  pays', ...pay.map(per)].join(' '); }); console.log(rows.join('\n')); }
