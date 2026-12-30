@@ -1,7 +1,7 @@
 // The table: one life, three games that share cards. One band each for: whose turn, what is out there, the picture, the store, what a choice does, and your cards.
 // None of the bands ever moves or changes its height. A card is marked, then a place, and only then does the line above the cards become a button.
 import * as R from '../rules/life.js'; import * as Mi from '../rules/mind.js'; import * as Me from '../rules/meta.js'; import * as D from './draw.js';
-import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, face, pair } from '../rules/cards.js';
+import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, MIX, face, pair } from '../rules/cards.js';
 import { art, glyph, suit, pen, half, rock } from './art.js'; import * as Mo from './motion.js'; import { arrive } from './moments.js'; import { $, el, low, many, fmt, calm } from './util.js'; import * as Kit from './kit.js';
 
 export const NAMES = ['Cell', 'Creature', 'Society'], BRIEF = { mito: 'Mitoch.', chloroplast: 'Chlorop.', steam: 'Steam', printing: 'Press' };
@@ -162,7 +162,10 @@ export function table(app, S, on) {
     if ((G.at === 0 && !R.ok(G, n, t)) || (G.at === 1 && B().played) || (G.at === 2 && T().played)) { if (G.at === 0) { const c = held(), cost = R.extra(G, t); note = ''; aim = null; if (cost > G.food) note = `That would cost ${cost} food, and you have ${G.food}.`; else if (t.to === 'act') note = G.cell.acts[t.a] ? `<b>${ACTS[t.a].n} is busy.</b> A card is at work there, until it is used up.` : `<b>${ACTS[t.a].n}</b> takes a ${suit(ACTS[t.a].s)} card, and ${low(nm(c))} is ${sg(c) || 'none'}.`; if (note) sel = null; } return render(); }
     if (same(aim, t)) { const old = G.at === 0 ? t.to === 'cell' && G.cell.ring[t.i] : G.at === 1 ? B().on_[t.p] : T().works[t.i]; if (!old || !R.mine(old) || known(held(), old) === 'no') return; aim = { ...aim, swap: !aim.swap }; return render(); } aim = t; render(); });
   // what the last placing found out, if it was new
-  function found(was, now) { const p = Object.keys(now.found).find((k) => !(k in was.found) && !(k in known0)); known0 = { ...S.M.known }; if (!p) return ''; const r = now.found[p], [a, b] = p.split('+'), l = was.at; return r ? `<b>Something new!</b> ${nm({ f: a }, l)} and ${low(nm({ f: b }, l))} make ${low(nm({ f: r }, l))}. They always will.` : `<b>Nothing.</b> ${nm({ f: a }, l)} and ${low(nm({ f: b }, l))} have little to say to each other.`; } let known0 = { ...S.M.known };
+  function found(was, now) { const p = Object.keys(now.found).find((k) => !(k in was.found) && !(k in known0)); known0 = { ...S.M.known }; if (!p) return ''; const r = now.found[p], [a, b] = p.split('+'), l = was.at;
+    // the very first one gets a page of its own, all others a line
+    if (r && Me.foundPairs(S.M) === 1) { on.moment({ ink: 'yellow', pair: [face(a, l), face(b, l)], art: face(r, l), h: 'Two become one', t: `${nm({ f: a }, l)} and ${low(nm({ f: b }, l))} make <b>${low(nm({ f: r }, l))}</b>, and always will. ${KINDS[face(r, l)].t || KINDS[face(r, l)].line}.`.replace('..', '.'), small: `${Object.keys(MIX).length - 1} more pairs make something. Most make nothing, and that is worth knowing too.` }); return ''; }
+    return r ? `<b>Something new!</b> ${nm({ f: a }, l)} and ${low(nm({ f: b }, l))} make ${low(nm({ f: r }, l))}. They always will.` : `<b>Nothing.</b> ${nm({ f: a }, l)} and ${low(nm({ f: b }, l))} have little to say to each other.`; } let known0 = { ...S.M.known };
 
   addEventListener('resize', () => { if (!root.hidden && !busy) { key = ''; render(); } });
   return { render, reset() { key = dealt = ''; clear(); page = null; see = null; lane = {}; laid = { key: '', ids: [], room: 4 }; slips = false; known0 = { ...S.M.known }; if (S.G) { settle(); const l = must(); lifting = l >= 0; view = shownView = l >= 0 ? l : S.G.at; } },

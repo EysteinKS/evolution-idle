@@ -113,3 +113,4 @@ html.squat .spotted button{max-width:50px;max-height:50px}@media(max-width:380px
 .lead dd{margin:0}.p-help .seg button{flex:auto;font-size:13px}html.squat .p-help .foot.bare{margin-top:-18px}
 html.squat .runp{gap:6px;padding-bottom:8px}html.squat .runp .keep+.s{display:none}html.squat .slabs button{min-height:46px;padding:5px 10px}html.squat .seg button{padding-inline:4px}html.tall .p-shelf:has(.strata){--low:78px}
 html.tall .p-goals .low .t2.long{font-size:23px;line-height:26px;letter-spacing:-.02em;white-space:nowrap}
+.made2 .twoc{isolation:isolate}

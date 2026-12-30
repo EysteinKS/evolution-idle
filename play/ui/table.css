@@ -67,3 +67,4 @@ html.tall .play .foe .fig{--k:1}
 .play .meter .food{min-width:66px}.play .meter .food+span:not(:last-child){min-width:90px}.play .meter .bar+.r2{min-width:80px}.play .meter .guard{min-width:58px}
 .play .fin.grand{top:0;display:flex;flex-direction:column;border-top:0;overflow:hidden}.play .fin.grand header{display:grid;gap:9px}.play .fin.grand>*{flex:none}.play .fin.grand>.made2{flex:1}
 .play .fin.grand .made2{--pale:var(--paper);--c:var(--paper)}.play .fin.grand .made2>.ic{--q:var(--paper);--wash:var(--paper)}
+@media(max-width:380px){.play .tabs button .h{font-size:16.5px;letter-spacing:-.015em}}
