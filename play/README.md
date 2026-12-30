@@ -30,7 +30,15 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 - Pictures: ink outline 2.3 px in a 48 x 48 box, round ends, flat fills, slightly funny. Real biology, dry humour.
 - On the table, a card looks like a card only while it is one: in the hand, in a slot, or turning up at the top. Once it is part of something it is a round part with its number, its dots and what it earns.
 - **Everything is paper or ink when it moves.** Paper slides, folds and is put down. Ink is struck or wiped on. Things come from where they were. A strike takes 90 ms, a move 160 ms, a page 260 ms (`ui/motion.js`). Any tap ends all motion and counts at once, and the game is saved before anything moves.
-- Text contrast at least 4.5:1. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling.
+- Text contrast at least 4.5:1. Touch targets at least 44 x 44 px. No hover. Reduced motion is respected. Phone first: 360 x 640 must work without scrolling, and so must 360 x 570, a phone browser with its bars out.
+- **Nothing shifts.** After a tap, everything it was not about stands where it stood, and every view fits on one screen. Rows have a fixed height, `Kit.room()` keeps room for the longest text, and what comes and goes lies on top. What is meant to move has `data-moves`. Check it with [`check-shift.mjs`](../.claude/skills/mobile-game-ui/scripts/check-shift.mjs):
+
+  ```
+  python3 -m http.server 5200        # from the root of the repository
+  node .claude/skills/mobile-game-ui/scripts/check-shift.mjs "http://localhost:5200/lab/e13-guide/play.html?see=cell" --ready 'html[data-ready]'
+  ```
+
+  The other names after `see=` are in `lab/e13-guide/see.js`. Add `--walk 300` for random play.
 
 ## Contracts between the parts
 
