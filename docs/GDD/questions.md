@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-30 · 124 questions · 84 agreed · 16 to test · 3 deferred · 19 open · 2 changed by a later answer
+**Updated:** 2026-12-30 · 131 questions · 84 agreed · 17 to test · 3 deferred · 25 open · 2 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,8 +9,15 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-The ten questions from “How the layers differ” were answered on 2026-12-30. A new questionnaire, on what "three games that share cards" means, is being made. Still open from before:
+**Asked with pictures** in the private questionnaire “Three games, one card”. It opens with a proposal for the whole, in one line: cards go up, rules and trouble come down.
 
+- [L14](#l14) What is a card, across three games?
+- [L15](#l15) What does one game give the next?
+- [L16](#l16) How do the three clocks fit together?
+- [C11](#c11) How do the creature's four things fit together?
+- [S7](#s7) How do work, ideas and ages fit together?
+- [R15](#r15) What may something out there do to your cell, besides biting?
+- [L17](#l17) How does life above change what the cell meets?
 - [L8](#l8) What happens to the rest when a layer is lost?
 
 **The rest:**
@@ -371,7 +378,9 @@ The pick is one rule for all three layers: what a part can't take goes to the ne
 
 In E14 the rest goes to one more part, and then up. A huge hit therefore never empties a whole cell once there is a body. Going round every part first would be harsher on the cell, and would seldom reach the body.
 
-Status: To test in [E14](lab.md#experiments) (new 2026-12-29)
+With a cell that minds itself ([L13](#l13)), “The run ends” could lose the run while you look at something else. With a body that can go hungry ([C9](#c9)), “Nothing more” isn't quite nothing: an empty cell brings no food, and three hungry turns end the creature. It may do what the pick does without a rule of its own.
+
+Status: To test in [E14](lab.md#experiments), and asked in “Three games, one card” (2026-12-30)
 
 ### L9
 
@@ -440,6 +449,67 @@ Example: The cell looks after itself while you build the creature. Then somethin
 - It becomes a part: When the creature wakes, the cell is pressed into one part of it, as strong as you built it. It would change [L1](#l1).
 
 Status: Agreed 2026-12-30. It minds itself, and calls you.
+
+### L14
+
+**What is a card, across three games?** The owner chose three games that share cards ([L10](#l10)), so this is the thing they share.
+
+Example: Engulf, Jaws and Cooking are one family, all Food. You send up an Engulf of 5.
+
+- One card, three faces **(pick)**: It turns over and is Jaws 5, and later Cooking 5. The number and the sign stay, and what it does is new. In the cell it joins others of its sign, on the body it bites or guards, in the society five people work at it. You know your card when it arrives, and still have to find out what it does. Every card has to be worth playing in three games.
+- Each game its own cards: What you send up is spent, and its number buys a card made for that game. Then a card is money with a picture on it. It would change [D16](#d16).
+- One card in all three decks: It lies in all three at once, so making it stronger in one makes it stronger everywhere. You never give anything up. It would change [D16](#d16).
+
+The pick means numbers can be no higher in the society than in the cell. In the playable version they are, so all three need balancing again. What it takes to send a card up is still open ([D24](#d24)).
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
+
+### L15
+
+**What does one game give the next?** The proposal in one line: cards go up, rules and trouble come down. Trouble has its own question, [L17](#l17). Several can be chosen.
+
+Example: The cell is doing well. The creature above it is hungry, and the society has just learned to cook.
+
+- Cards **(pick)**: A card that has done well goes up, and is gone from where it was. You give something up for it, so it is a choice every time.
+- What it makes: The cell's energy feeds the animal, and the animal's food feeds the society. It flows by itself and asks nothing of you.
+- Rules **(pick)**: What you find out higher up changes how the games below are played. Cooking makes Food count double in the cell. The old game becomes new again.
+
+A little of “What it makes” is needed whatever is chosen: a creature can only run short ([C9](#c9)) if something feeds it.
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
+
+### L16
+
+**How do the three clocks fit together?** The owner chose slower the higher up ([L12](#l12)).
+
+Example: The cell has had two turns. Does the creature get one now?
+
+- Three and three **(pick)**: Three turns are a generation, and three generations are an age. You can see everything coming and get ready for it. The clock goes on whether you play well or badly.
+- It is earned: A full cell brings the next generation, so a good cell makes a fast creature. Whoever is behind falls further behind.
+- You decide when: Every turn you choose whether the higher game moves as well. You would wait until everything is perfect, every time.
+
+“Three” is a first guess for the simulated player. The rule is that the number is fixed and shown.
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
+
+### L17
+
+**How does life above change what the cell meets?** The owner, 2026-12-30: "things happening above could affect what the cell layer can encounter, like new viruses, bacteria, cancers..." and "Maybe creature encounters change based on society era as well?" Several can be chosen.
+
+Example: Your society has just built a town. What does the cell notice?
+
+- Each age brings its own **(pick)**: Cattle bring measles, crowded towns bring cholera, and coal brings soot and cancer. You can't avoid them, only be ready.
+- Your choices do **(pick)**: Antibiotics clear everything out, and what is left comes back twice as strong. What you did an age ago can feel like bad luck, so the game has to say whose doing it was.
+- The kind of animal does: A herd passes everything on. Something that lives alone hardly catches a cold. It is settled early in the run.
+- Only for the better: Soap, vaccines and medicine make the cell safer, age by age. Then the last game makes the first one dull. It would change [D7](#d7).
+
+What the examples rest on:
+
+- Measles split from the cattle plague virus, by one estimate around 528 BCE, and probably needed large towns to stay alive ([Düx et al., Science 2020](https://pubmed.ncbi.nlm.nih.gov/32554594/)).
+- The pump in Broad Street, London, 1854: the cesspit was about three feet from the well ([Science History Institute](https://www.sciencehistory.org/stories/magazine/john-snow-hunts-the-blue-death/)).
+- Percivall Pott, 1775, blamed soot for the chimney sweeps' cancer. It is usually called the first cancer traced to a job ([Wikipedia](https://en.wikipedia.org/wiki/Percivall_Pott)).
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
 
 ## Cells (M)
 
@@ -665,6 +735,20 @@ Example: Fur on the back keeps it warm. Fur on the legs keeps it quiet.
 
 Status: Agreed 2026-12-30. Places with a job. The ring stays with the cell.
 
+### C11
+
+**How do the creature's four things fit together?** The owner chose all four in [C8](#c8): choose who lives on, answer the place, meet one other, and wander.
+
+Example: Three young, and snow. You are a herd.
+
+- One game, four leanings **(pick)**: Everybody chooses who lives on and has a place to answer. The way of life decides what you meet most: hunters meet others, herds take the road, the rooted answer the weather, and swarms have five young instead of three. One game to learn, and four ways to live in it. A hunter and a herd share half of their game.
+- Four creature games: Each way of life has one of the four for itself. Four games to make, and you see one of them in a run.
+- All four, every time: The young, then the road, then the place, then somebody else, every generation. Its turn was to be rare and large, and this makes it rare and long.
+
+The opponents and the road were marked as changes to [D15](#d15) and [K3](#k3) when they were chosen. In the pick they are small: one opponent, or a choice of three ways on.
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
+
 ## Science (S)
 
 ### S1
@@ -739,6 +823,22 @@ Example: The press earns twice as much with coal. Two more turns like that, and 
 Found with the simulated player in E14: all easy, all hard and only planting trees lose every time. With all three layers together the smoke hardly matters yet.
 
 Status: Agreed 2026-12-30. It does it to itself, and another society.
+
+### S7
+
+**How do work, ideas and ages fit together?** The owner chose three things in [S1](#s1): ideas in few slots, a small civilisation, and a timeline.
+
+Example: Six people. Three are in the fields, two at school and one is lazy.
+
+- One machine **(pick)**: Work gives ideas, and smoke. Enough ideas end the age, and then you choose one to keep in a slot, where it changes a rule in all three games. Work gets a goal, ideas get a price, and an age gets an ending. Three things to understand before it runs.
+- One for each society: Farmers share out work, storytellers fill slots with ideas, and travellers go from age to age. You see a third of it in a run.
+- One after the other: First there is only work. Writing opens the slots, and steam opens the ages. The last part opens when the run is nearly over.
+
+The first and the third go together: one machine in the end, introduced one part at a time over the first runs, as [K6](#k6) asks for.
+
+Smoke is what ends a society that does it to itself ([S6](#s6)).
+
+Status: Open, asked in “Three games, one card” (new 2026-12-30)
 
 ## Builds (R)
 
@@ -922,6 +1022,32 @@ Example: Something hungry has 6 left when its timer runs out.
 Found with the simulated player in E14: with parts as health a careful player gets through ten turns in 84% of lives, a random one in 1%. Only fighting gets through in 53%, so mending and letting it hit matter too.
 
 Status: To test in [E14](lab.md#experiments). Leaning towards the parts as health, with what is left over moving on.
+
+### R15
+
+**What may an encounter do to your cell, besides biting?** The owner, 2026-12-30: "For cell encounters, maybe not have all of them deal direct damage? Some could maybe apply debuffs, or alter how you can use your deck (like disabling a card for an age)?" Several can be chosen, and the advice is to start with three.
+
+Example: Something with poison is here. It says “next turn: Enzyme sleeps”.
+
+- Puts a card to sleep **(pick)**: One card can't be played for an age, or a whole sign can't. Your best plan stops working, and you have to think of another.
+- Slips in bad cards: A virus copies itself into your deck and turns up in your hand. You feel it late.
+- Moves in **(pick)**: It takes a place in the ring, right where your chain was. The ring you had solved is a puzzle again.
+- Steals a card: It runs off with your best one. Beat it before it is gone, and you get it back.
+- Turns a part against you **(pick)**: One of your own begins to grow, and takes from its neighbours. Roughly what cancer is, and no skin helps against it.
+- Takes from your hand: You draw two cards instead of three until it is gone. There is nothing clever to do about it.
+
+The three picks hit three different things: the deck, the ring and your own parts. Bad cards ([D7](#d7)), a thief and something quick that takes from the hand are in the playable version already.
+
+Proposed rules, so that it feels fair:
+
+1. It says first what it will do, and to which card.
+2. Beat it, and it is undone.
+3. Only one thing is locked at a time.
+4. Whatever it did ends with the age.
+
+Tried in [E17](lab.md#experiments), which can be played: six kinds of trouble that move in and stay, until you beat them or the age ends. Putting one card to sleep changed nothing for the simulated player, two whole signs did. The thief gave the clearest choice, and the lodger the closest one: if you leave it be to the end of the age, it becomes a part of you.
+
+Status: To test in [E17](lab.md#experiments), and asked in “Three games, one card” (new 2026-12-30)
 
 ## Decks (D)
 
