@@ -4,7 +4,7 @@
 
 The owner, 2026-12-30: "I would want something slightly less cutesy. See if we can find something close to our current look, and maybe some options for new direction, playing both with the UI or with the cutout design."
 
-**Answered 2026-12-30:** sharp pen for the cards, old prints for the visitors, faces for nobody, colour beside the line, line as drawn. Recorded in [U8](../../docs/GDD/questions.md#u8).
+**Answered 2026-12-30:** sharp pen for the cards, faces for nobody, colour beside the line, line as drawn. For the visitors first old print, and then a switch in the game between rock carving and half seen. Recorded in [U8](../../docs/GDD/questions.md#u8).
 
 ## The page
 

@@ -14,7 +14,16 @@ One life of 36 turns, about ten to fifteen minutes. You can also start at the cr
 
 **What was filled in to make it work, and is not agreed:** all numbers and all seven ideas. That only links make food. That a young one keeps half of what it replaces. That a hungry, cold or beaten generation counts the same. That signs feed, carry, think and clean in the society. That one of you dies for each number the animal is short against the ice. That worn cards recover when the deck is shuffled, and all cards grow by 1 with each age.
 
-The pictures are the old prints from [E16](../e16-paper/README.md). How they are used is still being chosen.
+## The look
+
+The pictures are drawn the way the owner chose them in the [look workshop](../e16-paper/README.md) (U6, U7), and the icons as chosen in the [icon workshop](../e19-icons/README.md) (U8).
+
+- **Cell:** an engraved skin in pond water, rough cut parts with a coloured edge, tubes from edge to edge where neighbours share a sign. The slips lie on the inside of the ring.
+- **Creature:** a big head and brass pins, standing on everything that lived before it. It shows no numbers until you tap it, and then all of them at once: "All slips, when tapped."
+- **Society:** folds up out of a book, on the sheets of the ages before it. The people have your creature's head. A flag says how many work there. The woodcut clouds are the smoke: none, up to four.
+- **Encounters:** a switch in the corner of the cell and the creature changes them between rock drawings and half seen in the dark, and remembers it. The owner asked for it, to compare the two in play.
+
+**Filled in, and not agreed:** the slips also show by themselves while you choose a place for a young one. The weather behind the creature is what the world asks of it: snow, night, a river, drought, ice, or a rival in the distance. A herd and a swarm have company, and what is rooted has roots. The skin card has no old print, so its scales are drawn here. The fourth age jumps from the press to the engine, because this life has four ages and the pictures have six.
 
 ## What the simulated player found
 

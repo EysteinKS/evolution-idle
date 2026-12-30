@@ -1691,9 +1691,9 @@ Example: the snail on the Shell card is an ammonite, and Jaws is a skull instead
 
 What makes today's icons cute is mostly the smiles and the round shapes, not the line or the colours.
 
-Status: Agreed 2026-12-30. **Cards:** sharp pen. **Visitors:** old prints, cut out of the same books as the pictures. **Faces:** nobody. **Colour:** beside the line. **Line:** as drawn.
+Status: Agreed 2026-12-30. **Cards:** sharp pen. **Faces:** nobody. **Colour:** beside the line. **Line:** as drawn.
 
-Still to do: some old prints are stand-ins, because the books have no such picture. The virus is the weakest.
+**Visitors:** first old prints, and soon after: "Could I maybe get an in-game toggle for encounter icons between rock drawings and half-seen?" So both are in the three games, [E18](lab.md#experiments), and can be switched during play. Which one stays is open.
 
 ## Making it (P)
 
