@@ -1,10 +1,10 @@
 // The table in the Field Guide look: one run being played. The rules, the previews and the touch are the game's own; what is drawn is new.
 // Every question opens as a page of the book, printed on the ink of its chapter: blue out there, black inside you, yellow for time and this run, paper for the rest.
-import * as R from '../rules/run.js?v=187c183'; import * as Me from '../rules/meta.js?v=187c183'; import { habit, onward } from '../rules/habit.js?v=187c183';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=187c183';
-import { art, suit, glyph } from './art.js?v=187c183'; import { living } from './living.js?v=187c183'; import { body, seats, widths } from './body.js?v=187c183'; import * as Kit from './kit.js?v=187c183';
-import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=187c183';
-import * as Mo from './motion.js?v=187c183'; import { moves, inOrder } from './moves.js?v=187c183';
+import * as R from '../rules/run.js?v=9d5148a'; import * as Me from '../rules/meta.js?v=9d5148a'; import { habit, onward } from '../rules/habit.js?v=9d5148a';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, WAY_OF, PATHS, pair } from '../rules/cards.js?v=9d5148a';
+import { art, suit, glyph } from './art.js?v=9d5148a'; import { living } from './living.js?v=9d5148a'; import { body, seats, widths } from './body.js?v=9d5148a'; import * as Kit from './kit.js?v=9d5148a';
+import { $, el, clone, fmt, tiny, sign, low, cap, many, calm, coin, flood } from './util.js?v=9d5148a';
+import * as Mo from './motion.js?v=9d5148a'; import { moves, inOrder } from './moves.js?v=9d5148a';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', bolt = () => `<i class="g">${glyph('energy')}</i>`;
 export const nameOf = (c) => (c.g ? 'Great ' + low(nm(c.k)) : nm(c.k));

@@ -1,6 +1,6 @@
 // The icons. Cards are drawn with a sharp pen, what the world asks and what it gives are rock drawings, and whoever comes to visit is only half seen.
 // Colours come from the page: --i ink, --wash the second colour, --q what is cut out of the black, --c the ground. Where the drawings came from: lab/e19-icons.
-import { sharp } from './d-lines.js?v=7b0268f'; import { rock } from './d-rock.js?v=7b0268f'; import { dark } from './d-dark.js?v=7b0268f';
+import { sharp } from './d-lines.js?v=9d5148a'; import { rock } from './d-rock.js?v=9d5148a'; import { dark } from './d-dark.js?v=9d5148a';
 const SETS = { sharp, rock, dark }, mem = new Map(), turned = (q) => { const t = [q.scale ? `translate(24 24) scale(${q.scale}) translate(-24 -24)` : '', q.rot ? `rotate(${q.rot} 24 24)` : ''].join(' ').trim(); return t ? ` transform="${t}"` : ''; };
 export function icon(dir, k, small = 0) { const id = `${dir}|${k}|${small ? 1 : 0}`; let s = mem.get(id); if (s !== undefined) return s; const q = SETS[dir](k, { small }); if (!q) s = ''; else { const r = turned(q); s = `<svg class="ic ${dir}" viewBox="0 0 48 48" aria-hidden="true">${q.block ? `<path class="bk" d="${q.block}"/>` : ''}${q.lay.filter((z) => z[1]).map(([c, d, w]) => (c === 'w' ? `<g class="w"><path${r} d="${d}"/></g>` : `<path class="${c}"${r}${w ? ` stroke-width="${w}"` : ''} d="${d}"/>`)).join('')}</svg>`; } mem.set(id, s); return s; }
 // the same, as shapes for a canvas: [class, path, line width, turn]

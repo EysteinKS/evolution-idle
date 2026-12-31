@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#17161c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="page.css?v=187c183"><link rel="stylesheet" href="icons.css?v=187c183">
+<link rel="stylesheet" href="page.css?v=9d5148a"><link rel="stylesheet" href="icons.css?v=9d5148a">
 </head>
 <body><div id="app" class="lab"><p class="wait">Sharpening the pens …</p></div>
 <script type="module">
-import { pictures } from './pictures.js?v=187c183'; import { show } from './main.js?v=187c183'; const app = document.querySelector('#app');
+import { pictures } from './pictures.js?v=9d5148a'; import { show } from './main.js?v=9d5148a'; const app = document.querySelector('#app');
 await Promise.race([Promise.all([pictures(), document.fonts.load('800 18px Besley'), document.fonts.load('700 13px "Libre Franklin"')]), new Promise((r) => setTimeout(r, 8000))]).catch(() => 0);
 let was = innerWidth; show(app); addEventListener('resize', () => { if (innerWidth !== was || !document.querySelector('.sheetnote')) { was = innerWidth; show(app); } }); document.body.dataset.ready = 1;
 </script></body>

@@ -1,6 +1,6 @@
 // Round three: life. The puppets move, lose pieces and get new ones, with the timing of the field guide (play/ui/motion.js).
-import * as P from './paper.js?v=187c183'; import * as C from './creature.js?v=187c183'; import * as Cell from './cell.js?v=187c183'; import * as Soc from './society.js?v=187c183'; import * as Kit from '../e13-guide/ui/kit.js?v=187c183'; import * as M from '../e13-guide/ui/motion.js?v=187c183'; import { KINDS, WAYS } from '../e13-guide/rules/cards.js?v=187c183'; import { scraps } from './bits.js?v=187c183';
-import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=187c183'; import { small } from './small.js?v=187c183';
+import * as P from './paper.js?v=9d5148a'; import * as C from './creature.js?v=9d5148a'; import * as Cell from './cell.js?v=9d5148a'; import * as Soc from './society.js?v=9d5148a'; import * as Kit from '../e13-guide/ui/kit.js?v=9d5148a'; import * as M from '../e13-guide/ui/motion.js?v=9d5148a'; import { KINDS, WAYS } from '../e13-guide/rules/cards.js?v=9d5148a'; import { scraps } from './bits.js?v=9d5148a';
+import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=9d5148a'; import { small } from './small.js?v=9d5148a';
 const { HIT, MOVE, PAGE } = M;
 // the same curves as the pages, worked out for a canvas
 const bez = (css) => { const [a, b, c, d] = css.match(/-?[\d.]+/g).map(Number), f = (t, p, q) => 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3; return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; f(m, a, c) < x ? (lo = m) : (hi = m); } return f((lo + hi) / 2, b, d); }; };

@@ -1,5 +1,5 @@
 // Small things every page uses: the number on its paper ticket, eyes, scraps, signs.
-import { art } from '../art.js?v=7b0268f'; import { INK, PALE, PAPER, SUIT, DPR, canvas, rad, rng, toothed, mix } from './paper.js?v=7b0268f';
+import { art } from '../art.js?v=9d5148a'; import { INK, PALE, PAPER, SUIT, DPR, canvas, rad, rng, toothed, mix } from './paper.js?v=9d5148a';
 export const FONT = (px, w = 800) => `${w} ${px}px Besley,Georgia,serif`, SANS = (px, w = 700) => `${w} ${px}px "Libre Franklin",Arial,sans-serif`;
 export const sign = (g, s, x, y, r) => { g.beginPath(); if (s === 'F') { g.moveTo(x, y - r); g.lineTo(x + r, y + r * 0.8); g.lineTo(x - r, y + r * 0.8); g.closePath(); g.fill(); } else if (s === 'C') { g.moveTo(x, y - r * 1.1); g.lineTo(x + r * 1.1, y); g.lineTo(x, y + r * 1.1); g.lineTo(x - r * 1.1, y); g.closePath(); g.fill(); } else if (s === 'B') { g.lineWidth = r * 0.65; g.arc(x, y, r * 0.75, 0, 7); g.stroke(); } else { g.lineWidth = r * 0.62; g.lineCap = 'round'; g.moveTo(x - r, y + r * 0.25); g.bezierCurveTo(x - r * 0.4, y - r * 1.3, x + r * 0.35, y + r * 1.3, x + r, y - r * 0.25); g.stroke(); } };
 // The picture from the card, drawn on a canvas: the same lines, so a part can be named without its card.

@@ -1,7 +1,7 @@
 // Round four, second helping. The owner asked for more options for five choices: what joins the parts of a cell, where the creature
 // stands, where the society stands, what changes with the ages, and the smoke. The first options of each are in cell.js, creature.js and society.js.
-import { PARTS, lay, string, sheet, torn, ring, smooth, trace, mix, rng, INK, PAPER, DPR, lerp, clamp, rad, toothed, canvas } from './paper.js?v=7b0268f';
-import { print, layer, ruled, stipple, scene, CREAM } from './prints.js?v=7b0268f';
+import { PARTS, lay, string, sheet, torn, ring, smooth, trace, mix, rng, INK, PAPER, DPR, lerp, clamp, rad, toothed, canvas } from './paper.js?v=9d5148a';
+import { print, layer, ruled, stipple, scene, CREAM } from './prints.js?v=9d5148a';
 
 const TAU = Math.PI * 2;
 // Turn the page so that a lies at zero and b lies straight to the right of it.

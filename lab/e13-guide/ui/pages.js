@@ -1,9 +1,9 @@
 // Every page that isn't the table, in the Field Guide look: between lives, this life, goals, the shelf, decks, the world, challenges, the end, the help.
 // The chapters stand along the right edge, as in a real guide. The ink says which chapter it is: blue is where you begin, yellow is this life, red is an end, black is what is buried.
-import * as R from '../rules/run.js?v=187c183'; import * as Me from '../rules/meta.js?v=187c183'; import * as T from '../rules/tree.js?v=187c183';
-import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, COMBOS, TROUBLES, FINDS } from '../rules/cards.js?v=187c183';
-import { art, suit, glyph } from './art.js?v=187c183'; import { portrait } from './living.js?v=187c183'; import { treeView, warm } from './treeview.js?v=187c183'; import * as Kit from './kit.js?v=187c183'; import { cellOf } from './body.js?v=187c183';
-import { $, el, fmt, low, cap, many, calm, coin, flood, LAB, MINE } from './util.js?v=187c183'; import * as Mo from './motion.js?v=187c183'; import { arrive } from './moments.js?v=187c183';
+import * as R from '../rules/run.js?v=9d5148a'; import * as Me from '../rules/meta.js?v=9d5148a'; import * as T from '../rules/tree.js?v=9d5148a';
+import { WATERS, KINDS, LAYERS, SUITS, WORLD, DEEDS, PLAIN, WAYS, PATHS, COMBOS, TROUBLES, FINDS } from '../rules/cards.js?v=9d5148a';
+import { art, suit, glyph } from './art.js?v=9d5148a'; import { portrait } from './living.js?v=9d5148a'; import { treeView, warm } from './treeview.js?v=9d5148a'; import * as Kit from './kit.js?v=9d5148a'; import { cellOf } from './body.js?v=9d5148a';
+import { $, el, fmt, low, cap, many, calm, coin, flood, LAB, MINE } from './util.js?v=9d5148a'; import * as Mo from './motion.js?v=9d5148a'; import { arrive } from './moments.js?v=9d5148a';
 
 const nm = (k) => KINDS[k]?.n || 'an idea', G3 = ['gene', 'instinct', 'idea'], g = (k) => `<i class="g">${glyph(k)}</i>`;
 const GOALART = { first: 'enzyme', chain: 'fibre', busy: 'plasmid', colony: 'bubble', seven: 'gene', munch: 'hungry', mito: 'mito', creature: 'eyes', green: 'chloroplast', breath: 'breather', quiet: 'quiet', nofood: 'bubble', munch3: 'giant', early: 'light', mono: 'many', hunter: 'jaws', swarm: 'longlegs', herd: 'herd', rooted: 'reef', wings: 'wings', brain: 'brain', placenta: 'placenta', society: 'fire', calm: 'stranger', ways: 'tail', shelf: 'bones', big: 'fat', irontools: 'irontools', sails: 'sails', printing: 'printing', steam: 'steam', bank: 'bank', computer: 'computer', edit: 'geneedit', towns: 'houses', all: 'school', pairs: 'writing', end: 'telescope', end2: 'quick' };

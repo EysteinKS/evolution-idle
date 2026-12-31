@@ -1,7 +1,7 @@
 // One life: three games that share cards. The cell has a turn every turn, the animal every third, the town every ninth.
 // Cards go up, rules and trouble come down. No screen here, only what happens. Every function takes a position and gives a new one, so a page can always show what would happen.
 // G.S is what you own from the trees, added up (tree.js). All numbers were tuned with bot.mjs.
-import { FAM, KINDS, HELPS, SPECIAL, PLAIN, FAMS, SIGNS, face, signOf, signsOf, isPlain, up, pair, mixOf, ACTS, STEPS, TROUBLE, ENDS, BRINGS, BRINGS_YOU, WORLD, ON, ASKS, WAYS, PATHS, IDEAS, REASONS, STAR } from './cards.js?v=7b0268f';
+import { FAM, KINDS, HELPS, SPECIAL, PLAIN, FAMS, SIGNS, face, signOf, signsOf, isPlain, up, pair, mixOf, ACTS, STEPS, TROUBLE, ENDS, BRINGS, BRINGS_YOU, WORLD, ON, ASKS, WAYS, PATHS, IDEAS, REASONS, STAR } from './cards.js?v=9d5148a';
 // S is never changed during a life, so every position shares it
 const copy = (o) => { if (o === null || typeof o !== 'object') return o; if (Array.isArray(o)) { const n = o.length, a = new Array(n); for (let i = 0; i < n; i++) a[i] = copy(o[i]); return a; } const q = {}; for (const k in o) q[k] = k === 'S' ? o.S : copy(o[k]); return q; }, clone = copy, sum = (l, f) => l.reduce((a, x, i) => a + f(x, i), 0);
 export const GEN = 3, AGE = 9, ERA = 36, HAND = 3, SLOTS = 3, BAD = 3, ROOM = 7;

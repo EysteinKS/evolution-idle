@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which page is up.
-import * as R from '../rules/life.js?v=7b0268f'; import * as Me from '../rules/meta.js?v=7b0268f'; import { KINDS, face } from '../rules/cards.js?v=7b0268f';
-import * as D from './draw.js?v=7b0268f'; import { art, glyph } from './art.js?v=7b0268f'; import { table } from './table.js?v=7b0268f'; import { pages } from './pages.js?v=7b0268f'; import { $, el, load, save, many, low, coin, KEY, MINE, OLD } from './util.js?v=7b0268f'; import * as Kit from './kit.js?v=7b0268f'; import * as Mo from './motion.js?v=7b0268f'; import { arrive } from './moments.js?v=7b0268f';
+import * as R from '../rules/life.js?v=9d5148a'; import * as Me from '../rules/meta.js?v=9d5148a'; import { KINDS, face } from '../rules/cards.js?v=9d5148a';
+import * as D from './draw.js?v=9d5148a'; import { art, glyph } from './art.js?v=9d5148a'; import { table } from './table.js?v=9d5148a'; import { pages } from './pages.js?v=9d5148a'; import { $, el, load, save, many, low, coin, KEY, MINE, OLD } from './util.js?v=9d5148a'; import * as Kit from './kit.js?v=9d5148a'; import * as Mo from './motion.js?v=9d5148a'; import { arrive } from './moments.js?v=9d5148a';
 
 const query = new URLSearchParams(location.search), app = $('#app'), V = 3; if (query.get('pace')) Mo.pace(+query.get('pace'));      // ?pace=0.25 is quarter speed
 const was = load(), S = was?.v === V ? was : { v: V, M: Me.newMeta(), G: null }, late = () => { Me.migrate(S.M); if (S.G) R.upgrade(S.G); }, keep = () => save({ v: V, M: S.M, G: S.G });
@@ -34,7 +34,7 @@ function begin() { const M = S.M; M.was = { ...M.lv }; M.salt ||= 1 + Math.floor
 const board = table(app, S, { keep, moment, over, page: (p) => view.open(p, Mo.touched(), () => board.hide()) });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { const old = view.lift(); view.hide(); board.show(); Mo.shut(old, Mo.box($('.play .menu'))); }, async jump(k) {
   if (k === 'back') { const t = JSON.parse(localStorage.getItem(MINE)); localStorage.removeItem(MINE); S.M = t.M; S.G = t.G; }
-  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=7b0268f')).LATER[k](); }
+  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=9d5148a')).LATER[k](); }
   late(); keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else if (!S.M.runs) first(); else view.open('life'); } });
 addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 function first() { begin(); moment({ scene: 'cover', ink: 'blue', h: 'You are life', t: 'At the moment that means one cell, some warm water, and four kinds of card. It will get out of hand.', small: 'Grow as far as you can. Every life ends, and what you have learned stays.', b: 'Begin', then: () => board.render() }); }

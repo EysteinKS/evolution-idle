@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17161c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..900;1,500..700&family=Libre+Franklin:wght@500..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui/kit.css?v=187c183">
+<link rel="stylesheet" href="ui/kit.css?v=9d5148a">
 <style>
 html,body{overflow:visible;height:auto;background:var(--paper)}main{max-width:820px;margin:auto}
 .cov{background:var(--ink);color:var(--paper);padding:22px 14px 20px}.cov h1{font-size:clamp(46px,14vw,84px);line-height:.88;letter-spacing:-.035em}.cov p{font-size:16px;line-height:1.36;margin-top:14px;max-width:34em}
@@ -41,7 +41,7 @@ section>h2{font-size:27px;padding:15px 14px 13px;border-top:2.5px solid var(--in
   <div class="end"><p>This is a proposal. Say which ones you like, which ones are in the way, and where you miss one.</p><a href="play.html">Play</a><a href="index.html">Every page of the game</a></div>
 </main>
 <script type="module">
-import { SEE } from './see.js?v=187c183';
+import { SEE } from './see.js?v=9d5148a';
 // see: where it starts. taps: what is tapped before, and last what makes it move. own: it moves by itself as soon as it is there.
 const H = '[data-hand="{hand}"]', S = '[data-slot="{slot}"]', GO = '[data-go]', way = (k) => ({ see: 'part', taps: [`[data-key="${k}"]`, GO] }), END = '[data-do="end"]', SKIP = '[data-do="skip"]', P = '.pages:not(.mo-old) ', born = ['.born button:nth-child(1)', '.born button:nth-child(2)'];
 const ALL = [

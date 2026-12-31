@@ -1,6 +1,6 @@
 // B · From inside. One black body, cut open. Every part is a room with its card on the wall, pipes run between the rooms that belong together, and the staff is you, several thousand times.
-import { INK, PAPER, BLUE, YELLOW, RED, GREY, SOFT, S, W, TAU, sin, cos, abs, min, max, PI, f, rad, lerp, at, P, p, c, e, l, g, mv, D, bend, clip, times, rnd, amount, ft, hypot, atan2, you, eyes, stamp, blob, pic, soot } from './lib.js?v=187c183';
-import { art } from '../e13-guide/ui/art.js?v=187c183'; import { KINDS } from '../e13-guide/rules/cards.js?v=187c183';
+import { INK, PAPER, BLUE, YELLOW, RED, GREY, SOFT, S, W, TAU, sin, cos, abs, min, max, PI, f, rad, lerp, at, P, p, c, e, l, g, mv, D, bend, clip, times, rnd, amount, ft, hypot, atan2, you, eyes, stamp, blob, pic, soot } from './lib.js?v=9d5148a';
+import { art } from '../e13-guide/ui/art.js?v=9d5148a'; import { KINDS } from '../e13-guide/rules/cards.js?v=9d5148a';
 const has = (b) => { const m = {}; for (const q of b) if (q) m[q.k] = max(m[q.k] || 0, q.v || 1); return m; };
 const sg = (k) => KINDS[k].s, rr = (x, y, w, h, r) => { r = min(r, w / 2, h / 2); return `M${f(x + r)} ${f(y)}h${f(w - 2 * r)}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(r)}v${f(h - 2 * r)}a${f(r)} ${f(r)} 0 0 1 ${f(-r)} ${f(r)}h${f(-(w - 2 * r))}a${f(r)} ${f(r)} 0 0 1 ${f(-r)} ${f(-r)}v${f(-(h - 2 * r))}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(-r)}z`; };
 // a room: the card's colour, the card's picture, a floor and somebody at work. (x, y) is its middle

@@ -1,6 +1,6 @@
 // Round two: the best of round one, drawn again on real pages of the field guide.
-import * as P from './paper.js?v=187c183'; import * as C from './creature.js?v=187c183'; import * as Cell from './cell.js?v=187c183'; import * as Soc from './society.js?v=187c183'; import * as Kit from '../e13-guide/ui/kit.js?v=187c183'; import { art, glyph } from '../e13-guide/ui/art.js?v=187c183'; import { KINDS } from '../e13-guide/rules/cards.js?v=187c183'; import { scraps } from './bits.js?v=187c183';
-import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=187c183'; import { meadow } from './round1.js?v=187c183';
+import * as P from './paper.js?v=9d5148a'; import * as C from './creature.js?v=9d5148a'; import * as Cell from './cell.js?v=9d5148a'; import * as Soc from './society.js?v=9d5148a'; import * as Kit from '../e13-guide/ui/kit.js?v=9d5148a'; import { art, glyph } from '../e13-guide/ui/art.js?v=9d5148a'; import { KINDS } from '../e13-guide/rules/cards.js?v=9d5148a'; import { scraps } from './bits.js?v=9d5148a';
+import { T, chip, TABS, value, cellSuits, societyState } from './state.js?v=9d5148a'; import { meadow } from './round1.js?v=9d5148a';
 // What a card would do in each place. Words for the pictures only, not rules.
 export const JOBS = { head: 'Meets', back: 'Shields', belly: 'Feeds', legs: 'Flees', tail: 'Keeps' };
 const OUT = { cell: [['hungry', 12, 'Eats 4 a turn'], ['vent', 11, 'For the cell'], ['stranger', 5, 'Would join you']], creature: [['hungry', 24, 'Takes your place'], ['river', 16, 'In 3 turns'], ['stranger', 8, 'Has a gift']], society: [['giant', 31, 'Wants the hill'], ['clay', 20, 'New cards'], ['stranger', 9, 'Wants to trade']] };

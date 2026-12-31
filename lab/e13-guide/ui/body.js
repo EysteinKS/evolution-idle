@@ -1,6 +1,6 @@
 // The body on the table: where the parts sit, what they sit in, and the vessels between them. The parts are buttons on top; this draws what is behind them.
 // Three layers, three kinds of plate. The cell is a black silhouette and you look into it. The creature stands on paper with a pointer from every part. The society is a map with roads.
-import { el, calm } from './util.js?v=187c183';
+import { el, calm } from './util.js?v=9d5148a';
 
 const FILL = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, INK = '#17161c', PAPER = '#fcfcfa';
 const TAU = Math.PI * 2, { sin, cos, abs, max, min, round } = Math, r1 = (x) => round(x * 10) / 10;
