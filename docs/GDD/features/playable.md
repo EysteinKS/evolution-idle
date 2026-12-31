@@ -140,6 +140,7 @@ And not built:
 
 ## Changelog
 
+- 2026-12-30 — The half-seen visitors show their teeth, eyes and claws again. The pale colour they are cut out in was never set on the table, so they were black on black. `test-tap.mjs` now fails when that happens.
 - 2026-12-30 — One card from every hand, after the owner asked why more could be played. Filling an empty place had been free, and further cards could be paid for. That was filled in, and it went against "draw three, play one". What gave another card now gives a new hand.
 - 2026-12-30 — Placing, swapping and combining redone, at the owner's request. Every part shows what a card would make of it (`?`, `✕` or the result). A card laid on a part offers Swap and Combine side by side, each with what goes in, what comes out and what it does to the food. Before, a second tap on the same part switched between them. "Put back" undoes it.
 - 2026-12-30 — What an independent tester found: a marked choice is never thrown away by the black button, what is about to be hit stays marked while a part goes up, numbing says beforehand which sign it takes, and a tap on a tree can't open the tab beside it. "Buy every small step" shows from the fifth life.
