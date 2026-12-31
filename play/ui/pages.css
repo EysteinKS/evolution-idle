@@ -53,7 +53,7 @@ html:not(.tall) .about{font-size:14px;gap:4px;padding:7px 12px}html:not(.tall) .
 html.tall .find{height:min(380px,41vh);align-content:space-evenly}html.tall .find .ic,html.tall .find>button>.glyph{width:60px;height:60px}html.tall .find>button{min-height:116px;font-size:14px}html.tall .find b{font-size:14px}
 html.tall .spotted{gap:14px 8px;padding-top:20px}html.tall .spotted button{max-height:80px;max-width:80px}html.tall .kinds{gap:7px;padding-top:14px}html.tall .kinds .ic{width:42px;height:42px}
 .buried:not(:has(ul)){justify-content:center}.buried .ghostcell{margin:auto}
-.places .h{font-size:14.5px;letter-spacing:-.02em}.places>button{padding-right:2px!important;gap:5px!important}.places .ic{width:28px;height:28px}.runp .keep+.s{margin-top:8px}.kinds .mk{right:-2px;top:-3px}
+.places .h{font-size:14.5px;letter-spacing:-.02em}.places>button{padding-right:5px!important;gap:5px!important}.places .ic{width:28px;height:28px}.runp .keep+.s{margin-top:8px}.kinds .mk{right:-2px;top:-3px}
 dialog.full:focus{outline:0;box-shadow:none}.moment.is-cover h1{font-size:clamp(58px,17vw,72px);line-height:.88;letter-spacing:-.035em}.moment.is-cover .cover{flex:1}.moment.is-cover header{padding-bottom:12px}
 html.tall .picks{align-content:end}html.tall .picks button{min-height:158px;gap:16px;font-size:16px}html.tall .picks .plate{--w:92px!important;zoom:1.18}html.tall .picks .pin{width:88px;height:88px}html.tall .picks .pin .ic{width:64px;height:64px}html.tall .picks .t3{font-size:23px}html.tall .picks em{font-size:16px}
 .wake header p{margin-top:7px}html.tall .kinds4.n4{grid-template-columns:1fr 1fr}html.tall .kinds4.n4 button{padding:4px 4px 6px 2px;grid-template:1fr auto auto 1fr/auto 1fr;justify-items:start;text-align:left;column-gap:6px;align-content:center}html.tall .kinds4.n4 img{grid-row:1/5}html.tall .kinds4.n4 .h{grid-row:2}html.tall .kinds4.n4 small{grid-row:3}html.tall .kinds4 .h{font-size:20px}html.tall .kinds4.n6 .h{font-size:16px}html.tall .kinds4.n6 .glyph{width:64px;height:64px;margin:14px 0 8px}html.tall .kinds4 small{font-size:14px}html.tall .kinds4.n4 button:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
@@ -84,7 +84,7 @@ html:not(.tall) .low .h.long{font-size:21px;line-height:25.5px}
 
 /* the new prints: a place is a pond with your cell in it, and a picture on the page is a small drawing on its own colour */
 .swim{position:relative;display:block;overflow:hidden;min-height:90px;padding:0;margin-right:44px}.swim canvas,.swim .under{position:absolute;inset:0}.shore .top{padding-bottom:10px}
-.shore{--wash:var(--paper);--pale:var(--paper);--c:var(--blue)}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0!important;border-top:2.5px solid var(--ink)}.places>button{border-left:2px solid var(--ink)}.places>button:first-child{border-left:0}.places>button:last-child{padding-right:44px!important}.places .pic{width:28px;height:28px;display:block}.places [aria-pressed=true]{background:var(--ink);color:var(--paper)}.places [aria-pressed=true] .ic{--i:var(--paper);--wash:var(--soft);--pale:var(--soft);--q:var(--ink);--c:var(--ink)}
+.shore{--wash:var(--paper);--pale:var(--paper);--c:var(--blue)}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 42px 0 0!important;border-top:2.5px solid var(--ink)}.places>button{border-left:2px solid var(--ink)}.places>button:first-child{border-left:0}.places .pic{width:28px;height:28px;display:block}.places [aria-pressed=true]{background:var(--ink);color:var(--paper)}.places [aria-pressed=true] .ic{--i:var(--paper);--wash:var(--soft);--pale:var(--soft);--q:var(--ink);--c:var(--ink)}
 .pages,.moment{--pale:var(--grey)}
 .find .ic{--wash:none;--q:var(--g);--c:var(--g)}.find .in .ic{--wash:var(--yellow);--c:var(--yellow)}.find .sel .ic{--i:var(--paper);--q:var(--ink);--c:var(--ink)}.on-red .find .in .ic{--wash:var(--paper);--c:var(--paper)}
 .troubles{grid-template-columns:repeat(3,1fr)}.troubles .ic{--q:var(--g)}.troubles [aria-pressed=true] .ic{--i:var(--paper);--q:var(--ink)}
@@ -102,10 +102,10 @@ html:not(.tall) .low .h.long{font-size:21px;line-height:25.5px}
 .seg button{letter-spacing:-.01em}
 .eqs .pin{width:26px;height:26px}.kinds .mk .pin .ic,.eqs .pin .ic{width:76%;height:76%}.kinds .mk .pin{outline:2px solid var(--paper);display:grid}
 .fr .slab.mini,.fr .slab:has(>.suit:only-child){min-width:23px;padding:0 3px}.figs .fr{min-width:0;max-width:100%}.figs .fr:has(>.ic:nth-child(3)){gap:1px}.figs .fr:has(>.ic:nth-child(3))>.ic{width:33px;height:33px}
-html:not(.tall) .places{margin-right:36px!important}html:not(.tall) .places>button:last-child{padding-right:2px!important}
+html:not(.tall) .places{margin-right:42px!important}
 .swim{display:block;overflow:hidden;position:relative}
 .swim .pool{position:absolute;left:0;right:0}
-@media(max-width:380px){.places .ic,.places .pic{width:22px;height:22px}.places .h{font-size:13.5px}}
+@media(max-width:430px){.places>button{padding-left:7px!important}.places .ic,.places .pic{width:24px;height:24px}}@media(max-width:380px){.places>button{gap:4px!important;padding-left:5px!important}.places .ic,.places .pic{width:20px;height:20px}.places .h{font-size:13px;letter-spacing:-.03em}}
 html.squat .figs>div{padding:3px 0!important}html.squat .figs p{font-size:13px;line-height:1.15}html.squat .figs .h{font-size:15px}html.squat .spotted{gap:4px 6px!important;padding-top:7px!important}
 .lead.small{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center}.lead.small dt{display:grid;place-items:center}.lead.small dt>.ic,.lead.small dt>.glyph{width:34px;height:34px}.lead.small dt>.glyph{width:26px;height:26px}
 .fr .plate .suit{display:none}.fr .plate>.pc{left:6%;width:88%;bottom:18%}.fr .plate>.n{display:none}

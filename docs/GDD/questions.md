@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-31 · 141 questions · 95 agreed · 14 to test · 3 deferred · 27 open · 2 changed by a later answer
+**Updated:** 2026-12-31 · 141 questions · 103 agreed · 14 to test · 3 deferred · 18 open · 3 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,18 +9,7 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-**Now:** the private page "Then and now" shows the game before the rework next to the live one, and stores the answers. What is back already is listed under [then and now](features/playable.md#then-and-now).
-
-- [D11](#d11) When does somebody turn up? Asked again.
-- [D32](#d32) Does anybody friendly come by?
-- [D33](#d33) What do you get for winning an encounter?
-- [D34](#d34) Does a part's number make food?
-- [D35](#d35) What does a pair do that makes nothing?
-- [D36](#d36) What does the end of an age offer?
-- [M9](#m9) What happens in the week before the first creature? Asked again.
-- [D37](#d37) Can you lay a card into the world?
-- [D38](#d38) How much is there to find in the cell?
-- [D39](#d39) Does the air change?
+**Now:** nothing waits. The ten questions about what comes back from before the rework are answered, and all of it is in [the playable version](features/playable.md#then-and-now).
 
 **The rest:**
 
@@ -609,7 +598,7 @@ Status: To test in the [playable version](features/playable.md) (planned as E9) 
 - The trees carry it: the cell stays the same, and what you buy between runs makes the difference.
 - Small tasks: each run has a goal of its own, and it takes a number of them to become a creature.
 
-Status: Open, asked again 2026-12-31. The version from 2026-12-29 followed the pick. In the live game the four actions open on turn 4, 7, 10 and 13 instead, and a place opens when something has gone up. The new pick ties the stages to what you send up: the bar towards the creature gets steps, and every step opens a place or an action.
+Status: Agreed 2026-12-31. By what you send up: the bar towards the creature gets steps, and every step opens a place or an action. Asked twice. The version from 2026-12-29 followed the first pick, and the one after the rework opened the four actions by the clock.
 
 ## Creatures (C)
 
@@ -1083,7 +1072,7 @@ Example: Your creature is cold and a germ got in. The next draw can find fur, or
 - One card from each deck: You see one per layer and play one. Choosing the card is choosing the layer.
 - Only when something gets in: The cells rest until a germ or a meal calls them.
 
-Status: Agreed 2026-12-28. You choose which deck to draw from. Reopened in part by [L12](#l12), 2026-12-30: the higher layers have a turn less often.
+Status: Agreed 2026-12-28. You choose which deck to draw from. Reopened in part by [L12](#l12), 2026-12-30: the higher layers have a turn less often. In the live game each layer draws from its own deck when it has its turn. The owner was shown that on 2026-12-31, among what had changed, and did not miss the old way.
 
 ### D4
 
@@ -1165,7 +1154,7 @@ Status: Agreed 2026-12-28. You do, and treasure brings trouble. What you do in a
 - After every few cards you play: The world answers you, and every play has a price.
 - By the clock: Something new waits when you come back.
 
-Status: Agreed 2026-12-28. At the start, and when you make it. Asked again 2026-12-31, because the live game has brought somebody nearly every turn since the rework, by the clock. In a simulated first life, 80 of 100 cards are now played on visitors. With somebody every other turn it was 64, and swapping, combining and actions went from 9 to 26. The new pick is half and half: the clock every other turn, and drifting and an empty deck bring more. Until the owner answers, the agreed rule stands and the game differs from it.
+Status: Changed 2026-12-31: half and half. The clock brings somebody every other turn, and drifting and an empty deck bring more. The first answer, 2026-12-28, was at the start, and when you make it. It was asked again because the rework had brought somebody nearly every turn. In a simulated first life, 80 of 100 cards were then played on visitors. With somebody every other turn it was 64, and swapping, combining and actions went from 9 to 26.
 
 ### D12
 
@@ -1425,7 +1414,7 @@ Status: Agreed 2026-12-30. All the same: draw three, play one, and used cards ar
 - Only from the tree: rivers and amber are bought, and until then everybody out there bites.
 - Strangers at once **(pick)**: now and then it is a stranger with a card for you, and rivers, pools and amber still come from the tree. The first lives need a reason to look up, and the tree keeps something to sell.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. Strangers at once. Now and then it is a stranger with a card for you, from the first life. Rivers, pools and amber still come from the tree.
 
 ### D33
 
@@ -1435,7 +1424,7 @@ Status: Open (new 2026-12-31)
 - Genes for later: nothing more for this life, unless it is bought in the tree.
 - Food, if it was close **(pick)**: a narrow win feeds you well, and an easy one hardly at all. It makes the right card better than the highest one.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. Food, if it was close. Growing up stays with what you send up.
 
 ### D34
 
@@ -1445,7 +1434,7 @@ Status: Open (new 2026-12-31)
 - Only links count: every neighbour of its own sign gives 1 food, and the number is only how much it can take.
 - The weaker end counts **(pick)**: a link makes more when both ends are strong. Where you put a card still matters, and so does growing it.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. The weaker end counts. It settles what a part’s number does for food. Whether some parts count each other in other ways is still open ([D27](#d27)).
 
 ### D35
 
@@ -1454,7 +1443,7 @@ Status: Open (new 2026-12-31)
 - The part still grows, by 1 or 2 **(pick)**: trying is never worse than the ordinary use, and doubles have a use.
 - They only swap places: a ✕ means don't bother.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. The part still grows, by 1 or 2. The ✕ now only says that nothing new came out ([D4](#d4)).
 
 ### D36
 
@@ -1464,7 +1453,7 @@ Status: Open (new 2026-12-31)
 - Any three: a surprise every time, and nothing to work towards.
 - One for what you did: one card has a reason, and two are a surprise.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. What you did. All three have a reason, and each card says it.
 
 ### D37
 
@@ -1474,7 +1463,7 @@ Status: Open (new 2026-12-31)
 - No: a treasure is taken once, and then it is gone.
 - On what you have won **(pick)**: a river you have won stays until the age ends, and cards laid there make it give more. It needs nothing new on the screen.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. On what you have won: a river you have won stays until the age ends, and cards laid there make it give more. This is the place in the world that [D16](#d16) asked for.
 
 ### D38
 
@@ -1484,7 +1473,7 @@ Status: Open (new 2026-12-31)
 - 13 kinds, 28 pairs.
 - About 20 kinds **(pick)**: still with three faces, and a few with two signs, which can hold two chains together. It means about twenty new drawings.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. 29 kinds, 48 pairs, all with a face in each of the three games, and eight of them with two signs.
 
 ### D39
 
@@ -1494,7 +1483,7 @@ Status: Open (new 2026-12-31)
 - Lodgers and viruses do that job: one becomes a mitochondrion, and the other can be read.
 - Once, in the second age **(pick)**: it is announced, it comes once, and a mitochondrion breathes it. The lodger you let stay turns out to be the answer.
 
-Status: Open (new 2026-12-31)
+Status: Agreed 2026-12-31. Once, in the second age: announced, and a mitochondrion breathes it.
 
 ## Trees (T)
 

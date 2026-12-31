@@ -19,7 +19,7 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 | What a layer can't take goes up, and only the top layer ends the run ([L8](../questions.md#l8)) | A hit runs from part to part, then into the animal. Against an extinction, what the animal is short of is paid in people |
 | Trouble that doesn't bite: sleep, a lodger, a thief, a virus, and light that turns a part against you. It says beforehand what it will do ([R15](../questions.md#r15)) | On the blue strip, and on the part it will hit |
 | Every age brings its own trouble, and so do your choices ([L17](../questions.md#l17)) | Every idea has a "But" |
-| Once there is a creature, the cell can mind itself, and calls you when something is about to go wrong or very right ([L13](../questions.md#l13)) | "Auto", next to a new hand |
+| Once there is a creature, the cell can mind itself, and calls you when something is about to go wrong or very right ([L13](../questions.md#l13)) | "Auto", next to a new hand. It fills places and actions, swaps, uses pairs you know, and stops for a stranger or a treasure |
 | One thing comes at all three layers: a timer, a demand, an offer ([L11](../questions.md#l11)) | Who comes by, what the world asks, the next idea. The ice, bad air and the comet come at all three at once |
 | The body is places with jobs, and a card does something else in each ([C10](../questions.md#c10)) | Head, back, belly and legs |
 | All creatures play one game, and the way of life leans it ([C11](../questions.md#c11), [C3](../questions.md#c3)) | When something larger wakes up |
@@ -36,6 +36,16 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 | Combining shows a question mark (never tried), a cross (makes nothing) or the result, and nothing happens before you confirm ([D4](../questions.md#d4)) | Choose a card, and every part shows its mark. Choose a part, and a view shows the ways side by side |
 | A replaced part does its deed on the way out, stronger the longer it has sat there, and comes back ([D12](../questions.md#d12)) | Swap: send the old one up, or take its last act |
 | An encounter asks for a number, and a sign helps ([D15](../questions.md#d15)) | The small sign beside the number. A card of that sign counts 4 more |
+| The clock brings somebody every other turn. Drifting and an empty deck bring more ([D11](../questions.md#d11)) | The blue strip, and the calendar behind the open tab |
+| Now and then it is a stranger, with a card for you ([D32](../questions.md#d32)) | On the blue strip, with the card it carries |
+| A narrow win feeds you well, an easy one hardly at all ([D33](../questions.md#d33)) | "Beat it" says how much food it is |
+| A link makes more when both ends are strong ([D34](../questions.md#d34)) | The number on each link |
+| A pair that makes nothing still makes the part grow, by 1 or 2 ([D35](../questions.md#d35)) | Combine, after the ✕ |
+| The cards at the end of an age are for what you did, and say so ([D36](../questions.md#d36)) | The page "Age 1 is over" |
+| What you have won out there stays until the age ends, and cards laid there make it give more ([D37](../questions.md#d37), [D16](../questions.md#d16)) | Tap a river you have won with a card in hand |
+| 29 kinds of card for the cell and 48 pairs, eight kinds with two signs, and every kind with three faces ([D38](../questions.md#d38)) | The shelf, tab Cell |
+| Oxygen comes once, in the second age, and a mitochondrion breathes it ([D39](../questions.md#d39)) | It is announced a few turns before |
+| The bar towards the creature has steps, and each opens a place or an action ([M9](../questions.md#m9)) | The bar beside the food, and "Send up", which says what comes next |
 | Decks don't shrink. A card on a part gives one back, except on an empty place and at work ([D14](../questions.md#d14)) | The part you replace, or a plain card, comes back to your hand |
 | An action is a slot that takes a card and works until it is used up. Encounters are kept apart ([D25](../questions.md#d25)) | Actions: the four corners of the pond, asking for a sign. Encounters: the blue strip at the top, asking for a number |
 | Only knowledge survives a run, and you build the first deck from what you have unlocked ([D6](../questions.md#d6), [D13](../questions.md#d13)) | Life, First deck |
@@ -54,18 +64,22 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 | The singularity ends this version ([S3](../questions.md#s3)) | The sixth idea |
 | The look and the icons ([U4](../questions.md#u4), [U6](../questions.md#u6), [U7](../questions.md#u7), [U8](../questions.md#u8)) | Everywhere |
 
-**Pace.** Agreed: a first creature after about a week, a first society after about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)). The simulated player, who plays carefully, wakes its first creature in life 6 to 10, its first society around life 28, and reaches the singularity around life 32. At two lives a day that is three to five days, then two weeks, then sixteen days. **That is faster than agreed,** and the last step is far too short. People will be slower than it, and nobody knows how much.
+**Pace.** Agreed: a first creature after about a week, a first society after about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)). The simulated player, who plays carefully, wakes its first creature in life 9 to 16 and its first society in life 26 to 32 (three careers of 60 lives). At two lives a day that is five to eight days, then about two weeks. **The creature is where it was agreed to be, and the society comes twice as fast as agreed.** People will be slower than the simulated player, and nobody knows how much.
 
 ## Filled in, not agreed
 
 **The cell**
 
-- **A ring of four places,** up to seven later. Neighbours with the same sign link up, and each link makes 1 food for both. A part alone makes nothing. So it matters where a card goes.
+- **A ring of four places,** up to seven later. Neighbours with the same sign link up, and a link makes a third of its weaker end in food. A part alone makes nothing. So it matters where a card goes.
 - **The first hand of a turn is free.** A new one costs food, and more each time. Some nodes and one idea make one or two of them free.
 - **Who comes by has a number and a time.** One sign helps, and counts 4 more. The same number or more beats them, and the card comes back: 2 stronger after a narrow win, 1 after a clear one, and no stronger after an easy one. A smaller card shrinks them and is worn down until the deck is shuffled. Or you feed it first: it grows, and so does what you get for beating it.
 - **What a part does last** depends on its sign, and is stronger the longer it has sat there: Food pays, Thread shoves somebody away, Code makes a neighbour stronger, Bag takes some of the next hit.
-- **Four actions** open on turn 4, 7, 10 and 13 of the first lives, and stay open after that. *Eat* takes Food and gives food every turn, *Guard* takes Bag and softens the first hit, *Drift* takes Thread, holds small ones off and finds treasures, *Copy* takes Code and copies your strongest part. A card at work loses a third each turn.
-- **13 families of cards** with three faces each, and 28 pairs that make something. Four are plain. The other nine have a rule on every face.
+- **What the six steps open, and where they stand:** Eat at 2% of the way, a place at 6%, Guard at 11%, Drift at 18%, Copy at 28%, and another place at 45%.
+- **Four actions.** *Eat* takes Food and gives food every turn, *Guard* takes Bag and softens the first hit, *Drift* takes Thread, holds small ones off and finds treasures, *Copy* takes Code and copies your strongest part. A card at work loses a third each turn, and a busy action can take a new card, which sends the old one home.
+- **What the kinds do.** 25 kinds have three faces: four are plain, and the other 21 have a rule on every face. Four are guests that never go up: a stray, a lodger, waste and oxygen. The names come from the version before the rework, but most of the rules on the faces are new.
+- **Mixed neighbours pay best.** Starch makes food by itself unless starch is beside it, and a mitochondrion or breathing makes more only of a link to another kind. Before that, the simulated player filled the whole ring with starch.
+- **What strangers carry:** most often a stray, which becomes a mitochondrion or a chloroplast in the right company. The card lies on top of the next hand.
+- **Oxygen harms whoever is beside it** until it is thrown out, combined, or breathed.
 - **At the end of a generation, a part may go up,** and what stays has grown by 1. A plain card comes back in its place.
 
 **The creature**
@@ -104,7 +118,7 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 The simulated player gets most for the cell's tree in the crowded pond, the rain pool and the vent field, and most for the creature's in the mudbank and under the ice. In the vent field and the crowded pond it never reached a society in seven lives each, so those two may be too hard later on.
 
 - **Eight challenges** with three ranks each: wake a creature, wake a society, and wake a society when waking anything takes twice as much.
-- **41 goals,** the fossil shelf with 28 places, and 10% more of everything you keep for every singularity.
+- **47 goals,** the fossil shelf with 28 places, and 10% more of everything you keep for every singularity.
 - **Waiting cards** go into the creature's and the society's deck when they wake. The room for them comes from the trees.
 - **Alerts lie over the tabs until you close them.** Lessons and what is new stay. The answer to a move leaves with the next one.
 - **A calendar** behind the open tab, and a page behind the food line that says where it comes from.
@@ -127,17 +141,17 @@ The owner, 2026-12-31: "See if there are other regressions from before the gamep
 - What happened comes as an alert that stays until the player closes it, one at a time, in place of the line of text above the hand.
 - What each link makes is written on it, and a page shows where the food comes from.
 
-**To come back, because it was agreed:**
+**Asked, answered and built the same day:** [D11](../questions.md#d11), [M9](../questions.md#m9) and [D32](../questions.md#d32) to [D39](../questions.md#d39). They stand among the agreed rules above.
+
+**Back because it was agreed earlier:**
 
 - Auto also calls the player for good news, and uses actions, swaps and pairs ([L13](../questions.md#l13)).
-- More places for cards held back ([D16](../questions.md#d16)).
+- More places for cards held back ([D16](../questions.md#d16)), bought in the cell's tree.
 - An action that is busy can take a new card.
-- Challenges give a card of their own, and there are goals for feeding.
-- A life that is past its best says so.
+- Every challenge gives a card of its own, and there are goals for feeding.
+- A life that is long past its best says so.
 
-**Asked:** [D11](../questions.md#d11), [M9](../questions.md#m9) and [D32](../questions.md#d32) to [D39](../questions.md#d39).
-
-**Claude would leave these as they are now.** They follow from the three games, but the owner hasn't agreed to it yet:
+**Changed, and it stays that way.** The owner was shown these eight on 2026-12-31, asked to mark what they missed, and marked none:
 
 - A fixed clock: three turns a generation, nine an age.
 - Cards keep their number and their sign when they go up.
@@ -152,9 +166,7 @@ The owner, 2026-12-31: "See if there are other regressions from before the gamep
 
 Agreed, but the three games left them out or changed them:
 
-- **A card can be given to a rival, or put into the world** ([D16](../questions.md#d16)). It can be held back, once that is bought.
-- **You choose which deck to draw from** ([D3](../questions.md#d3)). Here every layer draws from its own deck when it has its turn, as [L12](../questions.md#l12) already hinted.
-- **The world deck is drawn at the start, and when you cause it** ([D11](../questions.md#d11)). Here somebody comes by the clock.
+- **A card can be given to a rival and stay with it** ([D16](../questions.md#d16)). Here you can feed somebody, and get the card back when you beat them.
 - **One world deck for all three layers, where size decides who meets it** ([D9](../questions.md#d9)). Here only the cell finds treasures.
 
 And not built:
@@ -169,17 +181,19 @@ And not built:
 ## Known weak spots
 
 - **Nobody but testers has played it.** The owner, 2026-12-30: "Three games in one seems fine. Will probably need some human testing for feedback." How to do that is in [E18](../../../lab/e18-three/README.md#testing-with-people).
-- **Between the first creature and the first society lie about 25 lives,** and a little more than half of them wake a creature. Waters, challenges and two trees have to carry them.
+- **Between the first creature and the first society lie about 15 lives,** and a little more than half of them wake a creature. Waters, challenges and two trees have to carry them.
 - **Copy makes a late cell deck very large.** One life had 226 cards ([D29](../questions.md#d29)).
 - **Late lives are long.** A life with a society takes 90 to 130 turns, and a tap for every choice. The cell's own mind takes most of it, once you have it.
 
 - **The end of a first life can feel decided.** A tester lost a part or two a turn towards the end, with no hand that could have saved it.
+- **The way from a creature to a society is too short,** see the pace above.
 - **What goes up is often just the largest number.** A new kind counts double, and which sign you send decides how the creature lives, but neither is enough of a pull yet.
 - **Most of the first genes come from goals,** so the first lives feel alike however they went.
 - **Nobody new has seen a society.** The tester got as far as the first creature.
 
 ## Changelog
 
+- 2026-12-31 — The owner's ten answers to "Then and now" are in the game: 29 kinds and 48 pairs, strangers, food for narrow wins, links by their weaker end, growing parts after a ✕, gifts with a reason, treasures that stay until the age ends, oxygen, and steps on the way to the creature. 89 new cutouts from old prints ([sources](../../../play/ui/paper/SOURCES.md)). Auto, holding back, busy actions and challenges got back what had been agreed before. The pace was set again after it.
 - 2026-12-31 — The buttons at the foot were hidden behind the phone's own buttons on the owner's phone. The page no longer goes under them, and on a screen that is too low the picture in a view shrinks, never the foot. The two cards in "a card over a part" lie side by side again on narrow phones. The checkers now also look at 411 × 748.
 - 2026-12-31 — What the rework had lost in the cell, at the owner's request: signs on encounters, a full view for a card against an encounter and for a card on a part, last acts, and alerts the player closes. The pace was set again after it. What else is different is listed under [then and now](#then-and-now), with ten questions.
 - 2026-12-30 — The half-seen visitors show their teeth, eyes and claws again. The pale colour they are cut out in was never set on the table, so they were black on black. `test-tap.mjs` now fails when that happens.

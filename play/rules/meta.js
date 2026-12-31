@@ -127,7 +127,7 @@ export function finish(G, M) {
 }
 
 // ── when a life has given what it had ── what it pays for each turn, against the best it has done. ago: how long since it was worth more
-export const pace = (G, M) => { const p = payout(G, M), n = CURS.reduce((a, c, l) => a + p[c] * [1, 3, 6][l], 0) / Math.max(4, G.turn), best = Math.max(G.best || 0, n); return { n, best, past: G.turn > 11 && n < 0.85 * best }; };
+export const pace = (G, M) => { const p = payout(G, M), n = CURS.reduce((a, c, l) => a + p[c] * [1, 3, 6][l], 0) / Math.max(4, G.turn), best = Math.max(G.best || 0, n); return { n, best, past: G.turn > 24 && n < 0.7 * best }; };
 
 // ── somebody who has played before the rules changed ── levels that no longer exist are paid back, and pairs that make something now are no longer known as nothing
 export function migrate(M) { delete M.acts; for (const id of Object.keys(M.lv)) { const n = NODE[id]; if (!n) delete M.lv[id]; else if (M.lv[id] > n.max) { M.cur[n.cur] += refund(n, M.lv[id]); M.lv[id] = n.max; } } for (const p of Object.keys(M.known)) if (MIX[p]) { if (M.known[p]) M.known[p] = MIX[p]; else delete M.known[p]; } else M.known[p] = 0; tidy(M); return M; }

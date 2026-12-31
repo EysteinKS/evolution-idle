@@ -29,11 +29,11 @@ const beside = (G, i) => { const L = G.cell.ring, n = L.length; return [L[(i + 1
 const third = (v) => Math.ceil(v / TUNE.third), choked = (G, i) => { const L = G.cell.ring, n = L.length; return [L[(i + 1) % n], L[(i + n - 1) % n]].some((p) => p?.f === 'oxygen'); };
 export const holdsOn = (a, b) => mine(a) && mine(b) && a.f !== 'waste' && b.f !== 'waste' && (akin(a, b) || a.f === 'chloroplast' || b.f === 'chloroplast');
 // what the link between a place and the next one makes
-export const link = (G, i) => { const L = G.cell.ring, j = (i + 1) % L.length, a = L[i], b = L[j]; if (i === j || !holdsOn(a, b)) return 0; const f = [a.f, b.f]; return (third(Math.min(a.v, b.v)) * (f.includes('breather') ? 3 : f.includes('mito') ? 2 : 1) + own(G, 'kin0')) * (water(G, 'deep') ? 0.5 : 1) * (choked(G, i) || choked(G, j) ? 0.5 : 1); };
+export const link = (G, i) => { const L = G.cell.ring, j = (i + 1) % L.length, a = L[i], b = L[j]; if (i === j || !holdsOn(a, b)) return 0; const f = [a.f, b.f]; return (third(Math.min(a.v, b.v)) * (a.f === b.f ? 1 : f.includes('breather') ? 3 : f.includes('mito') ? 2 : 1) + own(G, 'kin0')) * (water(G, 'deep') ? 0.5 : 1) * (choked(G, i) || choked(G, j) ? 0.5 : 1); };
 export const links = (G, i) => (link(G, i) + link(G, (i + G.cell.ring.length - 1) % G.cell.ring.length)) / 2;
 const gain = (G, p) => (is(p, 'F') && has(G, 'cooking') ? 2 : 1) * (1 + ownEach(G, 'earn', p) / 100) * (1 + own(G, 'earn0') / 100) * (G.chal === 'snow' ? 0.67 : 1);
 export function earns(G, i) { const p = G.cell.ring[i]; if (!p) return has(G, 'farming') ? 2 : 0; if (!mine(p)) return 0;
-  return (links(G, i) + ((p.f === 'starch' ? third(p.v) : 0) + (p.f === 'lysosome' ? G.row.filter((w) => !w.won).length : 0) + (is(p, 'F') ? (water(G, 'vents') ? 2 : 0) + own(G, 'sunny') : 0)) * (choked(G, i) ? 0.5 : 1)) * gain(G, p); }
+  return (links(G, i) + ((p.f === 'starch' && !beside(G, i).some((q) => q?.f === 'starch') ? third(p.v) : 0) + (p.f === 'lysosome' ? G.row.filter((w) => !w.won).length : 0) + (is(p, 'F') ? (water(G, 'vents') ? 2 : 0) + own(G, 'sunny') : 0)) * (choked(G, i) ? 0.5 : 1)) * gain(G, p); }
 // the food of one link, with all that its two ends add to it
 export const linkFood = (G, i) => { const L = G.cell.ring, n = link(G, i); return n ? (n / 2) * (gain(G, L[i]) + gain(G, L[(i + 1) % L.length])) : 0; };
 export const income = (G) => Math.round(sum(G.cell.ring, (_, i) => earns(G, i)) + (has(G, 'sails') ? 2 * new Set(G.cell.ring.filter(mine).flatMap((p) => [...signs(p)])).size : 0) + (water(G, 'deep') ? 2 * new Set(G.cell.ring.filter(mine).map((p) => p.f)).size : 0));
@@ -92,7 +92,8 @@ export function tell(G, h, t) { const c = G.cell.hand[h], half = Math.floor(c.v 
   if (t.rise) return { rise: true, old, now: m, up: rises(G, 0, old), back: has(G, 'printing') ? { f: old.f, v: old.m } : plainOf(c) };
   const x = old && !t.swap && mixes(G, c, old); if (old && !t.swap && !x) { const by = akin(c, old) ? 2 : 1; return { old, dud: true, by, now: old.v + by, back: plainOf(c) }; } return x ? { old, mix: x, now: x === c.f && x === old.f ? Math.max(m, old.v) + Math.ceil(Math.min(m, old.v) / 2) : mixUp(G, m, old.m), back: plainOf(c) } : { old, now: m, ...(old ? { act: lastAct(G, t.i), back: { f: old.f, v: (old.m || old.v) + 2 * own(G, 'recall') } } : {}) }; }
 // Playing a card gives one back. It lies on top of the next hand, and only of that one
-const topped = (C) => { const l = C.hand.filter((c) => c.top); for (const c of l) delete c.top; C.disc.push(...C.hand.filter((c) => !l.includes(c))); return l; };
+// next: a gift that waits on top of the deck. It lies in the hand from the next one on
+const topped = (C) => { const l = C.hand.filter((c) => c.top); for (const c of l) { delete c.top; delete c.next; } C.disc.push(...C.hand.filter((c) => !l.includes(c))); return l; };
 // what is left of a card that was used up: a plain one of its sign, half as large
 export const plainOf = (c) => ({ f: PLAIN[sign(c)] || 'gene', v: Math.max(2, Math.floor(c.v / 2)) });
 const plain = (G, s, v) => card(G, PLAIN[s] || 'gene', Math.max(2, v)), back = (G, c) => { const p = plainOf(c); G.cell.hand.push({ ...card(G, p.f, p.v), top: 1 }); };
@@ -114,9 +115,9 @@ const learn = (G, a, b, x) => { const p = pair(a, b); if (!(p in G.found)) G.fou
 // A copy goes into the deck, and with a quiet virus in the ring there are two
 function copies(G, f, v) { for (let i = 0; i < (inRing(G, 'quiet') ? 2 : 1); i++) G.cell.disc.push(card(G, f, v)); }
 // what you win: a stranger has a card with it, and a treasure gives at once and then stays until the age ends
-function take(G, w, n) { G.st.finds++; if (w.k === 'stranger') { G.st.hosts = (G.st.hosts || 0) + 1; made(G, w.gift.f, 0); G.cell.hand.push({ ...card(G, w.gift.f, w.gift.v), top: 1 }); return; } w.won = 1; w.used = G.turn; delete w.fed; gives(G, w, n); if (own(G, 'domestic') && G.body.on) G.body.disc.push(card(G, pick(G, SPECIAL), w.n)); }
+function take(G, w, n) { G.st.finds++; if (w.k === 'stranger') { G.st.hosts = (G.st.hosts || 0) + 1; made(G, w.gift.f, 0); G.cell.hand.push({ ...card(G, w.gift.f, w.gift.v), top: 1, next: 1 }); return; } w.won = 1; w.used = G.turn; delete w.fed; gives(G, w, n); if (own(G, 'domestic') && G.body.on) G.body.disc.push(card(G, pick(G, SPECIAL), w.n)); }
 function gives(G, w, n) { const C = G.cell, L = C.ring.filter(mine), top = (l) => l.sort((a, b) => b.v - a.v)[0]; if (w.k === 'river') { C.played = 0; draw(G, C, C.hand.length + n); came(G); } if (w.k === 'iron' && L.length) { const p = top(L); p.m += n; p.v += n; } if (w.k === 'clay') for (const p of L) { p.m += n; p.v += n; } if (w.k === 'salt') { for (const q of G.row) if (!good(q)) q.n -= n; G.row = G.row.filter((q) => { if (q.n < 1) lets(G, q); return q.n > 0; }); }
-  if (w.k === 'light') G.food += n; if (w.k === 'pool') C.hand.push({ ...card(G, pick(G, SPECIAL), n), top: 1 }); if (w.k === 'reef') for (const l of ['hand', 'deck', 'disc']) for (const c of C[l]) if (c.f !== 'virus') { c.v += n; if (c.full) c.full += n; } if (w.k === 'amber') { const c = top(loose(G)); if (c) copies(G, c.f, (c.full || c.v) + n); } }
+  if (w.k === 'light') G.food += n; if (w.k === 'pool') C.hand.push({ ...card(G, pick(G, SPECIAL), n), top: 1, next: 1 }); if (w.k === 'reef') for (const l of ['hand', 'deck', 'disc']) for (const c of C[l]) if (c.f !== 'virus') { c.v += n; if (c.full) c.full += n; } if (w.k === 'amber') { const c = top(loose(G)); if (c) copies(G, c.f, (c.full || c.v) + n); } }
 // what goals look at
 function note(G) { const st = G.st, L = G.cell.ring; for (const p of L) if (mine(p)) { st.top = Math.max(st.top, p.v); made(G, p.f, 0); } st.linked = Math.max(st.linked, L.length > 3 && L.every(mine) ? sum(L, (_, i) => (beside(G, i).some((q) => holdsOn(q, L[i])) ? 1 : 0)) : 0); st.busy = Math.max(st.busy, Object.values(G.cell.acts).filter(Boolean).length); st.food = Math.max(st.food, income(G)); if (L.length > 3 && L.every(mine) && [...signs(L[0])].some((q) => L.every((p) => is(p, q)))) st.mono = 1; return G; }
 

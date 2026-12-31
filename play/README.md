@@ -15,7 +15,7 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | `test-tap.mjs` | Plays whole lives in a browser, by tapping. The moves are the simulated player's, the taps are real |
 
 - **Look at it:** `python3 -m http.server 5200` from the root of the repository, then `/play/`. `?seed=3` makes chance repeatable.
-- **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (half a minute), then `node play/bot.mjs later`, which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
+- **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (some minutes: run it in the background), then `node play/bot.mjs later` (some minutes too), which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
 - **After changing a screen:** `node play/test-tap.mjs`, also with `--from 12` and `--size 360x640`, and the checks under "Nothing shifts" below. `--shot folder` keeps a picture of everything new it meets.
 - **A state is never changed, only replaced.** Every move in `life.js` takes a life and returns a new one. So the table can play a move on the side and show the difference, and previews never guess.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
