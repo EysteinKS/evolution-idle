@@ -3,63 +3,87 @@
 // One card, three faces. It is a cell part, turns over when it goes up, and is a body part, and then a work in the town. The number and the sign stay.
 export const SIGNS = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, PLAIN = { F: 'enzyme', T: 'fibre', C: 'gene', B: 'bubble' };
 export const LAYERS = [{ id: 'cell', name: 'Cell' }, { id: 'creature', name: 'Creature' }, { id: 'society', name: 'Society' }];
-// family | sign | then for each face: key, name, what it does there, a remark
+// family | signs | then for each face: key, name, what it does there, a remark. Some have two signs, and hold on to both
 const LINES = `
 enzyme F | enzyme, Enzyme, , Cuts food into smaller food. | jaws, Jaws, , Lights the room and then closes it. | cooking, Cooking, , Digestion outsourced.
-starch F | starch, Starch, Makes 2 food by itself, Sunshine for later. | gut, Gut, On the belly: the animal eats a third less, Seven metres of patience. | farming, Farming, Whoever works here feeds 1 more, The grass tamed you. It was very patient.
+starch FB | starch, Starch, Makes a third of its number by itself, Sunshine for later. | gut, Gut, On the belly: the animal eats a third less, Seven metres of patience. | farming, Farming, Whoever works here feeds 1 more, The grass tamed you. It was very patient.
 mito F | mito, Mitochondrion, Its links make double, Has its own genes and never lets you forget it. | wings, Wings, On the legs: a river asks half, Skin between long fingers and a lot of nerve. | steam, Steam engine, Work here counts double and so does its smoke, Boiling water taken seriously.
-chloroplast F | chloroplast, Chloroplast, Makes 2 food for each neighbour of another sign, Eats light. Smug about it. | teeth, Teeth, On the head: a beaten rival is meat, Small stones with a purpose. | fire, Fire, Whoever works here warms: winter and the ice ask 1 less, Handle with care. Nobody did.
+chloroplast FC | chloroplast, Chloroplast, Holds on to any neighbour whatever its sign, Eats light. Smug about it. | teeth, Teeth, On the head: a beaten rival is meat, Small stones with a purpose. | fire, Fire, Whoever works here warms: winter and the ice ask 1 less, Handle with care. Nobody did.
+lysosome FB | lysosome, Lysosome, Makes 1 food for everybody out there, A stomach the size of nothing. | venom, Venom, On the head: a rival asks a third less, Digestion, delivered. | sewers, Sewers, The town can stand 6 more smoke, What the town would rather not discuss.
+engulf F | engulf, Engulf, Whoever you beat leaves 3 more food, Dinner is a matter of perspective. | beak, Beak, On the head: it answers a drought and counts three times, Teeth, but lighter. Ask a bird. | fishing, Fishing, Work here makes no smoke, Engulfing, with a view of the lake.
+breather F | breather, Breathing, Its links make three times as much, The poison became fuel. | lungs, Lungs, On the belly: the legs count a quarter more, A bag that learned to come back for more. | smithy, Smithy, Raiders are 3 fewer, Lungs, for iron.
 fibre T | fibre, Fibre, , A thread with ambitions. | claws, Claws, , A handshake you remember. | roads, Roads, , Worn by feet and then argued about.
 flagellum T | flagellum, Flagellum, Swims aside: hits go past it, A bundle of threads that rows towards lunch. | longlegs, Long legs, On the legs: you choose between two roads, Mostly leg with some animal on top. | wheel, Wheel, Whoever works here carries 1 more, Invented once. Reinvented weekly.
 cilia T | cilia, Cilia, What turns up takes a turn longer, Rowing but as a team. | fins, Fins, A river counts them three times, Legs were a phase. | sails, Sails, Whoever carries here also feeds 1, The wind was going there anyway.
+foot TB | foot, False foot, Every card counts 2 more against somebody, It is not a foot. It is just going that way. | trunk, Trunk, On the head: it answers a river too, A nose that wanted to be a hand. | market, Market, 2 food for every other work in the town, Two fish for a goat. No refunds.
+skeleton T | skeleton, Skeleton, Your weakest part grows 1 every turn, Bones, for somebody who hasn’t any. | spine, Backbone, On the back: every place counts a tenth more, An argument for standing up. | bridge, Bridge, A river asks a third less, A backbone, with traffic on it.
 gene C | gene, Snippet, , Knows one thing and says it often. | song, Song, , Says “this is my tree” in eleven verses. | stories, Stories, , Memory you can lend to others.
-receptor C | receptor, Receptor, You draw one card more, Somebody has to answer the door. | eyes, Eyes, On the head: one more young to choose from, The same gene steered your cell towards the light. | telescope, Telescope, Whoever works here thinks 1 more, Bad news for the centre of the universe.
+receptor CT | receptor, Receptor, You draw one card more, Somebody has to answer the door. | eyes, Eyes, On the head: one more young to choose from, The same gene steered your cell towards the light. | telescope, Telescope, Whoever works here thinks 1 more, Bad news for the centre of the universe.
 nucleus C | nucleus, Nucleus, Its neighbours grow 1 more in a generation, The library. No food or drinks. | brain, Brain, On the head: a young one keeps more of what was there, Uses a fifth of your food to worry. | printing, Printing press, An idea costs 3 less, Made mistakes affordable.
+ribosome C | ribosome, Ribosome, The first card you play every turn counts 2 more, Reads genes aloud, in protein. | memory, Memory, On the head: what it has met before asks a tenth less, Where the food was. Also where the teeth were. | writing, Writing, An idea costs 2 less, Invented for receipts. Poetry came later.
+plasmid C | plasmid, Plasmid, Cards at work lose a fifth at a time not a third, A spare gene, passed around like gossip. | ears, Ears, On the head: night asks half, Two jaw bones moved up and took a new job. Really. | post, Post, Whoever thinks here also carries 1, Neither snow nor rain. Dogs, sometimes.
+spindle CT | spindle, Spindle, With every age a copy of your strongest part joins the deck, Pulls until there are two of you. | eggs, Eggs, On the belly: every young one is 2 stronger, Plan B, in a box. | school, School, Every work grows by 1 with every age, Sit still, and learn about running.
+quiet C | quiet, Quiet virus, Whatever is copied is copied twice, It settled down and learned the language. | placenta, Placenta, On the belly: the animal survives one more bad generation, Built with a gene from a virus. Really. | vaccine, Vaccine, No virus gets into the cell, A wanted poster for your blood.
 bubble B | bubble, Bubble, , An inside and an outside. A good start. | skin, Skin, , Keeps you in. | granary, Granary, , You store the grain. The mice hear about it.
 membrane B | membrane, Thick membrane, Every hit is 1 smaller, Skin before there was anybody to wear it. | fur, Fur, Winter and the ice count it three times, Warmth stays in. Opinions stay out. | houses, Houses, 2 more people with every age, Skin but for everybody at once.
-spore B | spore, Spore, Eaten: it goes back to your deck whole, It can wait. It is extremely good at waiting. | shell, Shell, On the back: takes 3 more off each hit on the cell, A house you can’t be late for. | walls, Walls, No thief and no lodger gets in, Keeps them out or you in. Views differ.`;
+spore B | spore, Spore, Eaten: it goes back to your deck whole, It can wait. It is extremely good at waiting. | shell, Shell, On the back: takes 3 more off each hit on the cell, A house you can’t be late for. | walls, Walls, No thief and no lodger gets in, Keeps them out or you in. Views differ.
+vacuole B | vacuole, Vacuole, Grows 2 more in a generation, A bag. That is the whole idea. | fat, Fat, On the belly: going hungry is not a bad generation, Tomorrow’s lunch, already packed. | bank, Bank, The food you keep grows by a tenth but never by more than 20, Fat, with interest.
+pump BC | pump, Pump, A new hand costs a third less, In, out, in, out. It has never asked why. | heart, Heart, On the belly: the animal heals 3 more in a generation, Has not had a day off. | clock, Clock, All work counts a tenth more, Invented so that people could be late.
+slime B | slime, Slime, Viruses and numbing do nothing, Unpleasant, and proud of it. | scales, Scales, On the back: an extinction asks a quarter less, They overlap, like excuses. | baths, Baths, Whoever works here cleans 1 more, Where the town keeps its opinions warm.`;
 export const FAM = {}, KINDS = {};
 for (const line of LINES.trim().split('\n')) { const [head, ...faces] = line.split(' | '), [f, s] = head.split(' '); FAM[f] = faces.map((x) => x.split(', ')[0]).concat(s);
   faces.forEach((x, l) => { const [k, n, t, ...rest] = x.split(', '); KINDS[k] = { n, l, s, f, t, line: rest.join(', ') }; }); }
-KINDS.gene.n = 'Snippet'; KINDS.lodger = { n: 'Lodger', l: 0, s: 'N', f: 'lodger', t: '', line: 'It says it is only for the night.' }; KINDS.virus = { n: 'Virus', l: 0, s: 'N', f: 'virus', t: '', line: 'It came for a visit.' };
+// These live in the cell and nowhere else. They have no face further up, so they can’t be sent there.
+export const GUESTS = { stray: 'FC', waste: 'F', oxygen: 'N', lodger: 'N', virus: 'N' };
+Object.assign(KINDS, { stray: { n: 'Stray bacterium', l: 0, s: 'FC', f: 'stray', t: '', line: 'Lost, small, and full of potential.' }, waste: { n: 'Waste', l: 0, s: 'F', f: 'waste', t: 'Its neighbours don’t hold on to it', line: 'Everybody’s, and therefore nobody’s.' }, oxygen: { n: 'Oxygen', l: 0, s: 'N', f: 'oxygen', t: 'Parts beside it make half', line: 'Somebody’s waste. Poison, for now.' },
+  lodger: { n: 'Lodger', l: 0, s: 'N', f: 'lodger', t: '', line: 'It says it is only for the night.' }, virus: { n: 'Virus', l: 0, s: 'N', f: 'virus', t: '', line: 'It came for a visit.' } });
 export const FAMS = Object.keys(FAM), SPECIAL = FAMS.filter((f) => !Object.values(PLAIN).includes(f)), isPlain = (f) => Object.values(PLAIN).includes(f);
-export const face = (f, layer) => FAM[f]?.[layer] || f, signOf = (f) => FAM[f]?.[3] || 'N';
+// signsOf: every sign it has. signOf: the first of them, which is the one it works by
+export const face = (f, layer) => FAM[f]?.[layer] || f, signsOf = (f) => FAM[f]?.[3] || GUESTS[f] || 'N', signOf = (f) => signsOf(f)[0], up = (f) => !!FAM[f];
 
 // What two families make. It is the same in all three games: what a bubble and an enzyme are in the cell, skin and jaws are on the body.
 export const pair = (a, b) => [a, b].sort().join('+');
-const MAKES = { starch: 'enzyme+bubble, chloroplast+bubble, enzyme+spore', mito: 'starch+flagellum, starch+cilia, starch+nucleus', chloroplast: 'mito+receptor, mito+gene, starch+receptor',
-  flagellum: 'fibre+enzyme, fibre+mito', cilia: 'fibre+fibre, flagellum+flagellum, fibre+membrane, flagellum+bubble', receptor: 'gene+enzyme, gene+membrane, gene+cilia', nucleus: 'gene+bubble, gene+spore, receptor+receptor',
-  membrane: 'bubble+bubble, bubble+fibre, membrane+enzyme', spore: 'membrane+membrane, nucleus+membrane, starch+membrane, nucleus+bubble' };
+const MAKES = { lysosome: 'enzyme+enzyme, slime+oxygen', flagellum: 'fibre+fibre', plasmid: 'gene+gene', vacuole: 'bubble+bubble, lysosome+waste', starch: 'bubble+enzyme, enzyme+waste', ribosome: 'enzyme+gene', foot: 'bubble+fibre', spindle: 'fibre+gene',
+  nucleus: 'bubble+gene, gene+plasmid, plasmid+plasmid', cilia: 'fibre+flagellum, flagellum+flagellum, flagellum+foot', skeleton: 'fibre+spindle, fibre+foot', engulf: 'enzyme+foot, engulf+foot', membrane: 'bubble+vacuole, vacuole+vacuole', slime: 'foot+foot, membrane+membrane, waste+waste',
+  spore: 'membrane+starch, membrane+vacuole, slime+starch', receptor: 'gene+membrane, membrane+plasmid, foot+gene', pump: 'enzyme+membrane, membrane+ribosome, vacuole+ribosome', mito: 'enzyme+stray, engulf+stray, lysosome+stray, foot+stray', chloroplast: 'mito+stray, starch+stray, vacuole+stray',
+  breather: 'mito+oxygen, chloroplast+oxygen', quiet: 'gene+virus, nucleus+virus, plasmid+virus, ribosome+virus' };
 export const MIX = {}; for (const [k, l] of Object.entries(MAKES)) for (const p of l.split(', ')) MIX[pair(...p.split('+'))] = k;
-export const mixOf = (a, b) => (FAM[a] && FAM[b] ? MIX[pair(a, b)] || null : null);
+export const mixOf = (a, b) => MIX[pair(a, b)] || null;
 
 // ── actions of the cell: a card goes in, works every turn, and is used up ──
 export const ACTS = {
-  eat: { n: 'Eat', s: 'F', at: 4, t: (n) => `Gives ${n} food every turn, and less each time` },
-  guard: { n: 'Guard', s: 'B', at: 7, t: (n) => `Takes ${n} off the first hit every turn, and less each time` },
-  drift: { n: 'Drift', s: 'T', at: 10, t: (n) => `Whoever is ${n} or less comes no closer. Something may float by` },
-  copy: { n: 'Copy', s: 'C', at: 13, t: (n) => `Every turn, a copy of your strongest part goes into the deck, up to ${n}` } };
+  eat: { n: 'Eat', s: 'F', t: (n) => `Gives ${n} food every turn, and less each time` },
+  guard: { n: 'Guard', s: 'B', t: (n) => `Takes ${n} off the first hit every turn, and less each time` },
+  drift: { n: 'Drift', s: 'T', t: (n) => `Whoever is ${n} or less comes no closer. Something may float by` },
+  copy: { n: 'Copy', s: 'C', t: (n) => `Every turn, a copy of your strongest part goes into the deck, up to ${n}` } };
+
+// ── the cell grows up ── steps on the way to a creature: how much of the way each of them is, and what it opens
+export const STEPS = [{ at: 0.02, act: 'eat' }, { at: 0.06, place: 1 }, { at: 0.11, act: 'guard' }, { at: 0.18, act: 'drift' }, { at: 0.28, act: 'copy' }, { at: 0.45, place: 1 }];
 
 // ── out there ──
 export const VISITORS = { hungry: ['Something hungry', 'Hungry'], quick: ['Something quick', 'Quick'], giant: ['Something enormous', 'Enormous'], many: ['A swarm', 'A swarm'], cold: ['The ice', 'The ice'], air: ['Bad air', 'Bad air'], comet: ['The comet', 'The comet'],
-  numb: ['Something numbing', 'Numbing'], lodger: ['A lodger', 'A lodger'], thief: ['A thief', 'A thief'], virus: ['A virus', 'A virus'], rays: ['Soot and hard light', 'Soot'] };
+  numb: ['Something numbing', 'Numbing'], lodger: ['A lodger', 'A lodger'], thief: ['A thief', 'A thief'], virus: ['A virus', 'A virus'], rays: ['Soot and hard light', 'Soot'], stranger: ['A lost stranger', 'A stranger', 'Small, polite, and looking for somewhere warm.'], oxygen: ['The air changes', 'Oxygen', 'Somebody has been eating light, and this is what is left.'] };
+// what a stranger may have with it
+export const BRINGS_YOU = ['stray', 'stray', 'stray', 'flagellum', 'vacuole', 'ribosome', 'engulf', 'membrane', 'foot', 'lysosome'];
 // The sign that helps against each of them, and what helps about it. It adds to the number of the card
 export const HELPS = { hungry: ['B', 'Teeth don’t like skin'], quick: ['F', 'Something with teeth catches it'], giant: ['C', 'It is large, and easy to talk to'], many: ['F', 'They are only here for the food'], cold: ['F', 'Something to burn'], air: ['C', 'Somebody has to learn to breathe it'], comet: ['B', 'Close everything, and wait'],
-  numb: ['T', 'It can’t numb who has left'], lodger: ['C', 'Read it the house rules'], thief: ['T', 'Run after it'], virus: ['B', 'Keep the door shut'], rays: ['C', 'Somebody has to mend the letters'],
+  numb: ['T', 'It can’t numb who has left'], lodger: ['C', 'Read it the house rules'], thief: ['T', 'Run after it'], virus: ['B', 'Keep the door shut'], rays: ['C', 'Somebody has to mend the letters'], stranger: ['C', 'It has a lot to tell'], oxygen: ['C', 'Somebody has to learn to breathe it'],
   river: ['T', 'Whoever rows gets there'], iron: ['F', 'It wants a fire'], clay: ['B', 'It sticks to skin'], salt: ['C', 'Every signal runs on it'], light: ['F', 'Somebody has to eat it'], pool: ['C', 'It is full of new ideas'], reef: ['B', 'Walls like other walls'], amber: ['T', 'Pull'] };
-export const TROUBLE = ['numb', 'lodger', 'thief', 'virus', 'rays'], ENDS = ['cold', 'air', 'comet'];
+export const TROUBLE = ['numb', 'lodger', 'thief', 'virus', 'rays', 'oxygen'], ENDS = ['cold', 'air', 'comet'];
 // What every age brings to the cell by itself. The first is while the cell is alone.
 export const BRINGS = [['numb', 'lodger'], ['virus', 'lodger'], ['many', 'thief'], ['rays', 'numb']];
 // Good things that turn up, if you put them in your world. Each brings a trouble of your choice.
+// It gives once when you win it, by its own number. Then it stays until the age ends, and every card you lay there makes it give again, by the number of the card.
+// n: how much for a number of p. says: what that is, in words
 export const WORLD = {
-  river: { n: 'River', short: 'River', t: 'Draw three more cards', line: 'It knows the way.' },
-  iron: { n: 'Iron', short: 'Iron', t: 'Your strongest part grows by 4', line: 'Patient stuff. Meets fire later.' },
-  clay: { n: 'Clay', short: 'Clay', t: 'Everything in the ring grows by 1', line: 'Sticky, patient, and good at holding hands.' },
-  salt: { n: 'Salt', short: 'Salt', t: 'Everybody out there loses 4', line: 'Every nerve you have runs on it.' },
-  light: { n: 'Good light', short: 'Good light', t: '6 food, and 4 more for each Food part', line: 'Somebody left the sun on.' },
-  pool: { n: 'Tide pool', short: 'Tide pool', t: 'A special card, 2 stronger, joins your hand', line: 'Twice a day, everything starts again.' },
-  reef: { n: 'Reef', short: 'Reef', t: 'All cards in your deck grow by 1', line: 'A city, before there were citizens.' },
-  amber: { n: 'Amber', short: 'Amber', t: 'A copy of your strongest card joins the deck', line: 'Do not clone anything.' } };
+  river: { n: 'River', short: 'River', t: 'Draw more cards, and play one of them', line: 'It knows the way.', by: (p) => Math.min(6, 2 + Math.floor(p / 8)), says: (n) => `Draw ${n} more cards, and play one of them` },
+  iron: { n: 'Iron', short: 'Iron', t: 'Your strongest part grows by a third of its number', line: 'Patient stuff. Meets fire later.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Your strongest part grows by ${n}` },
+  clay: { n: 'Clay', short: 'Clay', t: 'Everything in the ring grows', line: 'Sticky, patient, and good at holding hands.', by: (p) => 1 + Math.floor(p / 12), says: (n) => `Everything in the ring grows by ${n}` },
+  salt: { n: 'Salt', short: 'Salt', t: 'Everybody out there loses a third of its number', line: 'Every nerve you have runs on it.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Everybody out there loses ${n}` },
+  light: { n: 'Good light', short: 'Good light', t: 'Food, as much as its number', line: 'Somebody left the sun on.', by: (p) => p, says: (n) => `${n} food` },
+  pool: { n: 'Tide pool', short: 'Tide pool', t: 'A special card for your next hand', line: 'Twice a day, everything starts again.', by: (p) => Math.max(3, Math.round(p * 0.8)), says: (n) => `A special card of ${n} for your next hand` },
+  reef: { n: 'Reef', short: 'Reef', t: 'All cards in your deck grow', line: 'A city, before there were citizens.', by: (p) => 1 + Math.floor(p / 15), says: (n) => `All cards in your deck grow by ${n}` },
+  amber: { n: 'Amber', short: 'Amber', t: 'A stronger copy of your strongest card', line: 'Do not clone anything.', by: (p) => Math.floor(p / 6), says: (n) => `A copy of your strongest card joins the deck${n ? `, ${n} stronger` : ''}` } };
 export const TROUBLES = { numb: 'Numbing', lodger: 'A lodger', thief: 'A thief', virus: 'A virus', giant: 'Enormous' };
 
 // ── the animal ──
@@ -75,11 +99,11 @@ export const WAYS = {
 
 // ── the town ──
 export const PATHS = {
-  farmers: { n: 'Farmers', icon: 'farming', needs: ['gut', 'jaws', 'teeth'], t: 'Whoever feeds, feeds 1 more', line: 'Up early, and not quiet about it.' },
-  builders: { n: 'Builders', icon: 'houses', needs: ['shell', 'fur', 'skin'], t: 'Every work has room for 2 more', line: 'It will be finished by autumn.' },
-  travellers: { n: 'Travellers', icon: 'wheel', needs: ['longlegs', 'fins', 'wings'], t: 'Whoever carries, carries 1 more', line: 'Home is wherever the soup is.' },
-  storytellers: { n: 'Storytellers', icon: 'stories', needs: ['song', 'eyes', 'brain'], t: 'Whoever thinks has 1 idea more', line: 'It was this big, and it had wings.' },
-  warriors: { n: 'Warriors', icon: 'walls', needs: ['claws', 'jaws', 'teeth'], t: 'Every hit on the cell is 3 smaller', line: 'They started it. Everybody says so.' },
+  farmers: { n: 'Farmers', icon: 'farming', needs: ['gut', 'jaws', 'beak', 'fat', 'placenta'], t: 'Whoever feeds, feeds 1 more', line: 'Up early, and not quiet about it.' },
+  builders: { n: 'Builders', icon: 'houses', needs: ['shell', 'fur', 'skin', 'trunk', 'spine'], t: 'Every work has room for 2 more', line: 'It will be finished by autumn.' },
+  travellers: { n: 'Travellers', icon: 'wheel', needs: ['longlegs', 'fins', 'wings', 'lungs', 'heart'], t: 'Whoever carries, carries 1 more', line: 'Home is wherever the soup is.' },
+  storytellers: { n: 'Storytellers', icon: 'stories', needs: ['song', 'eyes', 'brain', 'memory', 'ears'], t: 'Whoever thinks has 1 idea more', line: 'It was this big, and it had wings.' },
+  warriors: { n: 'Warriors', icon: 'walls', needs: ['claws', 'teeth', 'venom', 'scales', 'eggs'], t: 'Every hit on the cell is 3 smaller', line: 'They started it. Everybody says so.' },
   muddlers: { n: 'Muddlers', icon: 'laws', needs: [], t: '3 more people, and no plan', line: 'It has worked so far.' } };
 // Ideas: each changes a rule in all three games, and each brings trouble of its own. e: how far the town must have come
 export const IDEAS = {
@@ -110,4 +134,13 @@ export const WATERS = {
   deep: { at: 'in the dark deep', n: 'Dark deep', icon: 'night', line: 'No light, no calendar, no two alike.', t: 'Every different kind in the ring makes 2 food. Links make half.' },
   rain: { at: 'in a rain pool', n: 'Rain pool', icon: 'winter', line: 'Gone by Thursday.', t: 'After every generation all your cards grow by 1, and everybody out there grows twice as fast.' } };
 
-export const EPITHETS = { jaws: 'mordax', gut: 'edax', wings: 'volans', teeth: 'dentatus', claws: 'unguis', longlegs: 'longipes', fins: 'natans', song: 'cantans', eyes: 'videns', brain: 'anxius', skin: 'mollis', fur: 'hirsutus', shell: 'testudo' };
+export const EPITHETS = { jaws: 'mordax', gut: 'edax', wings: 'volans', teeth: 'dentatus', claws: 'unguis', longlegs: 'longipes', fins: 'natans', song: 'cantans', eyes: 'videns', brain: 'anxius', skin: 'mollis', fur: 'hirsutus', shell: 'testudo', venom: 'venenosus', beak: 'rostratus', lungs: 'spirans', trunk: 'proboscideus', spine: 'spinalis', memory: 'memor', ears: 'auritus', eggs: 'oviparus', placenta: 'nutrix', fat: 'obesus', heart: 'cordatus', scales: 'squamatus' };
+
+// ── what an age makes of you ── every card on offer at the end of one has a reason. did: what you did, and what comes of it
+export const REASONS = [
+  { did: 'eat', t: 'You ate a lot', c: ['lysosome', 'starch', 'mito'] }, { did: 'guard', t: 'You kept your guard up', c: ['membrane', 'spore', 'slime'] }, { did: 'drift', t: 'You kept moving', c: ['flagellum', 'cilia', 'skeleton'] }, { did: 'copy', t: 'You made copies', c: ['spindle', 'nucleus', 'ribosome'] },
+  { did: 'win', t: 'You won', c: ['foot', 'engulf', 'lysosome'] }, { did: 'close', t: 'That was close', c: ['receptor', 'cilia', 'pump'] }, { did: 'feed', t: 'You fed them', c: ['engulf', 'starch', 'vacuole'] }, { did: 'mix', t: 'You mixed things', c: ['plasmid', 'nucleus', 'quiet'] }, { did: 'lay', t: 'You dug in', c: ['slime', 'vacuole', 'skeleton'] },
+  { did: 'rise', t: 'You sent parts up', c: ['ribosome', 'pump', 'breather'] }, { did: 'lost', t: 'You lost somebody', c: ['spore', 'membrane', 'skeleton'] }, { did: 'guest', t: 'Somebody came by', c: ['receptor', 'foot', 'plasmid'] }, { did: 'read', t: 'You read somebody else’s letters', c: ['quiet', 'ribosome', 'plasmid'] }, { did: 'rich', t: 'You saved up', c: ['vacuole', 'starch', 'pump'] },
+  { did: 'river', t: 'You crossed a river', c: ['cilia', 'foot', 'flagellum'] }, { did: 'winter', t: 'You came through a winter', c: ['membrane', 'vacuole', 'spore'] }, { did: 'night', t: 'You got through the night', c: ['receptor', 'plasmid', 'nucleus'] }, { did: 'other', t: 'You met a rival', c: ['chloroplast', 'lysosome', 'skeleton'] }, { did: 'lean', t: 'You came through a drought', c: ['vacuole', 'engulf', 'starch'] },
+  { did: 'raid', t: 'Raiders came', c: ['spore', 'breather', 'membrane'] }, { did: 'smoke', t: 'It got smoky', c: ['slime', 'lysosome', 'pump'] }, { did: 'idea', t: 'Somebody had an idea', c: ['spindle', 'ribosome', 'receptor'] },
+  { t: 'It ran in the family' }];
