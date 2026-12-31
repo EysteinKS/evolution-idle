@@ -1,6 +1,6 @@
 // The three pictures: a cell in its pond, an animal on everything that lived there before it, a town that folds up out of a book. Paper cut from old prints.
 // How they look was chosen in small steps (U6 and U7 in the design document). The numbers lie on top, as buttons, in table.js.
-import * as P from './paper/paper.js?v=05d552a'; import * as Cell from './paper/cell.js?v=05d552a'; import * as Beast from './paper/creature.js?v=05d552a'; import * as Town from './paper/society.js?v=05d552a'; import { KINDS, ON, face } from '../rules/cards.js?v=05d552a'; 
+import * as P from './paper/paper.js?v=f18329e'; import * as Cell from './paper/cell.js?v=f18329e'; import * as Beast from './paper/creature.js?v=f18329e'; import * as Town from './paper/society.js?v=f18329e'; import { KINDS, ON, face } from '../rules/cards.js?v=f18329e'; 
 const { lerp, rng, INK, PAPER } = P, S = (t, f, p = 0) => Math.sin((t * f + p) * 6.283);
 export const LOOK = {
   cell: { ...Cell.plate.base, body: 'skin', colour: 'edge', cut: 'wide', labels: 'tag', join: 'neck', around: 'pond', still: 1 },
