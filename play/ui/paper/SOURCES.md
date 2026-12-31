@@ -1,6 +1,6 @@
-# E16: where the paper comes from
+# Where the paper comes from
 
-Every piece in `parts/` is cut from a printed picture in an old book: 132 pieces from 103 pictures in 14 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](../../../lab/e16-paper/tools/cuts.json).
+Every piece in `parts/` is cut from a printed picture in an old book: 221 pieces from 187 pictures in 45 books. All of them were found as scans at Project Gutenberg. A piece is named after its card and its place: `shell.back` is the shell card on the back. `.town` pieces are workplaces, trees and smoke, `.folk` are the coats of the people, `.man` are whole people, `.scene` are whole pictures used as ground, and `.bit` are the small things in the pond. The exact cut (which points, which pin, which angle) is in [tools/cuts.json](../../../lab/e16-paper/tools/cuts.json).
 
 The clouds, the sun, the string, the brass pins, the eyes and the paper itself are drawn by the code. So are, in round four, the ruled water and sky, the engraved skin of the cell, the cord, the island, the stage, the street, the frame of the museum plate and all the colouring. The icons on the tags are the game's own.
 
@@ -18,6 +18,15 @@ The clouds, the sun, the string, the brass pins, the eyes and the paper itself a
 
 This is a careful reading by somebody who isn't a lawyer. Before a release that costs money, swap the 23 from Routledge or have them checked.
 
+### The second set, 89 pieces (2026-12-31)
+
+Cut for the cards that came back with question D38. The cuts are in `lab/e16-paper/tools/cuts-more.json`.
+
+- **United States:** every picture was printed in 1923 or earlier. The scan of Beddard's *Mammalia* is of a reprint from 1958 of the book from 1902, and the picture used is older than both.
+- **Norway and the rest of Europe:** Mützel (1893), Specht (1909), Kuhnert (1926), Haeckel (1919), Fairholt (1866) and Lane (1876) are clear. Those years are partly from memory. Unsigned pictures count as anonymous work, more than 70 years old.
+- *Least sure:* `venom.tail` is signed "Morin", and nobody has looked up who that is. Hogg's *Microscope* from 1898 (`plasmid`, `foot`, `waste`, `pump` and `breather`) doesn't say which pictures were new. `vaccine2.town` is unsigned in a book by George Newman (1870–1948). `bridge2.town` and `bridge3.town` come from Routledge's book, with the same doubt as above. The three pieces of the human ear come from a school book of 1897 without named artists.
+- The two US government books (1916, 1923) name no artist on the plates used. They are the newest pictures here.
+
 ## Cassell's Natural History, vol. 2
 
 Edited by P. Martin Duncan (1824–1891), this printing 1896. [Project Gutenberg 59906](https://www.gutenberg.org/ebooks/59906). Engravers not named. The stomach of the whale is after Murie, the skull after Gaudry, the panda from the Zoological Society's Proceedings.
@@ -33,6 +42,8 @@ Edited by P. Martin Duncan (1824–1891), this printing 1896. [Project Gutenberg
 | `gut.tail` | Stomach of pilot whale | 245 | `i_245a` |
 | `teeth.back`, `teeth.belly`, `teeth.tail` | Skeleton of Indian elephant | 273 | `i_273` |
 | `teeth.legs` | Bones of fore (1) and hind (2) limbs of horse | 301 | `i_301b` |
+| `trunk.legs`, `trunk.belly` | Trunk or proboscis of elephant. A, muscles and tendons; B, transverse section | 277 | `i_277` |
+| `fat.belly`, `fat.legs` | Common hippopotamus | 352 | `i_352` |
 
 ## The Ocean World
 
@@ -62,6 +73,10 @@ Louis Figuier (1819–1894), London, 1868 or 1869. [Project Gutenberg 47626](htt
 | `fins.back`, `fins.belly`, `fins.tail` | Fig. 386. The Cat-fish | 591 | `i_660` |
 | `fins.legs` | Fig. 390. The Flying Gurnard (Dactylopterus volitans) | 595 | `i_666` |
 | `fins.head` | Fig. 392. The Sword-fish (Xiphias gladius) | 602 | `i_677` |
+| `venom.back` | Fig. 102. Physalia utriculus (Eschscholtz) | 251 | `i_280` |
+| `ribosome.cell` | Fig. 19. Textilaria | 92 | `i_109e` |
+| `stray.cell` | Fig. 33. Monade lentille (Dujardin), magnified 1000 times | 109 | `i_126b` |
+| `fishing.town` | Fig. 393. Fishing for Sword-fish in the Straits of Messina | 604 | `i_679` |
 
 ## Reptiles and Birds
 
@@ -78,6 +93,9 @@ Louis Figuier, New York 1870. [Project Gutenberg 45873](https://www.gutenberg.or
 | `eyes.head`, `eyes.belly` | Fig. 274. Great Owl (Strix bubo) | 577 | `i_594` |
 | `wings.back` | Fig. 279. Wing of an Eagle | 595 | `i_612` |
 | `wings.head`, `wings.belly`, `wings.tail` | Fig. 286. Peregrine Falcon (F. peregrinus) | 610 | `i_627` |
+| `beak.legs` | Fig. 64. Skull of the Crane (Grus cinerea) | 190 | `i_209a` |
+| `beak.tail` | Fig. 115. Avocet (Recurvirostra avocetta) | 320 | `i_339` |
+| `beak.head` | Fig. 200. Rhinoceros Hornbill (Buceros rhinoceros, Gould) | 483 | `i_502` |
 
 ## The Insect World
 
@@ -129,6 +147,9 @@ A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gu
 | `shell.head`, `shell.legs` | European pond turtle (*Emys orbicularis*) | – | `p3124` |
 | `shell.back` | Greek tortoise (*Testudo graeca*) | – | `p3128` |
 | `jaws.back`, `jaws.legs`, `jaws.tail` | Tuatara (*Sphenodon punctatus*) | – | `p3136` |
+| `venom.belly` | Gila monster (*Heloderma horridum*). Signed G. Mützel | 23 | `p3023` |
+| `venom.head` | Lancehead (*Trimeresurus lanceolatus*). Signed G. Mützel | 103 | `p3103` |
+| `scales.belly`, `scales.tail` | Girdle-tailed lizard (*Zonurus cordylus*) | 20 | `p3020` |
 
 ## Het Leven der Dieren, part 1, chapter 11 (even-toed animals)
 
@@ -139,6 +160,8 @@ A. E. Brehm, Dutch edition, no year on the title page. [Project Gutenberg 23925]
 | `fur.head`, `fur.back`, `fur.belly` | Musk ox (*Ovibos moschatus*) | – | `p1449` |
 | `cow.town` | Fribourg cow (*Bos taurus friburgensis*) | – | `p1466` |
 | `gut.head`, `gut.back`, `gut.legs` | Harrison pig | – | `p1525` |
+| `fat.back` | Bactrian camel (*Camelus bactrianus*). Signed W. Kuhnert (1865–1926*) | 426 | `p1426` |
+| `fat.head` | Hippopotamus (*Hippopotamus amphibius*). Signed Specht | 533 | `p1533` |
 
 ## Discoveries and Inventions of the Nineteenth Century
 
@@ -168,6 +191,8 @@ Robert Routledge, London 1900 (first edition 1876). [Project Gutenberg 54475](ht
 | `light.town` | Fig. 303. The Eddystone Lighthouse | 594 | `fig303` |
 | `press.town` | Fig. 313a. The Linotype Machine | 645 | `fig313a` |
 | `clock.town` | Fig. 319. The Atmospheric Recording Instrument | 663 | `fig319` |
+| `bridge2.town` | Fig. 52. Trestle Bridge | 119 | `fig052` |
+| `bridge3.town` | Fig. 147e. The Tower Bridge, the middle of it | 300 | `fig147e` |
 
 ## Nature's Teachings: Human Invention Anticipated by Nature
 
@@ -183,6 +208,8 @@ J. G. Wood (1827–1889), 1877. [Project Gutenberg 53300](https://www.gutenberg.
 | `lantern.town` | Magic lantern | 295 | `i_295_lg` |
 | `diver.folk` | Rat-tailed maggots; diver with air-tube | 385 | `i_385_lg` |
 | `balloon.town` | Gossamer spider; balloon | 437 | `i_437_lg` |
+| `vaccine.town` | Injecting syringe (among stings, fangs and poisoned arrows), the needle shortened | 65 | `i_065_lg` |
+| `sewers.town` | Tunnel of mole; sewer | 496 | `i_496_lg` |
 
 ## A History of the Growth of the Steam-Engine
 
@@ -218,3 +245,285 @@ Georgius Agricola (1494–1555), Basel 1556, in the English edition by Herbert C
 | Pieces | Picture | Page | File |
 |---|---|---|---|
 | `smoke.town`, `smoke2.town`, `cloud.town`, `cloud2.town` | Bellows for blast furnaces | 359 | `fig359` |
+## Cassell's Natural History, vol. 1
+
+Edited by P. Martin Duncan (1824–1891), this printing 1896. [Project Gutenberg 55660](https://www.gutenberg.org/ebooks/55660). Engravers not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `memory.head` | Front and side face of the orang (the side face) | 61 | `i_061` |
+| `heart.tail` | Rete mirabile (a bundle of fine blood vessels), A: general appearance | 245 | `i_245` |
+
+## Cassell's Natural History, vol. 3
+
+Edited by P. Martin Duncan (1824–1891), this printing 1893. [Project Gutenberg 63592](https://www.gutenberg.org/ebooks/63592). Engravers not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `fat.tail` | Beaver | 98 | `i_098` |
+| `trunk.back` | Great ant-bear | 177 | `i_177` |
+| `eggs.belly` | Diagrammatic section of a fowl's egg | 252 | `i_252` |
+| `spine.head` | Skeleton of the giraffe | 44 | `i_044_large` |
+| `scales.head` | Five-fingered pangolin | 175 | `i_175` |
+| `scales.legs` | Hind view of tarsus of serpent eagle, showing the reticulated arrangement of scales | 274 | `i_274b` |
+| `beak.belly` | Skull of the grey parrot (the lower jaw) | 323 | `i_323` |
+| `beak.back` | Bill of toucan (the upper half) | 341 | `i_341` |
+
+## A Practical Physiology
+
+Albert F. Blaisdell, Boston, preface dated August 1897. [Project Gutenberg 10453](https://www.gutenberg.org/ebooks/10453). Artists not named. The scan has no page numbers. Letters and pointing lines inside the drawings are painted out.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `ears.back` | Fig. 138. The pinna, or auricle | – | `fig138` |
+| `ears.tail` | Fig. 140. Ear-bones (anterior view) | – | `fig140` |
+| `ears.belly` | Fig. 142. Bony internal ear of right side | – | `fig142` |
+
+## A Text-book of Entomology
+
+Alpheus S. Packard (1839–1905*), New York 1898. [Project Gutenberg 64677](https://www.gutenberg.org/ebooks/64677).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `eggs.tail` | Fig. 484. Egg-masses of Chironomus, A: string of eggs of *C. dorsalis*. After Miall | 516 | `i_538b` |
+
+## Het Leven der Dieren, part 1, chapter 7 (rodents)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 20530](https://www.gutenberg.org/ebooks/20530). The number in the file name is part and page.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `ears.legs` | *Scirtetes jaculus*, a jerboa. Signed G. Mützel | 296 | `p1296` |
+| `ears.head` | Mountain hare (*Lepus timidus*). Monogram “Sp”, engraver C. G. Specht, so probably F. Specht (1839–1909*) | 351 | `p1351` |
+
+## Het Leven der Dieren, part 1, chapters 8 to 10 (edentates, elephants, odd-toed animals)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 20542](https://www.gutenberg.org/ebooks/20542).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `trunk.tail` | Tamandua (*Tamandua tetradactyla*). Signed Mützel | 365 | `p1365` |
+| `trunk.head`, `memory.legs` | Asian elephant (*Elephas asiaticus*). Signed Specht | 379 | `p1379` |
+| `scales.back` | Steppe pangolin (*Manis Temminckii*) | 373 | `p1373` |
+
+## Het Leven der Dieren, part 1, chapters 14 and 15 (marsupials, monotremes)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 24009](https://www.gutenberg.org/ebooks/24009).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `eggs.head` | Platypus (*Ornithorhynchus anatinus*). Monogram, probably “Sp” for Specht | 592 | `p1592` |
+
+## Het Leven der Dieren, part 2, chapter 1 (tree birds)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 28746](https://www.gutenberg.org/ebooks/28746).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `memory.back` | Nutcracker (*Nucifraga caryocatactes*). Signed G. Mützel | 167 | `p2167` |
+
+## Het Leven der Dieren, part 3, chapter 5 (amphibians)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 44834](https://www.gutenberg.org/ebooks/44834).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `eggs.legs` | Midwife toad, male (*Alytes obstetricans*). Signed G. Mützel | 159 | `p3159-1` |
+| `eggs.back` | Surinam toad (*Pipa americana*). Signed G. Mützel | 159 | `p3159-2` |
+| `lungs.head` | Greater siren (*Siren lacertina*), which has both gills and lungs | 172 | `p3172` |
+
+## Het Leven der Dieren, part 3 (fishes)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 52341](https://www.gutenberg.org/ebooks/52341).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `memory.tail` | Sea-horse (*Hippocampus antiquorum*). Signed G. Mützel | 318 | `p3318` |
+
+## Het Leven der Dieren, part 3 (arachnids)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 61292](https://www.gutenberg.org/ebooks/61292). Pages from the file names only.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `venom.tail` | Fight between a sun spider and a scorpion. Signed Morin, engraved by Kaeseberg & Oertel | 580 | `p3580` |
+| `venom.legs` | Apulian tarantula, male (*Tarantula Apuliae*). No signature seen | 597 | `p3597` |
+
+## Het Leven der Dieren, part 3, chapter 7 (molluscs)
+
+A. E. Brehm (1829–1884), Dutch edition, no year on the title page. [Project Gutenberg 62626](https://www.gutenberg.org/ebooks/62626). Page from the file name only.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `memory.belly` | Shell of *Nautilus pompilius*, sawn through beside the axis. No signature seen | 686 | `p3686` |
+
+## Extinct Monsters
+
+H. N. Hutchinson, fifth edition, London 1897. [Project Gutenberg 42584](https://www.gutenberg.org/ebooks/42584). Illustrations by J. Smit and others.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `spine.legs` | Fig. 16. Limb-bones of Allosaurus, the hind leg (after Marsh) | 83 | `fig_16` |
+| `spine.tail` | Fig. 21. Skeleton of Iguanodon Bernissartensis | 100 | `fig_21` |
+| `spine.back` | Fig. 25. Skeleton of Stegosaurus ungulatus (after Marsh) | 112 | `fig_25` |
+
+## The Cambridge Natural History, vol. 10: Mammalia
+
+Frank E. Beddard, 1902. The scan is of a reprint from 1958. [Project Gutenberg 39887](https://www.gutenberg.org/ebooks/39887).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `spine.belly` | Fig. 98. Skeleton of Three-toed Sloth, Bradypus tridactylus (after de Blainville) | 172 | `098` |
+
+## A Treatise on Physiology and Hygiene
+
+Joseph C. Hutchison, New York 1872 (entered 1870). [Project Gutenberg 34211](https://www.gutenberg.org/ebooks/34211). Not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `heart.head` | Fig. 28. The Heart and Large Vessels | 109 | `fig_028` |
+| `heart.belly` | Fig. 29. Section of the Heart | 110 | `fig_029` |
+| `lungs.belly` | Fig. 34. Organs of the Chest | 124 | `fig_034` |
+| `lungs.legs` | Fig. 35. Larynx, Trachea, and Bronchial Tubes | 125 | `fig_035` |
+| `lungs.back` | Fig. 37. Section of the Lungs | 126 | `fig_037` |
+
+## A Treatise on Anatomy, Physiology, and Hygiene
+
+Calvin Cutter, New York 1858 (entered 1852). [Project Gutenberg 30541](https://www.gutenberg.org/ebooks/30541). Not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `lungs.tail` | Fig. 92. A bronchial tube with its air-vesicles, much magnified | 214 | `f092` |
+
+## Special Report on Diseases of the Horse
+
+US Department of Agriculture, Bureau of Animal Industry, Washington 1916 (first edition 1890). [Project Gutenberg 23403](https://www.gutenberg.org/ebooks/23403). Not named. A colour plate, turned into ink.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `heart.back`, `heart.legs` | Plate XXI. Circulatory apparatus | after 248 | `plate21` |
+
+## Special Report on Diseases of Cattle
+
+US Department of Agriculture, Bureau of Animal Industry, Washington 1923. [Project Gutenberg 30310](https://www.gutenberg.org/ebooks/30310). Not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `placenta.belly` | Plate XII. Fetal calf within its membranes (at mid term) | after 211 | `platexii` |
+| `placenta.legs` | Plate XV. Normal position of calf in utero (the cow's hind leg) | after 211 | `platexv` |
+
+## The Works of Francis Maitland Balfour, vol. 3
+
+Francis M. Balfour (1851–1882), Memorial Edition, London 1885. [Project Gutenberg 45019](https://www.gutenberg.org/ebooks/45019). From Huxley after Colin.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `placenta.back` | Fig. 158. Cotyledon of a Cow, the foetal and maternal parts half separated | 255 | `fig_158` |
+
+## The Evolution of Man
+
+Ernst Haeckel (1834–1919), translated by Joseph McCabe, London 1912. [Project Gutenberg 8700](https://www.gutenberg.org/ebooks/8700).
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `placenta.tail` | Fig. 200. The womb with placenta and cord, from the picture of a mature human foetus (from Bernhard Schultze). The foetus isn't in the piece | 169 | `fig200` |
+| `placenta.head` | Fig. 289. Embryo of a bear (Ursus arctos), B from the left | 272 | `fig289` |
+
+## Das Protistenreich
+
+Ernst Haeckel (1834–1919), Leipzig 1878. [Project Gutenberg 75352](https://www.gutenberg.org/ebooks/75352). Woodcuts, engraver not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `lysosome.cell` | Fig. 15. Prorodon teres, a ciliate full of swallowed food | – | `fig15c` |
+| `engulf.cell` | Fig. 17. An Acineta that has seized a ciliate and is sucking it out | – | `fig17c` |
+| `oxygen.cell` | Fig. 28. A single silica shell of Collosphaera (spinosa) | – | `fig28c` |
+| `spindle.cell` | Fig. 38. Diploconus (fasces) | – | `fig38c` |
+| `slime.cell` | Fig. 43 A. Plasmodium of the slime mould Didymium leucopus, a part of it | – | `fig43c` |
+
+## The Microscope: its History, Construction, and Application
+
+Jabez Hogg (1817–1899), 15th edition, London 1898 (first edition 1854). [Project Gutenberg 61233](https://www.gutenberg.org/ebooks/61233). Illustrated "by Tuffen West and other artists", says the title page.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `plasmid.cell` | Fig. 286 D. Ulvæ, a filament of cells, the loop only | 412 | `fig_286` |
+| `foot.cell` | Fig. 325. Amœba, Proteus animalcule, magnified 600 diameters (Warne) | 481 | `fig_325` |
+| `waste.cell` | Fig. 329. Globigerina and other bodies taken in deep sea soundings, a part of it | 487 | `fig_329` |
+| `pump.cell` | Fig. 340. Spongia panicea, bread-crumb sponge, with its currents | 506 | `fig_340` |
+| `breather.cell` | Fig. 401. Breathing aperture or spiracle of silkworm | 606 | `fig_401` |
+
+## Parasites: a Treatise on the Entozoa of Man and Animals
+
+T. Spencer Cobbold (1828–1886), London 1879. [Project Gutenberg 45923](https://www.gutenberg.org/ebooks/45923). The picture is after Bristowe and Rainey.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `quiet.cell` | Fig. 36. Larval Trichina coiled within its capsule | 153 | `f36` |
+
+## The Invention of Printing
+
+Theodore L. De Vinne (1828–1914), New York 1876. [Project Gutenberg 51034](https://www.gutenberg.org/ebooks/51034). A mark at the edge, cut away, looks like "Photo-Eng. Co.".
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `writing.town` | Roman Scrinium, with Rolls of Papyrus | 43 | `i048` |
+
+## Scenes and Characters of the Middle Ages
+
+Edward L. Cutts (1824–1901), this printing London 1911 (the book is older, first year not checked). [Project Gutenberg 42824](https://www.gutenberg.org/ebooks/42824). Redrawn from old manuscripts, artist not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `market.town` | A shop with its counter, from a manuscript in the French National Library | 511 | `img154` |
+
+## A History of Domestic Manners and Sentiments in England during the Middle Ages
+
+Thomas Wright (1810–1877), London 1862. [Project Gutenberg 59351](https://www.gutenberg.org/ebooks/59351). Drawn and engraved by F. W. Fairholt (1814–1866), says the title page.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `school.town` | No. 80. A Norman School | 118 | `i_n80` |
+
+## Military and Religious Life in the Middle Ages and at the Period of the Renaissance
+
+Paul Lacroix (1806–1884), London 1870 (year from Project Gutenberg, not on the title page). [Project Gutenberg 73559](https://www.gutenberg.org/ebooks/73559). Engraver not named here.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `bridge.town` | Fig. 29. The fortified Bridge of Lamentano, near Rome | 33 | `i_p033` |
+
+## An Account of the Manners and Customs of the Modern Egyptians
+
+Edward William Lane (1801–1876), first printed 1836, this printing about 1890. [Project Gutenberg 70796](https://www.gutenberg.org/ebooks/70796). Drawn on the block by Lane himself, says the preface.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `baths.town` | Section of the Harárah (the hot room of a bath in Cairo) | 310 | `p3110_ill` |
+
+## The Boy's Book of Trades and the Tools Used in Them
+
+Anonymous, London, George Routledge and Sons, 1866. [Project Gutenberg 69841](https://www.gutenberg.org/ebooks/69841). Engraver not named.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `smithy2.town` | Forge | 97 | `illus074` |
+| `smithy.town` | Anvil, on the sheet of the blacksmith's tools | 99 | `illus075` |
+
+## Old and New London, vol. 1
+
+Walter Thornbury (1828–1876), London, Cassell, Petter & Galpin, no year in the scan (1870s). [Project Gutenberg 31412](https://www.gutenberg.org/ebooks/31412). Two of the pictures have a signature in the lower left corner that I can't read; it isn't in the pieces. The page is the scan's own marker. The file name is probably the printed page.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `school2.town` | City of London School | 782 | `p379` |
+| `market2.town` | The First Royal Exchange | 1020 | `p498` |
+| `bank2.town` | The Present Royal Exchange, the Latin inscription wiped out | 1031 | `p504` |
+
+## Bacteria, Especially as They Are Related to the Economy of Nature
+
+George Newman (1870–1948), New York and London 1899. [Project Gutenberg 48793](https://www.gutenberg.org/ebooks/48793). Unsigned diagram.
+
+| Pieces | Picture | Page | File |
+|---|---|---|---|
+| `vaccine2.town` | Miquel's Flask | 97 | `i_b_097` |

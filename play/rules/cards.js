@@ -62,7 +62,7 @@ export const STEPS = [{ at: 0.02, act: 'eat' }, { at: 0.06, place: 1 }, { at: 0.
 
 // ── out there ──
 export const VISITORS = { hungry: ['Something hungry', 'Hungry'], quick: ['Something quick', 'Quick'], giant: ['Something enormous', 'Enormous'], many: ['A swarm', 'A swarm'], cold: ['The ice', 'The ice'], air: ['Bad air', 'Bad air'], comet: ['The comet', 'The comet'],
-  numb: ['Something numbing', 'Numbing'], lodger: ['A lodger', 'A lodger'], thief: ['A thief', 'A thief'], virus: ['A virus', 'A virus'], rays: ['Soot and hard light', 'Soot'], stranger: ['A lost stranger', 'A stranger', 'Small, polite, and looking for somewhere warm.'], oxygen: ['The air changes', 'Oxygen', 'Somebody has been eating light, and this is what is left.'] };
+  numb: ['Something numbing', 'Numbing'], lodger: ['A lodger', 'A lodger'], thief: ['A thief', 'A thief'], virus: ['A virus', 'A virus'], rays: ['Soot and hard light', 'Soot'], stranger: ['A lost stranger', 'Stranger', 'Small, polite, and looking for somewhere warm.'], oxygen: ['The air changes', 'Oxygen', 'Somebody has been eating light, and this is what is left.'] };
 // what a stranger may have with it
 export const BRINGS_YOU = ['stray', 'stray', 'stray', 'flagellum', 'vacuole', 'ribosome', 'engulf', 'membrane', 'foot', 'lysosome'];
 // The sign that helps against each of them, and what helps about it. It adds to the number of the card
@@ -74,16 +74,16 @@ export const TROUBLE = ['numb', 'lodger', 'thief', 'virus', 'rays', 'oxygen'], E
 export const BRINGS = [['numb', 'lodger'], ['virus', 'lodger'], ['many', 'thief'], ['rays', 'numb']];
 // Good things that turn up, if you put them in your world. Each brings a trouble of your choice.
 // It gives once when you win it, by its own number. Then it stays until the age ends, and every card you lay there makes it give again, by the number of the card.
-// n: how much for a number of p. says: what that is, in words
+// n: how much for a number of p. says: what that is, in words. gets: the same as a number and what it counts
 export const WORLD = {
-  river: { n: 'River', short: 'River', t: 'Draw more cards, and play one of them', line: 'It knows the way.', by: (p) => Math.min(6, 2 + Math.floor(p / 8)), says: (n) => `Draw ${n} more cards, and play one of them` },
-  iron: { n: 'Iron', short: 'Iron', t: 'Your strongest part grows by a third of its number', line: 'Patient stuff. Meets fire later.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Your strongest part grows by ${n}` },
-  clay: { n: 'Clay', short: 'Clay', t: 'Everything in the ring grows', line: 'Sticky, patient, and good at holding hands.', by: (p) => 1 + Math.floor(p / 12), says: (n) => `Everything in the ring grows by ${n}` },
-  salt: { n: 'Salt', short: 'Salt', t: 'Everybody out there loses a third of its number', line: 'Every nerve you have runs on it.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Everybody out there loses ${n}` },
-  light: { n: 'Good light', short: 'Good light', t: 'Food, as much as its number', line: 'Somebody left the sun on.', by: (p) => p, says: (n) => `${n} food` },
-  pool: { n: 'Tide pool', short: 'Tide pool', t: 'A special card for your next hand', line: 'Twice a day, everything starts again.', by: (p) => Math.max(3, Math.round(p * 0.8)), says: (n) => `A special card of ${n} for your next hand` },
-  reef: { n: 'Reef', short: 'Reef', t: 'All cards in your deck grow', line: 'A city, before there were citizens.', by: (p) => 1 + Math.floor(p / 15), says: (n) => `All cards in your deck grow by ${n}` },
-  amber: { n: 'Amber', short: 'Amber', t: 'A stronger copy of your strongest card', line: 'Do not clone anything.', by: (p) => Math.floor(p / 6), says: (n) => `A copy of your strongest card joins the deck${n ? `, ${n} stronger` : ''}` } };
+  river: { n: 'River', short: 'River', t: 'Draw more cards, and play one of them', line: 'It knows the way.', by: (p) => Math.min(6, 2 + Math.floor(p / 8)), says: (n) => `Draw ${n} more cards, and play one of them`, gets: (n) => [n, 'more cards'] },
+  iron: { n: 'Iron', short: 'Iron', t: 'Your strongest part grows by a third of its number', line: 'Patient stuff. Meets fire later.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Your strongest part grows by ${n}`, gets: (n) => [`+${n}`, 'for one part'] },
+  clay: { n: 'Clay', short: 'Clay', t: 'Everything in the ring grows', line: 'Sticky, patient, and good at holding hands.', by: (p) => 1 + Math.floor(p / 12), says: (n) => `Everything in the ring grows by ${n}`, gets: (n) => [`+${n}`, 'for every part'] },
+  salt: { n: 'Salt', short: 'Salt', t: 'Everybody out there loses a third of its number', line: 'Every nerve you have runs on it.', by: (p) => Math.max(2, Math.round(p / 3)), says: (n) => `Everybody out there loses ${n}`, gets: (n) => [`−${n}`, 'for everybody out there'] },
+  light: { n: 'Good light', short: 'Good light', t: 'Food, as much as its number', line: 'Somebody left the sun on.', by: (p) => p, says: (n) => `${n} food`, gets: (n) => [`+${n}`, 'food'] },
+  pool: { n: 'Tide pool', short: 'Tide pool', t: 'A special card for your next hand', line: 'Twice a day, everything starts again.', by: (p) => Math.max(3, Math.round(p * 0.8)), says: (n) => `A special card of ${n} for your next hand`, gets: (n) => [n, 'a special card'] },
+  reef: { n: 'Reef', short: 'Reef', t: 'All cards in your deck grow', line: 'A city, before there were citizens.', by: (p) => 1 + Math.floor(p / 15), says: (n) => `All cards in your deck grow by ${n}`, gets: (n) => [`+${n}`, 'for the whole deck'] },
+  amber: { n: 'Amber', short: 'Amber', t: 'A stronger copy of your strongest card', line: 'Do not clone anything.', by: (p) => Math.floor(p / 6), says: (n) => `A copy of your strongest card joins the deck${n ? `, ${n} stronger` : ''}`, gets: (n) => [n ? `+${n}` : 'a copy', n ? 'on a copy' : ''] } };
 export const TROUBLES = { numb: 'Numbing', lodger: 'A lodger', thief: 'A thief', virus: 'A virus', giant: 'Enormous' };
 
 // ── the animal ──

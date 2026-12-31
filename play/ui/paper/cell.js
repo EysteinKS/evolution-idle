@@ -5,7 +5,9 @@ import { ticket, eyes, picture, sign, FONT } from './bits.js';
 export const CELLS = ['enzyme', 'mito', 'starch', 'chloroplast', 'fibre', 'flagellum', 'cilia', 'skeleton', 'gene', 'nucleus', 'receptor', 'virus', 'bubble', 'vacuole', 'membrane', 'spore'];
 export const signs = (k) => [...KINDS[k].s]; const cols = (k) => signs(k).slice(0, 2).map((s) => SUIT[s]);
 // Which neighbours hold together: the suit they share, or nothing.
-export const links = (L) => L.map((a, i) => { const b = L[(i + 1) % L.length]; return a && b && L.length > 1 && !(L.length === 2 && i) ? signs(a.k).find((s) => signs(b.k).includes(s)) || null : null; });
+// A chloroplast holds on to anybody, and nobody holds on to waste.
+const free = /^(waste|oxygen|lodger|wild_.*)$/, held = (a, b) => (free.test(a) || free.test(b) ? null : signs(a).find((s) => signs(b).includes(s)) || (a === 'chloroplast' ? signs(b)[0] : b === 'chloroplast' ? signs(a)[0] : null));
+export const links = (L) => L.map((a, i) => { const b = L[(i + 1) % L.length]; return a && b && L.length > 1 && !(L.length === 2 && i) ? held(a.k, b.k) : null; });
 export const seat = (n, cx, cy, rx, ry, turn = 0) => Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI - Math.PI / 2 + turn; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, a]; });
 const fit = (name, r) => { const p = PARTS[name]; return (r * 2) / Math.max(p.w, p.h) * (Math.min(p.w, p.h) / Math.max(p.w, p.h) < 0.6 ? 1.18 : 1); };
 export const part = (x, r, o = {}) => piece(x.k + '.cell', { col: cols(x.k), k: fit(x.k + '.cell', r) * lerp(0.86, 1.1, Math.min(1, x.v / 24)), torn: x.hurt ? x.hurt / x.v : 0, edge: 2, ...o });

@@ -3,7 +3,8 @@ import * as R from '../rules/life.js'; import * as Me from '../rules/meta.js'; i
 import * as D from './draw.js'; import { art, glyph } from './art.js'; import { table } from './table.js'; import { pages } from './pages.js'; import { $, el, load, save, many, low, coin, KEY, MINE, OLD } from './util.js'; import * as Kit from './kit.js'; import * as Mo from './motion.js'; import { arrive } from './moments.js';
 
 const query = new URLSearchParams(location.search), app = $('#app'), V = 3; if (query.get('pace')) Mo.pace(+query.get('pace'));      // ?pace=0.25 is quarter speed
-const was = load(), S = was?.v === V ? was : { v: V, M: Me.newMeta(), G: null }, keep = () => save({ v: V, M: S.M, G: S.G });
+const was = load(), S = was?.v === V ? was : { v: V, M: Me.newMeta(), G: null }, late = () => { Me.migrate(S.M); if (S.G) R.upgrade(S.G); }, keep = () => save({ v: V, M: S.M, G: S.G });
+late();          // a save from before gets what is new since then
 const fit = () => { const c = document.documentElement.classList; c.toggle('tall', innerHeight > 700); c.toggle('squat', innerHeight < 600); }; fit(); addEventListener('resize', fit);
 // The rules were different before. What you had earned is yours again, to spend on what there is now.
 let refund = null; if (was && was.v !== V) { try { localStorage.setItem(OLD, localStorage.getItem(KEY)); } catch { /* no room for it */ } const e = was.M?.earned; if (e && Me.CURS.some((c) => e[c] > 0)) { refund = Me.CURS.map((c) => { S.M.cur[c] = S.M.earned[c] = Math.floor(e[c]) || 0; return S.M.cur[c] && coin(S.M.cur[c], c); }).filter(Boolean); S.M.reached = Math.min(2, was.M.reached || 0); } }
@@ -34,7 +35,7 @@ const board = table(app, S, { keep, moment, over, page: (p) => view.open(p, Mo.t
 const view = pages(app, S, { depth, keep, begin, over, back: () => { const old = view.lift(); view.hide(); board.show(); Mo.shut(old, Mo.box($('.play .menu'))); }, async jump(k) {
   if (k === 'back') { const t = JSON.parse(localStorage.getItem(MINE)); localStorage.removeItem(MINE); S.M = t.M; S.G = t.G; }
   else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js')).LATER[k](); }
-  keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else if (!S.M.runs) first(); else view.open('life'); } });
+  late(); keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else if (!S.M.runs) first(); else view.open('life'); } });
 addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 function first() { begin(); moment({ scene: 'cover', ink: 'blue', h: 'You are life', t: 'At the moment that means one cell, some warm water, and four kinds of card. It will get out of hand.', small: 'Grow as far as you can. Every life ends, and what you have learned stays.', b: 'Begin', then: () => board.render() }); }
 

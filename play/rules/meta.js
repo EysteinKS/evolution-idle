@@ -79,7 +79,7 @@ export const aim = (M, G) => GOALS.find((q) => q.id === M.pin && !M.goals[q.id])
 export function checkGoals(G, M) { const got = []; Object.assign(M.known, G.found); for (const q of GOALS) if (!M.goals[q.id] && q.ok(G, M)) { M.goals[q.id] = 1; const c = CURS[q.l]; M.cur[c] += q.pay; M.earned[c] += q.pay; (M.prize ??= {})[c] = (M.prize[c] || 0) + q.pay; got.push(q); } return got; }
 
 // ── challenges: one rule is different, three ranks each ──
-export const TARGETS = ['Wake a creature', 'Wake a society', 'Wake a society when waking anything takes twice as much'];
+export const TARGETS = ['Wake a creature', 'Wake a society', 'Wake a society, at twice the price'];
 export const passed = (G) => !!G.chal && (G.rank === 1 ? G.body.on : G.town.on);
 // card: what the first rank gives you, for a deck. No tree has it
 const c = (id, icon, card, n, t, line, gives, text) => ({ id, icon, card, n, t, line, gives, text });

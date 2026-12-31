@@ -31,9 +31,11 @@ export const holdsOn = (a, b) => mine(a) && mine(b) && a.f !== 'waste' && b.f !=
 // what the link between a place and the next one makes
 export const link = (G, i) => { const L = G.cell.ring, j = (i + 1) % L.length, a = L[i], b = L[j]; if (i === j || !holdsOn(a, b)) return 0; const f = [a.f, b.f]; return (third(Math.min(a.v, b.v)) * (f.includes('breather') ? 3 : f.includes('mito') ? 2 : 1) + own(G, 'kin0')) * (water(G, 'deep') ? 0.5 : 1) * (choked(G, i) || choked(G, j) ? 0.5 : 1); };
 export const links = (G, i) => (link(G, i) + link(G, (i + G.cell.ring.length - 1) % G.cell.ring.length)) / 2;
+const gain = (G, p) => (is(p, 'F') && has(G, 'cooking') ? 2 : 1) * (1 + ownEach(G, 'earn', p) / 100) * (1 + own(G, 'earn0') / 100) * (G.chal === 'snow' ? 0.67 : 1);
 export function earns(G, i) { const p = G.cell.ring[i]; if (!p) return has(G, 'farming') ? 2 : 0; if (!mine(p)) return 0;
-  let n = links(G, i) + ((p.f === 'starch' ? third(p.v) : 0) + (p.f === 'lysosome' ? G.row.filter((w) => !w.won).length : 0) + (is(p, 'F') ? (water(G, 'vents') ? 2 : 0) + own(G, 'sunny') : 0)) * (choked(G, i) ? 0.5 : 1);
-  if (is(p, 'F') && has(G, 'cooking')) n *= 2; return n * (1 + ownEach(G, 'earn', p) / 100) * (1 + own(G, 'earn0') / 100) * (G.chal === 'snow' ? 0.67 : 1); }
+  return (links(G, i) + ((p.f === 'starch' ? third(p.v) : 0) + (p.f === 'lysosome' ? G.row.filter((w) => !w.won).length : 0) + (is(p, 'F') ? (water(G, 'vents') ? 2 : 0) + own(G, 'sunny') : 0)) * (choked(G, i) ? 0.5 : 1)) * gain(G, p); }
+// the food of one link, with all that its two ends add to it
+export const linkFood = (G, i) => { const L = G.cell.ring, n = link(G, i); return n ? (n / 2) * (gain(G, L[i]) + gain(G, L[(i + 1) % L.length])) : 0; };
 export const income = (G) => Math.round(sum(G.cell.ring, (_, i) => earns(G, i)) + (has(G, 'sails') ? 2 * new Set(G.cell.ring.filter(mine).flatMap((p) => [...signs(p)])).size : 0) + (water(G, 'deep') ? 2 * new Set(G.cell.ring.filter(mine).map((p) => p.f)).size : 0));
 const loose = (G) => [...G.cell.hand, ...G.cell.deck, ...G.cell.disc].filter((c) => c.f !== 'virus');
 export const best = (G) => loose(G).sort((a, b) => b.v - a.v || a.id - b.id)[0], sleeps = (G) => { const n = {}; for (const c of loose(G)) for (const s of signs(c)) n[s] = (n[s] || 0) + c.v; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'F'; };
@@ -52,7 +54,7 @@ function trouble(G) { const l = [...BRINGS[(age(G) - 1) % 4].filter((k) => TROUB
   if (has(G, 'geneedit')) for (let i = l.length; i--;) if (!l[i][1]) l.splice(i, 1); if (!l.length) return biter(G); const [k, from] = pick(G, l); G.row.push(visitor(G, k, size(G, TUNE.trouble, TUNE.tgrow) + (has(G, 'medicine') ? 2 : 0) + int(G, 0, 1), 2, from)); if (k === 'numb') G.row.at(-1).sign = sleeps(G); }
 // Somebody who means well: a treasure of your world, or a stranger, who has a card with it
 export const floats = (G) => (G.chal === 'alone' || G.row.some((w) => good(w) && !w.won) ? 0 : (own(G, 'open') ? 0.6 : own(G, 'closed') ? 0.12 : 0.25) + own(G, 'find') / 100);
-function treasure(G) { if (G.chal === 'alone') return; const l = Object.keys(G.world).filter((k) => !G.row.some((w) => w.k === k)), k = l.length && rnd(G) < 0.65 ? pick(G, l) : 'stranger', w = visitor(G, k, size(G, TUNE.trouble, TUNE.tgrow), 3 + own(G, 'gift')); if (k === 'stranger') { const f = pick(G, BRINGS_YOU); w.gift = { f, v: Math.max(3, Math.round(w.n * 0.8)) + own(G, 'gifts') }; } G.row.push(w); }
+function treasure(G) { if (G.chal === 'alone') return; const l = Object.keys(G.world).filter((k) => !G.row.some((w) => w.k === k)), k = l.length && (rnd(G) < 0.65 || G.row.some((w) => w.k === 'stranger')) ? pick(G, l) : 'stranger'; if (G.row.some((w) => w.k === k)) return; const w = visitor(G, k, size(G, TUNE.trouble, TUNE.tgrow), 3 + own(G, 'gift')); if (k === 'stranger') { const f = pick(G, BRINGS_YOU); w.gift = { f, v: Math.max(3, Math.round(w.n * 0.8)) + own(G, 'gifts') }; } G.row.push(w); }
 // Who turns up. Every other turn somebody does, and an empty deck and a card at work in Drift bring more
 const most = (G) => (own(G, 'calm') ? 2 : 3), crowded = (G) => G.row.filter((w) => !ENDS.includes(w.k) && !w.won).length >= most(G) || G.row.length > 3;
 function arrive(G) { if (crowded(G)) return; const young_ = G.first && G.turn < 10, p = rnd(G), f = floats(G); if ((G.first && G.turn === 4) || p < f) return treasure(G); (young_ || p > f + 0.3 ? biter : trouble)(G); }
