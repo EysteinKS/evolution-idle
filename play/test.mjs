@@ -4,14 +4,20 @@ import { readFileSync, readdirSync } from 'node:fs'; import { pen, half, rock, a
 const at = (f) => new URL(f, import.meta.url), read = (f) => readFileSync(at(f), 'utf8');
 let bad = 0; const no = (...a) => { bad++; console.log('✗', ...a); };
 // pairs: both halves and what they make are families
-for (const [p, r] of Object.entries(C.MIX)) { const l = p.split('+'); if (l.length !== 2 || [...l, r].some((f) => !C.FAMS.includes(f))) no('pair', p, r); if (l[0] > l[1]) no('a pair is written in order', p); }
+for (const [p, r] of Object.entries(C.MIX)) { const l = p.split('+'); if (l.length !== 2 || !C.FAMS.includes(r) || l.some((f) => !C.FAMS.includes(f) && !C.GUESTS[f])) no('pair', p, r); if (l[0] > l[1]) no('a pair is written in order', p); }
 for (const f of C.FAMS) if (!C.isPlain(f) && !Object.values(C.MIX).includes(f)) no('nobody can make', f);
 // pictures: every face, everybody who comes by, everything the world asks
 for (const f of C.FAMS) for (const l of [0, 1, 2]) { const k = C.face(f, l); if (!C.KINDS[k]) no('no words for', k); if (!pen(k)) no('no picture of', k); }
+for (const k of Object.keys(C.GUESTS)) if (!C.KINDS[k] || !pen(k)) no('no words or picture for', k);
+for (const k of Object.keys(C.VISITORS)) if (!half(k) || !rock(k) || !C.HELPS[k]) no('no picture of', k);
 for (const k of Object.keys(C.WORLD)) if (!half(C.WORLD[k].icon || k) && !rock(C.WORLD[k].icon || k)) no('no picture of', k);
 for (const k in C.ASKS) if (!rock(C.ASKS[k].pic || k)) no('no picture of', k);
 for (const [k, d] of Object.entries(C.IDEAS)) if (!pen(d.icon)) no('no picture of', k);
 for (const q of [...Me.GOALS, ...Me.CHALLENGES]) if (q.icon && q.icon !== 'gene' && art(q.icon) === art('gene')) no('no picture for', q.id, q.icon);
+for (const q of C.REASONS) for (const f of q.c || []) if (!C.SPECIAL.includes(f)) no('a reason gives nobody', q.t, f);
+for (const f of C.SPECIAL) if (!C.REASONS.some((q) => q.c?.includes(f))) no('no age makes', f);
+// every card can get into the first deck: from a tree, or from a challenge
+for (const f of C.SPECIAL) if (!T.TREES[0].nodes.some((n) => n.card === f) && !Me.giverOf(f)) no('no way into the first deck', f);
 // trees
 const seen = new Set(), code = ['life.js', 'meta.js'].map((f) => read(`./rules/${f}`)).join('') + readdirSync(at('./ui')).filter((f) => f.endsWith('.js') && f !== 'later.js').map((f) => read(`./ui/${f}`)).join(''); let total = 0;
 for (const t of T.TREES) { let levels = 0; const kinds = {};

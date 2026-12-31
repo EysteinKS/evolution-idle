@@ -9,6 +9,13 @@ const G = '#ffcb3d', SAP = '#9cc750', DEEP = '#57a37a', CAR = '#f0645c', PINK = 
 const TINT = {
   enzyme: [G, SIEN, CAR], mito: [CAR, PINK, G], starch: [BONE, STRAW, PRU], chloroplast: [SAP, DEEP, G], gene: [LILAC, NIGHT, CAR], cilia: [PRU, PINK, SAP], nucleus: [LILAC, CAR, NIGHT], bubble: [PRU, SAP, BONE], skeleton: [BONE, UMB, PRU], virus: [CAR, SIEN, G], receptor: [PINK, CAR, G], spore: [SAP, UMB, G], fibre: [STRAW, PINK, SIEN], flagellum: [SAP, PRU, G], membrane: [PINK, STRAW, CAR], vacuole: [PRU, BONE, SAP],
   jaws: [SAP, STRAW, UMB], shell: [SIEN, G, DEEP], gut: [PINK, CAR, BONE], longlegs: [PINK, SIEN, CAR], fins: [PRU, BONE, CAR], teeth: [BONE, STRAW, UMB], claws: [CAR, SIEN, NIGHT], wings: [UMB, STRAW, SIEN], song: [G, CAR, DEEP], eyes: [UMB, G, SIEN], brain: [PINK, CAR, LILAC], fur: [UMB, SIEN, STRAW], neck: [PINK, STRAW, SIEN],
+  fat: [BONE, PINK, UMB], memory: [LILAC, UMB, PRU], venom: [G, SAP, CAR], ears: [PINK, BONE, SIEN], trunk: [GREY, PINK, UMB], eggs: [PRU, BONE, G],
+  spine: [BONE, GREY, SIEN], beak: [STRAW, SIEN, CAR], heart: [CAR, PINK, NIGHT], scales: [SAP, PRU, UMB], lungs: [PINK, PRU, CAR], placenta: [CAR, LILAC, PINK],
+  ribosome: [LILAC, PRU, NIGHT], lysosome: [G, SAP, CAR], plasmid: [NIGHT, LILAC, PINK], foot: [PINK, STRAW, SAP], spindle: [LILAC, CAR, NIGHT], engulf: [G, SIEN, CAR], pump: [PRU, SIEN, UMB],
+  slime: [G, SAP, SIEN], breather: [PINK, CAR, UMB], quiet: [GREY, LILAC, NIGHT], stray: [SAP, PRU, LILAC], oxygen: [PRU, NIGHT, BONE], waste: [BONE, UMB, GREY],
+  writing: [STRAW, UMB, CAR], sewers: [SIEN, UMB, DEEP], market: [CAR, STRAW, PRU], market2: [SIEN, BONE, CAR], school: [STRAW, PRU, UMB], school2: [GREY, STRAW, UMB],
+  bridge: [STRAW, PRU, SAP], bridge2: [GREY, UMB, SIEN], bridge3: [GREY, PRU, NIGHT], fishing: [PRU, SIEN, NIGHT], baths: [PRU, BONE, DEEP],
+  smithy: [GREY, UMB, NIGHT], smithy2: [UMB, SIEN, CAR], vaccine: [GREY, PRU, CAR], vaccine2: [PRU, SAP, BONE], bank2: [BONE, GREY, SAP],
   porch: [G, UMB, SIEN], hut: [STRAW, UMB, SAP], dolmen: [GREY, UMB, SAP], block: [GREY, SIEN, PRU], cow: [SIEN, BONE, UMB], post: [SIEN, G, CAR], mine: [UMB, CAR, GREY], furnace: [CAR, SIEN, GREY], tower: [NIGHT, UMB, SIEN], tractor: [DEEP, CAR, G], light: [BONE, CAR, GREY], axe: [GREY, UMB, SIEN], clock: [SIEN, G, NIGHT], dome: [PRU, BONE, GREY],
   winder: [NIGHT, UMB, PINK], porter: [UMB, NIGHT, CAR], gent: [NIGHT, GREY, UMB], angler: [SAP, UMB, PINK], painter: [BONE, PRU, PINK], printer: [CAR, UMB, NIGHT], diver: [G, UMB, NIGHT], fir: [DEEP, SAP, UMB], ship: [SIEN, BONE, NIGHT], smoke: [GREY, BONE, UMB], smoke2: [GREY, BONE, SIEN], wind: [PRU, BONE, GREY] };
 const ANY = [[SAP, STRAW, SIEN], [PINK, CAR, G], [PRU, BONE, NIGHT], [SIEN, G, UMB], [LILAC, PINK, NIGHT]];

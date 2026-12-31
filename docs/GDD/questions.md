@@ -1,6 +1,6 @@
 # Questions
 
-**Updated:** 2026-12-30 · 132 questions · 92 agreed · 14 to test · 3 deferred · 21 open · 2 changed by a later answer
+**Updated:** 2026-12-31 · 141 questions · 103 agreed · 14 to test · 3 deferred · 18 open · 3 changed by a later answer
 
 Every design question, with options and a pick. **A pick is a suggestion, not a decision.** Only the owner's answer counts.
 
@@ -9,13 +9,11 @@ Every design question, with options and a pick. **A pick is a suggestion, not a 
 
 ## Up next
 
-**Now:**
-
-Nothing waits for an answer. The three games are getting the chosen look, so that people can test them, see [E18](lab.md#experiments).
+**Now:** nothing waits. The ten questions about what comes back from before the rework are answered, and all of it is in [the playable version](features/playable.md#then-and-now).
 
 **The rest:**
 
-Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). The ideas in D19 to D23 can be tried there late in the trees: in its settings, "Jump ahead" shows later stages.
+Best answered after a run or two of [the playable version](https://eysteinks.github.io/evolution-idle/play/). Drifting copies (D19) can be tried there late in the trees: in its settings, "Jump ahead" shows later stages. The ideas in D20 to D23 were in [the version before it](https://eysteinks.github.io/evolution-idle/lab/e13-guide/).
 
 - [D30](#d30) Can a card be lost for good against an encounter?
 - [D28](#d28) Which card comes back to your hand?
@@ -25,7 +23,6 @@ Best answered after a run or two of [the playable version](https://eysteinks.git
 - [R12](#r12) How do you learn which world comes next, and can you build for it?
 - [D17](#d17) How do you build a creature and command it with the same deck?
 - [D27](#d27) Which parts count each other?
-- [M9](#m9) What happens in the week before the first creature?
 - [D24](#d24) What does it take to send a card up?
 
 ## Open, can wait
@@ -601,7 +598,7 @@ Status: To test in the [playable version](features/playable.md) (planned as E9) 
 - The trees carry it: the cell stays the same, and what you buy between runs makes the difference.
 - Small tasks: each run has a goal of its own, and it takes a number of them to become a creature.
 
-Status: Open
+Status: Agreed 2026-12-31. By what you send up: the bar towards the creature gets steps, and every step opens a place or an action. Asked twice. The version from 2026-12-29 followed the first pick, and the one after the rework opened the four actions by the clock.
 
 ## Creatures (C)
 
@@ -1075,7 +1072,7 @@ Example: Your creature is cold and a germ got in. The next draw can find fur, or
 - One card from each deck: You see one per layer and play one. Choosing the card is choosing the layer.
 - Only when something gets in: The cells rest until a germ or a meal calls them.
 
-Status: Agreed 2026-12-28. You choose which deck to draw from. Reopened in part by [L12](#l12), 2026-12-30: the higher layers have a turn less often.
+Status: Agreed 2026-12-28. You choose which deck to draw from. Reopened in part by [L12](#l12), 2026-12-30: the higher layers have a turn less often. In the live game each layer draws from its own deck when it has its turn. The owner was shown that on 2026-12-31, among what had changed, and did not miss the old way.
 
 ### D4
 
@@ -1157,7 +1154,7 @@ Status: Agreed 2026-12-28. You do, and treasure brings trouble. What you do in a
 - After every few cards you play: The world answers you, and every play has a price.
 - By the clock: Something new waits when you come back.
 
-Status: Agreed 2026-12-28. At the start, and when you make it.
+Status: Changed 2026-12-31: half and half. The clock brings somebody every other turn, and drifting and an empty deck bring more. The first answer, 2026-12-28, was at the start, and when you make it. It was asked again because the rework had brought somebody nearly every turn. In a simulated first life, 80 of 100 cards were then played on visitors. With somebody every other turn it was 64, and swapping, combining and actions went from 9 to 26.
 
 ### D12
 
@@ -1271,7 +1268,7 @@ Example: You drop your last Bag card for five turns of energy. When you have a s
 - Only the good half: Throw cards away for energy, without a bill.
 - Drop it: A bill you have forgotten feels unfair.
 
-Status: Open
+Status: Open. It could be tried in the version from 2026-12-29. The live game doesn't have it.
 
 ### D21
 
@@ -1283,7 +1280,7 @@ Example: You feed something hungry twice. When you beat it, it drops three cards
 - Every rival: More to choose from, but one more choice every time.
 - Drop it: One gift you can see beforehand is enough.
 
-Status: Open
+Status: Open. In the live game a fed rival gives back the cards you fed it, stronger, and the card that beats it grows more. Nothing of its own is left behind.
 
 ### D22
 
@@ -1295,7 +1292,7 @@ Example: Flagellum fused with vacuole earns more for every Food, like a flagellu
 - From the start: Every pair is worth trying, but there is much more to read.
 - Drop it: Named cards only.
 
-Status: Open
+Status: Open. In the live game a tree node lets you fuse two of the same kind only.
 
 ### D23
 
@@ -1307,7 +1304,7 @@ Example: Your society is worth 90, so the plague is 90. Your best cell card is 1
 - As a challenge you choose: Like the comet, for an unlock.
 - Drop it: Cells have enough to do.
 
-Status: Open
+Status: Open. It could be tried in the version from 2026-12-29. The live game doesn't have it.
 
 ### D24
 
@@ -1408,6 +1405,85 @@ Example: Late in a run the creature's deck has 150 cards, and nobody knows them.
 - One deck for everything: All cards in one heap, and the card you play decides which layer gets on with it. It would change [D3](#d3).
 
 Status: Agreed 2026-12-30. All the same: draw three, play one, and used cards are shuffled back in every layer. What keeps a growing deck from becoming a heap nobody knows ([D29](#d29)) now matters for all three.
+
+### D32
+
+**Does anybody friendly come by?** The owner wanted "abstract encounters that fit more than fighting" ([D15](#d15)). Since the rework, everybody a young cell meets is a threat.
+
+- From the start: strangers to win over, bones and amber. They wait a while, and leave with the age.
+- Only from the tree: rivers and amber are bought, and until then everybody out there bites.
+- Strangers at once **(pick)**: now and then it is a stranger with a card for you, and rivers, pools and amber still come from the tree. The first lives need a reason to look up, and the tree keeps something to sell.
+
+Status: Agreed 2026-12-31. Strangers at once. Now and then it is a stranger with a card for you, from the first life. Rivers, pools and amber still come from the tree.
+
+### D33
+
+**What do you get for winning an encounter?** The card grows, more for a narrow win than for an easy one. The question is what the cell gets.
+
+- Energy and growth: the closer the win, the more of both.
+- Genes for later: nothing more for this life, unless it is bought in the tree.
+- Food, if it was close **(pick)**: a narrow win feeds you well, and an easy one hardly at all. It makes the right card better than the highest one.
+
+Status: Agreed 2026-12-31. Food, if it was close. Growing up stays with what you send up.
+
+### D34
+
+**Does a part's number make food?** It is close to [D27](#d27), which asks who counts whom. In the live game a part of 50 makes no more than a part of 5.
+
+- It earns its number: and 2 more for every other part in its chain.
+- Only links count: every neighbour of its own sign gives 1 food, and the number is only how much it can take.
+- The weaker end counts **(pick)**: a link makes more when both ends are strong. Where you put a card still matters, and so does growing it.
+
+Status: Agreed 2026-12-31. The weaker end counts. It settles what a part’s number does for food. Whether some parts count each other in other ways is still open ([D27](#d27)).
+
+### D35
+
+**What does a pair do that makes nothing?** 63 of the 91 pairs in the cell make nothing ([D4](#d4)).
+
+- The part still grows, by 1 or 2 **(pick)**: trying is never worse than the ordinary use, and doubles have a use.
+- They only swap places: a ✕ means don't bother.
+
+Status: Agreed 2026-12-31. The part still grows, by 1 or 2. The ✕ now only says that nothing new came out ([D4](#d4)).
+
+### D36
+
+**What does the end of an age offer?** Three cards to choose from, before and after the rework ([C1](#c1)).
+
+- What you did **(pick)**: you sent parts up, somebody came by, it ran in the family. Every card says why it is there.
+- Any three: a surprise every time, and nothing to work towards.
+- One for what you did: one card has a reason, and two are a surprise.
+
+Status: Agreed 2026-12-31. What you did. All three have a reason, and each card says it.
+
+### D37
+
+**Can you lay a card into the world?** It was agreed as one of the four places a card can go ([D16](#d16)). The live game has no such place.
+
+- Yes, and it stays: a hot vent lies there, and every card you put on it makes it give more.
+- No: a treasure is taken once, and then it is gone.
+- On what you have won **(pick)**: a river you have won stays until the age ends, and cards laid there make it give more. It needs nothing new on the screen.
+
+Status: Agreed 2026-12-31. On what you have won: a river you have won stays until the age ends, and cards laid there make it give more. This is the place in the world that [D16](#d16) asked for.
+
+### D38
+
+**How much is there to find in the cell?** Before the rework there were 29 kinds and 48 pairs, and eight kinds had two signs. Now there are 13 kinds and 28 pairs, but every kind has a face in each of the three games.
+
+- 29 kinds, 48 pairs.
+- 13 kinds, 28 pairs.
+- About 20 kinds **(pick)**: still with three faces, and a few with two signs, which can hold two chains together. It means about twenty new drawings.
+
+Status: Agreed 2026-12-31. 29 kinds, 48 pairs, all with a face in each of the three games, and eight of them with two signs.
+
+### D39
+
+**Does the air change?** Oxygen was the first great poisoning. Before the rework it joined your deck in the second age and harmed its neighbours, until you found something that breathes it.
+
+- Oxygen in your deck, from the second age on.
+- Lodgers and viruses do that job: one becomes a mitochondrion, and the other can be read.
+- Once, in the second age **(pick)**: it is announced, it comes once, and a mitochondrion breathes it. The lodger you let stay turns out to be the answer.
+
+Status: Agreed 2026-12-31. Once, in the second age: announced, and a mitochondrion breathes it.
 
 ## Trees (T)
 

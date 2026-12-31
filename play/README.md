@@ -7,16 +7,18 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | Path | Holds |
 |---|---|
 | `rules/` | The game without any screen. `cards.js` the cards and the world, only words and numbers. `life.js` one life, `tree.js` the three trees, `meta.js` what survives a life, `mind.js` how good a move is, for "Auto" and for the simulated player. No DOM, no `Math.random`, no clock |
-| `ui/` | The screens. `table.js` a life being played, `draw.js` the three pictures in the middle, `pages.js` everything around a life, `treeview.js` the trees, `art.js` every picture and sign, `kit.js` the shared pieces of the look, `motion.js` and `moments.js` what moves and when, `main.js` start and save |
+| `ui/` | The screens. `table.js` a life being played, `sheets.js` the views it opens (a card against somebody, a card on a part, where the food comes from, the calendar), `slips.js` the alerts over the tabs, `lessons.js` what the first life is told, `draw.js` the three pictures in the middle, `pages.js` everything around a life, `treeview.js` the trees, `art.js` every picture and sign, `kit.js` the shared pieces of the look, `motion.js` and `moments.js` what moves and when, `main.js` start and save |
 | `ui/paper/` | The paper cutouts, from the [look workshop](../lab/e16-paper/README.md). Where the prints come from is in [SOURCES.md](ui/paper/SOURCES.md) |
 | `ui/icons/` | The icons, from the [icon workshop](../lab/e19-icons/README.md) |
 | `bot.mjs` | The simulated player: single lives, whole careers, how the choices compare. Its first lines list what it can do |
 | `test.mjs` | Checks of words, pictures and trees, then random lives against what must always hold (`test-rules.mjs`) |
+| `test-body.mjs` | Puts together every card in every place and 2000 mixed creatures, and lists what doesn't fit: feet off the ground, a pin beside its paper, a part that is hidden, too large or off the page. No browser needed |
 | `test-tap.mjs` | Plays whole lives in a browser, by tapping. The moves are the simulated player's, the taps are real |
 
 - **Look at it:** `python3 -m http.server 5200` from the root of the repository, then `/play/`. `?seed=3` makes chance repeatable.
-- **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (half a minute), then `node play/bot.mjs later`, which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
+- **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (some minutes: run it in the background), then `node play/bot.mjs later` (some minutes too), which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
 - **After changing a screen:** `node play/test-tap.mjs`, also with `--from 12` and `--size 360x640`, and the checks under "Nothing shifts" below. `--shot folder` keeps a picture of everything new it meets.
+- **After changing a cutout, its pin or how a creature is put together:** `node play/test-body.mjs` (20 seconds), then look at some. Where the joints are is in `BODY` in `ui/paper/creature.js`, and a print that was not drawn level gets a line in `TURN`.
 - **A state is never changed, only replaced.** Every move in `life.js` takes a life and returns a new one. So the table can play a move on the side and show the difference, and previews never guess.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 
@@ -39,7 +41,7 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 
   ```
   python3 -m http.server 5200        # from the root of the repository
-  node .claude/skills/mobile-game-ui/scripts/check-shift.mjs "http://localhost:5200/play/?seed=7" --ready 'html[data-ready]' --walk 60 --favour ".card,.lit,.strip.act,.big,.go"
+  node .claude/skills/mobile-game-ui/scripts/check-shift.mjs "http://localhost:5200/play/?seed=7" --ready 'html[data-ready]' --walk 60 --favour ".card,.lit,[data-way],.leaf .go,.big"
   ```
 
   With `--eval` it can begin from a save.
@@ -50,7 +52,7 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 
 **The pictures in the middle** (`ui/draw.js`): `cell(ring)`, `beast(body, way, askKey, turn)` and `town(T, age, body)` return what `stage()` in `ui/paper/paper.js` draws. `seats()`, `spotsOf()` and `flags()` say where the slips go. `figure()` is a still picture, for fossils.
 
-**A life** (`rules/life.js`): `start(options)` begins one. `tell()`, `ahead()`, `preview()`, `born()` and `site()` say what a move would do. `play()`, `endTurn()`, `sendUp()`, `generation()`, `lift()`, `build()`, `staff()`, `keep()` and `rule()` do it. `G.at` is the layer whose turn it is.
+**A life** (`rules/life.js`): `start(options)` begins one. `choices()` lists the ways a card can be played on something. `tell()`, `ahead()`, `preview()`, `born()` and `site()` say what a move would do. `play()`, `endTurn()`, `sendUp()`, `generation()`, `lift()`, `build()`, `staff()`, `keep()` and `rule()` do it. `G.at` is the layer whose turn it is.
 
 **The tree screen** (`ui/treeview.js`)
 

@@ -8,15 +8,15 @@
 //           key rule         a rule of its own, see KEYS
 //   from    a, b:3           opens when node a has one level, or b has three. Another branch is written T4:2. Nothing: open from the start
 //   flags   or=5             buying this shuts node 5 · pay=ideas  another layer's currency · goal=id · x2  twice the price
-import { FAM, KINDS, WORLD, IDEAS, face } from './cards.js';
+import { FAM, KINDS, WORLD, IDEAS, face, signsOf } from './cards.js';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, s = (n) => (n === 1 ? '' : 's');
 export const STATS = {
   food: (n) => `You begin with ${n} more food`, earn0: (n) => `The cell makes ${n}% more food`, kin0: (n) => `Every link makes ${n} more`, cheap0: (n) => `A new hand costs ${n}% less`,
-  prize: (n) => `Whoever you beat leaves ${n} food`, first: (n) => `The first card of a turn counts ${n} more`, force0: (n) => `+${n} against what is out there`, win: (n) => `A card that wins grows ${n} more`, cover: (n) => `Every hit on the cell is ${n} smaller`,
+  prize: (n) => `Whoever you beat leaves ${n} more food`, first: (n) => `The first card of a turn counts ${n} more`, force0: (n) => `+${n} against what is out there`, help: (n) => `The sign that helps against somebody counts ${n} more`, win: (n) => `A card that wins grows ${n} more`, cover: (n) => `Every hit on the cell is ${n} smaller`,
   hungry: (n) => `What is out there hits ${n}% less`, mild: (n) => `What is out there grows ${n}% less from turn to turn`, heal: (n) => `Parts heal ${n} more in a generation`, stay: (n) => `What stays in the ring grows ${n} more in a generation`,
   deed: (n) => `Cards at work lose a ${['third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth'][n] || `${3 + n}th`} of their number at a time, not a third`, copy: (n) => `Copies get +${n}`, combo: (n) => `What you mix gets +${n}`, read: (n) => `A Code part that reads a virus grows ${n} more`,
-  gift: (n) => `Treasures stay ${n} turn${s(n)} longer`, find: (n) => `The chance of a treasure is ${n}% higher`, gifts: (n) => `The card you choose at the end of an age gets +${n}`,
+  gift: (n) => `Treasures and strangers wait ${n} turn${s(n)} longer`, find: (n) => `The chance that somebody means well is ${n}% higher`, gifts: (n) => `The card you choose at the end of an age gets +${n}`,
   genes: (n) => `${n}% more genes`, instincts: (n) => `${n}% more instincts`, ideas: (n) => `${n}% more ideas`,
   need1: (n) => `A creature needs ${n}% less`, need2: (n) => `A society needs ${n}% less`, need3: (n) => `The singularity costs ${n}% less`,
   ups0: (n) => `${1 + n} parts of the cell can go up in every generation`, ups1: (n) => `${1 + n} parts of the body can go up in every age`, up0: (n) => `What goes up from the cell gets +${n}`, up1: (n) => `What goes up from the body gets +${n}`,
@@ -30,31 +30,31 @@ for (const k of 'FTCB') {
   STATS['start' + k] = (n) => `${per[k]} in your first deck starts with +${n}`; STATS['new' + k] = (n) => `${per[k]} that goes up from the cell gets +${n}`; STATS['late' + k] = (n) => `${per[k]} that goes up from the body gets +${n}`;
   STATS['earn' + k] = (n) => `${per[k]} in the cell makes ${n}% more`; STATS['body' + k] = (n) => `${per[k]} on the body counts ${n}% more`; STATS['town' + k] = (n) => `${per[k]} in the town does ${n}% more`; }
 export const KEYS = {
-  place0: 'The cell gets one more place, up to seven.', place2: 'The town gets one more site.', slower: 'What turns up takes a turn longer.', hold: 'The card you have marked when a turn ends stays in your hand. Bought twice, it also grows by 2.', free: 'One more new hand is free every turn.',
+  place0: 'The cell begins with one more place, up to seven.', place2: 'The town gets one more site.', slower: 'What turns up takes a turn longer.', hold: 'A card you hold back when a turn ends stays in your hand. Bought twice, you can hold back two, and they grow by 2.', free: 'One more new hand is free every turn.',
   show0: 'The cell draws one card more every turn.', show1: 'One more young to choose from in every generation.', show2: 'One more work to choose from in every age.', again: 'Once every turn, a new hand is free.',
   fuse: 'Two parts of one kind can be joined. They keep the larger number, and half of the other.', mutate: 'Copies drift. Every time the deck is shuffled, one card in it changes by 1 to 3, mostly upwards.',
   eater: 'Eating gives twice as much.', sunny: 'Every Food part makes 1 more.', quicklife: 'What is out there is a quarter stronger, and you keep 30% more genes.', slowlife: 'What is out there is a tenth weaker, and you keep 10% fewer genes.',
-  fresh: 'Soot and hard light no longer turn your parts.', calm: 'Never more than two out there at once, apart from the great extinctions and the crowded pond.', strangers: 'Treasures stay until you take them.', edge: 'A card that shrinks somebody keeps three quarters of its number, not half.',
+  fresh: 'Soot and hard light no longer turn your parts.', calm: 'Never more than two out there at once, apart from the great extinctions and the crowded pond.', strangers: 'Treasures and strangers wait until you take them.', edge: 'A card that shrinks somebody keeps three quarters of its number, not half.',
   loot: 'Whoever was 10 or more leaves a special card when you beat it.', domestic: 'Every treasure you take also leaves a card for the creature.',
   chooseway: 'You choose your creature’s way of life freely.', choosepath: 'You choose your society’s path freely.', twoways: 'A creature lives by two ways of life at once.', roads: 'You always choose between two roads.',
   immune: 'What has moved into the cell is gone after a generation.', infect: 'Whenever the animal gets through something, a card of that sign reaches the cell.', tough: 'The animal survives one more bad generation.',
   warm: 'The animal answers with 4 more, and eats a quarter more.', coldblood: 'The animal eats half, but winter and the ice ask 4 more.', big: 'The animal takes 2 more off every hit on the cell. It has one young fewer and eats a third more.', small: 'Two more young to choose from, but the animal takes nothing off hits on the cell.',
   reflex: 'The cell can mind itself from the first turn, not only when there is a creature.', habit: 'The creature can take its turn by itself, if you let it.', routine: 'The society can take its turn by itself, if you let it. It leaves ideas to you.',
   bones: 'A card of your last species waits for the next creature.', museum: 'Fossils count double.', down: 'With every age, the weakest place on the body grows by 4.',
-  open: 'Treasures turn up in nearly every generation.', closed: 'No thief and no lodger ever gets in, but treasures are rarer.', patent: 'You keep 30% more ideas.', commons: 'Ideas cost a quarter less in the town.', gift4: 'You choose between four cards when an age ends, not three.', idea4: 'You choose between one more idea.',
+  open: 'Six out of ten who turn up mean well.', closed: 'No thief and no lodger ever gets in, but hardly anybody means well.', patent: 'You keep 30% more ideas.', commons: 'Ideas cost a quarter less in the town.', gift4: 'You choose between four cards when an age ends, not three.', idea4: 'You choose between one more idea.',
   both: 'Both sides of every either-or can be yours.', outside: 'Something outside looks back. This is as far as the game goes, for now.', recall: 'Parts that are swapped out come back 2 stronger.' };
 
 const CELL = [['F', 'Appetite', 'F', `
 1 Amylase | enzyme | 3 | startF 1
 2 Lipase | enzyme | 5 | earnF 10 | 1:2
-3 Engulf | eat | 2 | prize 1 | 1:2
+3 Big mouth | eat | 2 | prize 1 | 1:2
 4 Hard to swallow | hungry | 5 | hungry 3 | 2:2
 5 Starch | | | card starch | 2:3
 6 Packed lunch | granary | 5 | food 3 | 1:1
 7 Pepsin | enzyme | 3 | startF 1 | 4:2
 8 Second helping | eat | | key eater | 4:3 | or=9
 9 Sunbathing | light | | key sunny | 4:3 | or=8
-10 Lysosome | eat | 3 | prize 1 | 7:2
+10 Leftovers | eat | 3 | prize 1 | 7:2
 11 Trypsin | enzyme | 5 | earnF 15 | 7:3
 12 Table manners | cooking | 4 | cheap0 5 | 6:3
 13 Mitochondrion | | | card mito | 11:2 | goal=mito
@@ -67,25 +67,25 @@ const CELL = [['F', 'Appetite', 'F', `
 2 Tubulin | fibre | 5 | earnT 10 | 1:2
 3 Flagellum | | | card flagellum | 1:2
 4 Drifting | drift | 2 | gift 1 | 2:2
-5 False foot | eat | 2 | first 1 | 2:3
+5 False foot | | | card foot | 2:3
 6 Kinesin | fibre | 5 | cheap0 4 | 1:1
 7 Dynein | fibre | 3 | startT 1 | 5, 2:4
 8 River | | | world river | 4, 6:3
 9 Early riser | light | | key free | 6:3
-10 Spindle | copy | 3 | copy 1 | 7:2
+10 Spindle | | | card spindle | 7:2
 11 Motor proteins | flagellum | 5 | earnT 15 | 7:3
 12 Coasting | cilia | 5 | cheap0 3 | 9
 13 Cilia | | | card cilia | 11:3
-14 Skeleton | fibre | 3 | heal 1 | 10, 11:3
+14 Scaffolding | fibre | 3 | heal 1 | 10, 11:3
 15 Look again | eyes | | key again | 12:2
 16 Tailwind | sails | 5 | earnT 25 | 13, 14
 17 Up before the sun | light | | key free | 12:4, 15 | x2`],
 ['C', 'Inheritance', 'C', `
 1 Base pairs | gene | 3 | startC 1
 2 Codons | gene | 5 | earnC 10 | 1:2
-3 Ribosome | gene | 3 | copy 1 | 1:2
+3 Ribosome | | | card ribosome | 1:2
 4 Proofreading | gene | 4 | heal 1 | 2:2
-5 Plasmid | copy | 2 | win 1 | 2:3
+5 Plasmid | | | card plasmid | 2:3
 6 Reading aloud | song | 2 | first 1 | 3, 4:2
 7 Introns | gene | 3 | startC 1 | 4:2
 8 A fourth letter | stories | | key show0 | 5, 6
@@ -101,14 +101,14 @@ const CELL = [['F', 'Appetite', 'F', `
 ['B', 'Membranes', 'B', `
 1 Lipids | bubble | 3 | startB 1
 2 Bilayer | membrane | 5 | earnB 10 | 1:2
-3 Vacuole | bubble | 4 | food 4 | 1:2
+3 Vacuole | | | card vacuole | 1:2
 4 Hold one back | copy | | key hold | 2:1
 5 Thick membrane | | | card membrane | 2:3
 6 Cholesterol | bubble | 4 | hungry 3 | 1:3
 7 Channels | bubble | 3 | startB 1 | 2:4, 5
 8 Reserves | granary | 3 | heal 1 | 4
-9 Slime | membrane | 2 | cover 1 | 6:2
-10 Pump | bubble | 2 | deed 1 | 7:2
+9 Coat of sugar | membrane | 2 | cover 1 | 6:2
+10 Slow leak | bubble | 2 | deed 1 | 7:2
 11 Osmosis | membrane | 5 | earnB 15 | 7:3
 12 Iron | | | world iron | 6:3
 13 Spore | | | card spore | 9, 11:2
@@ -134,7 +134,7 @@ const CELL = [['F', 'Appetite', 'F', `
 15 A fourth room | place | | key place0 | 14, 12 | x2 pay=instincts
 16 Long afternoons | light | | key slower | 10, 11, 12`],
 ['O', 'Out there', '', `
-1 Curiosity | receptor | 3 | force0 1
+1 Curiosity | receptor | 3 | help 1
 2 Hospitality | drift | 3 | find 6 | 1:1
 3 Taste | eat | 2 | prize 1 | 1:2
 4 Finders | river | 5 | find 4 | 2:2
@@ -178,7 +178,7 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 6 Canines | teeth | 3 | newF 1 | 4, 2:4
 7 Second wind | gut | 3 | heal1 1 | 3:3
 8 Gut | | | card starch | 6:2
-9 Venom | claws | 3 | force1 1 | 5, 7:2
+9 Spite | claws | 3 | force1 1 | 5, 7:2
 10 Chewing | teeth | 5 | bodyF 9 | 6:3
 11 Hunter’s patience | teeth | 4 | hunter 25 | 7:3 | goal=hunter
 12 Stamina | gut | 5 | eats 4 | 8, 10:2
@@ -197,7 +197,7 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 6 Tendons | fibre | 3 | newT 1 | 4, 2:4
 7 Shortcuts | roads | 3 | soft 1 | 3:3
 8 Tail | fins | 2 | force1 1 | 5, 6:2
-9 Something to hold | fibre | 3 | inherit 4 | 7:2
+9 Trunk | | | card foot | 7:2
 10 Gallop | longlegs | 5 | bodyT 9 | 6:3
 11 Many hands | swarm | 4 | swarm 1 | 7:3 | goal=swarm
 12 Wings | | | card mito | 8, 10:3 | goal=wings
@@ -210,8 +210,8 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 1 Synapses | brain | 3 | newC 1
 2 Startle | brain | 5 | bodyC 6 | 1:2
 3 Eyes | | | card receptor | 1:2
-4 Memory | stories | 3 | inherit 4 | 2:2
-5 Ears | song | 2 | soft 1 | 3
+4 Memory | | | card ribosome | 2:2
+5 Ears | | | card plasmid | 3
 6 Myelin | gene | 3 | newC 1 | 4, 2:4
 7 A fifth glance | eyes | | key show1 | 4
 8 Birdsong | song | 4 | need2 3 | 5, 6:2
@@ -228,16 +228,16 @@ const CREATURE = [['F', 'Teeth and claws', 'F', `
 1 Keratin | skin | 3 | newB 1
 2 Layers | fur | 5 | bodyB 6 | 1:2
 3 Fur | | | card membrane | 1:2
-4 Fat | skin | 5 | eats 3 | 2:2
+4 Fat | | | card vacuole | 2:2
 5 Winter stores | granary | 5 | food 8 | 1:1
-6 Scales | shell | 3 | newB 1 | 3, 2:4
+6 Calluses | shell | 3 | newB 1 | 3, 2:4
 7 Shell | | | card spore | 6:2
-8 Eggs | eggs | 3 | wake 1 | 4, 6:2
+8 Eggs | | | card spindle | 4, 6:2
 9 Hibernation | winter | 3 | eats 4 | 5:3
 10 Hide | skin | 5 | bodyB 9 | 6:3
 11 Deep rooted | spore | 4 | rooted 1 | 9 | goal=rooted
 12 Burrow | walls | 4 | ark 6 | 7, 9:2
-13 Placenta | eggs | | key tough | 8, 10:3 | goal=placenta
+13 Second chances | eggs | | key tough | 8, 10:3 | goal=placenta
 14 Blubber | fur | 5 | bodyB 12 | 10:4
 15 White blood cells | guard | | key immune | 7, 13
 16 Healing | medicine | 2 | heal1 1 | 8
@@ -300,13 +300,13 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 1 Footpaths | roads | 3 | lateT 1
 2 Milestones | roads | 5 | townT 8 | 1:2
 3 Wheel | | | card flagellum | 1:2
-4 Market | coins | 3 | works 1 | 2:2
+4 Market | | | card foot | 2:2
 5 Haggling | coins | 5 | cheapidea 2 | 4
 6 Paving | roads | 3 | lateT 1 | 3, 2:4
 7 Tolls | coins | 5 | food 12 | 3
-8 Post | roads | 3 | soft 1 | 6:2
+8 Post | | | card plasmid | 6:2
 9 Sails | | | card cilia | 4, 6:2 | goal=sails
-10 Bridges | roads | 5 | townT 12 | 6:3
+10 Cobblestones | roads | 5 | townT 12 | 6:3
 11 Timetables | wheel | 5 | cheapidea 2 | 7:3
 12 Trade winds | sails | 3 | find 8 | 9
 13 Open borders | drift | | key open | 12 | or=14
@@ -317,11 +317,11 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 ['C', 'Letters', 'C', `
 1 Gossip | stories | 3 | lateC 1
 2 Handwriting | stories | 5 | townC 8 | 1:2
-3 Shorthand | stories | 4 | cheapidea 2 | 1:2
+3 Writing | | | card ribosome | 1:2
 4 Medicine | medicine | | idea medicine | 2:2
 5 Footnotes | printing | | key show2 | 3
 6 Grammar | stories | 3 | lateC 1 | 3, 2:4
-7 School | stories | 5 | townC 8 | 5, 6:2
+7 School | | | card spindle | 5, 6:2
 8 Printing press | | | card nucleus | 6:3 | goal=printing
 9 Spelling | stories | 5 | townC 12 | 6:3
 10 Now in every home | printing | | idea printing | 8
@@ -344,7 +344,7 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 9 Another street | houses | | key place2 | 2:2
 10 Aqueduct | walls | 5 | townB 12 | 6:3
 11 Neighbourhoods | houses | | stat | 9, 4 | works 1
-12 Bank | coins | 2 | folkUp 1 | 5, 7 | goal=bank
+12 Bank | | | card vacuole | 5, 7 | goal=bank
 13 A new quarter | houses | | stat | 11, 10:2 | works 1
 14 Night watch | walls | 4 | force2 1 | 8:3
 15 Old town | houses | 3 | folk 2 | 9
@@ -358,7 +358,7 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 5 Microscope | receptor | 5 | earn0 15 | 1:2
 6 Hygiene | medicine | 2 | heal 1 | 5:2
 7 Send it down | geneedit | | key down | 4:2, 5:3
-8 Vaccines | virus | 3 | read 1 | 6
+8 Small doses | virus | 3 | read 1 | 6
 9 Lenses | telescope | | idea telescope | 8
 10 Selective breeding | eggs | 3 | wake 2 | 3
 11 Yeast | bubble | 4 | food 12 | 5:3 | pay=genes
@@ -388,6 +388,8 @@ const SOCIETY = [['F', 'Hearth', 'F', `
 17 Civil service | laws | | key routine | 2:3, 3:2 | at=6`]];
 
 // ── from lines to nodes ──
+// what a level used to cost in a node that has fewer levels now
+export const refund = (n, from) => { let c = 0; for (let i = n.max; i < from; i++) c += Math.ceil(PRICE.base * PRICE.deep ** n.rank * 1.45 ** i); return c; };
 const PRICE = { base: 2, deep: 1.5, level: { 2: 2.2, 3: 1.8, 4: 1.6, 5: 1.45, 10: 1.32 }, card: 2.2, key: 4 };
 export const setPrice = (p) => Object.assign(PRICE, p);
 function build(id, name, cur, shape, rows, layer) {
@@ -397,7 +399,7 @@ function build(id, name, cur, shape, rows, layer) {
       const [head, icon, max, effect, from = '', flags = '', extra = ''] = line.split('|').map((x) => x.trim()), [, num, n] = head.match(/^(\d+) (.+)$/), me = `${pre}${letter}${num}`;
       const flag = (f) => flags.match(new RegExp(`${f}=(\\w+)`))?.[1]; let [what, amount] = effect.split(' ');
       const d = { id: me, b, n, icon, max: +max || 1, from: from ? from.split(',').map((x) => { const [r, l] = x.trim().split(':'); return [pre + (/^\d/.test(r) ? letter + r : r), +(l || 1)]; }) : [], or: flag('or') && pre + letter + flag('or'), rank: +(flag('at') || num) - 1, goal: flag('goal'), cur: flag('pay') || cur, times: / ?x2/.test(flags) ? 2 : 1 };
-      if (what === 'card') Object.assign(d, { kind: 'card', card: amount, l: layer, s: FAM[amount][3], icon: face(amount, layer), n: KINDS[face(amount, layer)].n }); else if (what === 'world') Object.assign(d, { kind: 'card', world: amount, icon: amount, n: WORLD[amount].n }); else if (what === 'idea') Object.assign(d, { kind: 'card', idea: amount, s: IDEAS[amount].s });
+      if (what === 'card') Object.assign(d, { kind: 'card', card: amount, l: layer, s: signsOf(amount)[0], icon: face(amount, layer), n: KINDS[face(amount, layer)].n }); else if (what === 'world') Object.assign(d, { kind: 'card', world: amount, icon: amount, n: WORLD[amount].n }); else if (what === 'idea') Object.assign(d, { kind: 'card', idea: amount, s: IDEAS[amount].s });
       else if (what === 'key') Object.assign(d, { kind: 'key', key: amount, icon: icon || amount }); else if (what === 'stat') { const [s, a] = (flags.match(/^[a-z]+\d? \d+/) || [extra])[0].split(' '); Object.assign(d, { kind: 'key', stat: s, amount: +a }); }
       else Object.assign(d, { kind: 'small', stat: what, amount: +amount });
       nodes.push(d);
@@ -426,7 +428,7 @@ export function buySmall(M, tree, real) {
   for (;;) { let best = null, low = Infinity; for (const n of small) if (stateOf(N, n) === 'can') { const p = priceOf(n, levelOf(N, n.id)); if (p < low) { low = p; best = n; } } if (!best || !buy(N, best)) return { times, what, n: had - N.cur[tree.cur] }; times++; what[best.n] = (what[best.n] || 0) + 1; } }
 export function textOf(n, level) {
   if (n.card) { const k = KINDS[face(n.card, n.l)]; return `${n.l ? `It can wait for a ${n.l === 1 ? 'creature' : 'society'}, if there is room for a card of your choice` : 'It can go in your first deck'}. ${k.t}.`; }
-  if (n.world) return `It can turn up out there, if you want it to. ${WORLD[n.world].t}. Treasure brings trouble, and you choose which.`;
+  if (n.world) return `It can turn up out there, if you want it to. ${WORLD[n.world].t}. When you have won it, it stays until the age ends, and gives again for every card you lay there. Treasure brings trouble, and you choose which.`;
   if (n.idea) { const x = IDEAS[n.idea]; return `The idea can come up in a town. ${x.town}.`; }
   if (n.key) return KEYS[n.key]; return level ? STATS[n.stat](+(n.amount * level).toFixed(1)) + '.' : ''; }
 // Everything you own, added up: S.stat for numbers, S.key for rules. A rule bought twice counts twice.
