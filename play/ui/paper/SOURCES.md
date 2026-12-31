@@ -20,7 +20,7 @@ This is a careful reading by somebody who isn't a lawyer. Before a release that 
 
 ### The second set, 89 pieces (2026-12-31)
 
-Cut for the cards that came back with question D38. The cuts are in `lab/e16-paper/tools/cuts-more.json`.
+Cut for the cards that came back with question D38. The cuts are in `lab/e16-paper/tools/cuts-more.json`. The four heads that were replaced the same day (`song`, `gut`, `fur`, `claws`) are at the end of that file. The lab keeps the old ones.
 
 - **United States:** every picture was printed in 1923 or earlier. The scan of Beddard's *Mammalia* is of a reprint from 1958 of the book from 1902, and the picture used is older than both.
 - **Norway and the rest of Europe:** Mützel (1893), Specht (1909), Kuhnert (1926), Haeckel (1919), Fairholt (1866) and Lane (1876) are clear. Those years are partly from memory. Unsigned pictures count as anonymous work, more than 70 years old.
@@ -36,6 +36,7 @@ Edited by P. Martin Duncan (1824–1891), this printing 1896. [Project Gutenberg
 | `brain.back` | Brain of dog | 7 | `i_007b` |
 | `gut.belly` | Stomach of lion | 7 | `i_007a` |
 | `eyes.legs` | Jaguar | 45 | `i_045` |
+| `fur.head` | Canadian lynx | 73 | `i_073` |
 | `fur.legs` | Sloth bear | 173 | `i_173` |
 | `fur.tail` | Panda | 181 | `i_181` |
 | `teeth.head` | Skull of machærodus | 204 | `i_204` |
@@ -69,7 +70,7 @@ Louis Figuier (1819–1894), London, 1868 or 1869. [Project Gutenberg 47626](htt
 | `shell.belly` | Fig. 211. Chiton magnificus (Deshayes) | 410 | `i_463` |
 | `shell.tail` | Fig. 244. Cerithium fasciatum (Brug.), and two others | 419 | `i_472` |
 | `claws.back` | Fig. 334. Portunus variegatus, male | 488 | `i_547` |
-| `claws.head`, `claws.belly`, `claws.legs`, `claws.tail` | Fig. 338. Nephrops Norvegicus | 497 | `i_557` |
+| `claws.belly`, `claws.legs`, `claws.tail` | Fig. 338. Nephrops Norvegicus | 497 | `i_557` |
 | `fins.back`, `fins.belly`, `fins.tail` | Fig. 386. The Cat-fish | 591 | `i_660` |
 | `fins.legs` | Fig. 390. The Flying Gurnard (Dactylopterus volitans) | 595 | `i_666` |
 | `fins.head` | Fig. 392. The Sword-fish (Xiphias gladius) | 602 | `i_677` |
@@ -87,8 +88,9 @@ Louis Figuier, New York 1870. [Project Gutenberg 45873](https://www.gutenberg.or
 | `wings.legs` | Figs. 56–59 (feet of birds) | 188 | `i_207a` |
 | `longlegs.head` | Fig. 135. Sacred Ibis (Ibis religiosa) | 349 | `i_368` |
 | `longlegs.back`, `longlegs.belly`, `longlegs.legs`, `longlegs.tail`, `neck.part` | Fig. 153. The Ostrich (Struthio camelus) | 387 | `i_406` |
-| `song.head`, `song.belly` | Fig. 174. Cock, Hen, and Chickens | 429 | `i_449` |
+| `song.belly` | Fig. 174. Cock, Hen, and Chickens | 429 | `i_449` |
 | `eyes.tail` | Fig. 178. Domestic Peacock (Pavo cristatus) | 444 | `i_462` |
+| `song.head` | Fig. 239. The Crested Lark (Alauda cristata) | 530 | `i_549` |
 | `song.tail` | Fig. 255. The Lyretail (Mænura paradisea) | 552 | `i_569` |
 | `eyes.head`, `eyes.belly` | Fig. 274. Great Owl (Strix bubo) | 577 | `i_594` |
 | `wings.back` | Fig. 279. Wing of an Eagle | 595 | `i_612` |
@@ -106,6 +108,7 @@ Louis Figuier, New York 1872. [Project Gutenberg 45596](https://www.gutenberg.or
 | `song.legs` | Fig. 9. Posterior leg of a jumping insect | 7 | `f009` |
 | `song.back` | Fig. 78. Cicada (Male) | 102 | `f078` |
 | `eyes.back` | Fig. 226. Attacus (Bombyx) Mylitta | 244 | `f226` |
+| `claws.head` | Fig. 448. Stag Beetle (Lucanus cervus) | 466 | `f448` |
 | `hive.town` | Fig. 319. Interior of a Hive | 327 | `f319` |
 
 ## The World Before the Deluge
@@ -157,9 +160,9 @@ A. E. Brehm, Dutch edition, no year on the title page. [Project Gutenberg 23925]
 
 | Pieces | Picture | Page | File |
 |---|---|---|---|
-| `fur.head`, `fur.back`, `fur.belly` | Musk ox (*Ovibos moschatus*) | – | `p1449` |
+| `fur.back`, `fur.belly` | Musk ox (*Ovibos moschatus*) | – | `p1449` |
 | `cow.town` | Fribourg cow (*Bos taurus friburgensis*) | – | `p1466` |
-| `gut.head`, `gut.back`, `gut.legs` | Harrison pig | – | `p1525` |
+| `gut.back`, `gut.legs` | Harrison pig | – | `p1525` |
 | `fat.back` | Bactrian camel (*Camelus bactrianus*). Signed W. Kuhnert (1865–1926*) | 426 | `p1426` |
 | `fat.head` | Hippopotamus (*Hippopotamus amphibius*). Signed Specht | 533 | `p1533` |
 
@@ -263,6 +266,7 @@ Edited by P. Martin Duncan (1824–1891), this printing 1893. [Project Gutenberg
 | `fat.tail` | Beaver | 98 | `i_098` |
 | `trunk.back` | Great ant-bear | 177 | `i_177` |
 | `eggs.belly` | Diagrammatic section of a fowl's egg | 252 | `i_252` |
+| `gut.head` | Head of the (true) camel. Signed with a monogram nobody has read yet | 73 | `i_073` |
 | `spine.head` | Skeleton of the giraffe | 44 | `i_044_large` |
 | `scales.head` | Five-fingered pangolin | 175 | `i_175` |
 | `scales.legs` | Hind view of tarsus of serpent eagle, showing the reticulated arrangement of scales | 274 | `i_274b` |
