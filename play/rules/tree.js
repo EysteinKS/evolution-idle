@@ -13,7 +13,7 @@ import { FAM, KINDS, WORLD, IDEAS, face } from './cards.js';
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, s = (n) => (n === 1 ? '' : 's');
 export const STATS = {
   food: (n) => `You begin with ${n} more food`, earn0: (n) => `The cell makes ${n}% more food`, kin0: (n) => `Every link makes ${n} more`, cheap0: (n) => `A new hand costs ${n}% less`,
-  prize: (n) => `Whoever you beat leaves ${n} food`, first: (n) => `The first card of a turn counts ${n} more`, force0: (n) => `+${n} against what is out there`, win: (n) => `A card that wins grows ${n} more`, cover: (n) => `Every hit on the cell is ${n} smaller`,
+  prize: (n) => `Whoever you beat leaves ${n} food`, first: (n) => `The first card of a turn counts ${n} more`, force0: (n) => `+${n} against what is out there`, help: (n) => `The sign that helps against somebody counts ${n} more`, win: (n) => `A card that wins grows ${n} more`, cover: (n) => `Every hit on the cell is ${n} smaller`,
   hungry: (n) => `What is out there hits ${n}% less`, mild: (n) => `What is out there grows ${n}% less from turn to turn`, heal: (n) => `Parts heal ${n} more in a generation`, stay: (n) => `What stays in the ring grows ${n} more in a generation`,
   deed: (n) => `Cards at work lose a ${['third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth'][n] || `${3 + n}th`} of their number at a time, not a third`, copy: (n) => `Copies get +${n}`, combo: (n) => `What you mix gets +${n}`, read: (n) => `A Code part that reads a virus grows ${n} more`,
   gift: (n) => `Treasures stay ${n} turn${s(n)} longer`, find: (n) => `The chance of a treasure is ${n}% higher`, gifts: (n) => `The card you choose at the end of an age gets +${n}`,
@@ -134,7 +134,7 @@ const CELL = [['F', 'Appetite', 'F', `
 15 A fourth room | place | | key place0 | 14, 12 | x2 pay=instincts
 16 Long afternoons | light | | key slower | 10, 11, 12`],
 ['O', 'Out there', '', `
-1 Curiosity | receptor | 3 | force0 1
+1 Curiosity | receptor | 3 | help 1
 2 Hospitality | drift | 3 | find 6 | 1:1
 3 Taste | eat | 2 | prize 1 | 1:2
 4 Finders | river | 5 | find 4 | 2:2
