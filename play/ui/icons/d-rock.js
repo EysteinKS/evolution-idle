@@ -1,6 +1,6 @@
 // "Rock carving", visitors only: pecked into stone with another stone. After the Bronze Age carvings of Bohuslän and the painted animals of the Sahara and the Serengeti: no copies, only the manner: side view, thick limbs, no faces.
 // k: shapes. t: thick lines [line, width]. h: bare stone inside a shape.
-import { E, O, U, V, Z, N, walk, rnd, seed, inside, boxOf, plus, area, crescent, ribbon } from './pen.js?v=f18329e';
+import { E, O, U, V, Z, N, walk, rnd, seed, inside, boxOf, plus, area, crescent, ribbon } from './pen.js?v=a77d4db';
 const L = (q) => [q].flat(2).filter(Boolean), man = (x, y, s, run = 0) => [[V(`${x},${y + 3 * s} ${x},${y + 9 * s}`), 2.200 * s], [V(`${x},${y + 9 * s} ${x - (3 + run) * s},${y + 15 * s}`), 1.700 * s], [V(`${x},${y + 9 * s} ${x + (2 + run) * s},${y + 14 * s} ${x + (2 + run * 0.4) * s},${y + 17 * s}`), 1.700 * s], [E(x, y, 0.9 * s, 0.9 * s), 1.800 * s]];
 const S = {
   // a beast that is mostly mouth

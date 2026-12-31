@@ -1,8 +1,8 @@
 // The table: one life, three games that share cards. One band each for: whose turn, what is out there, the picture, the store, what a choice does, and your cards.
 // None of the bands ever moves or changes its height. A card is marked, then a place, and only then does the line above the cards become a button.
-import * as R from '../rules/life.js?v=f18329e'; import * as Mi from '../rules/mind.js?v=f18329e'; import * as Me from '../rules/meta.js?v=f18329e'; import * as D from './draw.js?v=f18329e';
-import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, MIX, face, pair } from '../rules/cards.js?v=f18329e';
-import { art, glyph, suit, pen, half, rock } from './art.js?v=f18329e'; import * as Mo from './motion.js?v=f18329e'; import { arrive } from './moments.js?v=f18329e'; import { $, el, low, many, fmt, calm } from './util.js?v=f18329e'; import * as Kit from './kit.js?v=f18329e';
+import * as R from '../rules/life.js?v=a77d4db'; import * as Mi from '../rules/mind.js?v=a77d4db'; import * as Me from '../rules/meta.js?v=a77d4db'; import * as D from './draw.js?v=a77d4db';
+import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, MIX, face, pair } from '../rules/cards.js?v=a77d4db';
+import { art, glyph, suit, pen, half, rock } from './art.js?v=a77d4db'; import * as Mo from './motion.js?v=a77d4db'; import { arrive } from './moments.js?v=a77d4db'; import { $, el, low, many, fmt, calm } from './util.js?v=a77d4db'; import * as Kit from './kit.js?v=a77d4db';
 
 export const NAMES = ['Cell', 'Creature', 'Society'], BRIEF = { mito: 'Mitoch.', chloroplast: 'Chlorop.', steam: 'Steam', printing: 'Press' };
 export const nm = (c, l = 0) => (c.f === 'membrane' && !l ? 'Membrane' : KINDS[face(c.f, l)].n), brief = (c, l = 0) => BRIEF[face(c.f, l)] || nm(c, l);

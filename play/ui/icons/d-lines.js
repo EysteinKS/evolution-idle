@@ -1,6 +1,6 @@
 // Two pens that share their outlines with "Same pen".
 // Sharp pen: a slanted nib, points instead of round ends, and black teeth of shade. Engraved: thin outlines, and the form in swelling lines, as a printer's cut in a seed catalogue.
-import B, { SPIRAL } from './d-same.js?v=f18329e'; import { stroke, nib, hatch, path, E, O, U, V, Z, line, fringe } from './pen.js?v=f18329e';
+import B, { SPIRAL } from './d-same.js?v=a77d4db'; import { stroke, nib, hatch, path, E, O, U, V, Z, line, fringe } from './pen.js?v=a77d4db';
 const L = (q) => [q].flat(2).filter(Boolean), flat = (z, t) => (z.closed ? path(z) : stroke(z, t));
 const clamp = (x) => Math.max(0, Math.min(1, x));
 

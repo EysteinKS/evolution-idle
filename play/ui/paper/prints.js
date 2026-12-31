@@ -1,6 +1,6 @@
 // Round four: one old print, laid on paper in any colour and cut out in any way. What comes back can be laid down with `lay`, like every other piece.
 // It also draws what engravers drew: ruled water, dots, hatching, and whole scenes in one ink.
-import { PARTS, IMG, INK, PALE, DPR, canvas, mix, rng, hash, trace, ragged, toothed, shadowOf, lerp, clamp, rad } from './paper.js?v=f18329e';
+import { PARTS, IMG, INK, PALE, DPR, canvas, mix, rng, hash, trace, ragged, toothed, shadowOf, lerp, clamp, rad } from './paper.js?v=a77d4db';
 export const CREAM = '#f7efdb', WHITE = '#fcfcfa';
 
 // ── hand tinting. Three washes for every print: the top, the lower part, and one that runs into them ──

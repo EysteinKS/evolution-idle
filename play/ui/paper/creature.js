@@ -1,6 +1,6 @@
 // The creature as a jointed puppet. Five places, each with a brass pin. The place says which piece is cut, the card says out of what.
-import { PARTS, piece, lay, spot, pin, string, SUIT, INK, PALE, canvas, DPR, rad, torn, ring, lerp, hash } from './paper.js?v=f18329e';
-import { KINDS } from '../../rules/cards.js?v=f18329e'; import { ticket } from './bits.js?v=f18329e';
+import { PARTS, piece, lay, spot, pin, string, SUIT, INK, PALE, canvas, DPR, rad, torn, ring, lerp, hash } from './paper.js?v=a77d4db';
+import { KINDS } from '../../rules/cards.js?v=a77d4db'; import { ticket } from './bits.js?v=a77d4db';
 export const PLACES = ['head', 'back', 'belly', 'legs', 'tail'], NAMES = { head: 'Head', back: 'Back', belly: 'Belly', legs: 'Legs', tail: 'Tail' };
 export const CARDS = ['jaws', 'teeth', 'gut', 'claws', 'longlegs', 'fins', 'wings', 'song', 'eyes', 'brain', 'shell', 'fur'];
 export const signs = (k) => [...(KINDS[k]?.s || 'B')], cols = (k) => signs(k).slice(0, 2).map((s) => SUIT[s]);
@@ -55,7 +55,7 @@ export const names = (B, how) => Object.entries(B).filter(([, x]) => x).flatMap(
 
 // ── round four: the creature by itself, put together from small choices ──
 // o: { colour, joints, shape, labels, ground, moves, open }. The words for each choice are in round4.js. No cell in its belly.
-import { print, layer, ruled, stipple, footing, scene, CREAM } from './prints.js?v=f18329e'; import { tear, pane, sheet, spot as where, mix, rng, toothed, clamp, trace, smooth, PAPER } from './paper.js?v=f18329e'; import { token, caption } from './cell.js?v=f18329e'; import { FONT, sign } from './bits.js?v=f18329e'; import { FLOOR, STAND, glass } from './more.js?v=f18329e';
+import { print, layer, ruled, stipple, footing, scene, CREAM } from './prints.js?v=a77d4db'; import { tear, pane, sheet, spot as where, mix, rng, toothed, clamp, trace, smooth, PAPER } from './paper.js?v=a77d4db'; import { token, caption } from './cell.js?v=a77d4db'; import { FONT, sign } from './bits.js?v=a77d4db'; import { FLOOR, STAND, glass } from './more.js?v=a77d4db';
 // How big each place is, and where the joints are. ord: what lies on top of what.
 const SHAPE = {
   today: { head: 1, back: 1, belly: 1, legs: 1, tail: 1, lean: 5, hipR: [-50, 6], hipF: [46, 6], root: [-68, -14], nk: [64, -16], ba: [-2, 4], be: [0, -18] },

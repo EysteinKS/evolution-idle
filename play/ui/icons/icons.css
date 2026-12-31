@@ -1,6 +1,6 @@
 /* The icons, whatever the direction. Colour is a class on something further out: .off .in .white .inked .night */
 .F{--c:#f98f36;--pale:#ffd3a3}.T{--c:#f4799b;--pale:#ffc9d6}.C{--c:#9b90f4;--pale:#d9d3ff}.B{--c:#4cbf97;--pale:#c2f0dd}.W{--c:#63b7e6;--pale:#fcfcfa}
-.ic{--off:1.3px;display:block;position:relative;width:100%;height:100%;overflow:visible;--i:var(--ink);--wash:var(--pale);--q:var(--wash)}.ic path{vector-effect:none}
+.ic{--off:1.3px;display:block;position:relative;width:100%;height:100%;overflow:visible;--i:var(--ink);--wash:var(--pale,var(--paper));--q:var(--wash)}.ic path{vector-effect:none}
 .ic .w{fill:var(--wash);transform:translate(var(--off),var(--off))}.ic .l{fill:none;stroke:var(--i);stroke-linecap:round;stroke-linejoin:round}.ic .k{fill:var(--i)}.ic .bk,.ic .h,.ic .ei{fill:var(--ink)}.ic .ep{fill:var(--paper)}.ic .m{fill:color-mix(in srgb,var(--c) 58%,var(--ink))}.ic .q{fill:var(--q)}.ic .p{fill:none;stroke:var(--q)}.ic .g{fill:var(--c)}.ic .r{fill:none;stroke:var(--q)}
 .print>svg,.print>i{position:absolute;inset:0;width:100%;height:100%}.print>svg{overflow:visible}.print>i{background:var(--i);-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
 .in .ic{--off:0px}.white .ic{--wash:var(--paper)}.inked .ic{--q:var(--c)}.inked .ic .w{display:none}.inked .ic.inks .w{display:inline}.inked .ic.inks{--q:var(--wash)}
