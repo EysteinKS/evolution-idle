@@ -1063,7 +1063,7 @@ Status: Agreed 2026-12-28. Parts, actions and the gene shop are all cards. The u
 - They are used up a little: Each gives something small for its suit, so passing over is also a choice.
 - They get a fate: One goes back to the deck, one goes to the world, where rivals grow from it.
 
-Status: Agreed 2026-12-28. Discarded, but you may keep one. An empty deck is shuffled from all discards. How many you can keep is something you unlock ([D16](#d16)).
+Status: Agreed 2026-12-28. Discarded, but you may keep one. An empty deck is shuffled from all discards. How many you can keep is something you unlock ([D16](#d16)). The owner noticed 2026-12-30 that the live game let you play more than one card from a hand. It doesn't any more: one card from every hand.
 
 ### D3
 

@@ -31,9 +31,9 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 
 | Rule | Where |
 |---|---|
-| Draw three, play one, the rest are discarded. An empty deck is shuffled from all of them ([D2](../questions.md#d2)), and all three decks work alike ([D31](../questions.md#d31)) | Every hand |
+| Draw three, play one from every hand, the rest are discarded. No place and no action is an exception. An empty deck is shuffled from all of them ([D2](../questions.md#d2)), and all three decks work alike ([D31](../questions.md#d31)) | Every hand |
 | As many hands as you can pay for, and nothing happens while the game is closed ([I6](../questions.md#i6), [I5](../questions.md#i5)) | "New hand" |
-| Mixing shows a question mark (never tried), a cross (makes nothing) or the result, and nothing happens before you confirm ([D4](../questions.md#d4)) | Choose a card, then a place, then the yellow strip |
+| Combining shows a question mark (never tried), a cross (makes nothing) or the result, and nothing happens before you confirm ([D4](../questions.md#d4)) | Choose a card, and every part shows its mark. Choose a part, and Swap and Combine stand side by side |
 | Decks don't shrink. A card on a part gives one back, except on an empty place and at work ([D14](../questions.md#d14)) | The part you replace, or a plain card, comes back to your hand |
 | An action is a slot that takes a card and works until it is used up. Encounters are kept apart ([D25](../questions.md#d25)) | Actions: the four corners of the pond, asking for a sign. Encounters: the blue strip at the top, asking for a number |
 | Only knowledge survives a run, and you build the first deck from what you have unlocked ([D6](../questions.md#d6), [D13](../questions.md#d13)) | Life, First deck |
@@ -59,7 +59,7 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 **The cell**
 
 - **A ring of four places,** up to seven later. Neighbours with the same sign link up, and each link makes 1 food for both. A part alone makes nothing. So it matters where a card goes.
-- **The first card of a turn is free, and so is filling an empty place.** Another card, or a new hand, costs food, and more each time.
+- **The first hand of a turn is free.** A new one costs food, and more each time. Some nodes and one idea make one or two of them free.
 - **Who comes by has a number and a time.** The same number or more beats them, and the card grows by 1. A smaller card shrinks them and is worn down until the deck is shuffled.
 - **Four actions** open on turn 4, 7, 10 and 13 of the first lives, and stay open after that. *Eat* takes Food and gives food every turn, *Guard* takes Bag and softens the first hit, *Drift* takes Thread, holds small ones off and finds treasures, *Copy* takes Code and copies your strongest part. A card at work loses a third each turn.
 - **13 families of cards** with three faces each, and 28 pairs that make something. Four are plain. The other nine have a rule on every face.
@@ -68,7 +68,7 @@ It shows every agreed rule that can be shown, and it had to fill a lot of gaps. 
 **The creature**
 
 - **It wakes when enough has gone up.** A kind that hasn't gone up before counts double.
-- **One of the young lives on in every generation,** in a place you choose, and keeps half of what was there. Two that can mix, do.
+- **One of the young lives on in every generation,** in a place you choose, and keeps half of what was there. It takes the place of the part, or the two combine.
 - **The world asks one place for a number,** and one sign counts double. You see the next two. The body eats in proportion to its size.
 - **Hungry or not ready three times in a row,** and it is the last of its kind.
 - **It stands in front of the cell.** Every part takes 1 off each hit.
@@ -133,8 +133,16 @@ And not built:
 - **Copy makes a late cell deck very large.** One life had 226 cards ([D29](../questions.md#d29)).
 - **Late lives are long.** A life with a society takes 90 to 130 turns, and a tap for every choice. The cell's own mind takes most of it, once you have it.
 
+- **The end of a first life can feel decided.** A tester lost a part or two a turn towards the end, with no hand that could have saved it.
+- **What goes up is often just the largest number.** A new kind counts double, and which sign you send decides how the creature lives, but neither is enough of a pull yet.
+- **Most of the first genes come from goals,** so the first lives feel alike however they went.
+- **Nobody new has seen a society.** The tester got as far as the first creature.
+
 ## Changelog
 
+- 2026-12-30 — One card from every hand, after the owner asked why more could be played. Filling an empty place had been free, and further cards could be paid for. That was filled in, and it went against "draw three, play one". What gave another card now gives a new hand.
+- 2026-12-30 — Placing, swapping and combining redone, at the owner's request. Every part shows what a card would make of it (`?`, `✕` or the result). A card laid on a part offers Swap and Combine side by side, each with what goes in, what comes out and what it does to the food. Before, a second tap on the same part switched between them. "Put back" undoes it.
+- 2026-12-30 — What an independent tester found: a marked choice is never thrown away by the black button, what is about to be hit stays marked while a part goes up, numbing says beforehand which sign it takes, and a tap on a tree can't open the tab beside it. "Buy every small step" shows from the fifth life.
 - 2026-12-30 — Seventh version: three games that share cards, with the look and the icons the owner chose ([U6](../questions.md#u6), [U7](../questions.md#u7), [U8](../questions.md#u8)). New rules, trees, goals and challenges. The version before it is [E13](../../../lab/e13-guide/README.md) in the lab.
 - 2026-12-30 — Sixth version: the whole game in the field guide look, with its animations, at the owner's request ([U4](../questions.md#u4)). New icon and front page. No rules changed, and saves carry over.
 - 2026-12-29 — Far-off nodes in the trees hide what they give, at the owner's request. The page for the singularity shows again: two parts of the code had used the same mark, so most lives never saw it.

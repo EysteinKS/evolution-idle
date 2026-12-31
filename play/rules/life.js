@@ -44,18 +44,15 @@ function trouble(G) { const l = [...BRINGS[(age(G) - 1) % 4].filter((k) => TROUB
   if (has(G, 'geneedit')) for (let i = l.length; i--;) if (!l[i][1]) l.splice(i, 1); if (!l.length) return biter(G); const [k, from] = pick(G, l); G.row.push(visitor(G, k, size(G, TUNE.trouble, TUNE.tgrow) + (has(G, 'medicine') ? 2 : 0) + int(G, 0, 1), 2, from)); if (k === 'numb') G.row.at(-1).sign = sleeps(G); }
 function treasure(G) { const l = Object.keys(G.world).filter((k) => !G.row.some((w) => w.k === k)); if (!l.length || G.row.length > 3 || G.chal === 'alone') return; G.row.push(visitor(G, pick(G, l), size(G, TUNE.trouble, TUNE.tgrow), 3 + own(G, 'gift'))); }
 
-// The first card of a turn is free, and so is filling an empty place. Anything more costs food, and more each time.
-export const fills = (G, t) => t?.to === 'cell' && !G.cell.ring[t.i];
+// Draw three, play one, and the rest is discarded. The first hand of a turn is free, and every new one costs food, and more each time.
 const price0 = (G) => Math.max(1, Math.round((TUNE.extra + TUNE.climb * G.cell.bought) * (has(G, 'wheel') ? 0.5 : 1) * (1 - own(G, 'cheap0') / 100)));
-export const freePlays = (G) => 1 + own(G, 'free') + (has(G, 'steam') ? 1 : 0);
-export const extra = (G, t) => (fills(G, t) || G.cell.played < freePlays(G) ? 0 : price0(G));
-// a new hand: the rest is put away, three more are drawn, and one of them is free to play
-export const handPrice = (G) => (own(G, 'again') && G.cell.hands < own(G, 'again') ? 0 : price0(G)), canDraw = (G) => G.at === 0 && !G.over && handPrice(G) <= G.food && G.cell.deck.length + G.cell.disc.length > 0;
+const freeHands = (G) => own(G, 'again') + own(G, 'free') + (has(G, 'steam') ? 1 : 0);
+export const handPrice = (G) => (G.cell.hands < freeHands(G) ? 0 : price0(G)), canDraw = (G) => G.at === 0 && !G.over && handPrice(G) <= G.food && G.cell.deck.length + G.cell.disc.length > 0;
 export function newHand(G0) { const G = clone(G0), C = G.cell, p = handPrice(G); G.food -= p; if (p) C.bought++; C.hands++; C.disc.push(...C.hand); C.hand = []; C.played = 0; draw(G, C, handSize(G)); G.log = []; return G; }
 export const handSize = (G) => Math.max(1, HAND + Math.min(2, inRing(G, 'receptor')) + (has(G, 'writing') ? 1 : 0) + own(G, 'show0') + (water(G, 'tide') ? (G.turn % 2 ? 2 : -1) : 0));
 export const targets = (G) => [...G.row.map((w) => ({ to: 'meet', id: w.id })), ...G.cell.ring.map((_, i) => ({ to: 'cell', i })), ...G.acts.map((a) => ({ to: 'act', a }))];
-export function ok(G, h, t) { const c = G.cell.hand[h]; if (G.over || G.at !== 0 || !c || asleep(G, c) || extra(G, t) > G.food) return false; if (t.to === 'act') return G.acts.includes(t.a) && !G.cell.acts[t.a] && sign(c) === ACTS[t.a].s; const p = t.to === 'cell' && G.cell.ring[t.i]; return c.f !== 'virus' || (mine(p) && sign(p) === 'C'); }
-export const might = (G, c, meets) => c.v + (G.cell.played ? 0 : own(G, 'first')) + (meets ? own(G, 'force0') : 0);
+export function ok(G, h, t) { const c = G.cell.hand[h]; if (G.over || G.at !== 0 || !c || asleep(G, c) || G.cell.played) return false; if (t.to === 'act') return G.acts.includes(t.a) && !G.cell.acts[t.a] && sign(c) === ACTS[t.a].s; const p = t.to === 'cell' && G.cell.ring[t.i]; return c.f !== 'virus' || (mine(p) && sign(p) === 'C'); }
+export const might = (G, c, meets) => c.v + (G.cell.hands ? 0 : own(G, 'first')) + (meets ? own(G, 'force0') : 0);
 // what two of them make, with these rules. Two of a kind only join once a node has taught them to
 export const mixes = (G, a, b) => (G.chal === 'pure' ? null : mixOf(a.f, b.f) || (own(G, 'fuse') && a.f === b.f && FAM[a.f] ? a.f : null));
 const mixUp = (G, a, b) => Math.max(a, b) + TUNE.mix + own(G, 'combo') + (has(G, 'geneedit') ? 3 : 0) + (water(G, 'mud') ? 3 : 0);
@@ -66,7 +63,7 @@ export function tell(G, h, t) { const c = G.cell.hand[h], half = Math.floor(c.v 
   const old = G.cell.ring[t.i], m = might(G, c); if (c.f === 'virus') return { reads: true, old, now: old.v + 1 + own(G, 'read') }; if (old && !mine(old)) return m >= old.v ? { out: true, old, now: m } : { foe: true, old, left: old.v - m, now: half };
   const x = old && !t.swap && mixes(G, c, old); return x ? { old, mix: x, now: x === c.f && x === old.f ? Math.max(m, old.v) + Math.ceil(Math.min(m, old.v) / 2) : mixUp(G, m, old.m) } : { old, now: m }; }
 const plain = (G, s, v) => card(G, PLAIN[s] || 'gene', Math.max(2, v));
-export function play(G0, h, t) { const G = clone(G0), C = G.cell, c = C.hand[h], x = tell(G, h, t), cost = extra(G, t); G.food -= cost; if (cost) C.bought++; if (!fills(G, t)) C.played++; C.hand.splice(h, 1); G.log = []; const st = G.st, worn = () => { if (x.now) C.disc.push({ ...c, v: x.now, full: c.full || c.v }); };      // it rests, and is itself again when the deck is shuffled
+export function play(G0, h, t) { const G = clone(G0), C = G.cell, c = C.hand[h], x = tell(G, h, t); C.played = 1; C.hand.splice(h, 1); G.log = []; const st = G.st, worn = () => { if (x.now) C.disc.push({ ...c, v: x.now, full: c.full || c.v }); };      // it rests, and is itself again when the deck is shuffled
   if (t.to === 'act') { C.acts[t.a] = { id: c.id, f: c.f, v: x.n }; st.acts++; }
   else if (t.to === 'meet') { const w = G.row.find((q) => q.id === t.id); if (x.win) { G.row = G.row.filter((q) => q !== w); C.disc.push({ id: c.id, f: c.f, v: x.now }); if (w.bag) C.disc.push({ ...w.bag, v: w.bag.v + 1 }); if (good(w)) take(G, w); else { st.wins++; st.big = Math.max(st.big, w.n); G.got[0] += Math.max(1, Math.round(w.n * 0.4)); G.food += own(G, 'prize'); if (water(G, 'pond')) C.disc.push(card(G, pick(G, FAMS), w.n)); if (own(G, 'loot') && w.n >= 10) C.disc.push(card(G, pick(G, SPECIAL), w.n * 0.6)); } } else { w.n = x.left; worn(); } }
   else if (x.reads) { x.old.v++; x.old.m = Math.max(x.old.m, x.old.v); st.read++; const more = own(G, 'read'); x.old.v += more; x.old.m += more; } else if (x.foe) { x.old.v = x.left; worn(); }

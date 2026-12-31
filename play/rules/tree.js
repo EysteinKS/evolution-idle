@@ -12,7 +12,7 @@ import { FAM, KINDS, WORLD, IDEAS, face } from './cards.js';
 
 const per = { F: 'Food', T: 'Thread', C: 'Code', B: 'Bag' }, s = (n) => (n === 1 ? '' : 's');
 export const STATS = {
-  food: (n) => `You begin with ${n} more food`, earn0: (n) => `The cell makes ${n}% more food`, kin0: (n) => `Every link makes ${n} more`, cheap0: (n) => `Another card, or a new hand, costs ${n}% less`,
+  food: (n) => `You begin with ${n} more food`, earn0: (n) => `The cell makes ${n}% more food`, kin0: (n) => `Every link makes ${n} more`, cheap0: (n) => `A new hand costs ${n}% less`,
   prize: (n) => `Whoever you beat leaves ${n} food`, first: (n) => `The first card of a turn counts ${n} more`, force0: (n) => `+${n} against what is out there`, win: (n) => `A card that wins grows ${n} more`, cover: (n) => `Every hit on the cell is ${n} smaller`,
   hungry: (n) => `What is out there hits ${n}% less`, mild: (n) => `What is out there grows ${n}% less from turn to turn`, heal: (n) => `Parts heal ${n} more in a generation`, stay: (n) => `What stays in the ring grows ${n} more in a generation`,
   deed: (n) => `Cards at work lose a ${['third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth'][n] || `${3 + n}th`} of their number at a time, not a third`, copy: (n) => `Copies get +${n}`, combo: (n) => `What you mix gets +${n}`, read: (n) => `A Code part that reads a virus grows ${n} more`,
@@ -30,7 +30,7 @@ for (const k of 'FTCB') {
   STATS['start' + k] = (n) => `${per[k]} in your first deck starts with +${n}`; STATS['new' + k] = (n) => `${per[k]} that goes up from the cell gets +${n}`; STATS['late' + k] = (n) => `${per[k]} that goes up from the body gets +${n}`;
   STATS['earn' + k] = (n) => `${per[k]} in the cell makes ${n}% more`; STATS['body' + k] = (n) => `${per[k]} on the body counts ${n}% more`; STATS['town' + k] = (n) => `${per[k]} in the town does ${n}% more`; }
 export const KEYS = {
-  place0: 'The cell gets one more place, up to seven.', place2: 'The town gets one more site.', slower: 'What turns up takes a turn longer.', hold: 'The card you have marked when a turn ends stays in your hand. Bought twice, it also grows by 2.', free: 'One more card is free every turn.',
+  place0: 'The cell gets one more place, up to seven.', place2: 'The town gets one more site.', slower: 'What turns up takes a turn longer.', hold: 'The card you have marked when a turn ends stays in your hand. Bought twice, it also grows by 2.', free: 'One more new hand is free every turn.',
   show0: 'The cell draws one card more every turn.', show1: 'One more young to choose from in every generation.', show2: 'One more work to choose from in every age.', again: 'Once every turn, a new hand is free.',
   fuse: 'Two parts of one kind can be joined. They keep the larger number, and half of the other.', mutate: 'Copies drift. Every time the deck is shuffled, one card in it changes by 1 to 3, mostly upwards.',
   eater: 'Eating gives twice as much.', sunny: 'Every Food part makes 1 more.', quicklife: 'What is out there is a quarter stronger, and you keep 30% more genes.', slowlife: 'What is out there is a tenth weaker, and you keep 10% fewer genes.',
