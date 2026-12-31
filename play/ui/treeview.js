@@ -1,7 +1,7 @@
 // The unlock trees: where every node goes, how it is drawn, touch, and the panel at the bottom.
 // The rules come in through `api`. Nothing here knows what a node does.
-import * as Mo from './motion.js?v=0f38818';
-import * as pics from './art.js?v=0f38818';
+import * as Mo from './motion.js?v=7b0268f';
+import * as pics from './art.js?v=7b0268f';
 
 const P = 112, Q = 106;                       // room for one node with its name, in world units (1 unit = 1 px at zoom 1)
 const SIZE = { small: 26, card: 33, key: 39 };

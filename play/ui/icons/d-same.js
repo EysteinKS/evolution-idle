@@ -1,6 +1,6 @@
 // "Same pen": the line, the wash and the black of today's icons, but it draws the real thing.
 // f: outlines that get a wash. l: lines. k: solid black. p: paper on top of the black. u: wash without an outline. rot: turned as a whole. Faces are in d-face.js.
-import { O, U, Z, V, E, N, fringe, coil, line, turn, ribbon, move, stroke } from './pen.js?v=0f38818';
+import { O, U, Z, V, E, N, fringe, coil, line, turn, ribbon, move, stroke } from './pen.js?v=7b0268f';
 const H = [1, -1].map((g) => Array.from({ length: 25 }, (_, i) => [24 + g * Math.cos((i / 24) * 6.2832) * 10.500, 3 + (i / 24) * 42])), rungs = [6.500, 10.500, 20, 24, 28, 37.500, 41.500].map((y) => { const w = Math.abs(Math.cos(((y - 3) / 42) * 6.2832)) * 10.500; return V(`${24 - w},${y} ${24 + w},${y}`); });
 const fit = (L, x0, y0, x1, y1) => { const X = L.map((p) => p[0]), Y = L.map((p) => p[1]), a = Math.min(...X), b = Math.min(...Y), k = Math.min((x1 - x0) / (Math.max(...X) - a), (y1 - y0) / (Math.max(...Y) - b)); return L.map(([x, y]) => [x0 + (x - a) * k, y0 + (y - b) * k]); };
 const spiral = fit(coil(23, 25, { r0: 1.700, turns: 2.7, end: 20, a0: 128, n: 18 }), 3, 4, 45.500, 44), sp = (i) => spiral[Math.max(0, Math.min(spiral.length - 1, i))], last = spiral.length - 1;
@@ -22,7 +22,7 @@ const kernel = (x, y, s = 1, r = 0) => [O('-6,-1 -4,-4.800 0.500,-4.500 5,-2 5.5
 const snipped = [[0.500, 16.500], [31.500, 47.500]].map(([a, b]) => [1, -1].map((g) => Array.from({ length: 11 }, (_, i) => { const y = a + ((b - a) * i) / 10; return [11 + g * 6.800 * Math.cos(((y - 24) / 34) * 6.28319 + 1.900), y]; })));
 const fish = (x, y, s, a = 0, fx = 1) => { const m = { at: [0, 0], s, r: a, fx, dx: x, dy: y }; return [O('7,0* 3,-2.900 -2,-2.500 -5.200,0* -2,2.500 3,2.900', m), Z('-4,0 -8.200,-3.300 -7,0 -8.200,3.300', m)]; };
 // ── helpers for the twelve families that came later ──
-import { walk } from './pen.js?v=0f38818';
+import { walk } from './pen.js?v=7b0268f';
 const at = (q, t) => { const L = q.P, j = Math.max(0, Math.min(L.length - 1.001, t * (L.length - 1))), i = Math.floor(j), w = j - i, a = L[i], b = L[i + 1], l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return [a.x + (b.x - a.x) * w, a.y + (b.y - a.y) * w, (b.x - a.x) / l, (b.y - a.y) / l]; };
 // a point beside a curve: t along it, d to its right
 const side = (q, t, d) => { const [x, y, u, v] = at(q, t); return [x - v * d, y + u * d]; }, pt = (p) => `${p[0]},${p[1]}`;

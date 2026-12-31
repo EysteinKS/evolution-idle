@@ -1,7 +1,7 @@
 // The views over the table. With a card in your hand each shows what the card can do there, side by side: what you get, what it costs, and what comes back.
 // Without one it says what you are looking at. Nothing happens before the black foot is tapped.
-import * as R from '../rules/life.js?v=0f38818'; import * as Me from '../rules/meta.js?v=0f38818'; import { KINDS, FAMS, GUESTS, ON, PLACES, ASKS, WAYS, ACTS, STEPS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, IDEAS, HELPS, BRINGS_YOU, face, signsOf } from '../rules/cards.js?v=0f38818';
-import { art, glyph, suit, pen, half, rock } from './art.js?v=0f38818'; import { low, cap, many, fmt } from './util.js?v=0f38818'; import * as Kit from './kit.js?v=0f38818'; import * as D from './draw.js?v=0f38818';
+import * as R from '../rules/life.js?v=7b0268f'; import * as Me from '../rules/meta.js?v=7b0268f'; import { KINDS, FAMS, GUESTS, ON, PLACES, ASKS, WAYS, ACTS, STEPS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, IDEAS, HELPS, BRINGS_YOU, face, signsOf } from '../rules/cards.js?v=7b0268f';
+import { art, glyph, suit, pen, half, rock } from './art.js?v=7b0268f'; import { low, cap, many, fmt } from './util.js?v=7b0268f'; import * as Kit from './kit.js?v=7b0268f'; import * as D from './draw.js?v=7b0268f';
 const minus = '−', signed = (n) => `${n > 0 ? '+' : n < 0 ? minus : '±'}${fmt(Math.abs(n))}`, dot = (t) => (/[.?!]$/.test(t) ? t : `${t}.`);
 export const VERB = { eat: 'eat', guard: 'guard', drift: 'drift', copy: 'copy' };
 

@@ -1,5 +1,5 @@
 // The Field Guide kit: every piece that more than one page uses, as HTML. No rules, no state.
-import { art, pen, half, suit } from './art.js?v=0f38818'; import { KINDS, face, signsOf } from '../rules/cards.js?v=0f38818';
+import { art, pen, half, suit } from './art.js?v=7b0268f'; import { KINDS, face, signsOf } from '../rules/cards.js?v=7b0268f';
 export const MINUS = '−';
 // the colour of a sign, of a family or of a face. A card with two signs has the second colour in its corner
 export const tint = (k) => { const s = k in { F: 1, T: 1, C: 1, B: 1, N: 1 } ? k : KINDS[k]?.s || signsOf(k); return `k${s[0]}${s[1] ? ` and${s[1]}` : ''}`; };

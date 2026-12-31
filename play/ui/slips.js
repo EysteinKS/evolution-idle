@@ -1,6 +1,6 @@
 // Slips of paper over the foot of the picture: what has happened, and what you should know. None of them ever goes by itself after a while.
 // `stay`: it lies there until you close it. The others are answers to what you just did, and leave with your next move.
-import { el, $ } from './util.js?v=0f38818'; import * as Mo from './motion.js?v=0f38818';
+import { el, $ } from './util.js?v=7b0268f'; import * as Mo from './motion.js?v=7b0268f';
 const MOST = 5;
 
 export function slips(app) {
