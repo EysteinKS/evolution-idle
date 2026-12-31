@@ -1,0 +1,154 @@
+# The playable version
+
+**Status:** Idea · **Updated:** 2026-12-30 · **Play:** [on the site](https://eysteinks.github.io/evolution-idle/play/) · **Code and technique:** [play/](../../../play/README.md)
+
+One life is three games played with the same cards: a cell every turn, a creature every third, a society every ninth. It grew out of experiment [E18](../../../lab/e18-three/README.md), and the owner asked for it to become the live game on 2026-12-30: "Now, put it all together in the live game." The version before it is kept in the lab as [E13](../../../lab/e13-guide/README.md).
+
+It shows every agreed rule that can be shown, and it had to fill a lot of gaps. **Nothing in the second half of this page is agreed.** It is there to be played, kept, changed or thrown out.
+
+## Agreed rules, and where to see them
+
+**Three games, one card**
+
+| Rule | Where |
+|---|---|
+| The layers are three games that share cards. In the cell you arrange, with the creature you adapt, in the society you govern ([L10](../questions.md#l10)) | The three tabs |
+| A card has three faces. Sent up, it turns over: the number and the sign stay, and what it does is new ([L14](../questions.md#l14)) | "Send up". The shelf shows all three faces of a card |
+| Cards go up and are gone from where they were. Rules come down ([L15](../questions.md#l15)) | An idea names what it changes in all three games |
+| Three turns are a generation, three generations are an age ([L16](../questions.md#l16)) | The marks on the tabs |
+| What a layer can't take goes up, and only the top layer ends the run ([L8](../questions.md#l8)) | A hit runs from part to part, then into the animal. Against an extinction, what the animal is short of is paid in people |
+| Trouble that doesn't bite: sleep, a lodger, a thief, a virus, and light that turns a part against you. It says beforehand what it will do ([R15](../questions.md#r15)) | On the blue strip, and in the ring |
+| Every age brings its own trouble, and so do your choices ([L17](../questions.md#l17)) | Every idea has a "But" |
+| Once there is a creature, the cell can mind itself, and calls you when something is about to go wrong or very right ([L13](../questions.md#l13)) | "Auto", next to a new hand |
+| One thing comes at all three layers: a timer, a demand, an offer ([L11](../questions.md#l11)) | Who comes by, what the world asks, the next idea. The ice, bad air and the comet come at all three at once |
+| The body is places with jobs, and a card does something else in each ([C10](../questions.md#c10)) | Head, back, belly and legs |
+| All creatures play one game, and the way of life leans it ([C11](../questions.md#c11), [C3](../questions.md#c3)) | When something larger wakes up |
+| A creature ends by running short, by meeting something larger, or by losing its place ([C9](../questions.md#c9)) | "Bad in a row" |
+| Ideas in few slots, people to share out, and ages with one large choice ([S1](../questions.md#s1), [S7](../questions.md#s7)) | The society |
+| It ends by its own smoke, or by another society ([S6](../questions.md#s6)) | The smoke bar, and raiders |
+
+**Cards**
+
+| Rule | Where |
+|---|---|
+| Draw three, play one from every hand, the rest are discarded. No place and no action is an exception. An empty deck is shuffled from all of them ([D2](../questions.md#d2)), and all three decks work alike ([D31](../questions.md#d31)) | Every hand |
+| As many hands as you can pay for, and nothing happens while the game is closed ([I6](../questions.md#i6), [I5](../questions.md#i5)) | "New hand" |
+| Combining shows a question mark (never tried), a cross (makes nothing) or the result, and nothing happens before you confirm ([D4](../questions.md#d4)) | Choose a card, and every part shows its mark. Choose a part, and Swap and Combine stand side by side |
+| Decks don't shrink. A card on a part gives one back, except on an empty place and at work ([D14](../questions.md#d14)) | The part you replace, or a plain card, comes back to your hand |
+| An action is a slot that takes a card and works until it is used up. Encounters are kept apart ([D25](../questions.md#d25)) | Actions: the four corners of the pond, asking for a sign. Encounters: the blue strip at the top, asking for a number |
+| Only knowledge survives a run, and you build the first deck from what you have unlocked ([D6](../questions.md#d6), [D13](../questions.md#d13)) | Life, First deck |
+| You build the world, and treasure brings trouble ([D10](../questions.md#d10)) | Life, Your world |
+
+**The rest**
+
+| Rule | Where |
+|---|---|
+| The body decides which societies are possible ([S2](../questions.md#s2)), and the cell which ways of life ([C1](../questions.md#c1)) | When one wakes |
+| Every creature leaves a fossil ([C4](../questions.md#c4)) | Shelf |
+| A reset wipes everything but what you bought, and pays into the tree of every layer you reached ([L2](../questions.md#l2), [L6](../questions.md#l6)) | "This life", behind the menu button |
+| A run can be lost, but you may also end it whenever you like ([R10](../questions.md#r10), [R13](../questions.md#r13)) | "End it here" |
+| About a hundred nodes a tree, a few either-or forks, nodes that cost another layer's currency, and far nodes that hide what they give ([T2](../questions.md#t2), [T4](../questions.md#t4), [T5](../questions.md#t5), [T6](../questions.md#t6)) | Trees: 117, 103 and 101 nodes |
+| A goal is a milestone with a condition, and none are secret or missable ([R9](../questions.md#r9)) | Goals |
+| The singularity ends this version ([S3](../questions.md#s3)) | The sixth idea |
+| The look and the icons ([U4](../questions.md#u4), [U6](../questions.md#u6), [U7](../questions.md#u7), [U8](../questions.md#u8)) | Everywhere |
+
+**Pace.** Agreed: a first creature after about a week, a first society after about a month ([M2](../questions.md#m2), [S4](../questions.md#s4)). The simulated player, who plays carefully, wakes its first creature in life 4 to 6, its first society in life 29 to 33, and reaches the singularity in life 36 to 41. At two lives a day that is two or three days, then about sixteen, then about nineteen. **That is faster than agreed.** People will be slower than it, and nobody knows how much.
+
+## Filled in, not agreed
+
+**The cell**
+
+- **A ring of four places,** up to seven later. Neighbours with the same sign link up, and each link makes 1 food for both. A part alone makes nothing. So it matters where a card goes.
+- **The first hand of a turn is free.** A new one costs food, and more each time. Some nodes and one idea make one or two of them free.
+- **Who comes by has a number and a time.** The same number or more beats them, and the card grows by 1. A smaller card shrinks them and is worn down until the deck is shuffled.
+- **Four actions** open on turn 4, 7, 10 and 13 of the first lives, and stay open after that. *Eat* takes Food and gives food every turn, *Guard* takes Bag and softens the first hit, *Drift* takes Thread, holds small ones off and finds treasures, *Copy* takes Code and copies your strongest part. A card at work loses a third each turn.
+- **13 families of cards** with three faces each, and 28 pairs that make something. Four are plain. The other nine have a rule on every face.
+- **At the end of a generation, a part may go up,** and what stays has grown by 1. A plain card comes back in its place.
+
+**The creature**
+
+- **It wakes when enough has gone up.** A kind that hasn't gone up before counts double.
+- **One of the young lives on in every generation,** in a place you choose, and keeps half of what was there. It takes the place of the part, or the two combine.
+- **The world asks one place for a number,** and one sign counts double. You see the next two. The body eats in proportion to its size.
+- **Hungry or not ready three times in a row,** and it is the last of its kind.
+- **It stands in front of the cell.** Every part takes 1 off each hit.
+- **Four ways of life.** Hunters meet others and win meat. Swarms have two more young. Herds choose between two roads. What is rooted grows twice as fast.
+
+**The society**
+
+- **One work is built in every age,** and has room for as many people as its number. Food feeds the animal, Thread makes the world ask less, Code has ideas, Bag cleans up. Whoever is idle stands guard against raiders.
+- **A large work has better tools:** everybody in it does 1 more for every 25 of its number. Without this, a late society had more rooms than anybody could fill.
+- **13 ideas, three at a time.** Each changes one rule in every game, and brings a trouble. After five of them the next one can be the singularity.
+- **Six kinds of society:** farmers, builders, travellers, storytellers, warriors, and muddlers, who are always possible.
+
+**Around it**
+
+- **Every 36 turns something great comes:** the ice, bad air, or a comet. You see it nine turns ahead.
+- **With every age all cards grow by 1,** and you choose one of three cards to keep.
+- **Waters.** From the third life on you choose where life begins, among three of nine. First answers to the complaint that every run starts the same ([R5](../questions.md#r5), [M5](../questions.md#m5)).
+
+| Water | Its rule |
+|---|---|
+| Vent field | Every Food part makes 2 more, but a quarter of the food you keep is lost with every generation |
+| Crowded pond | There is always one more out there, and whoever you beat leaves a card as strong as they were |
+| Tidal flat | Every other turn you draw two cards more, and in between one less |
+| Salt lake | What stays in the ring grows twice as fast, but the cell has one place less |
+| Under the ice | What turns up is 1.25 times as strong, and so is every card that goes up |
+| Mudbank | Mixing adds 3 more, but the cell has one place less |
+| Dark deep | Every different kind in the ring makes 2 food. Links make half |
+| Rain pool | After every generation all your cards grow by 1, and everybody out there grows twice as fast |
+
+The simulated player gets most for the cell's tree in the crowded pond, the rain pool and the vent field, and most for the creature's in the mudbank and under the ice. In the vent field and the crowded pond it never reached a society in seven lives each, so those two may be too hard later on.
+
+- **Eight challenges** with three ranks each: wake a creature, wake a society, and wake a society when waking anything takes twice as much.
+- **41 goals,** the fossil shelf with 28 places, and 10% more of everything you keep for every singularity.
+- **Waiting cards** go into the creature's and the society's deck when they wake. The room for them comes from the trees.
+- **The first life is a guided one.** It says one thing at a time, where it happens. The creature's tab is there from the start, asleep, and the society is a question mark until a creature has woken.
+- **Pages of their own:** the first pair you ever find, waking a creature or a society, the end of an age, and the ends that take everything: the ice, bad air, the comet, and the singularity.
+- **An old save is not lost.** What you had earned is given back to spend again, because the trees sell other things now.
+- **All numbers,** and every word that isn't in a question's answer.
+
+## Not there yet
+
+Agreed, but the three games left them out or changed them:
+
+- **A replaced part does its deed on the way out** ([D12](../questions.md#d12)). Here it only comes back to your hand.
+- **A card can be given to a rival, or put into the world** ([D16](../questions.md#d16)). It can be held back, once that is bought.
+- **You choose which deck to draw from** ([D3](../questions.md#d3)). Here every layer draws from its own deck when it has its turn, as [L12](../questions.md#l12) already hinted.
+- **One world deck for all three layers, where size decides who meets it** ([D9](../questions.md#d9)). Here only the cell finds treasures.
+
+And not built:
+
+- **A creature that wanders, and a food web** ([C8](../questions.md#c8), [C2](../questions.md#c2)). It meets one other, and chooses roads, but there is no place it lives in.
+- **Cell shapes** ([M6](../questions.md#m6)).
+- **A globe that shows the next world** ([R12](../questions.md#r12)).
+- **Science that changes the living body** in more than rules and numbers ([L4](../questions.md#l4)).
+- **Helper animals** ([C4](../questions.md#c4)), agreed as "not early".
+- **The alien touch** ([V3](../questions.md#v3)) is thin.
+
+## Known weak spots
+
+- **Nobody but testers has played it.** The owner, 2026-12-30: "Three games in one seems fine. Will probably need some human testing for feedback." How to do that is in [E18](../../../lab/e18-three/README.md#testing-with-people).
+- **Between the first creature and the first society lie about 25 lives,** and a little more than half of them wake a creature. Waters, challenges and two trees have to carry them.
+- **Copy makes a late cell deck very large.** One life had 226 cards ([D29](../questions.md#d29)).
+- **Late lives are long.** A life with a society takes 90 to 130 turns, and a tap for every choice. The cell's own mind takes most of it, once you have it.
+
+- **The end of a first life can feel decided.** A tester lost a part or two a turn towards the end, with no hand that could have saved it.
+- **What goes up is often just the largest number.** A new kind counts double, and which sign you send decides how the creature lives, but neither is enough of a pull yet.
+- **Most of the first genes come from goals,** so the first lives feel alike however they went.
+- **Nobody new has seen a society.** The tester got as far as the first creature.
+
+## Changelog
+
+- 2026-12-30 — The half-seen visitors show their teeth, eyes and claws again. The pale colour they are cut out in was never set on the table, so they were black on black. `test-tap.mjs` now fails when that happens.
+- 2026-12-30 — One card from every hand, after the owner asked why more could be played. Filling an empty place had been free, and further cards could be paid for. That was filled in, and it went against "draw three, play one". What gave another card now gives a new hand.
+- 2026-12-30 — Placing, swapping and combining redone, at the owner's request. Every part shows what a card would make of it (`?`, `✕` or the result). A card laid on a part offers Swap and Combine side by side, each with what goes in, what comes out and what it does to the food. Before, a second tap on the same part switched between them. "Put back" undoes it.
+- 2026-12-30 — What an independent tester found: a marked choice is never thrown away by the black button, what is about to be hit stays marked while a part goes up, numbing says beforehand which sign it takes, and a tap on a tree can't open the tab beside it. "Buy every small step" shows from the fifth life.
+- 2026-12-30 — Seventh version: three games that share cards, with the look and the icons the owner chose ([U6](../questions.md#u6), [U7](../questions.md#u7), [U8](../questions.md#u8)). New rules, trees, goals and challenges. The version before it is [E13](../../../lab/e13-guide/README.md) in the lab.
+- 2026-12-30 — Sixth version: the whole game in the field guide look, with its animations, at the owner's request ([U4](../questions.md#u4)). New icon and front page. No rules changed, and saves carry over.
+- 2026-12-29 — Far-off nodes in the trees hide what they give, at the owner's request. The page for the singularity shows again: two parts of the code had used the same mark, so most lives never saw it.
+- 2026-12-29 — Fifth version, after the owner asked for a more refined look: a new look for every screen, from the table to the trees. No rules changed.
+- 2026-12-29 — Fourth version, after the owner had looked for what got lost: playing a card gives one back, actions and encounters are divided in place, colour, shape and wording, mixing shows what you have and haven't tried, trees can be taken back, draws have no limit, and layers send each other more cards.
+- 2026-12-29 — After two more testers: the coming creature shows in the growth bar, encounters pay by how well a card fits, a turn pays exactly what its button says, challenges begin with waking a creature, and the first creature and society say what they are for.
+- 2026-12-29 — Third version, after the owner had played: actions are slots that use cards up, chains between neighbours are drawn, parts lie in the body without card frames, the cell grows up in stages, the pace follows M2 and S4, and the first run is guided. Two first-time players tried it, and most of what confused them is gone.
+- 2026-12-29 — First version, and a second one the same night, after testers had played it.

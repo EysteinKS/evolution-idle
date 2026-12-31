@@ -1,0 +1,88 @@
+/* Sunlit water. The canvas draws everything that has a body, buttons included; this file only places the words. */
+:root{--ink:#04302f;--foam:#fff8dc;--dim:#cfe6cf;--gold:#ffd35c;--deep:#04252b}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:#03181d;color:var(--foam);font:400 14px/1.22 "Averia Sans Libre","Gill Sans","Trebuchet MS",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+h1,b,.price,button b{font-family:"Averia Serif Libre",Georgia,serif;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-radius:18px}
+#phone{position:relative;height:100%;max-width:430px;margin:auto;overflow:hidden;background:linear-gradient(#f7f6b8,#cbe98c 14%,#2aa178 38%,#045c5a 68%,#021f27)}
+#water{position:absolute;inset:0;width:100%;height:100%;display:block}
+section{position:absolute;inset:0 0 58px;display:grid;padding:0 8px;animation:arrive .45s}
+@keyframes arrive{from{opacity:0}35%{opacity:0}}
+#cell{grid-template-rows:66px minmax(0,1fr) auto auto}
+#creature{grid-template-rows:58px minmax(0,1fr) auto auto auto}
+#tree{grid-template-rows:minmax(0,1fr) auto}
+#tree header{position:absolute;inset:0 auto auto 8px;z-index:1;pointer-events:none}
+
+/* top: dark ink on the light */
+header{display:flex;justify-content:space-between;gap:12px;color:var(--ink);padding:7px 8px 0}
+.k{display:block;font-size:13px;line-height:1.15;font-weight:700}
+.big b{font-size:34px;line-height:1;letter-spacing:-.01em;display:inline-block}
+.big .rate{font-size:16px;font-weight:700;margin-left:4px}
+.grow{text-align:right;width:46%}
+.grow .k b{font-size:17px;line-height:1}
+.wave{height:14px;margin:2px 0 1px}
+.wave svg{display:block;width:100%;height:100%;overflow:visible}
+
+.scene{position:relative}
+.scene button{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.say{min-height:46px;padding:2px 10px 6px;align-self:end;text-align:center;font-size:14px;text-wrap:balance;text-shadow:0 0 6px #02282c,0 0 14px #02282c}
+.say b{display:block;font-size:17px;line-height:1.15;color:var(--gold)}
+
+/* bottom: light ink on sea glass */
+.shop{display:grid;gap:5px;padding-bottom:3px}
+.item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;height:53px;padding-right:5px;width:100%}
+.item b{display:block;font-size:16.5px;line-height:1.08}
+.item span{font-size:13px;line-height:1.12}
+@media(max-width:380px){.item b{font-size:15.5px;line-height:1.04}.item span{font-size:12.5px;line-height:1.08}}
+.price{display:grid;place-items:center;width:60px;height:42px;font-size:17px;color:#3b2100;text-align:center}
+.short .price{color:var(--foam)}
+#creature header{align-items:start}
+#creature .say{color:var(--ink);text-shadow:0 0 7px #ffe9a8,0 0 3px #ffe9a8}#creature .say b{color:#570b2d}
+h1{font-size:23px;line-height:1.05;letter-spacing:-.01em}
+.pop{text-align:right}.pop b{font-size:23px;line-height:1.05}
+.habitat{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;height:46px;padding:0 10px 0 14px;margin-bottom:5px}
+.habitat>b{font-size:15.5px;line-height:1.05;max-width:76px}
+.habitat ul{list-style:none;padding:0;display:flex;justify-content:space-between;gap:6px}
+.habitat li{display:flex;align-items:center;gap:5px;font-size:13.5px;line-height:1.02;font-weight:700}
+.habitat small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+.habitat svg{width:19px;height:19px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.not small{color:#ffc4b0}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:3px}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;height:118px;padding:51px 7px 4px;line-height:1.1;font-size:12.5px}
+.card b{font-size:14.5px;line-height:1.05;margin-bottom:3px}
+/* the tree: names in ink on the sand */
+#tree header{color:#03201f}
+#tree .scene button{border-radius:22px;transform:translate(-50%,0);display:flex;align-items:end;justify-content:center;color:#021c1c;text-align:center}
+#tree header{color:#011a19;text-shadow:0 0 6px #ffefc4,0 0 3px #ffefc4}
+#tree .name{font:700 13px/1 "Averia Sans Libre","Gill Sans",sans-serif;text-shadow:0 0 5px #ffe3a6,0 0 2px #ffe3a6;white-space:nowrap}
+#tree .locked .name{font-weight:400}#tree .gone .name{text-decoration:line-through;font-weight:400}
+.tag{position:absolute;transform:translate(-50%,-50%);min-width:32px;height:24px;padding:0 6px;display:grid;place-items:center;font:700 14px/1 "Averia Serif Libre",Georgia,serif;color:#3b2100;pointer-events:none}
+.tag.short{color:var(--foam)}
+.or{position:absolute;transform:translate(-50%,-54%);font:700 14px/1 "Averia Serif Libre",Georgia,serif;color:#5c1230;pointer-events:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;height:116px;padding:6px 9px 6px 18px;margin-bottom:6px}
+.panel b{display:block;font-size:19px;line-height:1.1;color:var(--gold)}.panel p{font-size:14.500px;margin-top:3px}.panel .note{font-size:13px;color:var(--dim)}
+.learn{display:grid;place-items:center;align-content:center;height:62px;width:92px;color:#3b2100;font-weight:700;font-size:14px;text-align:center}
+.panel .learn b{color:inherit;font-size:22px;line-height:1}.learn.short{color:var(--foam)}
+.state{display:grid;justify-items:center;gap:2px;font-weight:700;color:var(--gold)}.state svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.state.off{color:var(--dim)}
+.card[aria-pressed=true]::after{content:"✓";position:absolute;right:5px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 15px/22px system-ui,sans-serif}
+.card{position:relative}
+nav{position:absolute;inset:auto 0 0;height:58px;display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
+nav button{display:grid;justify-items:center;align-content:center;gap:1px;font-size:12.5px;font-weight:700;color:var(--dim);position:relative}
+nav svg{width:28px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+nav button:active svg{transform:translateY(2px) scale(.94)}
+nav [aria-current]{color:var(--gold)}
+nav [aria-current] svg{fill:#ffd35c40}
+nav [aria-current]::after{content:"";position:absolute;bottom:2px;width:30px;height:5px;background:radial-gradient(closest-side,var(--gold),#ffd35c00)}
+#toast{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);background:var(--deep);border-radius:20px;padding:9px 16px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#toast.on{opacity:1}
+@media(min-width:700px){#phone{max-height:932px;top:50%;transform:translateY(-50%);border-radius:26px}}
+/* without WebGL 2 there is no picture, only the words and a note that says why */
+.plain .short .price{background:#0b4a50}
+.sorry{position:absolute;left:24px;right:24px;top:27%;margin:0;padding:14px 16px;border-radius:18px;background:#07363c;color:#fff8dc;text-align:center}
+.plain .say{visibility:hidden}.plain #tree .scene,.plain #tree .panel{visibility:hidden}
+.plain [data-glass]{background:#07363c;border-radius:18px}.plain [data-glass=gold]{background:var(--gold)}.plain .tag{border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.price.in{color:#fff8dc;font-size:12px}

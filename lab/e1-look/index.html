@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The look · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+#look{height:100%;display:grid;grid-template-rows:52px minmax(0,1fr);max-width:430px;margin:auto}
+#look .row{padding:4px 6px;gap:4px}
+#look select{font:inherit;font-weight:650;color:inherit;height:44px;flex:1 1 0;font-size:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 2px 0 8px;min-width:0}
+#look .seg{flex:0 0 146px;gap:3px}#look .seg button{padding:2px;font-size:13px}
+#look #next{padding:4px 8px}
+iframe{border:0;width:100%;height:100%;display:block;background:var(--sunk)}
+@media(min-width:700px){#look{padding:14px 0}iframe{border-radius:26px}}
+</style>
+</head>
+<body>
+<div id="look"><div class="row"><a class="btn" href="../" aria-label="Back to the lab">‹</a><select aria-label="Style"></select><div class="seg" role="group" aria-label="Screen"></div><button id="verdict" aria-label="Verdict">✓</button></div><iframe title="The look"></iframe></div>
+<script type="module">
+import { load, save } from '../shared/util.js';
+import { openVerdict } from '../shared/verdict.js';
+const READY = ['mix', 'deep', 'plate', 'folio', 'water', 'pixel'];
+const LOOKS = [['mix', 'Combined', 'Combined: water and paper'], ['deep', 'Deep sea'], ['plate', 'Ink plate', 'Natural history, ink'], ['folio', 'Old plate', 'Natural history, old plate'], ['water', 'Sunlit', 'Sunlit water'], ['pixel', 'Pixel art']].filter(([id]) => READY.includes(id)), SCREENS = [['cell', 'Cell'], ['creature', 'Body'], ['tree', 'Tree']];
+const $ = (s) => document.querySelector(s), frame = $('iframe'), pick = $('select'), seg = $('.seg');
+let [look, screen] = location.hash.slice(1).split('/'); const old = load('e1') || {};
+look = LOOKS.some(([l]) => l === look) ? look : old.look || 'deep'; screen = SCREENS.some(([s]) => s === screen) ? screen : old.screen || 'cell';
+pick.innerHTML = LOOKS.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+seg.innerHTML = SCREENS.map(([id, n]) => `<button data-s="${id}">${n}</button>`).join('');
+// The same screen stays open when the style changes, so they can be compared directly.
+function show() { save('e1', { look, screen }); history.replaceState(null, '', `#${look}/${screen}`); pick.value = look; for (const b of seg.children) b.setAttribute('aria-pressed', b.dataset.s === screen);
+  const url = `${look}/index.html#${screen}`; if (frame.dataset.look === look) frame.contentWindow.location.hash = screen; else { frame.dataset.look = look; frame.contentWindow.location.replace(new URL(url, location.href)); } }
+pick.onchange = () => { look = pick.value; show(); };
+seg.onclick = (e) => { const b = e.target.closest('button'); if (b) { screen = b.dataset.s; show(); } };
+$('#verdict').onclick = () => openVerdict({ key: 'e1', title: 'E1 The look', question: 'Which world would you spend half a year in?', items: LOOKS.map(([id, short, name = short]) => ({ id, name })), choices: ['Yes', 'Maybe', 'No'] });
+show();
+</script>
+</body>
+</html>

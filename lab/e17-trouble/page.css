@@ -1,0 +1,13 @@
+/* Trouble that moves in. What is out there is blue. What has moved in is black: it is inside you now. */
+.tabs.seven{grid-template-columns:repeat(7,1fr)}.tabs.seven button{height:46px;display:grid;place-items:center;border-right:1.5px solid var(--ink);--wash:var(--grey)}.tabs.seven button:last-child{border:0}.tabs.seven .art{width:32px;height:32px}.tabs.seven [aria-selected=true]{--wash:var(--yellow);background:var(--yellow);color:var(--ink)}
+.ruleline{height:62px}.ruleline p{font-weight:500;font-size:14px;line-height:1.24;text-wrap:pretty}.ruleline .h{font-size:15px}
+.foe{max-width:none;min-width:0;--wash:var(--paper)}.foe .fig{margin-left:0}.foe+.foe{border-left:1.5px solid var(--ink)}
+.foe.here{background:var(--ink);color:var(--paper)}.foe.here .art{stroke:var(--paper);--wash:var(--soft)}.foe.here .art .solid{fill:var(--paper)}.foe.here.lit{outline:3px solid var(--yellow);outline-offset:-3px}.foe.here.lit .clock b{color:var(--ink)}.foe.here.on{background:var(--yellow);color:var(--ink)}.foe.here.on .art{stroke:var(--ink);--wash:var(--paper)}.foe.here.on .art .solid{fill:var(--ink)}
+.want{position:absolute;right:3px;top:4px;display:grid;gap:2px;justify-items:end}.want>i{display:grid;place-items:center;min-width:19px;height:19px;padding:0 3px;background:var(--c);color:var(--ink);font:800 13px/1 var(--sans)}.want .suit{width:12px;height:12px}.want .plate>.n{font-size:13px}.want .plate>.pc{width:62%;left:19%}
+.loss.wild{height:auto;border:0;display:block;background:var(--yellow)}
+.disc.rogue{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--red);filter:saturate(.45)}.disc.guest{box-shadow:0 0 0 2.5px var(--ink),0 0 0 5px var(--paper)}
+.card.zz .plate{filter:grayscale(1);opacity:.42}.card .z{position:absolute;right:7px;top:-2px;font:800 30px/1 var(--serif)}.card.gone{display:grid;place-items:center;color:var(--soft)}.card.gone .art{width:44px;height:44px;opacity:.6}
+.ages{display:flex;justify-content:center;align-items:center;gap:3px;font-size:13px;font-weight:700;margin-top:2px}.ages i{width:9px;height:9px;border:1.5px solid var(--paper)}.ages i.past{background:var(--paper)}
+.drop:empty{background:var(--ink)}
+.foe.here .fig{filter:none}.foe.here .art .wash,.foe.here .art{color:var(--paper)}
+.foe.here:not(.on) .fig.dark .art{filter:invert(1)}

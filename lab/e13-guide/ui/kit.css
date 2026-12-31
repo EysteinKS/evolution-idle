@@ -1,0 +1,122 @@
+/* The Field Guide kit. A cheap, clever science book from about 1960, printed in few flat inks. Shared by every page: change it here, never beside it. */
+:root{--ink:#17161c;--paper:#fcfcfa;--blue:#63b7e6;--yellow:#ffd43a;--red:#ef5237;--grey:#d5d9d5;--mist:#eceeea;--soft:#55565e;
+--F:#f98f36;--T:#f4799b;--C:#9b90f4;--B:#4cbf97;--Fw:#ffd3a3;--Tw:#ffc9d6;--Cw:#d9d3ff;--Bw:#c2f0dd;
+--serif:Besley,Clarendon,"Bookman Old Style",Georgia,serif;--sans:"Libre Franklin","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;--edge:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--grey)}
+body{color:var(--ink);font:500 15px/1.28 var(--sans);font-variant-numeric:lining-nums tabular-nums;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+#app{position:relative;height:100%;max-width:460px;margin:auto;overflow:hidden;background:var(--paper)}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0;font-weight:inherit;list-style:none}
+button{font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0;text-align:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+i{font-style:normal}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--paper)}
+
+/* ── the inks of a page: the ground says which chapter you are in ── */
+.on-paper{background:var(--paper);color:var(--ink);--g:var(--paper);--i:var(--ink)}
+.on-blue{background:var(--blue);color:var(--ink);--g:var(--blue);--i:var(--ink)}       /* out there */
+.on-yellow{background:var(--yellow);color:var(--ink);--g:var(--yellow);--i:var(--ink)} /* time, and this run */
+.on-red{background:var(--red);color:var(--ink);--g:var(--red);--i:var(--ink)}          /* endings */
+.on-black{background:var(--ink);color:var(--paper);--g:var(--ink);--i:var(--paper)}    /* inside you */
+
+/* ── four voices ── */
+.h{font-family:var(--serif);font-weight:800;letter-spacing:-.01em;line-height:1.02;font-variant-numeric:normal}                /* names and titles */
+.n{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:.86;font-variant-numeric:normal}                 /* the one number that matters */
+em,.v{font-style:italic}
+.v{font-family:var(--serif);font-weight:500;font-style:italic;line-height:1.22}                    /* the author, at most two lines, never holding a number */
+b,.b{font-weight:700}.k{font-weight:800}
+.s{font-size:13px;line-height:1.22}.m{font-size:15px}
+.t1{font-size:34px}.t2{font-size:25px}.t3{font-size:19px}.t4{font-size:16px}
+.n1{font-size:64px}.n2{font-size:42px}.n3{font-size:28px}.n4{font-size:21px}
+
+/* ── pictures and signs ── */
+.art{display:block;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.art .wash{stroke:none;fill:var(--wash,var(--grey))}.on-blue{--wash:var(--paper)}
+.suit{width:.78em;height:.78em;fill:currentColor;display:inline-block;vertical-align:-.04em;overflow:visible}
+.suit.sT,.suit.sB{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.glyph{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;overflow:visible}
+.kF{--c:var(--F);--wash:var(--Fw)}.kT{--c:var(--T);--wash:var(--Tw)}.kC{--c:var(--C);--wash:var(--Cw)}.kB{--c:var(--B);--wash:var(--Bw)}.kW{--c:var(--blue);--wash:var(--blue)}.kN{--c:var(--paper);--wash:var(--grey)}
+.andF{--d:var(--F)}.andT{--d:var(--T)}.andC{--d:var(--C)}.andB{--d:var(--B)}
+
+/* ── a card: a flat plate, no outline. Number and sign on top, the picture below ── */
+.plate{position:relative;display:block;width:var(--w,64px);height:calc(var(--w,64px)*1.36);background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);flex:none}
+.plate>.n{position:absolute;left:7%;top:6%;font-size:calc(var(--w,64px)*.36)}
+.plate>.sg{position:absolute;right:7%;top:8%;font-size:calc(var(--w,64px)*.23);line-height:1;display:flex;gap:1px}
+.plate>.pc{position:absolute;left:14%;width:72%;bottom:5%;aspect-ratio:1;display:flex;justify-content:center}
+.plate>.pc.duo .art{width:58%;height:58%;align-self:end;margin:0 -4%}
+.plate.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.plate.burden .art{stroke:var(--paper)}
+.plate.great{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+/* the same card, lying down, where there is only room for a line: a number and a picture */
+.slip{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 5px;background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);vertical-align:middle;flex:none}
+.slip>.n{font-size:18px;line-height:28px}.slip .art{width:24px;height:24px}.slip.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.slip.burden .art{stroke:var(--paper)}
+/* a part: the same colours, round, because it is no longer a card but a piece of you */
+.disc{position:relative;display:grid;justify-items:center;align-content:center;width:var(--w,64px);height:var(--w,64px);border-radius:50%;background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);flex:none}
+.disc>.k{font-size:calc(var(--w,64px)*.32);line-height:.95;display:flex;align-items:center;gap:2px}.disc>.k .suit{width:.62em;height:.62em}
+.disc>.pc{width:52%;aspect-ratio:1;margin-top:-1%}.disc>.pc.duo{display:flex;width:70%}
+.disc.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.disc.burden .art{stroke:var(--paper)}.burden .art .solid{fill:var(--paper)!important}
+.disc.empty{background:none;border:2px dashed currentColor;color:var(--soft)}
+
+/* ── to scale: a rod beside a find. One band is one step ── */
+.rod{display:block;overflow:visible;flex:none}
+/* ── how far: a printed scale lying down ── */
+.scale{position:relative;height:var(--th,9px);border:1.5px solid var(--i,var(--ink));display:block}
+.scale>i{position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--i,var(--ink))}
+.scale>u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--i,var(--ink)) 0 10%);mix-blend-mode:normal;opacity:.55}
+.scale>s{position:absolute;top:-4px;bottom:-4px;left:var(--at);width:2.5px;background:var(--red)}
+
+/* ── choosing: a key, as in a guide. Ways stand side by side, the same question on the same line. The chosen one is printed black, down to the button ── */
+.key{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;align-items:stretch}
+.key>button{display:grid;align-content:start;gap:6px;padding:10px 9px 12px;border-left:2px solid var(--i)}
+.key>button[aria-pressed=true]{background:var(--ink);color:var(--paper);--i:var(--paper);border-left-color:var(--ink)}
+.key>button[aria-disabled=true]{color:var(--soft)}
+.from{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:0;white-space:nowrap}
+.back{display:grid;gap:3px;justify-items:start;align-content:end;font-weight:700;font-size:13px}
+/* the foot of a page: a corner to go back, a black bar that says what will happen */
+.foot{display:flex;height:60px;background:var(--ink);color:var(--paper);position:relative}
+.foot>.go{flex:1;text-align:right;padding:0 16px 0 90px;font-family:var(--serif);font-weight:800;font-size:19px;line-height:1.05}
+.foot>.go small{display:block;font:500 13px/1.2 var(--sans)}.foot>.go:disabled{color:#a3a4aa}
+.foot>.corner{position:absolute;left:0;top:0;width:92px;height:60px;clip-path:polygon(0 0,100% 0,0 100%);background:var(--grey);color:var(--ink);padding:8px 0 0 9px;font-family:var(--serif);font-weight:800;font-size:15px;line-height:1;display:grid;align-content:start;justify-items:start}
+.foot.calm{background:var(--paper);color:var(--ink);box-shadow:inset 0 2px 0 var(--ink)}
+/* turning the page: only for time going on */
+.turnpage{position:relative;display:grid;align-content:start;justify-items:start;background:linear-gradient(135deg,var(--ink) 59%,var(--yellow) 0);color:var(--paper);text-align:left;padding:9px 10px}
+.turnpage>.pg{position:absolute;right:9px;bottom:7px;color:var(--ink)}
+/* thumb index: the chapters of the book, along the lower edge */
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--g,var(--paper));padding:0 4px}
+.thumbs>button{height:52px;background:var(--ink);color:var(--paper);display:grid;justify-items:center;align-content:center;gap:2px;font-weight:700;font-size:13px;line-height:1}
+.thumbs>button .glyph{width:20px;height:20px}
+.thumbs>button[aria-current=true]{background:var(--g,var(--paper));color:var(--i,var(--ink))}
+.thumbs>button .new{position:absolute;margin:-3px 0 0 26px;width:11px;height:11px;border-radius:50%;background:var(--yellow)}
+/* tabs inside a page: words on a rule, the open one stands on black */
+.words{display:flex;border-bottom:2px solid var(--i,var(--ink))}
+.words>button{flex:1;min-height:44px;padding:0 4px;text-align:center;font-weight:700;font-size:15px;line-height:1.05}
+.words>button[aria-selected=true]{background:var(--i,var(--ink));color:var(--g,var(--paper))}
+
+/* room for the longest of the texts that can stand here, see room() */
+.room{display:grid}.room>*{grid-area:1/1}.room>*+*{visibility:hidden}
+/* ── small things ── */
+.rule{height:2px;background:var(--i,var(--ink));border:0;margin:0}
+.chipw{display:inline-block;background:var(--c,var(--yellow));color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;padding:1px 6px}      /* a word on a strip of ink: the answer to "does this card do it?" */
+.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:800 17px/1 var(--serif);background:var(--ink);color:var(--paper);flex:none}
+.mark.no{background:none;border:2px solid currentColor;color:inherit;font-family:var(--sans)}.mark.new{background:var(--yellow);color:var(--ink)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}.dots i.on{background:currentColor}
+.over2{display:inline-flex;vertical-align:middle}.over2>i{width:var(--w,26px);height:var(--w,26px);border-radius:50%;background:var(--c);mix-blend-mode:multiply}.over2>i+i{margin-left:calc(var(--w,26px)*-.34)}
+.good{font-weight:800}.bad{font-weight:800}
+.facts{display:grid;gap:7px}.facts b{font-weight:700}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:baseline}
+@media(prefers-reduced-motion:no-preference){.turned{animation:turn .24s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes turn{from{clip-path:polygon(100% 100%,100% 100%,100% 100%)}to{clip-path:polygon(-120% 100%,100% -120%,100% 100%)}}
+
+.foot.bare{background:none}.foot.bare>.corner{background:var(--ink);color:var(--paper)}.on-black .foot.bare>.corner{background:var(--paper);color:var(--ink)}.foot>.corner.long{width:124px}.foot>.corner.long~.go{padding-left:112px}
+/* what only exists while it moves, on a sheet above the page. See motion.js */
+.mo-ghost.fig .art{stroke-width:2.4}.mo-ghost.fig>*{width:100%;height:100%}
+.mo-stage{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden}.mo-ghost{position:absolute;display:grid;place-items:center;will-change:transform}.mo-ghost>.plate,.mo-ghost>.disc{width:100%;height:100%}.mo-ghost.ink{mix-blend-mode:multiply}.mo-ghost.ink .n,.mo-ghost.ink .sg{visibility:hidden}
+.mo-sum{font:800 34px/1 var(--serif);color:var(--paper);background:var(--ink);padding:2px 8px 5px;white-space:nowrap}.mo-sum.cut{color:var(--red)}.mo-by{font:800 21px/1 var(--serif);background:var(--paper);color:var(--ink);padding:3px 6px 5px;white-space:nowrap;box-shadow:0 0 0 2px var(--ink)}
+.mo-back{position:absolute;inset:0;background:var(--ink);pointer-events:none}.mo-dot{width:11px;height:11px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--ink)}
+/* a thing is pressed the moment it is touched, and comes back when it is let go */
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:scale .09s cubic-bezier(.2,.9,.3,1)}button:not(:disabled):active{scale:.965;transition-duration:0s}.foot>.go:active,.layers.one>button:active{scale:1 .94}.seat:active,.card:active,.sock:active{scale:.93}}
+.full::backdrop{background:none}
+.mo-frame{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9}.mo-scene{position:absolute}.mo-scene.wakes{inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:26px;padding-bottom:12vh}.mo-scene .eye{width:92px;height:92px;border-radius:50%;background:var(--paper);display:grid;place-items:center;clip-path:circle(50%)}.mo-scene .eye i{width:40px;height:40px;border-radius:50%;background:var(--ink)}
+.mo-scene .row{display:flex;align-items:flex-end;border-bottom:3px solid var(--paper);padding:0 10px}.mo-scene .row span{width:42px;height:calc(var(--h) + 26px);background:var(--c);clip-path:polygon(50% 0,100% 26px,100% 100%,0 100%,0 26px)}
+.mo-scene.comet{width:0;height:0}.mo-scene.comet b{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:var(--ink)}.mo-scene.comet i{position:absolute;left:-46px;bottom:0;width:92px;height:560px;background:var(--ink);transform-origin:50% 100%;transform:rotate(41deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mo-scene.ring{border-radius:50%}

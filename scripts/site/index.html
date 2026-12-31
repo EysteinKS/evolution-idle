@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evolution Idle</title>
+<meta name="description" content="Grow life from a single cell to a creature to a society, one card at a time. In design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#63b7e6">
+<link rel="icon" type="image/png" href="play/ui/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,800;1,500&family=Libre+Franklin:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;color:#17161c;font:500 17px/1.32 'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;background:#63b7e6}
+main{min-height:100dvh;max-width:460px;margin:auto;display:flex;flex-direction:column;overflow:hidden}
+.pic{flex:1;display:grid;place-items:center;min-height:180px;padding:20px}.cell{width:min(56vw,236px);height:auto}
+.say{display:grid;gap:12px;padding:0 16px 18px}
+h1{font:800 clamp(54px,17vw,72px)/.86 Besley,Clarendon,Georgia,serif;letter-spacing:-.02em}
+.v{font:italic 500 16px/1.25 Besley,Clarendon,Georgia,serif}
+.more{display:flex;gap:22px}.more a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
+.go{display:flex;align-items:center;justify-content:flex-end;min-height:72px;padding:0 92px 0 16px;background:linear-gradient(135deg,transparent 50px,#ffd43a 51px) right/72px 72px no-repeat,#17161c;color:#fcfcfa;font:800 32px/1 Besley,Clarendon,Georgia,serif;text-decoration:none}.go:active{background-size:92px 92px;background-position:right bottom}
+:focus-visible{outline:3px solid #17161c;outline-offset:2px}.go:focus-visible{outline-color:#fcfcfa;outline-offset:-6px}
+</style>
+</head>
+<body>
+<main>
+<div class="pic"><svg class="cell" viewBox="0 0 236 196" width="236" height="196" aria-hidden="true"><path d="M231.4,89.8Q233.7,117.4 221.9,144.6Q210.1,171.9 177,181Q143.9,190 110.8,190.7Q77.6,191.5 47.9,176.5Q18.2,161.5 10.5,133.9Q2.8,106.2 4.7,77.8Q6.6,49.4 32.4,30Q58.2,10.6 91.4,7.1Q124.5,3.5 158.2,8.8Q191.9,14 210.5,38.1Q229.1,62.3 231.4,89.8Z" fill="none" stroke="#17161c" stroke-width="1.500"/><path d="M227.5,90.2Q229.7,116.6 218.3,142.7Q206.9,168.8 174.9,177.5Q143,186.1 111,186.8Q79,187.6 50.4,173.2Q21.7,158.9 14.3,132.3Q6.8,105.8 8.6,78.6Q10.5,51.5 35.4,32.9Q60.3,14.3 92.3,10.9Q124.3,7.5 156.8,12.5Q189.3,17.6 207.3,40.7Q225.2,63.8 227.5,90.2Z" fill="#17161c"/><path d="M181.3,50L181.3,146L54.7,146L54.7,50Z" fill="none" stroke="#5b5b63" stroke-width="4"/><circle cx="181.3" cy="50" r="17" fill="#f98f36"/><circle cx="181.3" cy="146" r="17" fill="#f4799b"/><circle cx="54.7" cy="146" r="17" fill="#9b90f4"/><circle cx="54.7" cy="50" r="17" fill="#4cbf97"/><g class="eyes" transform="translate(118 98) scale(1.532258064516129)"><g class="look"><circle cx="-9" cy="0" r="6.500" fill="#fcfcfa"/><circle cx="9" cy="0" r="6.500" fill="#fcfcfa"/><g class="pupil"><circle cx="-9" cy="0" r="2.900" fill="#17161c"/><circle cx="9" cy="0" r="2.900" fill="#17161c"/></g></g></g></svg></div>
+<div class="say"><h1>Evolution Idle</h1>
+<p>Grow life from a single cell to a creature to a society, one card at a time. Then start over, slightly wiser.</p>
+<p class="v">An early version, made to find out what is fun. The numbers will change.</p>
+<!--LAB--><p class="more"><a href="lab/">The lab</a><a href="https://github.com/EysteinKS/evolution-idle">The design</a></p><!--/LAB--></div>
+<a class="go" href="play/">Play</a>
+</main>
+</body>
+</html>

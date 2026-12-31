@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What the cell does · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<script type="module">
+import { play } from '../shared/play.js';
+import { STAGES, RESET_STAGE } from './cell.js';
+// ?only=<id> loads one version, so versions can be built and tested apart.
+const ids = new URLSearchParams(location.search).get('only')?.split(',') || ['one', 'split', 'meet'];
+const found = await Promise.allSettled(ids.map(async (id) => ({ rules: await import(`./${id}/rules.js`), view: await import(`./${id}/view.js`) })));
+found.forEach((f, i) => f.reason && console.warn(ids[i], f.reason));
+play({ key: ids.length > 1 ? 'e9' : 'e9-' + ids[0], title: 'E9 What the cell does', question: 'Which way of steering would you want for half a year?', versions: found.flatMap((f) => f.value ?? []), stages: STAGES, resetStage: RESET_STAGE });
+</script>
+</body>
+</html>

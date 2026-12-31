@@ -1,0 +1,10 @@
+// Can every example be lost, and can it be survived? node lab/e12-endings/bot.mjs
+import { RULES } from './rules.js';
+const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296), avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const good = (G) => { if (G.over) return G.over.dead ? -1e6 + G.turn * 1000 : 1e6; let s = 0; if (G.cards) { s += G.cards.reduce((a, c) => a + 2 * c.v + 2, 0) + 3 * G.hp; for (const w of G.row) s -= w.good ? 0 : w.v * (1 + 3 / w.t) * (w.k === 'cold' ? 0.8 : 1); s -= G.row.length ** 2 * 0.5; } if (G.parts?.length) s += G.parts.reduce((a, p) => a + 2 * p.v + (p.v ? 4 : 0), 0); if (G.need) s += G.size + (G.at - G.turn) * G.step; if (G.store !== undefined) s += G.store + G.genes * 0.2; if (G.waste !== undefined) s += G.genes * 0.4 - G.waste * 3; if (G.bad !== undefined) s += G.genes * 0.2 - G.bad * 4; return s; };
+for (const [id, R] of Object.entries(RULES)) { const out = {};
+  for (const [how, wide] of [['random', 0], ['casual', 1], ['thinks', 40]]) { const o = []; for (let s = 1; s <= (how === 'random' ? 300 : 12); s++) { const r = rng(s * 97); for (let i = 0; i < 5; i++) r(); 
+      if (how === 'random' || id === 'sick') { let G = R.start(r); while (!G.over) { const m = R.moves(G); G = R.play(G, how === 'random' ? m[Math.floor(r() * m.length)] : G.hand.filter(Boolean).length > 0 ? 'heal' : 'play', r); } o.push(G); }
+      else { let beam = [R.start(r)], done = []; while (beam.length) { const next = beam.flatMap((G) => R.moves(G).map((m) => R.play(G, m, r))); done.push(...next.filter((G) => G.over)); beam = next.filter((G) => !G.over).sort((a, b) => good(b) - good(a)).slice(0, wide); } o.push(done.sort((a, b) => good(b) - good(a))[0]); break; } }
+    const dead = o.filter((G) => G.over.dead); out[how] = `${Math.round(100 * dead.length / o.length)}% die, at turn ${dead.length ? avg(dead.map((G) => G.turn)).toFixed(1) : '-'}`; if (o[0].hp && how !== 'random') out[how] += ` hp ${o[0].hp} cards ${o[0].cards?.map((c) => c.v)}`; }
+  console.log(id.padEnd(8), 'random:', out.random.padEnd(28), 'casual:', out.casual.padEnd(50), 'thinks:', out.thinks); }

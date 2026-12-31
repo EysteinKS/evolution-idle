@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunlit water · Evolution Idle lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&family=Averia+Serif+Libre:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+<canvas id="water" aria-hidden="true"></canvas>
+
+<section id="cell" aria-label="The cell at work">
+  <header>
+    <div class="big"><span class="k">Energy</span><b id="energy">12.4k</b><span class="rate">+86/s</span></div>
+    <div class="grow"><span class="k">Growth <b>64%</b></span><div class="wave" role="img" aria-label="Growth 64%"></div><span class="k">Ready to divide</span></div>
+  </header>
+  <div class="scene" data-hits="cell"></div>
+  <p class="say" aria-live="polite"><b></b><span></span></p>
+  <div class="shop"></div>
+</section>
+
+<section id="creature" aria-label="The creature" hidden>
+  <header>
+    <div class="who"><h1>Lantern-jawed drifter</h1><span class="k">Species 14 · Hunter</span></div>
+    <div class="pop"><span class="k">Population</span><b>48.2k</b></div>
+  </header>
+  <div class="scene" data-hits="creature"></div>
+  <p class="say" aria-live="polite"><b></b><span></span></p>
+  <div class="habitat" data-glass="shade"><b>Warm shallows</b><ul></ul></div>
+  <div class="choose" role="group" aria-label="Choose one mutation"></div>
+</section>
+
+<section id="tree" aria-label="Science" hidden>
+  <header><div class="big"><span class="k">Insight</span><b id="insight">37</b></div></header>
+  <div class="scene"></div>
+  <div class="panel" data-glass="shade" aria-live="polite"></div>
+</section>
+
+<nav aria-label="Screens"></nav>
+<p id="toast" role="status"></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
