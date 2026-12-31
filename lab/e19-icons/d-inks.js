@@ -1,6 +1,6 @@
 // "Two inks": no outlines at all. Large plain shapes in a pale ink and in black, and a third colour where two inks meet. After science books for the young around 1960.
 // w: pale. m: the third colour. k: black. q: pale on top. In that order.
-import B, { SPIRAL, HELIX, LAMPREY, EEL, GILLS, WINGS } from './d-same.js?v=b6c934c'; import { stroke, path, E, N, O, U, V, Z, line, fringe, crescent, move } from './pen.js?v=b6c934c';
+import B, { SPIRAL, HELIX, LAMPREY, EEL, GILLS, WINGS } from './d-same.js?v=187c183'; import { stroke, path, E, N, O, U, V, Z, line, fringe, crescent, move } from './pen.js?v=187c183';
 const L = (q) => [q].flat(2).filter(Boolean), bar = (z, w) => stroke(z, () => w), last = SPIRAL.length - 1, thin = (z, a, b) => stroke(z, (t) => a + (b - a) * t);
 const HX = HELIX.map((h) => line(h)), half = (H, a, b) => line(H.slice(Math.round(a * (H.length - 1)), Math.round(b * (H.length - 1)) + 1));
 const leaf = (x, y, a, l, w, t0 = 0) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), p = (u, v) => `${x + c * u - s * v},${y + s * u + c * v}`, W = (t) => w * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.14) ** 0.9); const T = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => t0 + (1 - t0) * t); return O([...T.map((t) => p(t * l, t === 1 ? 0 : -W(t)) + (t === 1 || t === t0 ? '*' : '')), ...T.slice(0, -1).reverse().map((t) => p(t * l, W(t)) + (t === t0 ? '*' : ''))].join(' ')); };

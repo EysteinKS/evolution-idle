@@ -1,10 +1,11 @@
 // The Field Guide kit: every piece that more than one page uses, as HTML. No rules, no state.
-import { art, pen, half, suit } from './art.js?v=4758688'; import { KINDS, face, signOf } from '../rules/cards.js?v=4758688';
+import { art, pen, half, suit } from './art.js?v=0f38818'; import { KINDS, face, signsOf } from '../rules/cards.js?v=0f38818';
 export const MINUS = '−';
-// the colour of a sign, of a family or of a face
-export const tint = (k) => `k${k in { F: 1, T: 1, C: 1, B: 1, N: 1 } ? k : KINDS[k]?.s || signOf(k)}`;
+// the colour of a sign, of a family or of a face. A card with two signs has the second colour in its corner
+export const tint = (k) => { const s = k in { F: 1, T: 1, C: 1, B: 1, N: 1 } ? k : KINDS[k]?.s || signsOf(k); return `k${s[0]}${s[1] ? ` and${s[1]}` : ''}`; };
+export const suits = (s) => [...s].filter((x) => x !== 'N').map(suit).join('');
 // a card { f, v } with the face it has in this layer
-export const plate = (c, l = 0, w = 64) => `<span class="plate ${tint(c.f)}" style="--w:${w}px"><span class="n">${c.v ?? ''}</span><span class="sg">${c.f === 'lodger' ? '' : suit(signOf(c.f) === 'N' ? 'F' : signOf(c.f))}</span><span class="pc">${c.f === 'lodger' || c.f === 'virus' ? half(c.f) : pen(face(c.f, l), w < 46 ? 1 : 0)}</span></span>`;
+export const plate = (c, l = 0, w = 64) => `<span class="plate ${tint(c.f)}${c.v > 99 && signsOf(c.f).length > 1 ? ' w3' : ''}" style="--w:${w}px"><span class="n">${c.v ?? ''}</span><span class="sg">${suits(signsOf(c.f))}</span><span class="pc">${c.f === 'lodger' || c.f === 'virus' ? half(c.f) : pen(face(c.f, l), w < 46 ? 1 : 0)}</span></span>`;
 export const disc = (k, w = 64) => `<span class="disc ${tint(k)}" style="--w:${w}px"><span class="pc">${art(k)}</span></span>`;
 export const pin = (k) => `<i class="pin ${tint(k)}">${art(k, 1)}</i>`;
 export const dots = (n, max) => `<span class="dots" aria-label="${n} of ${max} dots">${Array.from({ length: max }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;

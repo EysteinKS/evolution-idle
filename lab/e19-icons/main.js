@@ -1,5 +1,5 @@
 // The icon workshop: one real situation on top, one small choice at a time below it. A tap changes the icons where they are and moves nothing.
-import * as K from './answers.js?v=b6c934c'; import { icon } from './draw.js?v=b6c934c'; import { scene } from './pictures.js?v=b6c934c'; import { NONE, KIND, VISITORS, LAYERS, Q, WEIGHT, but } from './words.js?v=b6c934c';
+import * as K from './answers.js?v=187c183'; import { icon } from './draw.js?v=187c183'; import { scene } from './pictures.js?v=187c183'; import { NONE, KIND, VISITORS, LAYERS, Q, WEIGHT, but } from './words.js?v=187c183';
 const S = { F: 'M8 2l6 11H2z', T: 'M2 10c2-7 4-7 6-2s4 5 6-2', C: 'M8 1.5L14.5 8 8 14.5 1.5 8z', B: 'M8 2.5a5.5 5.5 0 1 0 .1 0' }, suit = (s) => `<svg class="suit s${s}" viewBox="0 0 16 16" aria-hidden="true"><path d="${S[s]}"/></svg>`;
 const U = new URLSearchParams(location.search), TABS = [...Object.entries(LAYERS).map(([k, l]) => [k, l.n]), ['all', 'All icons'], ['last', 'Together']], now = {}; let app, view = U.get('view') || 'cell', at = +(U.get('q') || 0);
 const mine = (q) => K.get(q.id)?.choice?.[0], none = (q) => mine(q) === NONE, title = (q) => q.o.find((x) => x[0] === now[q.k]);

@@ -3,7 +3,7 @@
 export const INK = '#17161c', SUIT = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' }, PAPER = '#fcfcfa', PALE = '#f6f1e2';
 export let DPR = Math.min(2, window.devicePixelRatio || 1);
 export const PARTS = {}, IMG = {}; const base = new URL('.', import.meta.url);
-export async function open() { Object.assign(PARTS, await (await fetch(new URL('parts.json?v=b6c934c', base))).json()); }
+export async function open() { Object.assign(PARTS, await (await fetch(new URL('parts.json?v=187c183', base))).json()); }
 // A page that stands on its own can bring all the pictures in one file.
 const packed = {}; export const pack = (all) => Object.assign(packed, all);
 export const need = (names) => Promise.all([...new Set(names)].filter((n) => PARTS[n] && !IMG[n]?.ok).map((n) => IMG[n]?.wait || (IMG[n] = { im: new Image(), ok: false }, IMG[n].wait = new Promise((yes) => { const im = IMG[n].im; im.onload = im.onerror = () => { IMG[n].ok = !!im.width; yes(); }; im.src = packed[n] || new URL(`parts/${n}.png`, base); }))));

@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which page is up. The lab can hand over one situation to open (LAB.see); then nothing is saved.
-import * as R from '../rules/run.js?v=b6c934c'; import * as Me from '../rules/meta.js?v=b6c934c'; import { KINDS, DEEDS, SUITS, LAYERS, FINDS } from '../rules/cards.js?v=b6c934c';
-import { art, suit, glyph } from './art.js?v=b6c934c'; import { table } from './table.js?v=b6c934c'; import { pages, wakePage } from './pages.js?v=b6c934c'; import { $, el, load, save, many, low, calm, LAB, MINE } from './util.js?v=b6c934c'; import * as Kit from './kit.js?v=b6c934c'; import { cellOf } from './body.js?v=b6c934c'; import * as Mo from './motion.js?v=b6c934c'; import { arrive } from './moments.js?v=b6c934c';
+import * as R from '../rules/run.js?v=187c183'; import * as Me from '../rules/meta.js?v=187c183'; import { KINDS, DEEDS, SUITS, LAYERS, FINDS } from '../rules/cards.js?v=187c183';
+import { art, suit, glyph } from './art.js?v=187c183'; import { table } from './table.js?v=187c183'; import { pages, wakePage } from './pages.js?v=187c183'; import { $, el, load, save, many, low, calm, LAB, MINE } from './util.js?v=187c183'; import * as Kit from './kit.js?v=187c183'; import { cellOf } from './body.js?v=187c183'; import * as Mo from './motion.js?v=187c183'; import { arrive } from './moments.js?v=187c183';
 
 const query = new URLSearchParams(location.search), { see, shown } = LAB;
 const app = $('#app'), V = 2, S = (shown && { ...shown, v: 2 }) || load() || { v: V, M: Me.newMeta(), G: null };
@@ -63,7 +63,7 @@ const waits = () => (S.G?.left || []).splice(0).filter(() => S.M.runs || S.G.sta
 const board = table(app, S, { grew, depth, keep, moment, toast, wake, over, age, page: (p) => view.open(p, Mo.touched(), () => board.hide()), loot, find });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { const old = view.lift(); view.hide(); board.show(); Mo.shut(old, Mo.box($('.play .purse'))); }, async jump(k) {
   if (k === 'back') { const t = JSON.parse(localStorage.getItem(MINE)); localStorage.removeItem(MINE); S.M = t.M; S.G = t.v === V ? R.mend(t.G) : null; }
-  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=b6c934c')).LATER[k](); }
+  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=187c183')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else view.open('life'); } });
 addEventListener('visibilitychange', () => { if (document.hidden) { board.settle(); keep(); } });
 

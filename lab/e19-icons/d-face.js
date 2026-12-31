@@ -1,5 +1,5 @@
 // The faces. e: eyes [x, y, size, how]: how 'd' is a dot, 'o' an open eye with a pupil, 'z' a closed lid. m: mouths. b: brows. drop: the drawing's own lines give way.
-import { U, V, E, stroke, path } from './pen.js?v=b6c934c';
+import { U, V, E, stroke, path } from './pen.js?v=187c183';
 export const FACE = {
   enzyme: { e: [[11, 28.500, 2.200, 'd'], [20, 31, 2.200, 'd']], m: [U('11,36 15.500,39 21,38')], drop: 1 },
   cilia: { e: [[24.500, 18.500, 2, 'd'], [31.500, 22, 2, 'd']], m: [U('23,24.500 25.500,27.500 29,28')], drop: 1 },

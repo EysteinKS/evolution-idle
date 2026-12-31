@@ -1,5 +1,5 @@
 // Round four, the look workshop: one layer at a time, one big picture, and many small choices that each change one thing in it.
-import * as P from './paper.js?v=b6c934c'; import { T } from './state.js?v=b6c934c'; import { plate as cell } from './cell.js?v=b6c934c'; import { plate as beast, whole, under, names } from './creature.js?v=b6c934c'; import { plate as town } from './society.js?v=b6c934c'; import * as K from './answers.js?v=b6c934c';
+import * as P from './paper.js?v=187c183'; import { T } from './state.js?v=187c183'; import { plate as cell } from './cell.js?v=187c183'; import { plate as beast, whole, under, names } from './creature.js?v=187c183'; import { plate as town } from './society.js?v=187c183'; import * as K from './answers.js?v=187c183';
 const NONE = 'None of these';
 // Five choices got more options after the owner had answered. An answer from before SINCE still shows, but the choice counts as open again.
 const SINCE = '2026-12-30T20:25:00.000Z';

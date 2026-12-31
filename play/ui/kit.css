@@ -38,22 +38,24 @@ b,.b{font-weight:700}.k{font-weight:800}
 .suit{width:.78em;height:.78em;fill:currentColor;display:inline-block;vertical-align:-.04em;overflow:visible}
 .suit.sT,.suit.sB{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
 .glyph{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;overflow:visible}
-.kF{--c:var(--F);--wash:var(--Fw)}.kT{--c:var(--T);--wash:var(--Tw)}.kC{--c:var(--C);--wash:var(--Cw)}.kB{--c:var(--B);--wash:var(--Bw)}.kW{--c:var(--blue);--wash:var(--blue)}.kN{--c:var(--paper);--wash:var(--grey)}
+.kF{--c:var(--F);--d:var(--F);--wash:var(--Fw)}.kT{--c:var(--T);--d:var(--T);--wash:var(--Tw)}.kC{--c:var(--C);--d:var(--C);--wash:var(--Cw)}.kB{--c:var(--B);--d:var(--B);--wash:var(--Bw)}.kW{--c:var(--blue);--wash:var(--blue)}.kN{--c:var(--paper);--d:var(--paper);--wash:var(--grey)}
 .andF{--d:var(--F)}.andT{--d:var(--T)}.andC{--d:var(--C)}.andB{--d:var(--B)}
+:is(.kF,.kT,.kC,.kB,.kN){--bg:linear-gradient(135deg,var(--c) 50%,var(--d) 0)}       /* a card with two signs shows both, wherever it turns up */
 
 /* ── a card: a flat plate, no outline. Number and sign on top, the picture below ── */
-.plate{position:relative;display:block;width:var(--w,64px);height:calc(var(--w,64px)*1.36);background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);flex:none}
+.plate{position:relative;display:block;width:var(--w,64px);height:calc(var(--w,64px)*1.36);background:var(--bg,var(--c));color:var(--ink);flex:none}
 .plate>.n{position:absolute;left:7%;top:6%;font-size:calc(var(--w,64px)*.36)}
 .plate>.sg{position:absolute;right:7%;top:8%;font-size:calc(var(--w,64px)*.23);line-height:1;display:flex;gap:1px}
 .plate>.pc{position:absolute;left:14%;width:72%;bottom:5%;aspect-ratio:1;display:flex;justify-content:center}
 .plate>.pc.duo .art{width:58%;height:58%;align-self:end;margin:0 -4%}
 .plate.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.plate.burden .art{stroke:var(--paper)}
+.plate.w3>.sg{display:grid;gap:2px;font-size:calc(var(--w,64px)*.19)}
 .plate.great{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
 /* the same card, lying down, where there is only room for a line: a number and a picture */
-.slip{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 5px;background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);vertical-align:middle;flex:none}
+.slip{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 5px;background:var(--bg,var(--c));color:var(--ink);vertical-align:middle;flex:none}
 .slip>.n{font-size:18px;line-height:28px}.slip .art{width:24px;height:24px}.slip.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.slip.burden .art{stroke:var(--paper)}
 /* a part: the same colours, round, because it is no longer a card but a piece of you */
-.disc{position:relative;display:grid;justify-items:center;align-content:center;width:var(--w,64px);height:var(--w,64px);border-radius:50%;background:linear-gradient(135deg,var(--c) 50%,var(--d,var(--c)) 0);color:var(--ink);flex:none}
+.disc{position:relative;display:grid;justify-items:center;align-content:center;width:var(--w,64px);height:var(--w,64px);border-radius:50%;background:var(--bg,var(--c));color:var(--ink);flex:none}
 .disc>.k{font-size:calc(var(--w,64px)*.32);line-height:.95;display:flex;align-items:center;gap:2px}.disc>.k .suit{width:.62em;height:.62em}
 .disc>.pc{width:52%;aspect-ratio:1;margin-top:-1%}.disc>.pc.duo{display:flex;width:70%}
 .disc.burden{background:var(--ink);color:var(--paper);--wash:var(--soft)}.disc.burden .art{stroke:var(--paper)}.burden .art .solid{fill:var(--paper)!important}

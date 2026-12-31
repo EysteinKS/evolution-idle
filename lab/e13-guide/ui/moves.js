@@ -1,5 +1,5 @@
 // What moves on the table, and when. The game has already gone on and is saved; this shows what happened, from a look at the table before it.
-import * as Mo from './motion.js?v=b6c934c'; import * as Kit from './kit.js?v=b6c934c'; import { fmt } from './util.js?v=b6c934c';
+import * as Mo from './motion.js?v=187c183'; import * as Kit from './kit.js?v=187c183'; import { fmt } from './util.js?v=187c183';
 const { HIT, MOVE, PAGE, IN, OUT, go, step, box, ghost, travel, strike, press, land, slide, wipe } = Mo, { min, max, hypot } = Math;
 const ROUND = ['inset(0% 0% 0% 0% round 0%)', 'inset(11.5% 0% 11.5% 0% round 50%)'];      // a card is cut to the disc it becomes
 const at = (r, dx = 0, dy = 0) => ({ ...r, cx: r.cx + dx, cy: r.cy + dy });

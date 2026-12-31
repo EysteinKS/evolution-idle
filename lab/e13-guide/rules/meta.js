@@ -1,7 +1,7 @@
 // Everything that outlives a run: what you own, what you have found out, goals, challenges and fossils.
-import { chain } from './run.js?v=b6c934c';
-import { KINDS, COMBOS, PLAIN, pair, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=b6c934c';
-import { NODE, TREES, levelOf, sumUp } from './tree.js?v=b6c934c';
+import { chain } from './run.js?v=187c183';
+import { KINDS, COMBOS, PLAIN, pair, WAYS, PATHS, EPITHETS, WORLD, WATERS } from './cards.js?v=187c183';
+import { NODE, TREES, levelOf, sumUp } from './tree.js?v=187c183';
 
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 1, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
