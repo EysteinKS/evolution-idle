@@ -115,4 +115,4 @@ html.squat .runp{gap:6px;padding-bottom:8px}html.squat .runp .keep+.s{display:no
 html.tall .p-goals .low .t2.long{font-size:23px;line-height:26px;letter-spacing:-.02em;white-space:nowrap}
 .made2 .twoc{isolation:isolate}
 html.squat .swim{min-height:44px}html.squat .shore .top>div:first-child{padding-top:8px}
-@media(max-height:790px){html.tall .p-shelf{--low:168px}html.tall .spotted{gap:8px;padding-top:12px}html.tall .kinds{gap:5px;padding-top:10px}html.tall .p-shelf:has(.strata){--low:60px}}
+@media(max-height:790px){html.tall .p-shelf{--low:168px}html.tall .spotted{gap:8px;padding-top:12px}html.tall .kinds{gap:5px;padding-top:10px}html.tall .p-shelf:has(.strata){--low:60px}html.tall .strata button{height:61px}}
