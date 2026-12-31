@@ -1,5 +1,5 @@
 // What you are told the first time, one thing at a time. Each lies there until you close it, or until you have done what it is about.
-import * as R from '../rules/life.js?v=be0d087'; import { glyph, half, suit } from './art.js?v=be0d087';
+import * as R from '../rules/life.js?v=4758688'; import { glyph, half, suit } from './art.js?v=4758688';
 const comes = (G) => G.row.find((w) => !R.good(w) && !w.here);
 // id, when it is said, when it is over, and what: [picture, title, text]
 export const LESSONS = [

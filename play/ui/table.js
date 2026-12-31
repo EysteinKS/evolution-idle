@@ -1,9 +1,9 @@
 // The table: one life, three games that share cards. One band each for: whose turn, what is out there, the picture, the store, and your cards.
 // None of the bands ever moves or changes its height. A card is marked, then a place. An empty place is filled from the button beside your cards; anything else opens a view that lays out what the card can do there.
 // What happens is said on slips that lie over the tabs until you close them, or until your next move if they only answer the last one.
-import * as R from '../rules/life.js?v=be0d087'; import * as Mi from '../rules/mind.js?v=be0d087'; import * as Me from '../rules/meta.js?v=be0d087'; import * as D from './draw.js?v=be0d087';
-import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, MIX, face, pair } from '../rules/cards.js?v=be0d087';
-import { art, glyph, suit, pen, half, rock } from './art.js?v=be0d087'; import * as Mo from './motion.js?v=be0d087'; import { arrive } from './moments.js?v=be0d087'; import { $, el, low, many, fmt, calm } from './util.js?v=be0d087'; import * as Kit from './kit.js?v=be0d087'; import { sheets } from './sheets.js?v=be0d087'; import { slips as slipbox } from './slips.js?v=be0d087'; import { lessons } from './lessons.js?v=be0d087';
+import * as R from '../rules/life.js?v=4758688'; import * as Mi from '../rules/mind.js?v=4758688'; import * as Me from '../rules/meta.js?v=4758688'; import * as D from './draw.js?v=4758688';
+import { KINDS, ON, PLACES, ASKS, WAYS, PATHS, IDEAS, STAR, ACTS, VISITORS, TROUBLE, ENDS, WORLD, SIGNS, MIX, face, pair } from '../rules/cards.js?v=4758688';
+import { art, glyph, suit, pen, half, rock } from './art.js?v=4758688'; import * as Mo from './motion.js?v=4758688'; import { arrive } from './moments.js?v=4758688'; import { $, el, low, many, fmt, calm } from './util.js?v=4758688'; import * as Kit from './kit.js?v=4758688'; import { sheets } from './sheets.js?v=4758688'; import { slips as slipbox } from './slips.js?v=4758688'; import { lessons } from './lessons.js?v=4758688';
 
 export const NAMES = ['Cell', 'Creature', 'Society'], BRIEF = { mito: 'Mitoch.', chloroplast: 'Chlorop.', steam: 'Steam', printing: 'Press' };
 export const nm = (c, l = 0) => (c.f === 'membrane' && !l ? 'Membrane' : KINDS[face(c.f, l)].n), brief = (c, l = 0) => BRIEF[face(c.f, l)] || nm(c, l);

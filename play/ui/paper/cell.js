@@ -1,7 +1,7 @@
 // The cell in paper, three ways. A list of parts in a ring; neighbours of a kind are linked.
-import { PARTS, piece, lay, shadowOf, tear, clamp, pin, string, sheet, torn, ring, trace, ragged, rng, hash, SUIT, INK, PALE, PAPER, mix, canvas, DPR, rad, toothed, lerp, IMG, plain } from './paper.js?v=be0d087';
-import { KINDS } from '../../rules/cards.js?v=be0d087';
-import { ticket, eyes, picture, sign, FONT } from './bits.js?v=be0d087';
+import { PARTS, piece, lay, shadowOf, tear, clamp, pin, string, sheet, torn, ring, trace, ragged, rng, hash, SUIT, INK, PALE, PAPER, mix, canvas, DPR, rad, toothed, lerp, IMG, plain } from './paper.js?v=4758688';
+import { KINDS } from '../../rules/cards.js?v=4758688';
+import { ticket, eyes, picture, sign, FONT } from './bits.js?v=4758688';
 export const CELLS = ['enzyme', 'mito', 'starch', 'chloroplast', 'fibre', 'flagellum', 'cilia', 'skeleton', 'gene', 'nucleus', 'receptor', 'virus', 'bubble', 'vacuole', 'membrane', 'spore'];
 export const signs = (k) => [...KINDS[k].s]; const cols = (k) => signs(k).slice(0, 2).map((s) => SUIT[s]);
 // Which neighbours hold together: the suit they share, or nothing.
@@ -57,7 +57,7 @@ export const onesheet = { id: 'onesheet', n: 'Cut from one sheet', ground: (g, w
 
 // ── round four: the cell by itself, put together from small choices ──
 // o: { body, colour, cut, labels, join, around }. The words for each choice are in round4.js.
-import { print, layer, ruled, stipple, scene, inked, CREAM } from './prints.js?v=be0d087'; import { pane, clamp as hold } from './paper.js?v=be0d087'; import { SANS } from './bits.js?v=be0d087'; import * as more from './more.js?v=be0d087';
+import { print, layer, ruled, stipple, scene, inked, CREAM } from './prints.js?v=4758688'; import { pane, clamp as hold } from './paper.js?v=4758688'; import { SANS } from './bits.js?v=4758688'; import * as more from './more.js?v=4758688';
 const oval = (w, h) => { const rx = w * 0.468, ry = Math.min(h * 0.472, rx * 1.36); return { cx: w / 2, cy: h / 2, rx, ry }; };
 // These go from the edge of one part to the edge of the next. The parts are a bit smaller then, so there is room between them.
 const LINE = { cord: (g, a, b, c, t, z) => { cord(g, a, b, mix(c, '#ffffff', 0.18)); }, vessel: more.vessel, dna: more.helix, neck: more.neck, porter: more.porter, nerve: more.nerve, bubbles: more.bubbles }, EDGE = new Set([...Object.keys(LINE), 'thread']);

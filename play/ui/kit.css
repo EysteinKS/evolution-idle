@@ -4,6 +4,8 @@
 --serif:Besley,Clarendon,"Bookman Old Style",Georgia,serif;--sans:"Libre Franklin","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;--edge:12px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--grey)}
+/* the page never goes under the phone's own buttons: the browser keeps it above them, and where it doesn't, this does */
+body{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 body{color:var(--ink);font:500 15px/1.28 var(--sans);font-variant-numeric:lining-nums tabular-nums;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
 #app{position:relative;height:100%;max-width:460px;margin:auto;overflow:hidden;background:var(--paper)}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0;font-weight:inherit;list-style:none}
