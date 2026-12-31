@@ -12,11 +12,13 @@ Plain web pages with ES modules. No framework, no build step, no libraries. The 
 | `ui/icons/` | The icons, from the [icon workshop](../lab/e19-icons/README.md) |
 | `bot.mjs` | The simulated player: single lives, whole careers, how the choices compare. Its first lines list what it can do |
 | `test.mjs` | Checks of words, pictures and trees, then random lives against what must always hold (`test-rules.mjs`) |
+| `test-body.mjs` | Puts together every card in every place and 2000 mixed creatures, and lists what doesn't fit: feet off the ground, a pin beside its paper, a part that is hidden, too large or off the page. No browser needed |
 | `test-tap.mjs` | Plays whole lives in a browser, by tapping. The moves are the simulated player's, the taps are real |
 
 - **Look at it:** `python3 -m http.server 5200` from the root of the repository, then `/play/`. `?seed=3` makes chance repeatable.
 - **After changing rules or trees:** `node play/test.mjs`, then `node play/bot.mjs career 4 44` (some minutes: run it in the background), then `node play/bot.mjs later` (some minutes too), which rewrites `ui/later.js`, the states behind "Jump ahead" on the help page.
 - **After changing a screen:** `node play/test-tap.mjs`, also with `--from 12` and `--size 360x640`, and the checks under "Nothing shifts" below. `--shot folder` keeps a picture of everything new it meets.
+- **After changing a cutout, its pin or how a creature is put together:** `node play/test-body.mjs` (20 seconds), then look at some. Where the joints are is in `BODY` in `ui/paper/creature.js`, and a print that was not drawn level gets a line in `TURN`.
 - **A state is never changed, only replaced.** Every move in `life.js` takes a life and returns a new one. So the table can play a move on the side and show the difference, and previews never guess.
 - **Publishing** is `scripts/publish-lab.sh`. It gives every file one version name, so that a browser never mixes old and new ones.
 

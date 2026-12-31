@@ -193,6 +193,7 @@ And not built:
 
 ## Changelog
 
+- 2026-12-31 — The creature holds together whatever it is made of, at the owner's request: one set of rules for size, joints, legs on the ground and drawing order, a constant size, and blank card with a dashed cutting line where nothing is yet. `play/test-body.mjs` checks every kind in every place and 2000 mixed bodies.
 - 2026-12-31 — The owner's ten answers to "Then and now" are in the game: 29 kinds and 48 pairs, strangers, food for narrow wins, links by their weaker end, growing parts after a ✕, gifts with a reason, treasures that stay until the age ends, oxygen, and steps on the way to the creature. 89 new cutouts from old prints ([sources](../../../play/ui/paper/SOURCES.md)). Auto, holding back, busy actions and challenges got back what had been agreed before. The pace was set again after it.
 - 2026-12-31 — The buttons at the foot were hidden behind the phone's own buttons on the owner's phone. The page no longer goes under them, and on a screen that is too low the picture in a view shrinks, never the foot. The two cards in "a card over a part" lie side by side again on narrow phones. The checkers now also look at 411 × 748.
 - 2026-12-31 — What the rework had lost in the cell, at the owner's request: signs on encounters, a full view for a card against an encounter and for a card on a part, last acts, and alerts the player closes. The pace was set again after it. What else is different is listed under [then and now](#then-and-now), with ten questions.
