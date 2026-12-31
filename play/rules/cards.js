@@ -43,6 +43,10 @@ export const ACTS = {
 // ── out there ──
 export const VISITORS = { hungry: ['Something hungry', 'Hungry'], quick: ['Something quick', 'Quick'], giant: ['Something enormous', 'Enormous'], many: ['A swarm', 'A swarm'], cold: ['The ice', 'The ice'], air: ['Bad air', 'Bad air'], comet: ['The comet', 'The comet'],
   numb: ['Something numbing', 'Numbing'], lodger: ['A lodger', 'A lodger'], thief: ['A thief', 'A thief'], virus: ['A virus', 'A virus'], rays: ['Soot and hard light', 'Soot'] };
+// The sign that helps against each of them, and what helps about it. It adds to the number of the card
+export const HELPS = { hungry: ['B', 'Teeth don’t like skin'], quick: ['F', 'Something with teeth catches it'], giant: ['C', 'It is large, and easy to talk to'], many: ['F', 'They are only here for the food'], cold: ['F', 'Something to burn'], air: ['C', 'Somebody has to learn to breathe it'], comet: ['B', 'Close everything, and wait'],
+  numb: ['T', 'It can’t numb who has left'], lodger: ['C', 'Read it the house rules'], thief: ['T', 'Run after it'], virus: ['B', 'Keep the door shut'], rays: ['C', 'Somebody has to mend the letters'],
+  river: ['T', 'Whoever rows gets there'], iron: ['F', 'It wants a fire'], clay: ['B', 'It sticks to skin'], salt: ['C', 'Every signal runs on it'], light: ['F', 'Somebody has to eat it'], pool: ['C', 'It is full of new ideas'], reef: ['B', 'Walls like other walls'], amber: ['T', 'Pull'] };
 export const TROUBLE = ['numb', 'lodger', 'thief', 'virus', 'rays'], ENDS = ['cold', 'air', 'comet'];
 // What every age brings to the cell by itself. The first is while the cell is alone.
 export const BRINGS = [['numb', 'lodger'], ['virus', 'lodger'], ['many', 'thief'], ['rays', 'numb']];

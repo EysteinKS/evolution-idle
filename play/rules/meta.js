@@ -1,6 +1,6 @@
 // Everything that outlives a life: what you own, what you have found out, goals, challenges and fossils.
-import { FAM, ON, PLAIN, MIX, isPlain, face, WAYS, EPITHETS, WATERS, ACTS } from './cards.js?v=a77d4db';
-import { start, mine } from './life.js?v=a77d4db'; import { TREES, sumUp } from './tree.js?v=a77d4db';
+import { FAM, ON, PLAIN, MIX, isPlain, face, WAYS, EPITHETS, WATERS, ACTS } from './cards.js?v=11e80eb';
+import { start, mine } from './life.js?v=11e80eb'; import { TREES, sumUp } from './tree.js?v=11e80eb';
 export const CURS = ['genes', 'instincts', 'ideas'];
 export const newMeta = () => ({ v: 3, cur: { genes: 0, instincts: 0, ideas: 0 }, earned: { genes: 0, instincts: 0, ideas: 0 }, lv: {}, known: {}, met: {}, goals: {}, ranks: {}, chal: null, runs: 0, sing: 0, best: 0,
   deck: { enzyme: 3, fibre: 3, gene: 3, bubble: 3 }, deck1: {}, deck2: {}, world: {}, fossils: [], shelf: {}, reached: 0, acts: [], auto: {} });

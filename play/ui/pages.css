@@ -73,7 +73,7 @@ html.tall .low{flex:none;margin-top:auto;min-height:var(--low,0)}.p-goals{--low:
 html.squat .wake header{padding:10px 12px 5px}html.squat .wake header p{margin-top:4px}html.squat .kinds4 .glyph{width:30px;height:30px;margin-top:2px}html.squat .kinds4 button{padding:5px 2px 8px;gap:2px}html.squat .born .plate{height:46px}html.squat .born .plate>.pc{left:36%;width:60%}html.squat .about{padding:6px 12px}html.squat .bornwith{padding:6px 12px 8px;gap:4px}
 /* the word tabs stand at the same height on every page that has them */
 .page:has(>.words)>.top{min-height:84px}
-html.squat .p-help .links{grid-template-columns:1fr 1fr;margin-top:0}html.squat .jumps button{min-height:48px}html.squat .p-help .fit{gap:7px;padding-top:9px}
+html.squat .p-help .links{grid-template-columns:1fr 1fr;margin-top:0}html.squat .jumps button{min-height:45px}html.squat .jumps{gap:6px;margin-top:4px}html.squat .p-help .fit{gap:7px;padding-top:9px}
 html.squat .page .top{padding-top:10px}html.squat .page:has(>.words)>.top{min-height:78px}html.squat .spotted{gap:4px 6px;padding-top:9px}html.squat .strata{margin-top:4px!important}
 html.squat .p-shelf .low{gap:4px;padding-bottom:4px}html.squat .p-shelf .low .t2{font-size:22px}html.squat .eqs{row-gap:4px}html.squat .eqs .pin{width:26px;height:26px}html.squat .eqs .pin .ic{width:20px;height:20px}
 html.squat .p-shelf:has(.strata) .low .h{font-size:17px;white-space:nowrap}
@@ -110,7 +110,8 @@ html.squat .figs>div{padding:3px 0!important}html.squat .figs p{font-size:13px;l
 .lead.small{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center}.lead.small dt{display:grid;place-items:center}.lead.small dt>.ic,.lead.small dt>.glyph{width:34px;height:34px}.lead.small dt>.glyph{width:26px;height:26px}
 .fr .plate .suit{display:none}.fr .plate>.pc{left:6%;width:88%;bottom:18%}.fr .plate>.n{display:none}
 html.squat .spotted button{max-width:50px;max-height:50px}@media(max-width:380px){.seg button{font-size:13.5px;letter-spacing:-.025em;padding:0 2px}}
-.lead dd{margin:0}.p-help .seg button{flex:auto;font-size:13px}html.squat .p-help .foot.bare{margin-top:-18px}
+.lead dd{margin:0}.p-help .seg button{flex:auto;font-size:13px}html.squat .p-help .foot.bare{margin-top:-18px}html.squat .p-help .fit>p,html.squat .p-help .fit>h2{line-height:1.12}
 html.squat .runp{gap:6px;padding-bottom:8px}html.squat .runp .keep+.s{display:none}html.squat .slabs button{min-height:46px;padding:5px 10px}html.squat .seg button{padding-inline:4px}html.tall .p-shelf:has(.strata){--low:78px}
 html.tall .p-goals .low .t2.long{font-size:23px;line-height:26px;letter-spacing:-.02em;white-space:nowrap}
 .made2 .twoc{isolation:isolate}
+html.squat .swim{min-height:44px}html.squat .shore .top>div:first-child{padding-top:8px}

@@ -1,6 +1,6 @@
 // Starts the game, keeps the save, and decides which page is up.
-import * as R from '../rules/life.js?v=a77d4db'; import * as Me from '../rules/meta.js?v=a77d4db'; import { KINDS, face } from '../rules/cards.js?v=a77d4db';
-import * as D from './draw.js?v=a77d4db'; import { art, glyph } from './art.js?v=a77d4db'; import { table } from './table.js?v=a77d4db'; import { pages } from './pages.js?v=a77d4db'; import { $, el, load, save, many, low, coin, KEY, MINE, OLD } from './util.js?v=a77d4db'; import * as Kit from './kit.js?v=a77d4db'; import * as Mo from './motion.js?v=a77d4db'; import { arrive } from './moments.js?v=a77d4db';
+import * as R from '../rules/life.js?v=11e80eb'; import * as Me from '../rules/meta.js?v=11e80eb'; import { KINDS, face } from '../rules/cards.js?v=11e80eb';
+import * as D from './draw.js?v=11e80eb'; import { art, glyph } from './art.js?v=11e80eb'; import { table } from './table.js?v=11e80eb'; import { pages } from './pages.js?v=11e80eb'; import { $, el, load, save, many, low, coin, KEY, MINE, OLD } from './util.js?v=11e80eb'; import * as Kit from './kit.js?v=11e80eb'; import * as Mo from './motion.js?v=11e80eb'; import { arrive } from './moments.js?v=11e80eb';
 
 const query = new URLSearchParams(location.search), app = $('#app'), V = 3; if (query.get('pace')) Mo.pace(+query.get('pace'));      // ?pace=0.25 is quarter speed
 const was = load(), S = was?.v === V ? was : { v: V, M: Me.newMeta(), G: null }, keep = () => save({ v: V, M: S.M, G: S.G });
@@ -17,15 +17,6 @@ const queue = [], next = () => { if (document.querySelector('dialog[open]') || !
   arrive(d, { kind: m.scene === 'cover' ? 'cover' : m.pair ? 'pair' : 'one', from: m.from, at: at0 }); };
 const moment = (m) => { m.due = performance.now() + Mo.real(m.at || 0); queue.push(m); next(); };
 
-// ── a slip between the pages, gone by itself: over the line of news, and never over what you are about to tap ──
-const toasts = el('<div class="toasts" aria-live="polite"></div>'); document.body.append(toasts);
-const waiting = []; let showing = 0;                                     // one at a time, so they never cover more than one line
-function toast(t) { waiting.push(t); if (waiting.length > 4) waiting.shift(); if (!showing) nextToast(); }
-function nextToast() { const t = waiting.shift(); if (!t) { showing = 0; return; }
-  const n = el(`<button class="toast" data-moves>${glyph(t.icon)}<span><b>${t.h}</b><small>${t.t}</small></span></button>`), sit = () => { if (document.querySelector('.p-end,.p-sure')?.checkVisibility()) return gone(); const r = document.querySelector('.play:not([hidden]) .striper')?.getBoundingClientRect(); toasts.style.top = r?.height ? `${r.top + r.height / 2 - n.offsetHeight / 2}px` : '8px'; }, still = setInterval(sit, 150),
-    gone = () => { clearInterval(still); clearTimeout(showing); if (!n.isConnected) return; if (!n.checkVisibility()) { n.remove(); return nextToast(); } Mo.slideOff(n, '103%', '0', { ms: Mo.HIT * 1.5, then: () => { n.remove(); nextToast(); } }); };
-  n.onclick = gone; toasts.append(n); sit(); Mo.slide(n, '-103%', '0'); Mo.strike($('.glyph', n), { at: 120, from: 1.8 }); showing = setTimeout(gone, waiting.length ? 1900 : 3000); }
-
 // what is worth telling about a life
 function tale(G) { const st = G.st, best = [...G.cell.ring, ...G.cell.deck, ...G.cell.hand, ...G.cell.disc].filter(R.mine).map((c) => [c, 0]).concat(Object.values(G.body.on_).filter(Boolean).map((c) => [c, 1])).sort((a, b) => b[0].v - a[0].v)[0], up = st.sent + st.sent2;
   return [many(G.turn, 'turn'), up && `${many(up, 'part')} went up`, st.wins && `${st.wins} beaten out there`, st.finds && many(st.finds, 'treasure'), G.town.had.length && many(G.town.had.length, 'idea'), best && `strongest: ${low(KINDS[face(best[0].f, best[1])].n)}`].filter(Boolean).slice(0, 5); }
@@ -39,10 +30,10 @@ function arrived() { clearTimeout(busy); busy = 0; have = history.state?.d || 0;
 addEventListener('popstate', (e) => { if (busy) return arrived(); const d = e.state?.d || 0, back = d < have; have = want = d; if (!back) return depth(0); if (view.shown) view.up(); else board.up(); });
 
 function begin() { const M = S.M; M.was = { ...M.lv }; M.salt ||= 1 + Math.floor(Math.random() * 1e6); const seed = query.get('seed'); S.G = Me.newLife(M, seed ? +seed + M.runs : (Math.random() * 2 ** 31) | 0); keep(); const old = view.shown && view.lift(); view.hide(); board.reset(); board.show(); Mo.shut(old, null, { ms: Mo.PAGE, ease: Mo.IN }); }
-const board = table(app, S, { keep, moment, toast, over, page: (p) => view.open(p, Mo.touched(), () => board.hide()) });
+const board = table(app, S, { keep, moment, over, page: (p) => view.open(p, Mo.touched(), () => board.hide()) });
 const view = pages(app, S, { depth, keep, begin, over, back: () => { const old = view.lift(); view.hide(); board.show(); Mo.shut(old, Mo.box($('.play .menu'))); }, async jump(k) {
   if (k === 'back') { const t = JSON.parse(localStorage.getItem(MINE)); localStorage.removeItem(MINE); S.M = t.M; S.G = t.G; }
-  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=a77d4db')).LATER[k](); }
+  else { if (!localStorage.getItem(MINE)) localStorage.setItem(MINE, JSON.stringify({ v: V, M: S.M, G: S.G })); S.G = null; S.M = k === 'fresh' ? Me.newMeta() : (await import('./later.js?v=11e80eb')).LATER[k](); }
   keep(); board.reset(); if (S.G) { view.hide(); board.show(); } else if (!S.M.runs) first(); else view.open('life'); } });
 addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 function first() { begin(); moment({ scene: 'cover', ink: 'blue', h: 'You are life', t: 'At the moment that means one cell, some warm water, and four kinds of card. It will get out of hand.', small: 'Grow as far as you can. Every life ends, and what you have learned stays.', b: 'Begin', then: () => board.render() }); }
