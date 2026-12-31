@@ -1,5 +1,5 @@
 // Every picture in the game, by its key. The drawings themselves are in icons/, the signs below are for what is said rather than shown.
-import { icon, shapes as drawn } from './icons/draw.js?v=11e80eb';
+import { icon, shapes as drawn } from './icons/draw.js?v=be0d087';
 export const pen = (k, small = 0) => icon('sharp', k, small), half = (k, small = 0) => icon('dark', k, small), rock = (k, small = 0) => icon('rock', k, small);
 // whatever has that key: a card first, then something from the world, then somebody
 export const art = (k, small = 0) => pen(k, small) || rock(k, small) || half(k, small) || pen('gene', small);

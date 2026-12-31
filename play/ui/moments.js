@@ -1,5 +1,5 @@
 // The rare moments, each with a small opening of its own, about a second long. The page is already there underneath: a tap goes straight to it.
-import * as Mo from './motion.js?v=11e80eb'; import { el } from './util.js?v=11e80eb';
+import * as Mo from './motion.js?v=be0d087'; import { el } from './util.js?v=be0d087';
 const { HIT, MOVE, PAGE, IN, OUT, go, step, box, strike, press, land, slide, stand, wipe } = Mo, INK = { F: '#f98f36', T: '#f4799b', C: '#9b90f4', B: '#4cbf97' };
 const scene = (d, html, cls = '') => { let f = d.querySelector('.mo-frame'); if (!f) d.append(f = el('<div class="mo-frame" aria-hidden="true"></div>')); const n = el(`<div class="mo-scene ${cls}">${html}</div>`); f.append(n); return n; };
 const off = (n, at) => go(n, [{ clipPath: 'polygon(0% 0%,0% 0%,200% 0%,200% 0%,0% 200%)' }, { clipPath: 'polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)' }], { at, ms: PAGE, ease: OUT, then: () => n.remove() });      // taken off by its corner

@@ -1,9 +1,9 @@
 // Every page that isn't the table: between lives, this life, goals, the shelf, decks, the world, challenges, the end, the help.
 // The chapters stand along the right edge, as in a real guide. The ink says which chapter it is: blue is where you begin, yellow is this life, red is an end, black is what is buried.
-import * as R from '../rules/life.js?v=11e80eb'; import * as Me from '../rules/meta.js?v=11e80eb'; import * as T from '../rules/tree.js?v=11e80eb';
-import { WATERS, KINDS, LAYERS, SIGNS, WORLD, PLAIN, WAYS, PATHS, MIX, TROUBLES, IDEAS, FAM, FAMS, ACTS, VISITORS, STAR, face, isPlain, signOf, pair } from '../rules/cards.js?v=11e80eb';
-import { art, suit, glyph, half, rock, pen } from './art.js?v=11e80eb'; import * as D from './draw.js?v=11e80eb'; import { treeView, warm } from './treeview.js?v=11e80eb'; import * as Kit from './kit.js?v=11e80eb';
-import { $, el, fmt, low, cap, many, coin, MINE } from './util.js?v=11e80eb'; import * as Mo from './motion.js?v=11e80eb'; 
+import * as R from '../rules/life.js?v=be0d087'; import * as Me from '../rules/meta.js?v=be0d087'; import * as T from '../rules/tree.js?v=be0d087';
+import { WATERS, KINDS, LAYERS, SIGNS, WORLD, PLAIN, WAYS, PATHS, MIX, TROUBLES, IDEAS, FAM, FAMS, ACTS, VISITORS, STAR, face, isPlain, signOf, pair } from '../rules/cards.js?v=be0d087';
+import { art, suit, glyph, half, rock, pen } from './art.js?v=be0d087'; import * as D from './draw.js?v=be0d087'; import { treeView, warm } from './treeview.js?v=be0d087'; import * as Kit from './kit.js?v=be0d087';
+import { $, el, fmt, low, cap, many, coin, MINE } from './util.js?v=be0d087'; import * as Mo from './motion.js?v=be0d087'; 
 
 const nm = (f, l = 0) => KINDS[face(f, l)]?.n || 'an idea', G3 = ['gene', 'instinct', 'idea'];
 const GOALART = { first: 'enzyme', chain: 'fibre', seven: 'gene', busy: 'eat', munch: 'hungry', ice: 'cold', mito: 'mito', creature: 'eyes', colony: 'bubble', green: 'chloroplast', breath: 'light', quiet: 'virus', nofood: 'place', munch3: 'giant', early: 'quick', mono: 'many', hunter: 'jaws', swarm: 'swarm', herd: 'longlegs', rooted: 'reef', wings: 'wings', brain: 'brain', placenta: 'eggs', society: 'houses', calm: 'winter', ways: 'claws', doom: 'comet', shelf: 'bones', big: 'shell', raid: 'walls', sails: 'sails', printing: 'printing', steam: 'steam', bank: 'granary', computer: 'telescope', edit: 'wheel', towns: 'roads', all: 'laws', pairs: 'stories', end: 'star', end2: 'geneedit' };
