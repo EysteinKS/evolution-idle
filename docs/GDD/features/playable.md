@@ -113,6 +113,41 @@ The simulated player gets most for the cell's tree in the crowded pond, the rain
 - **An old save is not lost.** What you had earned is given back to spend again, because the trees sell other things now.
 - **All numbers,** and every word that isn't in a question's answer.
 
+## Then and now
+
+The owner, 2026-12-31: "See if there are other regressions from before the gameplay and design rework, and let's consider what to accept as changed and what should go back to how it was." The version before the rework is [E13](../../../lab/e13-guide/README.md).
+
+**Back since 2026-12-31:**
+
+- Encounters in the cell have a sign, and a card with that sign counts 4 more.
+- A card laid on an encounter opens a full view: beat it, wear it down, or feed it first.
+- A card laid on a part opens a full view: swap and send up, swap for its last act, or combine.
+- A part does a last act on its way out, stronger the longer it has sat there. What you get back is there for the next hand.
+- A narrow win teaches a card more than an easy one.
+- What happened comes as an alert that stays until the player closes it, one at a time, in place of the line of text above the hand.
+- What each link makes is written on it, and a page shows where the food comes from.
+
+**To come back, because it was agreed:**
+
+- Auto also calls the player for good news, and uses actions, swaps and pairs ([L13](../questions.md#l13)).
+- More places for cards held back ([D16](../questions.md#d16)).
+- An action that is busy can take a new card.
+- Challenges give a card of their own, and there are goals for feeding.
+- A life that is past its best says so.
+
+**Asked:** [D11](../questions.md#d11), [M9](../questions.md#m9) and [D32](../questions.md#d32) to [D39](../questions.md#d39).
+
+**Claude would leave these as they are now.** They follow from the three games, but the owner hasn't agreed to it yet:
+
+- A fixed clock: three turns a generation, nine an age.
+- Cards keep their number and their sign when they go up.
+- Later games send rules down to the cell, instead of more income.
+- Some trouble doesn't bite: sleep, thieves, lodgers and viruses.
+- Parts are the cell's health, and what it can't take goes up to the creature.
+- Everybody has a timer, and shows who they will hit.
+- Each game has its own turn, so there is no choosing which deck to draw from.
+- New rules for the waters, all but the tidal flat.
+
 ## Not there yet
 
 Agreed, but the three games left them out or changed them:
@@ -145,6 +180,7 @@ And not built:
 
 ## Changelog
 
+- 2026-12-31 — What the rework had lost in the cell, at the owner's request: signs on encounters, a full view for a card against an encounter and for a card on a part, last acts, and alerts the player closes. The pace was set again after it. What else is different is listed under [then and now](#then-and-now), with ten questions.
 - 2026-12-30 — The half-seen visitors show their teeth, eyes and claws again. The pale colour they are cut out in was never set on the table, so they were black on black. `test-tap.mjs` now fails when that happens.
 - 2026-12-30 — One card from every hand, after the owner asked why more could be played. Filling an empty place had been free, and further cards could be paid for. That was filled in, and it went against "draw three, play one". What gave another card now gives a new hand.
 - 2026-12-30 — Placing, swapping and combining redone, at the owner's request. Every part shows what a card would make of it (`?`, `✕` or the result). A card laid on a part offers Swap and Combine side by side, each with what goes in, what comes out and what it does to the food. Before, a second tap on the same part switched between them. "Put back" undoes it.
