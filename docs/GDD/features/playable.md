@@ -180,6 +180,7 @@ And not built:
 
 ## Changelog
 
+- 2026-12-31 — The buttons at the foot were hidden behind the phone's own buttons on the owner's phone. The page no longer goes under them, and on a screen that is too low the picture in a view shrinks, never the foot. The two cards in "a card over a part" lie side by side again on narrow phones. The checkers now also look at 411 × 748.
 - 2026-12-31 — What the rework had lost in the cell, at the owner's request: signs on encounters, a full view for a card against an encounter and for a card on a part, last acts, and alerts the player closes. The pace was set again after it. What else is different is listed under [then and now](#then-and-now), with ten questions.
 - 2026-12-30 — The half-seen visitors show their teeth, eyes and claws again. The pale colour they are cut out in was never set on the table, so they were black on black. `test-tap.mjs` now fails when that happens.
 - 2026-12-30 — One card from every hand, after the owner asked why more could be played. Filling an empty place had been free, and further cards could be paid for. That was filled in, and it went against "draw three, play one". What gave another card now gives a new hand.

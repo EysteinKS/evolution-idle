@@ -4,7 +4,7 @@
 //
 //   node check-shift.mjs <url-or-file>... [options]
 //
-//   --size 360x640,390x844   phone sizes. Default: 360x640,360x570,390x844,430x932
+//   --size 360x640,390x844   phone sizes. Default: 360x640,360x570,411x748,390x844,430x932
 //   --ready "<selector>"     wait for this before looking (default: the page has loaded and stands still)
 //   --moves "<selector>"     things that are meant to move. In the page itself: the attribute data-moves. Holds for everything inside them too
 //                            data-view="name" says which view a part of the page shows: what stands on another view is another thing, and has not moved
@@ -84,7 +84,7 @@ export const tell = (m) => `${m.kind} “${m.n}”${m.dx || m.dy ? ` moved ${r1(
 
 async function main() {
   const args = process.argv.slice(2), opt = (name, or) => { const i = args.indexOf(name); return i < 0 ? or : args.splice(i, 2)[1]; };
-  const sizes = opt('--size', '360x640,360x570,390x844,430x932').split(',').map((s) => s.split('x').map(Number)), ready = opt('--ready'), skip = opt('--skip'), only = opt('--only'), steps = +opt('--walk', 0), seed = +opt('--seed', 1), setup = opt('--eval'), favour = opt('--favour'), min = +opt('--min', 1), jobs = +opt('--jobs', 6), json = opt('--json'), shots = opt('--shot'), asked = { moves: opt('--moves'), mayScroll: opt('--may-scroll'), controls: CONTROLS };
+  const sizes = opt('--size', '360x640,360x570,411x748,390x844,430x932').split(',').map((s) => s.split('x').map(Number)), ready = opt('--ready'), skip = opt('--skip'), only = opt('--only'), steps = +opt('--walk', 0), seed = +opt('--seed', 1), setup = opt('--eval'), favour = opt('--favour'), min = +opt('--min', 1), jobs = +opt('--jobs', 6), json = opt('--json'), shots = opt('--shot'), asked = { moves: opt('--moves'), mayScroll: opt('--may-scroll'), controls: CONTROLS };
   if (!args.length) { console.error('Usage: check-shift.mjs <url-or-file>... [--size 360x640] [--moves selector] [--walk taps] … See the first lines of this file.'); process.exit(2); }
   const { chromium } = createRequire(import.meta.url)('playwright'), browser = await chromium.launch(), out = []; if (shots) mkdirSync(shots, { recursive: true });
   const urls = args.map((a) => (existsSync(a) ? pathToFileURL(resolve(a)).href : a)), short = (u) => u.replace(/^.*?\/\/[^/]*\//, '');

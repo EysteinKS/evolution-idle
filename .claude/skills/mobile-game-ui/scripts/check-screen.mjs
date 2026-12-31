@@ -17,7 +17,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const url = existsSync(target) ? pathToFileURL(resolve(target)).href : target;
 if (shot) mkdirSync(shot, { recursive: true });
 
-const sizes = [['small-phone', 360, 640], ['phone', 390, 844], ['large-phone', 430, 932], ['desktop', 1280, 800]];
+const sizes = [['small-phone', 360, 640], ['phone', 390, 844], ['phone-with-bars', 411, 748], ['large-phone', 430, 932], ['desktop', 1280, 800]];
 const MIN_TARGET = 44, MIN_TEXT = 12;
 
 const browser = await chromium.launch();

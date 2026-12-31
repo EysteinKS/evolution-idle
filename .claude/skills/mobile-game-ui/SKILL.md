@@ -30,6 +30,8 @@ When it doesn't fit, try these in order:
 
 A list that can grow without end needs a different shape: group it, show the few that matter now, or turn it into a grid.
 
+The foot with the buttons never gives way. Let a picture above it shrink instead, and look at heights in between as well: a phone with the browser's bars is about 411 x 748. Don't use `viewport-fit=cover`, which puts the page under the phone's own buttons.
+
 Long text or enlarged system fonts may still overflow. Let a panel scroll as a last resort instead of cutting text off.
 
 ## Large trees
